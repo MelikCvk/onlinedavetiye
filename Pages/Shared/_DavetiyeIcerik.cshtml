@@ -16,6 +16,9 @@
     var f = Model.Form;
     var o = Model.OncekiYanit;
     var temaRenk = Temalar.Liste.FirstOrDefault(t => t.Kod == d.Tema).Zemin ?? "#f8f3ea";
+    var kemer = d.Stil == "kemer";
+    var iban = d.Iban.Trim();
+    var monogram = cift ? $"{d.Isim1.Trim().FirstOrDefault()}{d.Isim2.Trim().FirstOrDefault()}" : $"{d.Isim1.Trim().FirstOrDefault()}";
 }
 <!DOCTYPE html>
 <html lang="tr" class="no-js">
@@ -44,13 +47,72 @@
     <link rel="stylesheet" href="~/assets/davetiye.css" asp-append-version="true">
     <script>document.documentElement.className = 'js';</script>
 </head>
-<body class="tema-@d.Tema@(Model.Onizleme ? " onizleme" : "")">
+<body class="tema-@d.Tema stil-@(kemer ? "kemer" : "klasik")@(Model.Onizleme ? " onizleme" : "")">
+
+@if (kemer)
+{
+    @* Kemer düzeninin çiçek süslemesi: bir kez tanımlanır, köşelerde ve kapıda kullanılır *@
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <path id="yaprak" d="M0 0C6-7 17-8 26 0 17 8 6 7 0 0z"/>
+            <g id="gul-cicegi">
+                <circle r="13" class="gul-zemin"/>
+                <path d="M0 0m-2.5 0a2.5 2.5 0 1 1 5 0a5 5 0 1 1-10 0a7.5 7.5 0 1 1 15 0a10 10 0 1 1-20 0"/>
+                <path d="M-13 0c-2-6 2-12 7-13M13 0c2 6-2 12-7 13M0-13c6-2 12 2 13 7M0 13c-6 2-12-2-13-7"/>
+            </g>
+            <g id="dal">
+                <path d="M-6 6C30 30 58 66 92 104s58 62 98 82" class="sap"/>
+                <path d="M40 46c-14-2-26 4-34 14M74 88c4-16 18-26 34-28M120 138c-14 2-24 12-28 26" class="sap"/>
+                <use href="#yaprak" transform="translate(22 22) rotate(70)"/>
+                <use href="#yaprak" transform="translate(30 30) rotate(-20)"/>
+                <use href="#yaprak" transform="translate(56 68) rotate(80)"/>
+                <use href="#yaprak" transform="translate(62 70) rotate(-30)"/>
+                <use href="#yaprak" transform="translate(6 60) rotate(160)"/>
+                <use href="#yaprak" transform="translate(108 60) rotate(-10)"/>
+                <use href="#yaprak" transform="translate(104 126) rotate(60)"/>
+                <use href="#yaprak" transform="translate(140 148) rotate(-20)"/>
+                <use href="#yaprak" transform="translate(92 164) rotate(110)"/>
+                <use href="#yaprak" transform="translate(170 176) rotate(30)"/>
+                <use href="#gul-cicegi" transform="translate(46 48) scale(1.25)"/>
+                <use href="#gul-cicegi" transform="translate(84 98)"/>
+                <use href="#gul-cicegi" transform="translate(16 12) scale(.8)"/>
+                <use href="#gul-cicegi" transform="translate(126 140) scale(.7)"/>
+                <circle cx="96" cy="66" r="3"/><circle cx="104" cy="74" r="2.4"/><circle cx="64" cy="108" r="2.6"/><circle cx="150" cy="160" r="2.4"/>
+            </g>
+        </defs>
+    </svg>
+    <div class="cicek cicek-ust" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#dal"/></svg></div>
+    <div class="cicek cicek-alt" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#dal"/></svg></div>
+}
 
 @if (Model.Onizleme)
 {
     <div class="onizleme-seridi">Önizleme@(d.Yayinda ? "" : " · Taslak: misafirler henüz göremez") · <a href="/yonetim/duzenle?id=@d.Id">← Düzenlemeye dön</a></div>
 }
 
+@if (kemer)
+{
+    <div class="kapi" data-zarf="1500" @(Model.Kaydedildi || Model.Hata is not null ? "hidden" : null)>
+        <div class="kanat kanat-sol" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#dal"/></svg></div>
+        <div class="kanat kanat-sag" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#dal"/></svg></div>
+        <div class="kapi-ic">
+            @if (Model.Misafir is not null)
+            {
+                <p class="kapi-misafir">Sevgili @Model.Misafir,</p>
+            }
+            <button type="button" class="muhur" data-zarf-ac aria-label="Davetiyeyi aç">
+                <span>@monogram</span>
+            </button>
+            <p class="kapi-ipucu">Davetiyeyi açmak için mühre dokunun</p>
+            @if (muzik is not null)
+            {
+                <p class="kapi-ipucu">♪ Müzikli davetiye</p>
+            }
+        </div>
+    </div>
+}
+else
+{
 <div class="zarf" data-zarf @(Model.Kaydedildi || Model.Hata is not null ? "hidden" : null)>
     <div class="zarf-ic">
         @if (Model.Misafir is not null)
@@ -79,6 +141,7 @@
         }
     </div>
 </div>
+}
 
 <main class="davetiye">
     <section class="kapak">
@@ -107,12 +170,50 @@
                 <span>@d.Isim1</span>
             }
         </h2>
-        <p class="kapak-tarih">
-            <span>@d.Tarih.ToString("dddd", Gorunum.Tr)</span>
-            <b>@d.Tarih.ToString("dd", Gorunum.Tr)</b>
-            <span>@d.Tarih.ToString("MMMM yyyy", Gorunum.Tr)</span>
-        </p>
+        @if (kemer)
+        {
+            <div class="ayrac" aria-hidden="true"><i></i><b>◆</b><i></i></div>
+            <p class="kapak-tarih-kisa">@d.Tarih.ToString("dd MMMM yyyy", Gorunum.Tr)</p>
+        }
+        else
+        {
+            <p class="kapak-tarih">
+                <span>@d.Tarih.ToString("dddd", Gorunum.Tr)</span>
+                <b>@d.Tarih.ToString("dd", Gorunum.Tr)</b>
+                <span>@d.Tarih.ToString("MMMM yyyy", Gorunum.Tr)</span>
+            </p>
+        }
+        @if (!bitti)
+        {
+            <div class="dugmeler kapak-dugmeler">
+                @if (d.LcvAcik && lcvAcik)
+                {
+                    <a class="dugme dugme-ana" href="#lcv">Katılımı onayla</a>
+                }
+                <a class="dugme" href="/@d.Kod/takvim.ics" data-hatirlatici="@Gorunum.GoogleTakvim(d, Model.SayfaAdresi)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+                    Hatırlatıcı ekle
+                </a>
+            </div>
+        }
     </section>
+
+    @if (kemer)
+    {
+        <section class="bolum tarih-bolumu">
+            <p class="bolum-ust">@d.Tarih.ToString("dddd", Gorunum.Tr)</p>
+            <div class="madalyon">
+                <b>@d.Tarih.ToString("dd", Gorunum.Tr)</b>
+                <span>@d.Tarih.ToString("MMMM", Gorunum.Tr)</span>
+                <small>@d.Tarih.ToString("yyyy", Gorunum.Tr)</small>
+            </div>
+            <p class="saat-yazi">Saat @Gorunum.Saat(d.Tarih)</p>
+            @if (!string.IsNullOrWhiteSpace(d.MekanAdi))
+            {
+                <p class="saat-mekan">@d.MekanAdi</p>
+            }
+        </section>
+    }
 
     @if (!string.IsNullOrWhiteSpace(d.DavetMetni) || !string.IsNullOrWhiteSpace(d.AileMetni))
     {
@@ -211,6 +312,25 @@
         </section>
     }
 
+    @if (iban.Length > 0)
+    {
+        <section class="bolum hediye">
+            <h3 class="bolum-baslik">Hediye</h3>
+            @if (!string.IsNullOrWhiteSpace(d.HediyeMetni))
+            {
+                <p class="hediye-metni">@d.HediyeMetni</p>
+            }
+            <div class="iban-kart">
+                @if (!string.IsNullOrWhiteSpace(d.IbanSahibi))
+                {
+                    <b>@d.IbanSahibi</b>
+                }
+                <code>@iban</code>
+                <button type="button" class="dugme" data-iban="@iban.Replace(" ", "")">IBAN'ı kopyala</button>
+            </div>
+        </section>
+    }
+
     @if (d.LcvAcik && !bitti)
     {
         <section class="bolum lcv" id="lcv">
@@ -261,15 +381,15 @@
                             <label class="secim-kart"><input type="radio" name="Form.Geliyor" value="true" checked="@(f.Geliyor == true)" required><span>Katılacağım</span></label>
                             <label class="secim-kart"><input type="radio" name="Form.Geliyor" value="false" checked="@(f.Geliyor == false)"><span>Katılamayacağım</span></label>
                         </div>
-                        <label class="alan" data-kisi-alani>
-                            <span>Kaç kişi geleceksiniz?</span>
-                            <select name="Form.Kisi">
-                                @for (var i = 1; i <= d.AzamiKisi; i++)
-                                {
-                                    <option value="@i" selected="@(f.Kisi == i)">@i kişi</option>
-                                }
-                            </select>
-                        </label>
+                        <div class="alan" data-kisi-alani>
+                            <label for="lcv-kisi"><span>Kaç kişi geleceksiniz?</span></label>
+                            <div class="adim" data-adim>
+                                <button type="button" data-adim-deger="-1" aria-label="Azalt">−</button>
+                                <input id="lcv-kisi" name="Form.Kisi" type="number" inputmode="numeric" min="1" max="@d.AzamiKisi" value="@Math.Clamp(f.Kisi, 1, d.AzamiKisi)">
+                                <button type="button" data-adim-deger="1" aria-label="Artır">+</button>
+                            </div>
+                            <small class="adim-not">En fazla @d.AzamiKisi kişi</small>
+                        </div>
                         <label class="alan">
                             <span>Telefon <small>(isteğe bağlı)</small></span>
                             <input name="Form.Telefon" value="@f.Telefon" type="tel" inputmode="tel" maxlength="30" autocomplete="tel">

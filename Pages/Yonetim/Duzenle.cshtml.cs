@@ -48,6 +48,7 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
             "galeri" => Sablon.Galeri,
             "muzik" => Sablon.Muzik,
             "lcv" => Sablon.Lcv,
+            "hediye" => Sablon.Hediye,
             _ => true
         };
     }
@@ -183,6 +184,8 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
             ModelState.AddModelError("Form.HaritaBaglantisi", "https:// ile başlayan bir bağlantı yapıştırın.");
         if (Form.Tarih is { } t && Form.LcvSonTarih is { } s && s.Date > t.Date)
             ModelState.AddModelError("Form.LcvSonTarih", "Son yanıt tarihi etkinlikten sonra olamaz.");
+        if (Goster("hediye") && Form.Iban.Trim().Length > 0 && !Gorunum.GecerliIban(Form.Iban))
+            ModelState.AddModelError("Form.Iban", "IBAN TR ile başlamalı ve 26 karakter olmalı.");
         if (Form.MusteriTelefon.Trim().Length > 0 && Gorunum.UluslararasiNumara(Form.MusteriTelefon) is null)
             ModelState.AddModelError("Form.MusteriTelefon", "Numarayı 0532 123 45 67 biçiminde yazın.");
         foreach (var (p, i) in Form.Program.Select((p, i) => (p, i)))
@@ -219,6 +222,13 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
                 .Select(p => new ProgramMaddesi { Saat = (p.Saat ?? "").Trim(), Baslik = p.Baslik.Trim() })
                 .ToList();
         d.Tema = Temalar.Var(f.Tema) ? f.Tema : "altin";
+        d.Stil = Stiller.Var(f.Stil) ? f.Stil : "klasik";
+        if (Goster("hediye"))
+        {
+            d.HediyeMetni = f.HediyeMetni.Trim();
+            d.Iban = Gorunum.IbanBicimle(f.Iban);
+            d.IbanSahibi = f.IbanSahibi.Trim();
+        }
         if (Goster("lcv"))
         {
             d.LcvAcik = f.LcvAcik;
@@ -239,7 +249,7 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
 
     private static DavetiyeFormu SablondanForm(Sablon s) => new()
     {
-        Tur = s.Tur, Tema = s.Tema, UstBaslik = s.UstBaslik, DavetMetni = s.DavetMetni, KapanisMetni = s.KapanisMetni,
+        Tur = s.Tur, Tema = s.Tema, Stil = s.Stil, UstBaslik = s.UstBaslik, DavetMetni = s.DavetMetni, KapanisMetni = s.KapanisMetni,
         LcvAcik = s.Lcv, AzamiKisi = s.AzamiKisi, LcvNotu = s.LcvNotu, Yayinda = true
     };
 
@@ -249,7 +259,7 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
         DavetMetni = d.DavetMetni, AileMetni = d.AileMetni, KapanisMetni = d.KapanisMetni, Tarih = d.Tarih,
         MekanAdi = d.MekanAdi, Adres = d.Adres, HaritaBaglantisi = d.HaritaBaglantisi,
         Program = d.Program.Select(p => new ProgramMaddesi { Saat = p.Saat, Baslik = p.Baslik }).ToList(),
-        Tema = d.Tema, LcvAcik = d.LcvAcik, LcvSonTarih = d.LcvSonTarih, AzamiKisi = d.AzamiKisi, LcvNotu = d.LcvNotu,
+        Tema = d.Tema, Stil = d.Stil, HediyeMetni = d.HediyeMetni, Iban = d.Iban, IbanSahibi = d.IbanSahibi, LcvAcik = d.LcvAcik, LcvSonTarih = d.LcvSonTarih, AzamiKisi = d.AzamiKisi, LcvNotu = d.LcvNotu,
         MusteriNotu = d.MusteriNotu, MusteriTelefon = d.MusteriTelefon
     };
 

@@ -164,6 +164,7 @@ public sealed class DavetiyeDeposu
             p.PasifTarihi = simdi;
             p.Yayinda = false;
             p.DavetMetni = p.AileMetni = p.KapanisMetni = p.MekanAdi = p.Adres = p.HaritaBaglantisi = p.LcvNotu = "";
+            p.HediyeMetni = p.Iban = p.IbanSahibi = "";
             p.Program = [];
             p.KapakYolu = p.MuzikYolu = null;
             p.Galeri = [];

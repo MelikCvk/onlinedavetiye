@@ -73,6 +73,31 @@ public static partial class Gorunum
     public static bool GecerliAdres(string? adres) =>
         Uri.TryCreate(adres, UriKind.Absolute, out var u) && (u.Scheme == Uri.UriSchemeHttps || u.Scheme == Uri.UriSchemeHttp);
 
+    private static string IbanSade(string? iban) =>
+        new string((iban ?? "").Where(char.IsLetterOrDigit).ToArray()).ToUpperInvariant();
+
+    /// <summary>TR IBAN: 26 karakter ve mod-97 denetim basamağı doğru.</summary>
+    public static bool GecerliIban(string? iban)
+    {
+        var s = IbanSade(iban);
+        if (s.Length != 26 || !s.StartsWith("TR") || !s[2..].All(char.IsDigit)) return false;
+        var dizi = s[4..] + s[..4];
+        var kalan = 0;
+        foreach (var c in dizi)
+        {
+            var deger = char.IsDigit(c) ? (c - '0').ToString() : (c - 'A' + 10).ToString();
+            foreach (var r in deger) kalan = (kalan * 10 + (r - '0')) % 97;
+        }
+        return kalan == 1;
+    }
+
+    /// <summary>"TR12 3456 ..." biçiminde dörder gruplar.</summary>
+    public static string IbanBicimle(string? iban)
+    {
+        var s = IbanSade(iban);
+        return string.Join(' ', Enumerable.Range(0, (s.Length + 3) / 4).Select(i => s.Substring(i * 4, Math.Min(4, s.Length - i * 4))));
+    }
+
     /// <summary>Yalnızca sitenin kendi yüklediği dosyalara izin verir.</summary>
     public static bool GuvenliYol(string? yol) =>
         !string.IsNullOrEmpty(yol) && yol.StartsWith(DosyaYukleyici.WebYolu, StringComparison.Ordinal) && !yol.Contains("..");
@@ -181,7 +206,11 @@ public static class OrnekDavetiye
                 new() { Saat = "20:00", Baslik = "Nikâh töreni" },
                 new() { Saat = "20:30", Baslik = "Yemek ve eğlence" }
             ],
-            Tema = "altin",
+            Tema = "gul",
+            Stil = "kemer",
+            HediyeMetni = "Varlığınız bizim için en değerli hediyedir. Dilerseniz aşağıdaki hesaba gönderebilirsiniz.",
+            Iban = "TR10 9999 9000 0000 0000 0000 00",
+            IbanSahibi = "Örnek hesap (demo)",
             LcvAcik = true,
             AzamiKisi = 5,
             LcvNotu = "Lütfen katılım durumunuzu düğünden bir hafta önce bildirin.",

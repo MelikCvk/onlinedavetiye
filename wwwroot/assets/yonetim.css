@@ -412,3 +412,5 @@ a.cip { text-decoration: none; }
 .sablon-ornek i { font: italic 600 20px/1.2 Georgia, serif; color: var(--vurgu, #64748b); }
 .sablon-secim b { font-size: 16px; padding: 0 4px; }
 .sablon-secim small { color: var(--soluk); padding: 0 4px; }
+.stil-secim { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 560px) { .stil-secim { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

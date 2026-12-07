@@ -223,6 +223,7 @@
                 }
             </div>
         </fieldset>
+        <partial name="_StilSecimi" model="Model.Form.Stil" />
 
         @if (Model.Goster("kapak"))
         {
@@ -290,6 +291,29 @@
             </div>
         }
     </section>
+
+    @if (Model.Goster("hediye"))
+    {
+        <section class="panel">
+            <h2>Hediye / IBAN <small class="ipucu">(isteğe bağlı)</small></h2>
+            <div class="alanlar">
+                <div class="alan">
+                    <label asp-for="Form.Iban"></label>
+                    <input asp-for="Form.Iban" maxlength="40" autocapitalize="characters" spellcheck="false" placeholder="TR00 0000 0000 0000 0000 0000 00">
+                    <span asp-validation-for="Form.Iban" class="hata"></span>
+                </div>
+                <div class="alan">
+                    <label asp-for="Form.IbanSahibi"></label>
+                    <input asp-for="Form.IbanSahibi" maxlength="80">
+                </div>
+            </div>
+            <div class="alan">
+                <label asp-for="Form.HediyeMetni"></label>
+                <textarea asp-for="Form.HediyeMetni" rows="2" maxlength="300" placeholder="Varlığınız bizim için en değerli hediyedir. Dilerseniz aşağıdaki hesaba gönderebilirsiniz."></textarea>
+                <p class="ipucu">IBAN boşsa bu bölüm davetiyede görünmez. Misafir tek dokunuşla kopyalar.</p>
+            </div>
+        </section>
+    }
 
     @if (Model.Goster("lcv"))
     {

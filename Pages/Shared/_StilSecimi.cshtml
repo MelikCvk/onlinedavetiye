@@ -1,0 +1,14 @@
+@model string
+@* Davetiye ve şablon formlarında sayfa düzeni seçimi; alan adı Form.Stil *@
+<fieldset class="alan">
+    <legend>Sayfa düzeni</legend>
+    <div class="stil-secim">
+        @foreach (var s in Stiller.Liste)
+        {
+            <label class="secenek">
+                <input type="radio" name="Form.Stil" value="@s.Kod" checked="@(Model == s.Kod || (!Stiller.Var(Model) && s.Kod == "klasik"))">
+                <span><b>@s.Ad</b><small>@s.Aciklama</small></span>
+            </label>
+        }
+    </div>
+</fieldset>

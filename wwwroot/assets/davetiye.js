@@ -42,7 +42,7 @@
             cal();
             zarf.classList.add('acildi');
             window.scrollTo(0, 0);
-            setTimeout(function () { zarf.hidden = true; }, 950);
+            setTimeout(function () { zarf.hidden = true; }, parseInt(zarf.getAttribute('data-zarf'), 10) || 950);
             acBolumleri();
         });
     } else {
@@ -127,6 +127,45 @@
             baslangicX = null;
         });
     }
+
+    // Hatırlatıcı: iPhone takvim dosyasını açar, Android'de Google Takvim daha sorunsuz
+    if (/android/i.test(navigator.userAgent)) {
+        document.querySelectorAll('[data-hatirlatici]').forEach(function (a) {
+            a.href = a.getAttribute('data-hatirlatici');
+            a.target = '_blank';
+            a.rel = 'noopener';
+        });
+    }
+
+    // IBAN kopyala
+    document.querySelectorAll('[data-iban]').forEach(function (d) {
+        d.addEventListener('click', function () {
+            var metin = d.getAttribute('data-iban');
+            var bitti = function () {
+                var eski = d.textContent;
+                d.textContent = 'Kopyalandı ✓';
+                setTimeout(function () { d.textContent = eski; }, 1800);
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(metin).then(bitti, function () { window.prompt('IBAN', metin); });
+            } else {
+                window.prompt('IBAN', metin);
+            }
+        });
+    });
+
+    // Kişi sayısı: − / + düğmeleri
+    document.querySelectorAll('[data-adim]').forEach(function (a) {
+        var girdi = a.querySelector('input');
+        var enAz = parseInt(girdi.min, 10) || 1;
+        var enCok = parseInt(girdi.max, 10) || 20;
+        a.querySelectorAll('[data-adim-deger]').forEach(function (b) {
+            b.addEventListener('click', function () {
+                var v = (parseInt(girdi.value, 10) || enAz) + parseInt(b.getAttribute('data-adim-deger'), 10);
+                girdi.value = Math.min(enCok, Math.max(enAz, v));
+            });
+        });
+    });
 
     // LCV: "Katılamayacağım" seçilince kişi sayısı gizlensin
     var form = document.querySelector('[data-lcv-form]');

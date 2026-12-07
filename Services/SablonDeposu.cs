@@ -63,6 +63,7 @@ public sealed class SablonDeposu
         if (s.Kapak) maddeler.Add("Kapak için 1 fotoğraf (dikey ya da kare olursa en güzel görünür)");
         if (s.Galeri) maddeler.Add("Galeri için en fazla 12 fotoğraf (isteğe bağlı)");
         if (s.Muzik) maddeler.Add("Davetiye açılınca çalmasını istediğiniz şarkının adı ya da MP3 dosyası (isteğe bağlı)");
+        if (s.Hediye) maddeler.Add("Hediye için IBAN ve hesap sahibinin adı (isteğe bağlı; takı/hediye göndermek isteyen misafirler için)");
         if (s.Lcv) maddeler.Add($"Katılım yanıtları için son tarih ve bir davetlinin en fazla kaç kişiyle gelebileceği (varsayılan {s.AzamiKisi} kişi)");
         maddeler.Add("Davetiyede görmek istediğiniz özel bir metin varsa onu da yazabilirsiniz");
 
@@ -134,6 +135,7 @@ public sealed class SablonDeposu
         return
         [
             S(1, "Düğün · Klasik", "dugun", "altin", "Gelin", "Damat"),
+            S(7, "Düğün · Kemer", "dugun", "gul", "Gelin", "Damat", s => { s.Stil = "kemer"; s.Hediye = true; }),
             S(2, "Nişan", "nisan", "gul", "Gelin adayı", "Damat adayı", s => s.Galeri = false),
             S(3, "Kına gecesi", "kina", "bordo", "Gelin", "Damat", s => s.Program = false),
             S(4, "Söz", "soz", "lavanta", "Gelin adayı", "Damat adayı", s => { s.Galeri = false; s.Program = false; }),

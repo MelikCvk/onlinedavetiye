@@ -68,13 +68,14 @@ public class SablonModel(SablonDeposu sablonlar) : PageModel
         s.Ad = f.Ad.Trim();
         s.Tur = Turler.Var(f.Tur) ? f.Tur : "diger";
         s.Tema = Temalar.Var(f.Tema) ? f.Tema : "altin";
+        s.Stil = Stiller.Var(f.Stil) ? f.Stil : "klasik";
         s.Isim1Etiket = f.Isim1Etiket.Trim();
         s.Isim2Etiket = f.Isim2Etiket.Trim();
         s.UstBaslik = f.UstBaslik.Trim();
         s.DavetMetni = f.DavetMetni.Trim();
         s.KapanisMetni = f.KapanisMetni.Trim();
         s.AileMetni = f.AileMetni; s.Program = f.Program; s.HaritaBaglantisi = f.HaritaBaglantisi;
-        s.Kapak = f.Kapak; s.Galeri = f.Galeri; s.Muzik = f.Muzik; s.Lcv = f.Lcv;
+        s.Kapak = f.Kapak; s.Galeri = f.Galeri; s.Muzik = f.Muzik; s.Lcv = f.Lcv; s.Hediye = f.Hediye;
         s.AzamiKisi = Math.Clamp(f.AzamiKisi, 1, 20);
         s.LcvNotu = f.LcvNotu.Trim();
         s.BilgiMetni = f.BilgiMetni.Replace("\r", "").Trim();
@@ -82,10 +83,10 @@ public class SablonModel(SablonDeposu sablonlar) : PageModel
 
     private static SablonFormu FormaAktar(Sablon s) => new()
     {
-        Ad = s.Ad, Tur = s.Tur, Tema = s.Tema, Isim1Etiket = s.Isim1Etiket, Isim2Etiket = s.Isim2Etiket,
+        Ad = s.Ad, Tur = s.Tur, Tema = s.Tema, Stil = s.Stil, Isim1Etiket = s.Isim1Etiket, Isim2Etiket = s.Isim2Etiket,
         UstBaslik = s.UstBaslik, DavetMetni = s.DavetMetni, KapanisMetni = s.KapanisMetni,
         AileMetni = s.AileMetni, Program = s.Program, HaritaBaglantisi = s.HaritaBaglantisi,
-        Kapak = s.Kapak, Galeri = s.Galeri, Muzik = s.Muzik, Lcv = s.Lcv,
+        Kapak = s.Kapak, Galeri = s.Galeri, Muzik = s.Muzik, Lcv = s.Lcv, Hediye = s.Hediye,
         AzamiKisi = s.AzamiKisi, LcvNotu = s.LcvNotu, BilgiMetni = s.BilgiMetni
     };
 }

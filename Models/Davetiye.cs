@@ -28,6 +28,8 @@ public class Davetiye
     public List<ProgramMaddesi> Program { get; set; } = [];
 
     public string Tema { get; set; } = "altin";
+    /// <summary>Sayfa düzeni: "klasik" (zarf + kartlar) ya da "kemer" (mühürlü kapı + kemerli tam ekran bölümler).</summary>
+    public string Stil { get; set; } = "klasik";
     public string? KapakYolu { get; set; }
     public List<string> Galeri { get; set; } = [];
     public string? MuzikYolu { get; set; }
@@ -36,6 +38,11 @@ public class Davetiye
     public DateTime? LcvSonTarih { get; set; }
     public int AzamiKisi { get; set; } = 5;
     public string LcvNotu { get; set; } = "";
+
+    /// <summary>Hediye / takı yerine para göndermek isteyenler için IBAN (isteğe bağlı).</summary>
+    public string HediyeMetni { get; set; } = "";
+    public string Iban { get; set; } = "";
+    public string IbanSahibi { get; set; } = "";
 
     /// <summary>Davet sahibinin yanıt listesini gördüğü gizli bağlantının anahtarı.</summary>
     public string SahipAnahtari { get; set; } = YeniAnahtar();
@@ -141,6 +148,18 @@ public static class Temalar
     public static bool Var(string? kod) => Liste.Any(t => t.Kod == kod);
 }
 
+/// <summary>Davetiye sayfasının düzenleri.</summary>
+public static class Stiller
+{
+    public static readonly IReadOnlyList<(string Kod, string Ad, string Aciklama)> Liste =
+    [
+        ("klasik", "Klasik", "Zarf açılışı, alt alta kartlar"),
+        ("kemer", "Kemer", "Mühürlü kapı açılışı, kemerli çerçeve, her bölüm tam ekran")
+    ];
+
+    public static bool Var(string? kod) => Liste.Any(t => t.Kod == kod);
+}
+
 /// <summary>Panelde davetiye düzenleme formu.</summary>
 public class DavetiyeFormu
 {
@@ -173,6 +192,14 @@ public class DavetiyeFormu
     public List<ProgramMaddesi> Program { get; set; } = [];
 
     public string Tema { get; set; } = "altin";
+    public string Stil { get; set; } = "klasik";
+
+    [Display(Name = "Hediye metni"), StringLength(300)]
+    public string HediyeMetni { get; set; } = "";
+    [Display(Name = "IBAN"), StringLength(40)]
+    public string Iban { get; set; } = "";
+    [Display(Name = "Hesap sahibi"), StringLength(80)]
+    public string IbanSahibi { get; set; } = "";
 
     public bool LcvAcik { get; set; } = true;
     [Display(Name = "Son yanıt tarihi")]
@@ -195,6 +222,7 @@ public class Sablon
     public string Ad { get; set; } = "";
     public string Tur { get; set; } = "dugun";
     public string Tema { get; set; } = "altin";
+    public string Stil { get; set; } = "klasik";
 
     /// <summary>Formda ve bilgi isteme metninde isimlerin adı. İkinci etiket boşsa tek isim sorulur.</summary>
     public string Isim1Etiket { get; set; } = "Gelin";
@@ -212,6 +240,7 @@ public class Sablon
     public bool Galeri { get; set; } = true;
     public bool Muzik { get; set; } = true;
     public bool Lcv { get; set; } = true;
+    public bool Hediye { get; set; }
 
     public int AzamiKisi { get; set; } = 5;
     public string LcvNotu { get; set; } = "";
@@ -229,6 +258,7 @@ public class SablonFormu
     public string Ad { get; set; } = "";
     public string Tur { get; set; } = "dugun";
     public string Tema { get; set; } = "altin";
+    public string Stil { get; set; } = "klasik";
     [Display(Name = "Birinci isim etiketi"), Required(ErrorMessage = "Boş olamaz."), StringLength(40)]
     public string Isim1Etiket { get; set; } = "";
     [Display(Name = "İkinci isim etiketi"), StringLength(40)]
@@ -246,6 +276,7 @@ public class SablonFormu
     public bool Galeri { get; set; }
     public bool Muzik { get; set; }
     public bool Lcv { get; set; }
+    public bool Hediye { get; set; }
     [Display(Name = "Bir yanıtta en fazla kişi"), Range(1, 20, ErrorMessage = "1 ile 20 arasında olmalı.")]
     public int AzamiKisi { get; set; } = 5;
     [Display(Name = "LCV notu"), StringLength(200)]
