@@ -185,7 +185,10 @@ public static class HazirMuzikler
     public static readonly IReadOnlyList<(string Kod, string Ad, string Yol)> Liste =
     [
         ("muzik-kutusu", "Müzik kutusu (vals)", "/muzik/muzik-kutusu.mp3"),
-        ("romantik-piyano", "Romantik piyano", "/muzik/romantik-piyano.mp3")
+        ("romantik-piyano", "Romantik piyano", "/muzik/romantik-piyano.mp3"),
+        ("kanon", "Kanon (Pachelbel) · klasik düğün", "/muzik/kanon.mp3"),
+        ("kina-gecesi", "Kına gecesi (hicaz · ud & def)", "/muzik/kina-gecesi.mp3"),
+        ("neseli-kutlama", "Neşeli kutlama · sünnet & doğum günü", "/muzik/neseli-kutlama.mp3")
     ];
 
     public static string? Yol(string? kod) => Liste.FirstOrDefault(m => m.Kod == kod).Yol;

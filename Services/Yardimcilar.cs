@@ -101,7 +101,7 @@ public static partial class Gorunum
     /// <summary>Yalnızca sitenin kendi yüklediği dosyalara izin verir.</summary>
     public static bool GuvenliYol(string? yol) =>
         !string.IsNullOrEmpty(yol) && !yol.Contains("..") &&
-        (yol.StartsWith(DosyaYukleyici.WebYolu, StringComparison.Ordinal) || HazirDosya().IsMatch(yol));
+        (yol.StartsWith(DosyaYukleyici.WebYolu, StringComparison.Ordinal) || MuzikKutuphanesi.KutuphaneYolu(yol) || HazirDosya().IsMatch(yol));
 
     /// <summary>Uygulamayla gelen demo fotoğrafları ve hazır müzikler.</summary>
     [System.Text.RegularExpressions.GeneratedRegex(@"^/(demo/[a-z0-9-]+\.jpg|muzik/[a-z0-9-]+\.mp3)$")]

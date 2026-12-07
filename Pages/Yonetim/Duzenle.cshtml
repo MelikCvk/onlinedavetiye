@@ -288,11 +288,11 @@
             <h3>Müzik</h3>
             <div class="stil-secim muzik-secim">
                 <label class="secenek"><input type="radio" name="Form.HazirMuzik" value="" checked="@(Model.Form.HazirMuzik == "")"><span><b>Müziksiz</b><small>Davetiye sessiz açılır</small></span></label>
-                @foreach (var hm in HazirMuzikler.Liste)
+                @foreach (var hm in Model.MuzikSecenekleri)
                 {
                     <label class="secenek">
                         <input type="radio" name="Form.HazirMuzik" value="@hm.Kod" checked="@(Model.Form.HazirMuzik == hm.Kod)">
-                        <span><b>@hm.Ad</b><small>Telifsiz, hazır</small><audio src="@hm.Yol" controls preload="none" class="muzik-oynatici"></audio></span>
+                        <span><b>@hm.Ad</b><small>@(hm.Hazir ? "Telifsiz, hazır" : "Kütüphanenizden")</small><audio src="@hm.Yol" controls preload="none" class="muzik-oynatici"></audio></span>
                     </label>
                 }
                 @if (Model.Form.HazirMuzik == "ozel")
@@ -306,7 +306,7 @@
             <div class="alan">
                 <label for="Muzik">Ya da müşterinin şarkısını yükleyin</label>
                 <input asp-for="Muzik" type="file" accept="audio/mpeg,audio/mp4,.mp3,.m4a">
-                <p class="ipucu">MP3 veya M4A, en fazla 12 MB; seçimin yerine geçer. Misafir davetiyeyi açınca çalmaya başlar.</p>
+                <p class="ipucu">MP3 veya M4A, en fazla 12 MB; seçimin yerine geçer. Misafir davetiyeyi açınca çalmaya başlar. Birden çok davetiyede kullanacağınız şarkıları <a asp-page="/Yonetim/Muzikler">Müzikler</a> sayfasından kütüphaneye ekleyin.</p>
                 <span asp-validation-for="Muzik" class="hata"></span>
             </div>
         }

@@ -7,7 +7,7 @@ namespace DavetiyeWeb.Pages.Yonetim;
 
 [RequestSizeLimit(64 * 1024 * 1024)]
 [RequestFormLimits(MultipartBodyLengthLimit = 64 * 1024 * 1024)]
-public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukleyici yukleyici) : PageModel
+public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukleyici yukleyici, MuzikKutuphanesi kutuphane) : PageModel
 {
     public const int AzamiGaleri = 12;
     public const int ProgramSatiri = 6;
@@ -31,6 +31,7 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
     /// <summary>Kayıtlı hali; yeni davetiyede null.</summary>
     public Davetiye? Mevcut { get; private set; }
     public Sablon? Sablon { get; private set; }
+    public IReadOnlyList<(string Kod, string Ad, string Yol, bool Hazir)> MuzikSecenekleri => kutuphane.Secenekler();
     /// <summary>Yeni davetiyede önce şablon seçilir.</summary>
     public bool SablonSecimi { get; private set; }
     public IReadOnlyList<Sablon> Sablonlar { get; private set; } = [];
@@ -135,7 +136,7 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
         else if (Goster("muzik") && Form.HazirMuzik != "ozel")
         {
             // Hazır müzik ya da müziksiz; önceki yüklenen dosya varsa silinir (hazır müzik dosyalarına dokunulmaz)
-            var yeni = HazirMuzikler.Yol(Form.HazirMuzik);
+            var yeni = kutuphane.Yol(Form.HazirMuzik);
             if (yeni != d.MuzikYolu) { silinecek.Add(d.MuzikYolu); d.MuzikYolu = yeni; }
         }
 
@@ -270,14 +271,14 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
         AlbumAcik = s.Album, LcvAcik = s.Lcv, AzamiKisi = s.AzamiKisi, LcvNotu = s.LcvNotu, Yayinda = true
     };
 
-    private static DavetiyeFormu FormaAktar(Davetiye d) => new()
+    private DavetiyeFormu FormaAktar(Davetiye d) => new()
     {
         Kod = d.Kod, Yayinda = d.Yayinda, Tur = d.Tur, UstBaslik = d.UstBaslik, Isim1 = d.Isim1, Isim2 = d.Isim2,
         DavetMetni = d.DavetMetni, AileMetni = d.AileMetni, KapanisMetni = d.KapanisMetni, Tarih = d.Tarih,
         MekanAdi = d.MekanAdi, Adres = d.Adres, HaritaBaglantisi = d.HaritaBaglantisi,
         Program = d.Program.Select(p => new ProgramMaddesi { Saat = p.Saat, Baslik = p.Baslik }).ToList(),
         Tema = d.Tema, Stil = d.Stil,
-        HazirMuzik = string.IsNullOrEmpty(d.MuzikYolu) ? "" : HazirMuzikler.Kod(d.MuzikYolu) ?? "ozel", HediyeMetni = d.HediyeMetni, Iban = d.Iban, IbanSahibi = d.IbanSahibi, AlbumAcik = d.AlbumAcik, LcvAcik = d.LcvAcik, LcvSonTarih = d.LcvSonTarih, AzamiKisi = d.AzamiKisi, LcvNotu = d.LcvNotu,
+        HazirMuzik = string.IsNullOrEmpty(d.MuzikYolu) ? "" : kutuphane.Kod(d.MuzikYolu) ?? "ozel", HediyeMetni = d.HediyeMetni, Iban = d.Iban, IbanSahibi = d.IbanSahibi, AlbumAcik = d.AlbumAcik, LcvAcik = d.LcvAcik, LcvSonTarih = d.LcvSonTarih, AzamiKisi = d.AzamiKisi, LcvNotu = d.LcvNotu,
         MusteriNotu = d.MusteriNotu, MusteriTelefon = d.MusteriTelefon
     };
 

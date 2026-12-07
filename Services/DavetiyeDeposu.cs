@@ -90,7 +90,7 @@ public sealed class DavetiyeDeposu
         {
             var eski = KodlaBul(yeni.Kod);
             if (eski is { Demo: false }) continue;
-            if (eski is not null) { yeni.Id = eski.Id; yeni.Olusturma = eski.Olusturma; }
+            if (eski is not null) { yeni.Id = eski.Id; yeni.Olusturma = eski.Olusturma; yeni.MuzikYolu = eski.MuzikYolu; } // panelden seçilen müzik korunur
             Kaydet(yeni);
         }
         File.WriteAllText(surumDosyasi, OrnekDavetiye.Surum.ToString());

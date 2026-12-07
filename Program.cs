@@ -34,6 +34,7 @@ catch (Exception ex) when (ex is UnauthorizedAccessException or IOException)
 const long AzamiIstek = 64 * 1024 * 1024;
 builder.Services.AddSingleton(yollar);
 builder.Services.AddSingleton<AyarDeposu>();
+builder.Services.AddSingleton<MuzikKutuphanesi>();
 builder.Services.AddSingleton<DavetiyeDeposu>();
 builder.Services.AddSingleton<YoneticiDeposu>();
 builder.Services.AddSingleton<DosyaYukleyici>();
@@ -147,6 +148,16 @@ app.UseStaticFiles(new StaticFileOptions
 {
     FileProvider = new PhysicalFileProvider(yollar.YuklemeKlasoru),
     RequestPath = "/yuklenen",
+    ContentTypeProvider = turler,
+    OnPrepareResponse = c => c.Context.Response.Headers.CacheControl = "public, max-age=31536000, immutable"
+});
+
+var kutuphaneKlasoru = Path.Combine(yollar.Kok, "kutuphane");
+Directory.CreateDirectory(kutuphaneKlasoru);
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(kutuphaneKlasoru),
+    RequestPath = "/kutuphane",
     ContentTypeProvider = turler,
     OnPrepareResponse = c => c.Context.Response.Headers.CacheControl = "public, max-age=31536000, immutable"
 });

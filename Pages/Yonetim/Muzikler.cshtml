@@ -1,0 +1,50 @@
+@page
+@model DavetiyeWeb.Pages.Yonetim.MuziklerModel
+@{
+    ViewData["Title"] = "Müzikler";
+    ViewData["Aciklama"] = "Şarkı kütüphaneniz. Buraya eklediğiniz şarkılar her davetiyenin (demolar dahil) müzik seçiminde çıkar; davetiyenin süresi dolsa da silinmez.";
+}
+
+@if (Model.Hata is not null)
+{
+    <div class="uyari uyari-hata" role="alert">@Model.Hata</div>
+}
+
+<form method="post" enctype="multipart/form-data" class="form">
+    <section class="panel">
+        <h2>Kütüphaneye şarkı ekle</h2>
+        <div class="alan">
+            <label for="ad">Şarkının adı</label>
+            <input id="ad" name="ad" maxlength="60" required placeholder="Örn. Sezen Aksu · Kaybolan Yıllar">
+        </div>
+        <div class="alan">
+            <label for="dosya">Dosya (MP3 / M4A, en fazla 12 MB)</label>
+            <input id="dosya" name="dosya" type="file" accept="audio/mpeg,audio/mp4,.mp3,.m4a" required>
+            <p class="ipucu">Telif hakkı size ya da müşterinize ait olan, veya kullanım izni bulunan şarkıları yükleyin.</p>
+        </div>
+        <button type="submit" class="d d-ana">Kütüphaneye ekle</button>
+    </section>
+</form>
+
+<section class="panel">
+    <h2>Şarkılar</h2>
+    <ul class="muzik-liste">
+        @foreach (var m in Model.Liste)
+        {
+            <li>
+                <div class="muzik-bilgi">
+                    <b>@m.Ad</b>
+                    <small>@(m.Hazir ? "Hazır · telifsiz" : "Yüklediğiniz") · @(m.Kullanim == 0 ? "kullanılmıyor" : $"{m.Kullanim} davetiyede")</small>
+                </div>
+                <audio src="@m.Yol" controls preload="none" class="muzik-oynatici"></audio>
+                @if (m.Id is not null)
+                {
+                    <form method="post" asp-page-handler="Sil" onsubmit="return confirm('Bu şarkı kütüphaneden silinsin mi?')">
+                        <input type="hidden" name="id" value="@m.Id">
+                        <button type="submit" class="d d-kucuk d-tehlike" disabled="@(m.Kullanim > 0)" title="@(m.Kullanim > 0 ? "Kullanımdaki şarkı silinemez" : "Sil")">Sil</button>
+                    </form>
+                }
+            </li>
+        }
+    </ul>
+</section>
