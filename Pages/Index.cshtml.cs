@@ -1,3 +1,4 @@
+using DavetiyeWeb.Models;
 using DavetiyeWeb.Services;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -5,7 +6,16 @@ namespace DavetiyeWeb.Pages;
 
 public class IndexModel(DavetiyeDeposu depo) : PageModel
 {
-    public string? OrnekKod { get; private set; }
+    /// <summary>Yayındaki satış demoları: (kod, düzen adı, isimler, kapak).</summary>
+    public List<(string Kod, string Duzen, string Isimler, string? Kapak)> Demolar { get; } = [];
 
-    public void OnGet() => OrnekKod = depo.KodlaBul("ornek") is { Yayinda: true } ? "ornek" : null;
+    public void OnGet()
+    {
+        foreach (var kod in new[] { "ornek", "ornek-kemer", "ornek-klasik" })
+        {
+            if (depo.KodlaBul(kod) is not { Yayinda: true } d) continue;
+            var duzen = Stiller.Liste.FirstOrDefault(s => s.Kod == d.Stil).Ad ?? "Klasik";
+            Demolar.Add((kod, duzen, d.Isimler, Gorunum.GuvenliYol(d.KapakYolu) ? d.KapakYolu : null));
+        }
+    }
 }

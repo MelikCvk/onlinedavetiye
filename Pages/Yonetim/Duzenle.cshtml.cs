@@ -127,6 +127,12 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
             if (yol is not null) { silinecek.Add(d.MuzikYolu); d.MuzikYolu = yol; }
         }
         else if (MuzikKaldir) { silinecek.Add(d.MuzikYolu); d.MuzikYolu = null; }
+        else if (Goster("muzik") && Form.HazirMuzik != "ozel")
+        {
+            // Hazır müzik ya da müziksiz; önceki yüklenen dosya varsa silinir (hazır müzik dosyalarına dokunulmaz)
+            var yeni = HazirMuzikler.Yol(Form.HazirMuzik);
+            if (yeni != d.MuzikYolu) { silinecek.Add(d.MuzikYolu); d.MuzikYolu = yeni; }
+        }
 
         if (!ModelState.IsValid)
         {
@@ -251,7 +257,7 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
 
     private static DavetiyeFormu SablondanForm(Sablon s) => new()
     {
-        Tur = s.Tur, Tema = s.Tema, Stil = s.Stil, UstBaslik = s.UstBaslik, DavetMetni = s.DavetMetni, KapanisMetni = s.KapanisMetni,
+        Tur = s.Tur, Tema = s.Tema, Stil = s.Stil, HazirMuzik = s.Muzik ? "muzik-kutusu" : "", UstBaslik = s.UstBaslik, DavetMetni = s.DavetMetni, KapanisMetni = s.KapanisMetni,
         AlbumAcik = s.Album, LcvAcik = s.Lcv, AzamiKisi = s.AzamiKisi, LcvNotu = s.LcvNotu, Yayinda = true
     };
 
@@ -261,7 +267,8 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
         DavetMetni = d.DavetMetni, AileMetni = d.AileMetni, KapanisMetni = d.KapanisMetni, Tarih = d.Tarih,
         MekanAdi = d.MekanAdi, Adres = d.Adres, HaritaBaglantisi = d.HaritaBaglantisi,
         Program = d.Program.Select(p => new ProgramMaddesi { Saat = p.Saat, Baslik = p.Baslik }).ToList(),
-        Tema = d.Tema, Stil = d.Stil, HediyeMetni = d.HediyeMetni, Iban = d.Iban, IbanSahibi = d.IbanSahibi, AlbumAcik = d.AlbumAcik, LcvAcik = d.LcvAcik, LcvSonTarih = d.LcvSonTarih, AzamiKisi = d.AzamiKisi, LcvNotu = d.LcvNotu,
+        Tema = d.Tema, Stil = d.Stil,
+        HazirMuzik = string.IsNullOrEmpty(d.MuzikYolu) ? "" : HazirMuzikler.Kod(d.MuzikYolu) ?? "ozel", HediyeMetni = d.HediyeMetni, Iban = d.Iban, IbanSahibi = d.IbanSahibi, AlbumAcik = d.AlbumAcik, LcvAcik = d.LcvAcik, LcvSonTarih = d.LcvSonTarih, AzamiKisi = d.AzamiKisi, LcvNotu = d.LcvNotu,
         MusteriNotu = d.MusteriNotu, MusteriTelefon = d.MusteriTelefon
     };
 

@@ -1,0 +1,44 @@
+@model DavetiyeWeb.Pages.DavetiyeGorunumu
+@{
+    var d = Model.D;
+    var cift = !string.IsNullOrWhiteSpace(d.Isim2);
+    var baslik = $"{d.Isimler} · {d.UstBaslik}";
+    var aciklama = $"{Gorunum.UzunTarih(d.Tarih)} · {Gorunum.Saat(d.Tarih)}" + (string.IsNullOrWhiteSpace(d.MekanAdi) ? "" : $" · {d.MekanAdi}");
+    var kok = Model.SayfaAdresi[..Model.SayfaAdresi.LastIndexOf('/')];
+    var kapak = Gorunum.GuvenliYol(d.KapakYolu) ? d.KapakYolu : null;
+    var muzik = Gorunum.GuvenliYol(d.MuzikYolu) ? d.MuzikYolu : null;
+    var galeri = d.Galeri.Where(Gorunum.GuvenliYol).ToList();
+    var program = d.Program.Where(p => !string.IsNullOrWhiteSpace(p.Baslik)).ToList();
+    var harita = Gorunum.HaritaAdresi(d);
+    var gomulu = Gorunum.GomuluHarita(d);
+    var bitti = Model.Simdi >= d.Tarih.Date.AddDays(1);
+    var lcvAcik = d.LcvAlinabilir(Model.Simdi);
+    var f = Model.Form;
+    var o = Model.OncekiYanit;
+    var temaRenk = Temalar.Liste.FirstOrDefault(t => t.Kod == d.Tema).Zemin ?? "#f8f3ea";
+    var kemer = d.Stil == "kemer";
+    // Form gönderiminden dönen misafir açılış ekranını tekrar görmesin, doğrudan ilgili bölüme insin
+    var acilisGizli = Model.Kaydedildi || Model.Hata is not null || Model.AlbumYuklenen > 0 || Model.AlbumHata is not null;
+    var iban = d.Iban.Trim();
+    var monogram = cift ? $"{d.Isim1.Trim().FirstOrDefault()}{d.Isim2.Trim().FirstOrDefault()}" : $"{d.Isim1.Trim().FirstOrDefault()}";
+}
+
+    @if (iban.Length > 0)
+    {
+        <section class="bolum hediye">
+            <h3 class="bolum-baslik">Hediye</h3>
+            @if (!string.IsNullOrWhiteSpace(d.HediyeMetni))
+            {
+                <p class="hediye-metni">@d.HediyeMetni</p>
+            }
+            <div class="iban-kart">
+                @if (!string.IsNullOrWhiteSpace(d.IbanSahibi))
+                {
+                    <b>@d.IbanSahibi</b>
+                }
+                <code>@iban</code>
+                <button type="button" class="dugme" data-iban="@iban.Replace(" ", "")">IBAN'ı kopyala</button>
+            </div>
+        </section>
+    }
+

@@ -1,0 +1,275 @@
+@model DavetiyeWeb.Pages.DavetiyeGorunumu
+@{
+    var d = Model.D;
+    var cift = !string.IsNullOrWhiteSpace(d.Isim2);
+    var baslik = $"{d.Isimler} · {d.UstBaslik}";
+    var aciklama = $"{Gorunum.UzunTarih(d.Tarih)} · {Gorunum.Saat(d.Tarih)}" + (string.IsNullOrWhiteSpace(d.MekanAdi) ? "" : $" · {d.MekanAdi}");
+    var kok = Model.SayfaAdresi[..Model.SayfaAdresi.LastIndexOf('/')];
+    var kapak = Gorunum.GuvenliYol(d.KapakYolu) ? d.KapakYolu : null;
+    var muzik = Gorunum.GuvenliYol(d.MuzikYolu) ? d.MuzikYolu : null;
+    var galeri = d.Galeri.Where(Gorunum.GuvenliYol).ToList();
+    var program = d.Program.Where(p => !string.IsNullOrWhiteSpace(p.Baslik)).ToList();
+    var harita = Gorunum.HaritaAdresi(d);
+    var gomulu = Gorunum.GomuluHarita(d);
+    var bitti = Model.Simdi >= d.Tarih.Date.AddDays(1);
+    var lcvAcik = d.LcvAlinabilir(Model.Simdi);
+    var f = Model.Form;
+    var o = Model.OncekiYanit;
+    var temaRenk = Temalar.Liste.FirstOrDefault(t => t.Kod == d.Tema).Zemin ?? "#f8f3ea";
+    var kemer = d.Stil == "kemer";
+    // Form gönderiminden dönen misafir açılış ekranını tekrar görmesin, doğrudan ilgili bölüme insin
+    var acilisGizli = Model.Kaydedildi || Model.Hata is not null || Model.AlbumYuklenen > 0 || Model.AlbumHata is not null;
+    var iban = d.Iban.Trim();
+    var monogram = cift ? $"{d.Isim1.Trim().FirstOrDefault()}{d.Isim2.Trim().FirstOrDefault()}" : $"{d.Isim1.Trim().FirstOrDefault()}";
+}
+@{
+    var sinGaleri = galeri;
+    var kapanisFoto = galeri.Count > 0 ? galeri[^1] : kapak;
+    var aileSatirlari = d.AileMetni.Replace("\r", "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+    var ciftTur = d.Tur is "dugun" or "nisan" or "soz" or "kina";
+    string[] aileEtiket = d.Tur == "dugun" || d.Tur == "kina" ? ["Gelin tarafı", "Damat tarafı"] : ["Kız tarafı", "Erkek tarafı"];
+    var gun = d.Tarih.ToString("dd", Gorunum.Tr);
+    var ayYil = d.Tarih.ToString("MMMM yyyy", Gorunum.Tr);
+    var gunAdi = d.Tarih.ToString("dddd", Gorunum.Tr);
+    var harita2 = harita;
+
+    // Program maddesine göre simge
+    string Simge(string baslik)
+    {
+        var b = baslik.ToLower(Gorunum.Tr);
+        if (b.Contains("nikah") || b.Contains("nikâh") || b.Contains("tören") || b.Contains("yüzük") || b.Contains("söz")) return "<circle cx='9' cy='14' r='5'/><circle cx='15' cy='14' r='5'/><path d='m12 4 1.5 2.5h-3z'/>";
+        if (b.Contains("pasta")) return "<path d='M4 20h16M5 20v-6h14v6M7 14v-3h10v3M12 11V8'/><path d='M12 4.5c.8.9.8 1.8 0 2.5-.8-.7-.8-1.6 0-2.5z'/>";
+        if (b.Contains("dans") || b.Contains("eğlence") || b.Contains("müzik") || b.Contains("parti")) return "<path d='M9 18V6l10-2v12'/><circle cx='6.5' cy='18' r='2.5'/><circle cx='16.5' cy='16' r='2.5'/>";
+        if (b.Contains("yemek") || b.Contains("akşam")) return "<path d='M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 3-3 6s1 4 3 4v8'/>";
+        if (b.Contains("kokteyl") || b.Contains("karşılama") || b.Contains("ikram")) return "<path d='M8 3h8l-1 7a3 3 0 0 1-6 0zM12 13v7M8.5 20h7'/>";
+        if (b.Contains("kına")) return "<path d='M12 3c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 9.5 9 7 12 3z'/>";
+        return "<path d='M12 3.5l2.3 4.8 5.2.7-3.8 3.6.9 5.2-4.6-2.5-4.6 2.5.9-5.2-3.8-3.6 5.2-.7z'/>";
+    }
+}
+
+@* ---------- Açılış: bulanık kapak üstünde isimler, dokununca sinematik geçiş ---------- *@
+<div class="perde" data-zarf="1400" @(acilisGizli ? "hidden" : null)>
+    @if (kapak is not null)
+    {
+        <div class="perde-foto" style="background-image:url('@kapak')"></div>
+    }
+    <div class="perde-ic">
+        <p class="perde-ust">@(Model.Misafir is not null ? $"Sevgili {Model.Misafir}" : "Davetlisiniz")</p>
+        <div class="perde-monogram" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" pathLength="1"/><circle cx="60" cy="60" r="50" pathLength="1"/></svg>
+            <span>@monogram</span>
+        </div>
+        <h1 class="perde-isimler altin-yazi">@d.Isim1@if (cift) {<i> &amp; </i>@d.Isim2}</h1>
+        <p class="perde-tarih">@d.Tarih.ToString("dd · MM · yyyy", Gorunum.Tr)</p>
+        <button type="button" class="perde-dugme" data-zarf-ac>
+            <span>Davetiyeyi Aç</span>
+        </button>
+        @if (muzik is not null)
+        {
+            <p class="perde-not"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg> Müzikli davetiye · sesi açın</p>
+        }
+    </div>
+</div>
+
+<canvas class="yapraklar" data-yapraklar aria-hidden="true"></canvas>
+
+<main class="sin">
+    @* ---------- Kahraman: tam ekran fotoğraf ---------- *@
+    <section class="sin-kahraman">
+        <div class="sin-foto" data-paralaks data-monogram="@monogram">
+            @if (kapak is not null)
+            {
+                <img src="@kapak" alt="@d.Isimler" fetchpriority="high">
+            }
+        </div>
+        <div class="sin-kahraman-ic">
+            @if (Model.Misafir is not null)
+            {
+                <p class="sin-misafir giris" style="--g:.1s">Sevgili @Model.Misafir,</p>
+            }
+            <p class="sin-ust giris" style="--g:.25s">@d.UstBaslik</p>
+            <h2 class="sin-isimler altin-yazi">
+                <span class="giris-harf" data-harf>@d.Isim1</span>
+                @if (cift)
+                {
+                    <span class="sin-ve giris" style="--g:1.1s">&amp;</span>
+                    <span class="giris-harf" data-harf data-harf-gecikme="1.2">@d.Isim2</span>
+                }
+            </h2>
+            <div class="sin-tarih giris" style="--g:1.9s">
+                <span>@gunAdi</span><b>@gun</b><span>@ayYil</span>
+            </div>
+            @if (!bitti)
+            {
+                <div class="sin-dugmeler giris" style="--g:2.2s">
+                    <div class="sin-ikili">
+                        <a class="cam-dugme" href="/@d.Kod/takvim.ics">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.5c-.9.1-2 .7-2.6 1.5-.6.7-1 1.7-.9 2.6 1 .1 2-.5 2.6-1.3.6-.8 1-1.8.9-2.8zM18.6 16.6c-.5 1.1-.7 1.6-1.3 2.6-.9 1.3-2.1 3-3.6 3-1.3 0-1.7-.9-3.5-.9s-2.2.9-3.5.9c-1.5 0-2.6-1.5-3.5-2.9C1 16 .7 11.6 2.3 9.2c1.1-1.7 2.9-2.7 4.6-2.7 1.7 0 2.8.9 4.2.9 1.4 0 2.2-.9 4.2-.9 1.5 0 3.1.8 4.2 2.2-3.7 2-3.1 7.3-.9 7.9z"/></svg>
+                            iPhone · Hatırlatıcı
+                        </a>
+                        <a class="cam-dugme" href="@Gorunum.GoogleTakvim(d, Model.SayfaAdresi)" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9.5 5 6M17 9.5 19 6M3.5 17a8.5 8.5 0 0 1 17 0z"/><circle cx="8.5" cy="13.5" r=".6"/><circle cx="15.5" cy="13.5" r=".6"/></svg>
+                            Android · Hatırlatıcı
+                        </a>
+                    </div>
+                    @if (d.LcvAcik && lcvAcik)
+                    {
+                        <a class="altin-dugme" href="#lcv">Katılımı Onayla</a>
+                    }
+                </div>
+            }
+        </div>
+        <a class="kaydir" href="#davet" aria-label="Aşağı kaydır"><span></span></a>
+    </section>
+
+    @* ---------- Davet metni ---------- *@
+    <section class="sin-bolum" id="davet">
+        <p class="sin-etiket" data-anim>Davetiye</p>
+        <h3 class="sin-baslik" data-harf>Sizi Bekliyoruz</h3>
+        <svg class="susleme-ciz" viewBox="0 0 240 30" aria-hidden="true"><path pathLength="1" d="M4 15h86M150 15h86M120 4c-6 6-6 16 0 22 6-6 6-16 0-22zM104 15c4-5 10-5 14 0-4 5-10 5-14 0zM136 15c-4-5-10-5-14 0 4 5 10 5 14 0zM90 15c3-3 6-3 9 0-3 3-6 3-9 0zM150 15c-3-3-6-3-9 0 3 3 6 3 9 0z"/></svg>
+        <div class="sin-metin" data-anim style="--g:.2s">@Gorunum.Paragraflar(d.DavetMetni)</div>
+        <p class="sin-tarih-satir" data-anim style="--g:.35s">@Gorunum.UzunTarih(d.Tarih) · Saat @Gorunum.Saat(d.Tarih)</p>
+    </section>
+
+    @if (aileSatirlari.Length > 0)
+    {
+        <section class="sin-bolum sin-aile">
+            <p class="sin-etiket" data-anim>Bizi büyütenler</p>
+            <h3 class="sin-baslik" data-harf>Ailelerimiz</h3>
+            <div class="aile-kartlar">
+                @for (var i = 0; i < aileSatirlari.Length; i++)
+                {
+                    <div class="aile-kart" data-anim="@(i % 2 == 0 ? "sol" : "sag")" style="--g:@(.15 + i * .15)s">
+                        @if (ciftTur && aileSatirlari.Length == 2)
+                        {
+                            <small>@aileEtiket[i]</small>
+                        }
+                        <b>@aileSatirlari[i]</b>
+                    </div>
+                }
+            </div>
+        </section>
+    }
+
+    @* ---------- Geri sayım: halkalı ---------- *@
+    <section class="sin-bolum sin-sayim" data-geri-sayim="@Gorunum.IsoTarih(d.Tarih)">
+        <p class="sin-etiket" data-anim>@(bitti ? "Teşekkürler" : "Geri sayım")</p>
+        <h3 class="sin-baslik" data-harf>@(bitti ? "Birlikte yaşadık" : "Büyük Güne")</h3>
+        @if (!bitti)
+        {
+            <div class="halkalar" data-sayac data-anim="zoom">
+                @foreach (var (k, ad) in new[] { ("gun", "Gün"), ("saat", "Saat"), ("dakika", "Dakika"), ("saniye", "Saniye") })
+                {
+                    <div class="halka">
+                        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><circle cx="50" cy="50" r="45" pathLength="1" data-halka="@k"/></svg>
+                        <b data-@k>–</b><span>@ad</span>
+                    </div>
+                }
+            </div>
+            <p class="bugun" data-bugun hidden>Bugün o gün! Sizi bekliyoruz.</p>
+        }
+        else
+        {
+            <p class="sin-metin">Katılımınız ve güzel dilekleriniz için teşekkür ederiz.</p>
+        }
+    </section>
+
+    @if (sinGaleri.Count > 0)
+    {
+        <section class="sin-bolum sin-galeri">
+            <p class="sin-etiket" data-anim>Anılarımız</p>
+            <h3 class="sin-baslik" data-harf>Bizden Kareler</h3>
+            <div class="serit" data-serit data-anim="zoom">
+                @for (var i = 0; i < sinGaleri.Count; i++)
+                {
+                    <button type="button" class="serit-oge" data-galeri="@i" aria-label="Fotoğraf @(i + 1)">
+                        <img src="@sinGaleri[i]" alt="" loading="lazy" decoding="async">
+                    </button>
+                }
+            </div>
+            <div class="serit-noktalar" data-serit-noktalar aria-hidden="true">
+                @for (var i = 0; i < sinGaleri.Count; i++)
+                {
+                    <i class="@(i == 0 ? "aktif" : null)"></i>
+                }
+            </div>
+        </section>
+    }
+
+    @if (program.Count > 0)
+    {
+        <section class="sin-bolum sin-program">
+            <p class="sin-etiket" data-anim>Günün akışı</p>
+            <h3 class="sin-baslik" data-harf>Etkinlik Programı</h3>
+            <ol class="akis" data-akis>
+                <li class="akis-cizgi" aria-hidden="true"><i data-akis-dolgu></i></li>
+                @for (var i = 0; i < program.Count; i++)
+                {
+                    var p = program[i];
+                    <li class="akis-oge" data-anim="sag" style="--g:@(i * .08)s">
+                        <span class="akis-simge"><svg viewBox="0 0 24 24" aria-hidden="true">@Html.Raw(Simge(p.Baslik))</svg></span>
+                        <div><time>@p.Saat</time><b>@p.Baslik</b></div>
+                    </li>
+                }
+            </ol>
+        </section>
+    }
+
+    @* ---------- Mekân ---------- *@
+    <section class="sin-bolum sin-mekan">
+        <p class="sin-etiket" data-anim>Bizimle olun</p>
+        <h3 class="sin-baslik" data-harf>Etkinlik Detayları</h3>
+        <div class="mekan-kart2" data-anim>
+            <span class="mekan-rozet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+            @if (!string.IsNullOrWhiteSpace(d.MekanAdi))
+            {
+                <h4>@d.MekanAdi</h4>
+            }
+            <p class="mekan-zaman"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg> @Gorunum.UzunTarih(d.Tarih) · @Gorunum.Saat(d.Tarih)</p>
+            @if (!string.IsNullOrWhiteSpace(d.Adres))
+            {
+                <p class="mekan-adres">@d.Adres</p>
+            }
+            @if (gomulu.Length > 0)
+            {
+                <div class="harita" data-harita="@gomulu">
+                    <button type="button" class="harita-ac" data-harita-ac>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6zM9 4v14M15 6v14"/></svg>
+                        Haritayı göster
+                    </button>
+                </div>
+            }
+            <div class="dugmeler">
+                @if (harita2.Length > 0)
+                {
+                    <a class="altin-dugme kucuk" href="@harita2" target="_blank" rel="noopener">Yol tarifi al</a>
+                }
+                @if (!bitti)
+                {
+                    <a class="cizgi-dugme" href="/@d.Kod/takvim.ics" data-hatirlatici="@Gorunum.GoogleTakvim(d, Model.SayfaAdresi)">Takvime ekle</a>
+                }
+            </div>
+        </div>
+    </section>
+
+    <partial name="_BolumHediye" model="Model" />
+    <partial name="_BolumAlbum" model="Model" />
+    <partial name="_BolumLcv" model="Model" />
+
+    @* ---------- Kapanış ---------- *@
+    <footer class="sin-kapanis">
+        @if (kapanisFoto is not null)
+        {
+            <div class="sin-kapanis-foto" style="background-image:url('@kapanisFoto')"></div>
+        }
+        <div class="sin-kapanis-ic">
+            @if (!string.IsNullOrWhiteSpace(d.KapanisMetni))
+            {
+                <p class="sin-kapanis-metni" data-anim>@d.KapanisMetni</p>
+            }
+            <p class="sin-kapanis-isimler altin-yazi" data-harf>@d.Isimler</p>
+            <p class="sin-kapanis-tarih" data-anim>@d.Tarih.ToString("dd · MM · yyyy", Gorunum.Tr)</p>
+            <a class="imza" href="/">ÇevikPos Davetiye ile hazırlandı</a>
+        </div>
+    </footer>
+</main>

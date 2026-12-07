@@ -6,7 +6,12 @@ Yönetici hesabı, oturum ve panel tasarımı ÇevikPos sitesiyle (`Cevikpos` re
 - **Davetiye** `/{kod}`: zarf açılışı + müzik, geri sayım, tarih/mekân, yol tarifi, takvime ekle, program, galeri, LCV formu.
   `?ad=Ahmet Bey` eklenirse “Sevgili Ahmet Bey,” diye açılır ve isim forma hazır gelir.
 - **Müşteri linki** `/{kod}/liste?a=…`: davet sahibi yanıtları ve anı albümünü giriş yapmadan görür, Excel'e / ZIP'e aktarır.
-- **İki düzen**: Klasik (zarf + kartlar) ve Kemer (mühürlü kapı, kemerli tam ekran bölümler, çiçek süsleri).
+- **Üç düzen**: Sinematik (tam ekran fotoğraf + Ken Burns, yağan yapraklar, altın yaldızlı harf harf beliren isimler,
+  halkalı geri sayım, kayan galeri, simgeli program akışı), Kemer (3B açılan mühürlü kapı, kemerli bölümler, dönen
+  madalyon yazısı) ve Klasik (zarf + kartlar).
+- **Hazır müzikler** (`wwwroot/muzik`): bu proje için sentezlenmiş, telifsiz iki parça; panelden seçilir ya da şarkı yüklenir.
+- **Satış demoları**: `/ornek` (Sinematik), `/ornek-kemer`, `/ornek-klasik`. Fotoğraflar `wwwroot/demo` (Unsplash lisansı,
+  `KAYNAK.txt`). `OrnekDavetiye.Surum` artırılınca sunucudaki demolar bir kez yeniden oluşturulur.
 - **Hediye / IBAN**: misafir IBAN'ı tek dokunuşla kopyalar (IBAN kayıtta doğrulanır).
 - **Anı albümü**: misafirler etkinlik günü fotoğraf yükler (telefonda küçültülür, tek seferde 20, davetiye başına 300,
   IP başına saatte 60). Fotoğrafları yalnızca davet sahibi ve panel görür; süre dolunca silinir.

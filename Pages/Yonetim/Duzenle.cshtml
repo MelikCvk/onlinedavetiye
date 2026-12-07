@@ -276,18 +276,28 @@
         @if (Model.Goster("muzik"))
         {
             <h3>Müzik</h3>
-            @if (Gorunum.GuvenliYol(m?.MuzikYolu))
-            {
-                <audio src="@m!.MuzikYolu" controls preload="none" class="muzik-oynatici"></audio>
-            }
-            <div class="alan">
-                <input asp-for="Muzik" type="file" accept="audio/mpeg,audio/mp4,.mp3,.m4a">
-                <p class="ipucu">MP3 veya M4A, en fazla 12 MB. Misafir davetiyeyi açınca çalmaya başlar.</p>
-                <span asp-validation-for="Muzik" class="hata"></span>
-                @if (Gorunum.GuvenliYol(m?.MuzikYolu))
+            <div class="stil-secim muzik-secim">
+                <label class="secenek"><input type="radio" name="Form.HazirMuzik" value="" checked="@(Model.Form.HazirMuzik == "")"><span><b>Müziksiz</b><small>Davetiye sessiz açılır</small></span></label>
+                @foreach (var hm in HazirMuzikler.Liste)
                 {
-                    <label class="secim"><input asp-for="MuzikKaldir" type="checkbox"> Müziği kaldır</label>
+                    <label class="secenek">
+                        <input type="radio" name="Form.HazirMuzik" value="@hm.Kod" checked="@(Model.Form.HazirMuzik == hm.Kod)">
+                        <span><b>@hm.Ad</b><small>Telifsiz, hazır</small><audio src="@hm.Yol" controls preload="none" class="muzik-oynatici"></audio></span>
+                    </label>
                 }
+                @if (Model.Form.HazirMuzik == "ozel")
+                {
+                    <label class="secenek">
+                        <input type="radio" name="Form.HazirMuzik" value="ozel" checked>
+                        <span><b>Yüklenen şarkı</b><audio src="@m!.MuzikYolu" controls preload="none" class="muzik-oynatici"></audio></span>
+                    </label>
+                }
+            </div>
+            <div class="alan">
+                <label for="Muzik">Ya da müşterinin şarkısını yükleyin</label>
+                <input asp-for="Muzik" type="file" accept="audio/mpeg,audio/mp4,.mp3,.m4a">
+                <p class="ipucu">MP3 veya M4A, en fazla 12 MB; seçimin yerine geçer. Misafir davetiyeyi açınca çalmaya başlar.</p>
+                <span asp-validation-for="Muzik" class="hata"></span>
             </div>
         }
     </section>

@@ -71,8 +71,27 @@ public sealed class DavetiyeDeposu
             _yanitlar[d.Id] = Oku<List<Yanit>>(YanitDosyasi(d.Id)) ?? [];
             _album[d.Id] = Oku<List<AlbumFoto>>(AlbumDosyasi(d.Id)) ?? [];
         }
-        if (_davetiyeler.IsEmpty && !Directory.EnumerateFileSystemEntries(yollar.SilinenKlasoru).Any())
-            Kaydet(OrnekDavetiye.Olustur());
+        DemolariGuncelle();
+    }
+
+    /// <summary>
+    /// Demo sürümü yükseldiyse (ilk kurulum dahil) satış demolarını bir kez oluşturur/günceller.
+    /// Aynı adı kullanan gerçek bir davetiyeye dokunulmaz; sonradan silinen demo bir sonraki sürüme kadar geri gelmez.
+    /// </summary>
+    private void DemolariGuncelle()
+    {
+        var surumDosyasi = Path.Combine(_yollar.Kok, "demo-surumu.txt");
+        var kurulu = File.Exists(surumDosyasi) && int.TryParse(File.ReadAllText(surumDosyasi).Trim(), out var v) ? v : 0;
+        if (kurulu >= OrnekDavetiye.Surum) return;
+        foreach (var yeni in OrnekDavetiye.Liste())
+        {
+            var eski = KodlaBul(yeni.Kod);
+            if (eski is { Demo: false }) continue;
+            if (eski is not null) { yeni.Id = eski.Id; yeni.Olusturma = eski.Olusturma; }
+            Kaydet(yeni);
+        }
+        File.WriteAllText(surumDosyasi, OrnekDavetiye.Surum.ToString());
+        _log.LogInformation("Satış demoları {Surum}. sürüme güncellendi.", OrnekDavetiye.Surum);
     }
 
     public IReadOnlyList<Davetiye> Hepsi() =>

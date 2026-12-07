@@ -171,11 +171,25 @@ public static class Stiller
 {
     public static readonly IReadOnlyList<(string Kod, string Ad, string Aciklama)> Liste =
     [
+        ("sinematik", "Sinematik", "Tam ekran fotoğraf, yağan yapraklar, altın yaldızlı isimler, animasyonlu bölümler"),
         ("klasik", "Klasik", "Zarf açılışı, alt alta kartlar"),
         ("kemer", "Kemer", "Mühürlü kapı açılışı, kemerli çerçeve, her bölüm tam ekran")
     ];
 
     public static bool Var(string? kod) => Liste.Any(t => t.Kod == kod);
+}
+
+/// <summary>Uygulamayla gelen, telifsiz hazır müzikler (wwwroot/muzik).</summary>
+public static class HazirMuzikler
+{
+    public static readonly IReadOnlyList<(string Kod, string Ad, string Yol)> Liste =
+    [
+        ("muzik-kutusu", "Müzik kutusu (vals)", "/muzik/muzik-kutusu.mp3"),
+        ("romantik-piyano", "Romantik piyano", "/muzik/romantik-piyano.mp3")
+    ];
+
+    public static string? Yol(string? kod) => Liste.FirstOrDefault(m => m.Kod == kod).Yol;
+    public static string? Kod(string? yol) => Liste.FirstOrDefault(m => m.Yol == yol).Kod;
 }
 
 /// <summary>Panelde davetiye düzenleme formu.</summary>
@@ -212,6 +226,8 @@ public class DavetiyeFormu
     public string Tema { get; set; } = "altin";
     public string Stil { get; set; } = "klasik";
     public bool AlbumAcik { get; set; }
+    /// <summary>"" müzik yok, hazır müzik kodu ya da "ozel" (yüklenen dosya).</summary>
+    public string HazirMuzik { get; set; } = "";
 
     [Display(Name = "Hediye metni"), StringLength(300)]
     public string HediyeMetni { get; set; } = "";

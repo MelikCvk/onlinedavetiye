@@ -2,44 +2,115 @@
 @model DavetiyeWeb.Pages.IndexModel
 @{
     Layout = null;
+    var ilk = Model.Demolar.FirstOrDefault();
+    var ozellikler = new (string Simge, string Baslik, string Metin)[]
+    {
+        ("<path d='M9 18V6l10-2v12'/><circle cx='6.5' cy='18' r='2.5'/><circle cx='16.5' cy='16' r='2.5'/>", "Müzikli açılış", "Davetiye dokunuşla açılır, sizin şarkınız ya da hazır müziklerimiz çalar."),
+        ("<path d='M4 12.5 9 17.5 20 6.5'/>", "Katılım takibi (LCV)", "Misafir “Katılacağım” der, kişi sayısını yazar; liste anında size gelir, Excel'e aktarılır."),
+        ("<path d='M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.4-2h5.8l1.4 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z'/><circle cx='12' cy='12.5' r='3.5'/>", "Anı albümü", "Misafirler düğün günü çektikleri fotoğrafları davetiyeden size gönderir; tek tıkla indirirsiniz."),
+        ("<circle cx='12' cy='13' r='8'/><path d='M12 9v4l2.5 2.5M9 3h6'/>", "Geri sayım ve konum", "Büyük güne kalan süre, tek dokunuşla yol tarifi, iPhone ve Android hatırlatıcısı."),
+        ("<rect x='3.5' y='7' width='17' height='13' rx='2'/><path d='M3.5 11h17M12 7v13M12 7c-2-3-6-3-6-.5S10 7 12 7zm0 0c2-3 6-3 6-.5S14 7 12 7z'/>", "Hediye / IBAN", "Takı yerine göndermek isteyenler için IBAN, tek dokunuşla kopyalanır."),
+        ("<path d='M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'/>", "Size özel bağlantı", $"{Request.Host.Host}/isimleriniz — WhatsApp'ta fotoğraflı önizlemeyle paylaşılır.")
+    };
 }
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="no-js">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Online Davetiye · ÇevikPos</title>
-    <meta name="description" content="Düğün, nişan, kına ve tüm özel günleriniz için müzikli, fotoğraflı online davetiye. Linki WhatsApp'tan paylaşın, katılım yanıtlarını tek ekranda toplayın.">
+    <meta name="description" content="Düğün, nişan, kına ve tüm özel günleriniz için müzikli, animasyonlu online davetiye. Linki WhatsApp'tan paylaşın, katılım yanıtlarını ve misafir fotoğraflarını tek ekranda toplayın.">
     <meta property="og:title" content="Online Davetiye · ÇevikPos">
-    <meta property="og:description" content="Müzikli, fotoğraflı online davetiye ve LCV takibi.">
-    <meta property="og:image" content="@($"{Request.Scheme}://{Request.Host.ToUriComponent()}/img/paylasim-altin.png")">
+    <meta property="og:description" content="Müzikli, animasyonlu online davetiye, LCV takibi ve anı albümü.">
+    <meta property="og:image" content="@($"{Request.Scheme}://{Request.Host.ToUriComponent()}{ilk.Kapak ?? "/img/paylasim-altin.png"}")">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#15100c">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/fonts/fontlar.css">
     <link rel="stylesheet" href="~/assets/davetiye.css" asp-append-version="true">
+    <script>document.documentElement.className = 'js';</script>
 </head>
-<body class="tema-altin">
-<main class="davetiye tanitim">
-    <section class="kapak">
-        <p class="ust-baslik">ÇevikPos</p>
-        <h1 class="isimler"><span>Online Davetiye</span></h1>
-        <p class="tanitim-metin">Düğün, nişan, kına, sünnet ve doğum gününüz için şık bir davetiye sayfası. Linki WhatsApp'tan paylaşın, kimin geleceğini tek ekrandan takip edin.</p>
-        <div class="dugmeler">
-            @if (Model.OrnekKod is not null)
+<body class="tema-altin stil-sinematik tanitim2">
+<canvas class="yapraklar" data-yapraklar aria-hidden="true"></canvas>
+<main class="sin">
+    <section class="sin-kahraman">
+        <div class="sin-foto" data-paralaks>
+            @if (ilk.Kapak is not null)
             {
-                <a class="dugme dugme-ana" href="/@Model.OrnekKod">Örnek davetiyeyi görün</a>
+                <img src="@ilk.Kapak" alt="" fetchpriority="high">
             }
-            <a class="dugme" href="https://cevikpos.com/#iletisim">Bilgi alın</a>
+        </div>
+        <div class="sin-kahraman-ic">
+            <p class="sin-ust giris" style="--g:.2s">ÇevikPos</p>
+            <h1 class="sin-isimler altin-yazi"><span class="giris-harf" data-harf>Online Davetiye</span></h1>
+            <p class="tanitim-alt giris" style="--g:1.4s">Müzikli, animasyonlu, size özel bir davetiye sayfası. Linki WhatsApp'tan paylaşın; katılım yanıtları ve misafir fotoğrafları tek ekranda.</p>
+            <div class="sin-dugmeler giris" style="--g:1.8s">
+                <a class="altin-dugme" href="#demolar">Demoları inceleyin</a>
+                <a class="cam-dugme" href="https://cevikpos.com/#iletisim">Bilgi alın</a>
+            </div>
+        </div>
+        <a class="kaydir" href="#demolar" aria-label="Aşağı kaydır"><span></span></a>
+    </section>
+
+    @if (Model.Demolar.Count > 0)
+    {
+        <section class="sin-bolum" id="demolar">
+            <p class="sin-etiket" data-anim>Canlı örnekler</p>
+            <h2 class="sin-baslik" data-harf>Tasarımlar</h2>
+            <p class="sin-metin tanitim-not" data-anim>Telefonunuzdan açın, sesi açık olsun.</p>
+            <div class="demo-kartlar">
+                @foreach (var (demo, i) in Model.Demolar.Select((x, i) => (x, i)))
+                {
+                    <a class="demo-kart" href="/@demo.Kod" data-anim style="--g:@(i * .12)s">
+                        <span class="demo-foto">@if (demo.Kapak is not null) {<img src="@demo.Kapak" alt="" loading="lazy">}</span>
+                        <span class="demo-bilgi"><small>@demo.Duzen</small><b>@demo.Isimler</b><i>Davetiyeyi aç →</i></span>
+                    </a>
+                }
+            </div>
+        </section>
+    }
+
+    <section class="sin-bolum">
+        <p class="sin-etiket" data-anim>Neler var</p>
+        <h2 class="sin-baslik" data-harf>Özellikler</h2>
+        <div class="ozellik-izgara">
+            @foreach (var (o, i) in ozellikler.Select((x, i) => (x, i)))
+            {
+                <div class="ozellik" data-anim style="--g:@(i % 2 * .1)s">
+                    <span class="akis-simge"><svg viewBox="0 0 24 24" aria-hidden="true">@Html.Raw(o.Simge)</svg></span>
+                    <b>@o.Baslik</b>
+                    <p>@o.Metin</p>
+                </div>
+            }
         </div>
     </section>
-    <section class="bolum">
-        <ul class="ozellikler">
-            <li><b>Katılım takibi (LCV)</b><span>Misafirler “Geliyorum / Gelemiyorum” der, kişi sayısını yazar; liste anında size gelir, Excel'e aktarılır.</span></li>
-            <li><b>Geri sayım ve konum</b><span>Büyük güne kalan süre, tek dokunuşla yol tarifi ve takvime ekleme.</span></li>
-            <li><b>Fotoğraf ve müzik</b><span>Kapak fotoğrafı, galeri ve davetiye açılırken çalan şarkınız.</span></li>
-            <li><b>Size özel bağlantı</b><span>Davetiye kendi adresinde: @(Request.Host.Host)/isminiz</span></li>
-        </ul>
+
+    <section class="sin-bolum">
+        <p class="sin-etiket" data-anim>3 adımda</p>
+        <h2 class="sin-baslik" data-harf>Nasıl Çalışır</h2>
+        <ol class="akis" data-akis>
+            <li class="akis-cizgi" aria-hidden="true"><i data-akis-dolgu></i></li>
+            <li class="akis-oge" data-anim="sag"><span class="akis-simge">1</span><div><time>Bilgileriniz</time><b>İsimler, tarih, mekân ve fotoğraflarınızı WhatsApp'tan gönderin.</b></div></li>
+            <li class="akis-oge" data-anim="sag" style="--g:.1s"><span class="akis-simge">2</span><div><time>Tasarım</time><b>Davetiyenizi seçtiğiniz tasarımla aynı gün hazırlarız.</b></div></li>
+            <li class="akis-oge" data-anim="sag" style="--g:.2s"><span class="akis-simge">3</span><div><time>Paylaşım</time><b>Linki misafirlerinize gönderin; yanıtları ve fotoğrafları size özel sayfadan izleyin.</b></div></li>
+        </ol>
     </section>
+
+    <footer class="sin-kapanis">
+        @if (ilk.Kapak is not null)
+        {
+            <div class="sin-kapanis-foto" style="background-image:url('@ilk.Kapak')"></div>
+        }
+        <div class="sin-kapanis-ic">
+            <p class="sin-kapanis-metni" data-anim>En özel gününüze yakışan bir davet.</p>
+            <p class="sin-kapanis-isimler altin-yazi" data-harf>Hemen başlayalım</p>
+            <div class="dugmeler" style="margin-top:22px">
+                <a class="altin-dugme" href="https://cevikpos.com/#iletisim">Bilgi alın</a>
+            </div>
+            <a class="imza" href="https://cevikpos.com">ÇevikPos</a>
+        </div>
+    </footer>
 </main>
+<script src="~/assets/davetiye.js" asp-append-version="true"></script>
 </body>
 </html>

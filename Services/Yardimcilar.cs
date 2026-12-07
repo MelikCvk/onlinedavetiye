@@ -100,7 +100,12 @@ public static partial class Gorunum
 
     /// <summary>Yalnızca sitenin kendi yüklediği dosyalara izin verir.</summary>
     public static bool GuvenliYol(string? yol) =>
-        !string.IsNullOrEmpty(yol) && yol.StartsWith(DosyaYukleyici.WebYolu, StringComparison.Ordinal) && !yol.Contains("..");
+        !string.IsNullOrEmpty(yol) && !yol.Contains("..") &&
+        (yol.StartsWith(DosyaYukleyici.WebYolu, StringComparison.Ordinal) || HazirDosya().IsMatch(yol));
+
+    /// <summary>Uygulamayla gelen demo fotoğrafları ve hazır müzikler.</summary>
+    [System.Text.RegularExpressions.GeneratedRegex(@"^/(demo/[a-z0-9-]+\.jpg|muzik/[a-z0-9-]+\.mp3)$")]
+    private static partial System.Text.RegularExpressions.Regex HazirDosya();
 
     /// <summary>Türkçe karakterleri dönüştürüp kısa kod üretir: "Ayşe & Mehmet" → "ayse-mehmet".</summary>
     public static string KisaKod(string? metin)
@@ -179,24 +184,26 @@ public static class Takvim
 }
 
 /// <summary>İlk açılışta oluşturulan örnek davetiye (satış demosu olarak da kullanılır).</summary>
+/// <summary>
+/// Satış demoları (/ornek, /ornek-kemer, /ornek-klasik). Süreleri dolmaz, tarihleri kendiliğinden ileri alınır.
+/// <see cref="Surum"/> artırılınca sunucudaki demolar bir kez yeni içerikle güncellenir.
+/// </summary>
 public static class OrnekDavetiye
 {
-    public static Davetiye Olustur()
+    public const int Surum = 2;
+
+    public static IReadOnlyList<Davetiye> Liste()
     {
         var tarih = Gorunum.TurkiyeSaati().Date.AddDays(120);
         while (tarih.DayOfWeek != DayOfWeek.Saturday) tarih = tarih.AddDays(1);
-        return new Davetiye
+        var galeri = Enumerable.Range(1, 10).Select(i => $"/demo/g{i}.jpg").ToList();
+        Davetiye Temel(string kod, string stil, string tema, string isim1, string isim2) => new()
         {
-            Kod = "ornek",
-            Yayinda = true,
-            Demo = true,
-            Tur = "dugun",
-            UstBaslik = "Evleniyoruz",
-            Isim1 = "Elif",
-            Isim2 = "Can",
-            DavetMetni = Turler.Liste[0].Metin,
-            AileMetni = "Ayşe & Mehmet Yılmaz'ın kızı Elif ile\nZeynep & Ali Demir'in oğlu Can",
-            KapanisMetni = "Bu mutlu günümüzde sizleri de aramızda görmekten onur duyarız.",
+            Kod = kod, Yayinda = true, Demo = true, Tur = "dugun", Stil = stil, Tema = tema,
+            UstBaslik = "Evleniyoruz", Isim1 = isim1, Isim2 = isim2,
+            DavetMetni = "Hayatımızın en güzel gününde, sevgimizi ve mutluluğumuzu en değerli insanlarla paylaşmak istiyoruz.\n\nBu özel günde sizleri de aramızda görmekten onur duyarız.",
+            AileMetni = "Ayşe & Mehmet Yılmaz\nZeynep & Ali Demir",
+            KapanisMetni = "Sevginizle bu günü daha da anlamlı kılacağınız için şimdiden teşekkür ederiz.",
             Tarih = tarih.AddHours(19),
             MekanAdi = "Boğaziçi Davet Salonu",
             Adres = "Bebek Mahallesi, Cevdet Paşa Caddesi, Beşiktaş / İstanbul",
@@ -204,17 +211,29 @@ public static class OrnekDavetiye
             [
                 new() { Saat = "19:00", Baslik = "Karşılama kokteyli" },
                 new() { Saat = "20:00", Baslik = "Nikâh töreni" },
-                new() { Saat = "20:30", Baslik = "Yemek ve eğlence" }
+                new() { Saat = "20:45", Baslik = "Akşam yemeği" },
+                new() { Saat = "22:00", Baslik = "Pasta kesimi ve ilk dans" },
+                new() { Saat = "22:30", Baslik = "Eğlence" }
             ],
-            Tema = "gul",
-            Stil = "kemer",
+            KapakYolu = "/demo/kapak.jpg",
+            Galeri = galeri,
+            MuzikYolu = "/muzik/muzik-kutusu.mp3",
             HediyeMetni = "Varlığınız bizim için en değerli hediyedir. Dilerseniz aşağıdaki hesaba gönderebilirsiniz.",
             Iban = "TR10 9999 9000 0000 0000 0000 00",
             IbanSahibi = "Örnek hesap (demo)",
+            AlbumAcik = true,
             LcvAcik = true,
             AzamiKisi = 5,
             LcvNotu = "Lütfen katılım durumunuzu düğünden bir hafta önce bildirin.",
-            MusteriNotu = "Örnek davetiye: müşterilere demo olarak gösterilebilir."
+            MusteriNotu = "Satış demosu: müşterilere gösterilebilir. Süresi dolmaz."
         };
+        var kemer = Temel("ornek-kemer", "kemer", "gul", "Melisa", "Kerem");
+        kemer.KapakYolu = "/demo/kemer-kapak.jpg";
+        kemer.MuzikYolu = "/muzik/romantik-piyano.mp3";
+        kemer.Galeri = galeri.Take(6).ToList();
+        var klasik = Temel("ornek-klasik", "klasik", "altin", "Zeynep", "Emre");
+        klasik.KapakYolu = "/demo/g8.jpg";
+        klasik.Galeri = galeri.Skip(4).Take(6).ToList();
+        return [Temel("ornek", "sinematik", "altin", "Elif", "Can"), kemer, klasik];
     }
 }

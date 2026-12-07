@@ -137,6 +137,7 @@ public sealed class SablonDeposu
         }
         return
         [
+            S(0, "Düğün · Sinematik", "dugun", "altin", "Gelin", "Damat", s => { s.Stil = "sinematik"; s.Hediye = true; s.Album = true; }),
             S(1, "Düğün · Klasik", "dugun", "altin", "Gelin", "Damat", s => s.Album = true),
             S(7, "Düğün · Kemer", "dugun", "gul", "Gelin", "Damat", s => { s.Stil = "kemer"; s.Hediye = true; s.Album = true; }),
             S(2, "Nişan", "nisan", "gul", "Gelin adayı", "Damat adayı", s => s.Galeri = false),

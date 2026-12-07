@@ -1,0 +1,84 @@
+@model DavetiyeWeb.Pages.DavetiyeGorunumu
+@{
+    var d = Model.D;
+    var cift = !string.IsNullOrWhiteSpace(d.Isim2);
+    var baslik = $"{d.Isimler} · {d.UstBaslik}";
+    var aciklama = $"{Gorunum.UzunTarih(d.Tarih)} · {Gorunum.Saat(d.Tarih)}" + (string.IsNullOrWhiteSpace(d.MekanAdi) ? "" : $" · {d.MekanAdi}");
+    var kok = Model.SayfaAdresi[..Model.SayfaAdresi.LastIndexOf('/')];
+    var kapak = Gorunum.GuvenliYol(d.KapakYolu) ? d.KapakYolu : null;
+    var muzik = Gorunum.GuvenliYol(d.MuzikYolu) ? d.MuzikYolu : null;
+    var galeri = d.Galeri.Where(Gorunum.GuvenliYol).ToList();
+    var program = d.Program.Where(p => !string.IsNullOrWhiteSpace(p.Baslik)).ToList();
+    var harita = Gorunum.HaritaAdresi(d);
+    var gomulu = Gorunum.GomuluHarita(d);
+    var bitti = Model.Simdi >= d.Tarih.Date.AddDays(1);
+    var lcvAcik = d.LcvAlinabilir(Model.Simdi);
+    var f = Model.Form;
+    var o = Model.OncekiYanit;
+    var temaRenk = Temalar.Liste.FirstOrDefault(t => t.Kod == d.Tema).Zemin ?? "#f8f3ea";
+    var kemer = d.Stil == "kemer";
+    // Form gönderiminden dönen misafir açılış ekranını tekrar görmesin, doğrudan ilgili bölüme insin
+    var acilisGizli = Model.Kaydedildi || Model.Hata is not null || Model.AlbumYuklenen > 0 || Model.AlbumHata is not null;
+    var iban = d.Iban.Trim();
+    var monogram = cift ? $"{d.Isim1.Trim().FirstOrDefault()}{d.Isim2.Trim().FirstOrDefault()}" : $"{d.Isim1.Trim().FirstOrDefault()}";
+}
+
+    @if (d.AlbumAcik)
+    {
+        var albumAcik = d.AlbumYuklenebilir(Model.Simdi);
+        <section class="bolum album" id="album">
+            <h3 class="bolum-baslik">Anı albümü</h3>
+            @if (Model.AlbumYuklenen > 0)
+            {
+                <div class="lcv-tesekkur" role="status">
+                    <b>Teşekkürler!</b>
+                    <span>@Model.AlbumYuklenen fotoğrafınız albüme eklendi. Dilerseniz daha fazla yükleyebilirsiniz.</span>
+                </div>
+            }
+            @if (!albumAcik && !Model.Onizleme)
+            {
+                <p class="album-metni">Bu güzel günde çektiğiniz fotoğrafları bizimle paylaşın.</p>
+                <div class="album-bekle">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.4-2h5.8l1.4 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.5" r="3.5"/></svg>
+                    <b>Fotoğraf yükleme @Gorunum.KisaTarih(d.AlbumAcilis) günü açılacak</b>
+                    @if (Model.Simdi < d.AlbumAcilis)
+                    {
+                        <span data-album-sayac="@Gorunum.IsoTarih(d.AlbumAcilis)"></span>
+                    }
+                </div>
+            }
+            else
+            {
+                <p class="album-metni">Bu güzel günde çektiğiniz fotoğrafları bizimle paylaşın. Fotoğraflar yalnızca davet sahibine iletilir.</p>
+                <form method="post" action="/@d.Kod?handler=album" enctype="multipart/form-data" class="lcv-form album-form" data-album-form>
+                    @Html.AntiForgeryToken()
+                    @if (Model.AlbumHata is not null)
+                    {
+                        <p class="lcv-hata" role="alert">@Model.AlbumHata</p>
+                    }
+                    <div class="gizli-alan" aria-hidden="true">
+                        <label>Web sitesi <input name="web" tabindex="-1" autocomplete="off"></label>
+                    </div>
+                    <label class="alan">
+                        <span>Adınız <small>(isteğe bağlı)</small></span>
+                        <input name="yukleyen" maxlength="60" autocomplete="name" value="@(Model.OncekiYanit?.Ad ?? Model.Misafir)">
+                    </label>
+                    <label class="album-sec">
+                        <input type="file" name="fotolar" accept="image/jpeg,image/png,image/webp" multiple required data-album-dosya>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.4-2h5.8l1.4 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.5" r="3.5"/></svg>
+                        <b data-album-secim>Fotoğraf seç</b>
+                        <small>Galeriden seçin ya da çekin · tek seferde en fazla @DavetiyeWeb.Pages.DavetiyeModel.AlbumTekSeferde</small>
+                    </label>
+                    @if (Model.Onizleme)
+                    {
+                        <button type="button" class="dugme dugme-ana dugme-tam" disabled>Yükle (önizlemede kapalı)</button>
+                    }
+                    else
+                    {
+                        <button type="submit" class="dugme dugme-ana dugme-tam" data-album-gonder>Fotoğrafları yükle</button>
+                    }
+                </form>
+            }
+        </section>
+    }
+

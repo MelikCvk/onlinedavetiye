@@ -1,0 +1,107 @@
+@model DavetiyeWeb.Pages.DavetiyeGorunumu
+@{
+    var d = Model.D;
+    var cift = !string.IsNullOrWhiteSpace(d.Isim2);
+    var baslik = $"{d.Isimler} · {d.UstBaslik}";
+    var aciklama = $"{Gorunum.UzunTarih(d.Tarih)} · {Gorunum.Saat(d.Tarih)}" + (string.IsNullOrWhiteSpace(d.MekanAdi) ? "" : $" · {d.MekanAdi}");
+    var kok = Model.SayfaAdresi[..Model.SayfaAdresi.LastIndexOf('/')];
+    var kapak = Gorunum.GuvenliYol(d.KapakYolu) ? d.KapakYolu : null;
+    var muzik = Gorunum.GuvenliYol(d.MuzikYolu) ? d.MuzikYolu : null;
+    var galeri = d.Galeri.Where(Gorunum.GuvenliYol).ToList();
+    var program = d.Program.Where(p => !string.IsNullOrWhiteSpace(p.Baslik)).ToList();
+    var harita = Gorunum.HaritaAdresi(d);
+    var gomulu = Gorunum.GomuluHarita(d);
+    var bitti = Model.Simdi >= d.Tarih.Date.AddDays(1);
+    var lcvAcik = d.LcvAlinabilir(Model.Simdi);
+    var f = Model.Form;
+    var o = Model.OncekiYanit;
+    var temaRenk = Temalar.Liste.FirstOrDefault(t => t.Kod == d.Tema).Zemin ?? "#f8f3ea";
+    var kemer = d.Stil == "kemer";
+    // Form gönderiminden dönen misafir açılış ekranını tekrar görmesin, doğrudan ilgili bölüme insin
+    var acilisGizli = Model.Kaydedildi || Model.Hata is not null || Model.AlbumYuklenen > 0 || Model.AlbumHata is not null;
+    var iban = d.Iban.Trim();
+    var monogram = cift ? $"{d.Isim1.Trim().FirstOrDefault()}{d.Isim2.Trim().FirstOrDefault()}" : $"{d.Isim1.Trim().FirstOrDefault()}";
+}
+
+    @if (d.LcvAcik && !bitti)
+    {
+        <section class="bolum lcv" id="lcv">
+            <h3 class="bolum-baslik">Katılım durumu</h3>
+            @if (!string.IsNullOrWhiteSpace(d.LcvNotu))
+            {
+                <p class="lcv-notu">@d.LcvNotu</p>
+            }
+            else if (d.LcvSonTarih is not null)
+            {
+                <p class="lcv-notu">Lütfen @Gorunum.KisaTarih(d.LcvSonTarih.Value) tarihine kadar yanıt verin.</p>
+            }
+
+            @if (Model.Kaydedildi && o is not null)
+            {
+                <div class="lcv-tesekkur" role="status">
+                    <b>Teşekkürler, @o.Ad!</b>
+                    <span>@(o.Geliyor ? $"Katılımınızı kaydettik ({o.Kisi} kişi). Sizi görmek için sabırsızlanıyoruz!" : "Yanıtınızı kaydettik. Sizi aramızda göremeyeceğimiz için üzgünüz.")</span>
+                </div>
+            }
+            else if (o is not null)
+            {
+                <div class="lcv-bilgi">Daha önce yanıt verdiniz: <b>@(o.Geliyor ? $"Katılıyorum ({o.Kisi} kişi)" : "Katılamıyorum")</b>. Değiştirmek isterseniz formu güncelleyin.</div>
+            }
+
+            @if (!lcvAcik && !Model.Onizleme)
+            {
+                <p class="lcv-kapali">Katılım yanıtları kapandı.</p>
+            }
+            else
+            {
+                <details class="lcv-kap" open="@(!(Model.Kaydedildi && o is not null))">
+                    <summary class="dugme">Yanıtımı değiştir</summary>
+                    <form method="post" action="/@d.Kod?handler=lcv" class="lcv-form" data-lcv-form>
+                        @Html.AntiForgeryToken()
+                        @if (Model.Hata is not null)
+                        {
+                            <p class="lcv-hata" role="alert">@Model.Hata</p>
+                        }
+                        <div class="gizli-alan" aria-hidden="true">
+                            <label>Web sitesi <input name="Form.Web" tabindex="-1" autocomplete="off"></label>
+                        </div>
+                        <label class="alan">
+                            <span>Adınız soyadınız</span>
+                            <input name="Form.Ad" value="@f.Ad" maxlength="80" autocomplete="name" required>
+                        </label>
+                        <div class="secimler" role="radiogroup" aria-label="Katılım">
+                            <label class="secim-kart"><input type="radio" name="Form.Geliyor" value="true" checked="@(f.Geliyor == true)" required><span>Katılacağım</span></label>
+                            <label class="secim-kart"><input type="radio" name="Form.Geliyor" value="false" checked="@(f.Geliyor == false)"><span>Katılamayacağım</span></label>
+                        </div>
+                        <div class="alan" data-kisi-alani>
+                            <label for="lcv-kisi"><span>Kaç kişi geleceksiniz?</span></label>
+                            <div class="adim" data-adim>
+                                <button type="button" data-adim-deger="-1" aria-label="Azalt">−</button>
+                                <input id="lcv-kisi" name="Form.Kisi" type="number" inputmode="numeric" min="1" max="@d.AzamiKisi" value="@Math.Clamp(f.Kisi, 1, d.AzamiKisi)">
+                                <button type="button" data-adim-deger="1" aria-label="Artır">+</button>
+                            </div>
+                            <small class="adim-not">En fazla @d.AzamiKisi kişi</small>
+                        </div>
+                        <label class="alan">
+                            <span>Telefon <small>(isteğe bağlı)</small></span>
+                            <input name="Form.Telefon" value="@f.Telefon" type="tel" inputmode="tel" maxlength="30" autocomplete="tel">
+                        </label>
+                        <label class="alan">
+                            <span>Notunuz <small>(isteğe bağlı)</small></span>
+                            <textarea name="Form.Not" rows="3" maxlength="500" placeholder="Güzel dileklerinizi de yazabilirsiniz">@f.Not</textarea>
+                        </label>
+                        <p class="kvkk">Bilgileriniz yalnızca davet sahibiyle paylaşılır ve etkinlikten @Davetiye.SaklamaGunu gün sonra silinir.</p>
+                        @if (Model.Onizleme)
+                        {
+                            <button type="button" class="dugme dugme-ana dugme-tam" disabled>Gönder (önizlemede kapalı)</button>
+                        }
+                        else
+                        {
+                            <button type="submit" class="dugme dugme-ana dugme-tam">@(o is null ? "Yanıtımı gönder" : "Yanıtımı güncelle")</button>
+                        }
+                    </form>
+                </details>
+            }
+        </section>
+    }
+

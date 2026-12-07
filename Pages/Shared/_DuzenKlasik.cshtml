@@ -1,0 +1,307 @@
+@model DavetiyeWeb.Pages.DavetiyeGorunumu
+@{
+    var d = Model.D;
+    var cift = !string.IsNullOrWhiteSpace(d.Isim2);
+    var baslik = $"{d.Isimler} · {d.UstBaslik}";
+    var aciklama = $"{Gorunum.UzunTarih(d.Tarih)} · {Gorunum.Saat(d.Tarih)}" + (string.IsNullOrWhiteSpace(d.MekanAdi) ? "" : $" · {d.MekanAdi}");
+    var kok = Model.SayfaAdresi[..Model.SayfaAdresi.LastIndexOf('/')];
+    var kapak = Gorunum.GuvenliYol(d.KapakYolu) ? d.KapakYolu : null;
+    var muzik = Gorunum.GuvenliYol(d.MuzikYolu) ? d.MuzikYolu : null;
+    var galeri = d.Galeri.Where(Gorunum.GuvenliYol).ToList();
+    var program = d.Program.Where(p => !string.IsNullOrWhiteSpace(p.Baslik)).ToList();
+    var harita = Gorunum.HaritaAdresi(d);
+    var gomulu = Gorunum.GomuluHarita(d);
+    var bitti = Model.Simdi >= d.Tarih.Date.AddDays(1);
+    var lcvAcik = d.LcvAlinabilir(Model.Simdi);
+    var f = Model.Form;
+    var o = Model.OncekiYanit;
+    var temaRenk = Temalar.Liste.FirstOrDefault(t => t.Kod == d.Tema).Zemin ?? "#f8f3ea";
+    var kemer = d.Stil == "kemer";
+    // Form gönderiminden dönen misafir açılış ekranını tekrar görmesin, doğrudan ilgili bölüme insin
+    var acilisGizli = Model.Kaydedildi || Model.Hata is not null || Model.AlbumYuklenen > 0 || Model.AlbumHata is not null;
+    var iban = d.Iban.Trim();
+    var monogram = cift ? $"{d.Isim1.Trim().FirstOrDefault()}{d.Isim2.Trim().FirstOrDefault()}" : $"{d.Isim1.Trim().FirstOrDefault()}";
+}
+
+@if (kemer)
+{
+    @* Kemer düzeninin çiçek süslemesi: bir kez tanımlanır, köşelerde ve kapıda kullanılır *@
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <path id="yaprak" d="M0 0C6-7 17-8 26 0 17 8 6 7 0 0z"/>
+            <g id="gul-cicegi">
+                <circle r="13" class="gul-zemin"/>
+                <path d="M0 0m-2.5 0a2.5 2.5 0 1 1 5 0a5 5 0 1 1-10 0a7.5 7.5 0 1 1 15 0a10 10 0 1 1-20 0"/>
+                <path d="M-13 0c-2-6 2-12 7-13M13 0c2 6-2 12-7 13M0-13c6-2 12 2 13 7M0 13c-6 2-12-2-13-7"/>
+            </g>
+            <g id="dal">
+                <path d="M-6 6C30 30 58 66 92 104s58 62 98 82" class="sap"/>
+                <path d="M40 46c-14-2-26 4-34 14M74 88c4-16 18-26 34-28M120 138c-14 2-24 12-28 26" class="sap"/>
+                <use href="#yaprak" transform="translate(22 22) rotate(70)"/>
+                <use href="#yaprak" transform="translate(30 30) rotate(-20)"/>
+                <use href="#yaprak" transform="translate(56 68) rotate(80)"/>
+                <use href="#yaprak" transform="translate(62 70) rotate(-30)"/>
+                <use href="#yaprak" transform="translate(6 60) rotate(160)"/>
+                <use href="#yaprak" transform="translate(108 60) rotate(-10)"/>
+                <use href="#yaprak" transform="translate(104 126) rotate(60)"/>
+                <use href="#yaprak" transform="translate(140 148) rotate(-20)"/>
+                <use href="#yaprak" transform="translate(92 164) rotate(110)"/>
+                <use href="#yaprak" transform="translate(170 176) rotate(30)"/>
+                <use href="#gul-cicegi" transform="translate(46 48) scale(1.25)"/>
+                <use href="#gul-cicegi" transform="translate(84 98)"/>
+                <use href="#gul-cicegi" transform="translate(16 12) scale(.8)"/>
+                <use href="#gul-cicegi" transform="translate(126 140) scale(.7)"/>
+                <circle cx="96" cy="66" r="3"/><circle cx="104" cy="74" r="2.4"/><circle cx="64" cy="108" r="2.6"/><circle cx="150" cy="160" r="2.4"/>
+            </g>
+        </defs>
+    </svg>
+    <div class="cicek cicek-ust" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#dal"/></svg></div>
+    <div class="cicek cicek-alt" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#dal"/></svg></div>
+}
+
+
+@if (kemer)
+{
+    <div class="kapi" data-zarf="1500" @(acilisGizli ? "hidden" : null)>
+        <div class="kanat kanat-sol" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#dal"/></svg></div>
+        <div class="kanat kanat-sag" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#dal"/></svg></div>
+        <div class="kapi-ic">
+            @if (Model.Misafir is not null)
+            {
+                <p class="kapi-misafir">Sevgili @Model.Misafir,</p>
+            }
+            <button type="button" class="muhur" data-zarf-ac aria-label="Davetiyeyi aç">
+                <span>@monogram</span>
+            </button>
+            <p class="kapi-ipucu">Davetiyeyi açmak için mühre dokunun</p>
+            @if (muzik is not null)
+            {
+                <p class="kapi-ipucu">♪ Müzikli davetiye</p>
+            }
+        </div>
+    </div>
+}
+else
+{
+<div class="zarf" data-zarf @(acilisGizli ? "hidden" : null)>
+    <div class="zarf-ic">
+        @if (Model.Misafir is not null)
+        {
+            <p class="zarf-misafir">Sevgili @Model.Misafir,</p>
+        }
+        <p class="zarf-ust">@d.UstBaslik</p>
+        <h1 class="zarf-isimler">
+            @if (cift)
+            {
+                <span>@d.Isim1</span><span class="ve">&amp;</span><span>@d.Isim2</span>
+            }
+            else
+            {
+                <span>@d.Isim1</span>
+            }
+        </h1>
+        <p class="zarf-tarih">@Gorunum.KisaTarih(d.Tarih)</p>
+        <button type="button" class="zarf-dugme" data-zarf-ac>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5v9.5a1.5 1.5 0 0 0 1.5 1.5h14a1.5 1.5 0 0 0 1.5-1.5V9.5"/><path d="m3.5 9.5 8.5-6 8.5 6"/><path d="M12 17s-3.2-1.9-3.2-4.2a1.7 1.7 0 0 1 3.2-.8 1.7 1.7 0 0 1 3.2.8c0 2.3-3.2 4.2-3.2 4.2z"/></svg>
+            Davetiyeyi aç
+        </button>
+        @if (muzik is not null)
+        {
+            <p class="zarf-not">♪ Müzikli davetiye</p>
+        }
+    </div>
+</div>
+}
+
+<canvas class="yapraklar" data-yapraklar aria-hidden="true"></canvas>
+
+<main class="davetiye">
+    <section class="kapak">
+        @if (kapak is not null)
+        {
+            <figure class="kapak-foto"><img src="@kapak" alt="@d.Isimler" fetchpriority="high"></figure>
+        }
+        else
+        {
+            <div class="kapak-sus" aria-hidden="true">
+                <svg viewBox="0 0 120 60"><path d="M60 52C40 40 22 40 8 46M60 52c20-12 38-12 52-6M60 52V20M60 20c-6-8-6-14 0-18 6 4 6 10 0 18zM60 34c-10-6-18-6-24-2 6 6 14 6 24 2zM60 34c10-6 18-6 24-2-6 6-14 6-24 2z"/></svg>
+            </div>
+        }
+        @if (Model.Misafir is not null)
+        {
+            <p class="misafir">Sevgili @Model.Misafir,</p>
+        }
+        <p class="ust-baslik">@d.UstBaslik</p>
+        <h2 class="isimler">
+            @if (cift)
+            {
+                <span>@d.Isim1</span><span class="ve">&amp;</span><span>@d.Isim2</span>
+            }
+            else
+            {
+                <span>@d.Isim1</span>
+            }
+        </h2>
+        @if (kemer)
+        {
+            <div class="ayrac" aria-hidden="true"><i></i><b>◆</b><i></i></div>
+            <p class="kapak-tarih-kisa">@d.Tarih.ToString("dd MMMM yyyy", Gorunum.Tr)</p>
+        }
+        else
+        {
+            <p class="kapak-tarih">
+                <span>@d.Tarih.ToString("dddd", Gorunum.Tr)</span>
+                <b>@d.Tarih.ToString("dd", Gorunum.Tr)</b>
+                <span>@d.Tarih.ToString("MMMM yyyy", Gorunum.Tr)</span>
+            </p>
+        }
+        @if (!bitti)
+        {
+            <div class="dugmeler kapak-dugmeler">
+                @if (d.LcvAcik && lcvAcik)
+                {
+                    <a class="dugme dugme-ana" href="#lcv">Katılımı onayla</a>
+                }
+                <a class="dugme" href="/@d.Kod/takvim.ics" data-hatirlatici="@Gorunum.GoogleTakvim(d, Model.SayfaAdresi)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+                    Hatırlatıcı ekle
+                </a>
+            </div>
+        }
+    </section>
+
+    @if (kemer)
+    {
+        <section class="bolum tarih-bolumu">
+            <p class="bolum-ust">@d.Tarih.ToString("dddd", Gorunum.Tr)</p>
+            <div class="madalyon">
+                <svg class="madalyon-yazi" viewBox="0 0 200 200" aria-hidden="true">
+                    <defs><path id="madalyon-yol" d="M100 100m-86 0a86 86 0 1 1 172 0a86 86 0 1 1-172 0"/></defs>
+                    <text><textPath href="#madalyon-yol" textLength="536">@d.Isimler.ToUpper(Gorunum.Tr) · @d.Tarih.ToString("dd MMMM yyyy", Gorunum.Tr).ToUpper(Gorunum.Tr) · @d.UstBaslik.ToUpper(Gorunum.Tr) ·</textPath></text>
+                </svg>
+                <b>@d.Tarih.ToString("dd", Gorunum.Tr)</b>
+                <span>@d.Tarih.ToString("MMMM", Gorunum.Tr)</span>
+                <small>@d.Tarih.ToString("yyyy", Gorunum.Tr)</small>
+            </div>
+            <p class="saat-yazi">Saat @Gorunum.Saat(d.Tarih)</p>
+            @if (!string.IsNullOrWhiteSpace(d.MekanAdi))
+            {
+                <p class="saat-mekan">@d.MekanAdi</p>
+            }
+        </section>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(d.DavetMetni) || !string.IsNullOrWhiteSpace(d.AileMetni))
+    {
+        <section class="bolum davet">
+            <div class="susleme" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 3c2 4 5 6 9 9-4 3-7 5-9 9-2-4-5-6-9-9 4-3 7-5 9-9z"/></svg><i></i></div>
+            @Gorunum.Paragraflar(d.DavetMetni)
+            @if (!string.IsNullOrWhiteSpace(d.AileMetni))
+            {
+                <div class="aile">@Gorunum.Paragraflar(d.AileMetni)</div>
+            }
+        </section>
+    }
+
+    <section class="bolum geri-sayim" data-geri-sayim="@Gorunum.IsoTarih(d.Tarih)" aria-label="Kalan süre">
+        <h3 class="bolum-baslik">@(bitti ? "Bu güzel günü birlikte yaşadık" : "Büyük güne kalan")</h3>
+        @if (!bitti)
+        {
+            <div class="sayac" data-sayac>
+                <div><b data-gun>–</b><span>Gün</span></div>
+                <div><b data-saat>–</b><span>Saat</span></div>
+                <div><b data-dakika>–</b><span>Dakika</span></div>
+                <div><b data-saniye>–</b><span>Saniye</span></div>
+            </div>
+            <p class="bugun" data-bugun hidden>Bugün o gün! Sizi bekliyoruz.</p>
+        }
+        else
+        {
+            <p class="bugun">Katılımınız ve güzel dilekleriniz için teşekkür ederiz.</p>
+        }
+    </section>
+
+    <section class="bolum mekan">
+        <h3 class="bolum-baslik">Tarih ve mekân</h3>
+        <div class="mekan-kart">
+            <div class="mekan-satir">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+                <div><b>@Gorunum.UzunTarih(d.Tarih)</b><span>Saat @Gorunum.Saat(d.Tarih)</span></div>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(d.MekanAdi) || !string.IsNullOrWhiteSpace(d.Adres))
+            {
+                <div class="mekan-satir">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+                    <div><b>@d.MekanAdi</b><span>@d.Adres</span></div>
+                </div>
+            }
+            <div class="dugmeler">
+                @if (harita.Length > 0)
+                {
+                    <a class="dugme dugme-ana" href="@harita" target="_blank" rel="noopener">Yol tarifi al</a>
+                }
+                @if (!bitti)
+                {
+                    <details class="takvim-menu">
+                        <summary class="dugme">Takvime ekle</summary>
+                        <div>
+                            <a href="@Gorunum.GoogleTakvim(d, Model.SayfaAdresi)" target="_blank" rel="noopener">Google Takvim</a>
+                            <a href="/@d.Kod/takvim.ics">iPhone / Outlook (.ics)</a>
+                        </div>
+                    </details>
+                }
+            </div>
+        </div>
+        @if (gomulu.Length > 0)
+        {
+            <div class="harita" data-harita="@gomulu">
+                <button type="button" class="harita-ac" data-harita-ac>Haritayı göster</button>
+            </div>
+        }
+    </section>
+
+    @if (program.Count > 0)
+    {
+        <section class="bolum program">
+            <h3 class="bolum-baslik">Program</h3>
+            <ol class="zaman-cizelgesi">
+                @foreach (var p in program)
+                {
+                    <li><time>@p.Saat</time><span>@p.Baslik</span></li>
+                }
+            </ol>
+        </section>
+    }
+
+    @if (galeri.Count > 0)
+    {
+        <section class="bolum galeri">
+            <h3 class="bolum-baslik">Bizden kareler</h3>
+            <div class="galeri-izgara">
+                @for (var i = 0; i < galeri.Count; i++)
+                {
+                    <button type="button" class="galeri-oge" data-galeri="@i" aria-label="Fotoğraf @(i + 1)">
+                        <img src="@galeri[i]" alt="" loading="lazy" decoding="async">
+                    </button>
+                }
+            </div>
+        </section>
+    }
+
+    <partial name="_BolumAlbum" model="Model" />
+
+    <partial name="_BolumHediye" model="Model" />
+
+    <partial name="_BolumLcv" model="Model" />
+
+    <footer class="kapanis">
+        <div class="susleme" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg><i></i></div>
+        @if (!string.IsNullOrWhiteSpace(d.KapanisMetni))
+        {
+            <p class="kapanis-metni">@d.KapanisMetni</p>
+        }
+        <p class="kapanis-isimler">@d.Isimler</p>
+        <a class="imza" href="/">ÇevikPos Davetiye ile hazırlandı</a>
+    </footer>
+</main>
+
