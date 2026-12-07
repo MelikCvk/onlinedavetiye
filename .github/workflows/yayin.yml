@@ -82,9 +82,13 @@ jobs:
             dene --ftp-create-dirs -T "$1" "ftp://$FTP_SERVER$2" || { echo "::error::Yüklenemedi: $2"; return 1; }
           }
 
-          # 0) Alt alan adının klasörü sunucuda olmalı; yoksa yanlış yere yüklememek için dur
-          if ! dene --list-only "ftp://$FTP_SERVER$SITE_DIR" > /dev/null; then
-            echo "::error::$SITE_DIR klasörü yok. Plesk'te $SITE_HOST alt alan adını oluşturun (belge kökü: ${SITE_DIR%/})."
+          # 0) Önce bağlantı, sonra alt alan adının klasörü; ikisinden biri yoksa sunucuya dokunmadan dur
+          if ! kok=$(dene --list-only "ftp://$FTP_SERVER/"); then
+            echo "::error::FTP sunucusuna bağlanılamadı ($FTP_SERVER). Sunucuya dokunulmadı. Plesk güvenlik duvarı (Fail2Ban) GitHub'ın IP'sini engellemiş olabilir: Plesk → Araçlar ve Ayarlar → IP Adresi Yasaklama (Fail2Ban) → Yasaklanan IP'ler. Birkaç dakika sonra Re-run jobs ile tekrar deneyin."
+            exit 1
+          fi
+          if ! printf '%s\n' "$kok" | tr -d '\r' | grep -qxF "${SITE_DIR//\//}"; then
+            echo "::error::$SITE_DIR klasörü yok. Plesk'te $SITE_HOST alt alan adını oluşturun (belge kökü: ${SITE_DIR%/}). Sunucuya dokunulmadı."
             exit 1
           fi
 
