@@ -1,0 +1,50 @@
+@page
+@model DavetiyeWeb.Pages.Yonetim.BilgiIsteModel
+@{
+    ViewData["Title"] = "Bilgi iste";
+    ViewData["Aciklama"] = "Sipariş gelince şablonu seçin, mesajı müşteriye gönderin. Bilgiler gelince aynı şablonla davetiyeyi oluşturun.";
+}
+
+@if (Model.Secili is null)
+{
+    <section class="panel bos">Önce bir şablon oluşturun. <a asp-page="/Yonetim/Sablon">Yeni şablon →</a></section>
+}
+else
+{
+    var metin = DavetiyeWeb.Pages.Yonetim.BilgiIsteModel.Metin(Model.Secili);
+    <section class="panel">
+        <h2>1. Şablonu seçin</h2>
+        <div class="tur-secim">
+            @foreach (var s in Model.Liste)
+            {
+                <a class="cip" asp-page="/Yonetim/BilgiIste" asp-route-sablon="@s.Id"><span class="@(s.Id == Model.Secili.Id ? "secili" : null)">@s.Ad</span></a>
+            }
+        </div>
+    </section>
+
+    <section class="panel" data-mesaj>
+        <h2>2. Mesajı gönderin</h2>
+        <div class="alan">
+            <label for="mesaj">Müşteriye gidecek mesaj</label>
+            <textarea id="mesaj" rows="16" class="mesaj-kutusu" data-mesaj-metni>@metin</textarea>
+            <p class="ipucu">Burada yaptığınız değişiklik yalnızca bu gönderim içindir. Kalıcı değiştirmek için <a asp-page="/Yonetim/Sablon" asp-route-id="@Model.Secili.Id" asp-fragment="bilgi-metni">şablonu düzenleyin</a>.</p>
+        </div>
+        <div class="alanlar">
+            <div class="alan">
+                <label for="telefon">Müşterinin telefonu (isteğe bağlı)</label>
+                <input id="telefon" type="tel" inputmode="tel" placeholder="0532 123 45 67" data-mesaj-telefon>
+                <p class="ipucu">Yazarsanız WhatsApp doğrudan bu kişiyle açılır; boşsa kişiyi WhatsApp'ta seçersiniz.</p>
+            </div>
+        </div>
+        <div class="urun-islemler">
+            <a class="d d-ana" href="#" target="_blank" rel="noopener" data-mesaj-whatsapp>WhatsApp'ta gönder</a>
+            <button type="button" class="d d-ikincil" data-mesaj-kopyala>Metni kopyala</button>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>3. Bilgiler gelince</h2>
+        <p class="panel-alt">Aynı şablonla davetiyeyi oluşturun. Form yalnızca bu şablonun alanlarını gösterir.</p>
+        <a class="d d-ana" asp-page="/Yonetim/Duzenle" asp-route-sablon="@Model.Secili.Id">“@Model.Secili.Ad” ile davetiye oluştur →</a>
+    </section>
+}

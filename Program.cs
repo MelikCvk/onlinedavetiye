@@ -37,6 +37,8 @@ builder.Services.AddSingleton<DavetiyeDeposu>();
 builder.Services.AddSingleton<YoneticiDeposu>();
 builder.Services.AddSingleton<DosyaYukleyici>();
 builder.Services.AddSingleton<LcvSiniri>();
+builder.Services.AddSingleton<SablonDeposu>();
+builder.Services.AddHostedService<Temizlik>();
 
 // Oturum çerezleri uygulama yeniden başlasa da geçerli kalsın
 builder.Services.AddDataProtection()
@@ -93,6 +95,7 @@ var app = builder.Build();
 // Uygulama açılırken servisleri hazırla (kurulum kodu dosyası, örnek davetiye vb. hemen oluşsun)
 app.Services.GetRequiredService<DavetiyeDeposu>();
 app.Services.GetRequiredService<YoneticiDeposu>();
+app.Services.GetRequiredService<SablonDeposu>();
 
 if (!app.Environment.IsDevelopment())
 {
@@ -154,7 +157,7 @@ static string SayfaAdresi(HttpRequest r, Davetiye d) => $"{r.Scheme}://{r.Host.T
 app.MapGet("/{kod}/takvim.ics", (string kod, HttpRequest r, DavetiyeDeposu depo) =>
 {
     var d = depo.KodlaBul(kod);
-    if (d is null || !d.Yayinda) return Results.NotFound();
+    if (d is null || !d.Yayinda || d.SuresiDoldu(Gorunum.TurkiyeSaati())) return Results.NotFound();
     return Results.File(System.Text.Encoding.UTF8.GetBytes(Takvim.Ics(d, SayfaAdresi(r, d))),
         "text/calendar; charset=utf-8", d.Kod + ".ics");
 });
@@ -163,7 +166,7 @@ app.MapGet("/{kod}/takvim.ics", (string kod, HttpRequest r, DavetiyeDeposu depo)
 app.MapGet("/{kod}/liste.csv", (string kod, string? a, DavetiyeDeposu depo) =>
 {
     var d = depo.KodlaBul(kod);
-    if (d is null || !Gorunum.EsitMi(a, d.SahipAnahtari)) return Results.NotFound();
+    if (d is null || d.SuresiDoldu(Gorunum.TurkiyeSaati()) || !Gorunum.EsitMi(a, d.SahipAnahtari)) return Results.NotFound();
     return Results.File(Csv.YanitListesi(depo.Yanitlar(d.Id)), "text/csv; charset=utf-8", $"{d.Kod}-lcv-listesi.csv");
 });
 

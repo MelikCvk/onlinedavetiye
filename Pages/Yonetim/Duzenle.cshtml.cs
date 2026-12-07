@@ -7,12 +7,17 @@ namespace DavetiyeWeb.Pages.Yonetim;
 
 [RequestSizeLimit(64 * 1024 * 1024)]
 [RequestFormLimits(MultipartBodyLengthLimit = 64 * 1024 * 1024)]
-public class DuzenleModel(DavetiyeDeposu depo, DosyaYukleyici yukleyici) : PageModel
+public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukleyici yukleyici) : PageModel
 {
     public const int AzamiGaleri = 12;
     public const int ProgramSatiri = 6;
 
     [BindProperty(SupportsGet = true)] public string? Id { get; set; }
+    /// <summary>Yeni davetiyede seçilen şablon ("hepsi": şablonsuz, tüm alanlar).</summary>
+    [BindProperty(SupportsGet = true, Name = "sablon")] public string? SablonId { get; set; }
+    /// <summary>Şablonun gizlediği alanları da göster.</summary>
+    [BindProperty(SupportsGet = true)] public bool Tum { get; set; }
+
     [BindProperty] public DavetiyeFormu Form { get; set; } = new();
     [BindProperty] public IFormFile? Kapak { get; set; }
     [BindProperty] public bool KapakKaldir { get; set; }
@@ -23,19 +28,51 @@ public class DuzenleModel(DavetiyeDeposu depo, DosyaYukleyici yukleyici) : PageM
 
     /// <summary>Kayıtlı hali; yeni davetiyede null.</summary>
     public Davetiye? Mevcut { get; private set; }
+    public Sablon? Sablon { get; private set; }
+    /// <summary>Yeni davetiyede önce şablon seçilir.</summary>
+    public bool SablonSecimi { get; private set; }
+    public IReadOnlyList<Sablon> Sablonlar { get; private set; } = [];
     public string Kok => $"{Request.Scheme}://{Request.Host.ToUriComponent()}";
+
+    /// <summary>Bölüm formda görünsün mü: şablon yoksa ya da "tüm alanlar" açıksa hepsi görünür.</summary>
+    public bool Goster(string bolum)
+    {
+        if (Sablon is null || Tum) return true;
+        return bolum switch
+        {
+            "isim2" => Sablon.CiftIsim,
+            "aile" => Sablon.AileMetni,
+            "program" => Sablon.Program,
+            "harita" => Sablon.HaritaBaglantisi,
+            "kapak" => Sablon.Kapak,
+            "galeri" => Sablon.Galeri,
+            "muzik" => Sablon.Muzik,
+            "lcv" => Sablon.Lcv,
+            _ => true
+        };
+    }
+
+    public string Isim1Etiketi => Sablon is null ? "Birinci isim" : Sablon.Isim1Etiket + " adı";
+    public string Isim2Etiketi => Sablon is { CiftIsim: true } ? Sablon.Isim2Etiket + " adı" : "İkinci isim";
 
     public IActionResult OnGet()
     {
         if (Id is null)
         {
-            var tur = Turler.Liste[0];
-            Form = new DavetiyeFormu { Tur = tur.Kod, UstBaslik = tur.Baslik, DavetMetni = tur.Metin, KapanisMetni = "Sizleri aramızda görmekten mutluluk duyarız." };
+            Sablonlar = sablonlar.Hepsi();
+            Sablon = sablonlar.Bul(SablonId);
+            if (Sablon is null && SablonId != "hepsi")
+            {
+                SablonSecimi = true;
+                return Page();
+            }
+            Form = Sablon is null ? BosForm() : SablondanForm(Sablon);
         }
         else
         {
             Mevcut = depo.Bul(Id);
             if (Mevcut is null) return NotFound();
+            Sablon = sablonlar.Bul(Mevcut.SablonId);
             Form = FormaAktar(Mevcut);
         }
         ProgramSatirlariniDoldur();
@@ -46,11 +83,13 @@ public class DuzenleModel(DavetiyeDeposu depo, DosyaYukleyici yukleyici) : PageM
     {
         Mevcut = Id is null ? null : depo.Bul(Id);
         if (Id is not null && Mevcut is null) return NotFound();
+        if (Mevcut is { Pasif: true }) return RedirectToPage(new { id = Mevcut.Id });
+        Sablon = sablonlar.Bul(Mevcut is null ? SablonId : Mevcut.SablonId);
 
         Dogrula();
         if (!ModelState.IsValid) return Hatali();
 
-        var d = Mevcut is null ? new Davetiye() : depo.Kopya(Mevcut);
+        var d = Mevcut is null ? new Davetiye { SablonId = Sablon?.Id } : depo.Kopya(Mevcut);
         FormdanAl(d);
 
         // Yeni dosyaları yükle; biri hatalıysa bu istekte yüklenenleri geri sil
@@ -97,7 +136,7 @@ public class DuzenleModel(DavetiyeDeposu depo, DosyaYukleyici yukleyici) : PageM
         foreach (var s in silinecek) yukleyici.Sil(s);
 
         TempData["Bilgi"] = Mevcut is null
-            ? (d.Yayinda ? "Davetiye oluşturuldu ve yayında." : "Davetiye taslak olarak oluşturuldu. Hazır olunca “Yayında” kutusunu işaretleyin.")
+            ? (d.Yayinda ? "Davetiye oluşturuldu. Aşağıdaki teslim mesajını müşteriye gönderebilirsiniz." : "Davetiye taslak olarak oluşturuldu. Hazır olunca “Yayında” kutusunu işaretleyin.")
             : "Değişiklikler kaydedildi.";
         return RedirectToPage(new { id = d.Id });
     }
@@ -107,14 +146,14 @@ public class DuzenleModel(DavetiyeDeposu depo, DosyaYukleyici yukleyici) : PageM
         var d = depo.Bul(Id);
         if (d is null) return NotFound();
         depo.Sil(d.Id);
-        TempData["Bilgi"] = $"“{d.Isimler}” davetiyesi silindi (yedeği App_Data/silinenler klasöründe).";
+        TempData["Bilgi"] = $"“{d.Isimler}” davetiyesi silindi.";
         return RedirectToPage("/Yonetim/Index");
     }
 
     public IActionResult OnPostYeniAnahtar()
     {
         var d = depo.Bul(Id);
-        if (d is null) return NotFound();
+        if (d is null || d.Pasif) return NotFound();
         var k = depo.Kopya(d);
         k.SahipAnahtari = Davetiye.YeniAnahtar();
         depo.Kaydet(k);
@@ -140,10 +179,12 @@ public class DuzenleModel(DavetiyeDeposu depo, DosyaYukleyici yukleyici) : PageM
             else if (depo.KodKullaniliyor(Form.Kod, Mevcut?.Id))
                 ModelState.AddModelError("Form.Kod", "Bu bağlantı adı başka bir davetiyede kullanılıyor.");
         }
-        if (!Gorunum.GecerliAdres(Form.HaritaBaglantisi) && Form.HaritaBaglantisi.Trim().Length > 0)
+        if (Goster("harita") && Form.HaritaBaglantisi.Trim().Length > 0 && !Gorunum.GecerliAdres(Form.HaritaBaglantisi))
             ModelState.AddModelError("Form.HaritaBaglantisi", "https:// ile başlayan bir bağlantı yapıştırın.");
         if (Form.Tarih is { } t && Form.LcvSonTarih is { } s && s.Date > t.Date)
             ModelState.AddModelError("Form.LcvSonTarih", "Son yanıt tarihi etkinlikten sonra olamaz.");
+        if (Form.MusteriTelefon.Trim().Length > 0 && Gorunum.UluslararasiNumara(Form.MusteriTelefon) is null)
+            ModelState.AddModelError("Form.MusteriTelefon", "Numarayı 0532 123 45 67 biçiminde yazın.");
         foreach (var (p, i) in Form.Program.Select((p, i) => (p, i)))
         {
             if ((p.Saat?.Length ?? 0) > 10 || (p.Baslik?.Length ?? 0) > 60)
@@ -151,33 +192,56 @@ public class DuzenleModel(DavetiyeDeposu depo, DosyaYukleyici yukleyici) : PageM
         }
     }
 
+    /// <summary>Formdaki değerleri davetiyeye yazar. Şablonun gizlediği bölümlere dokunulmaz.</summary>
     private void FormdanAl(Davetiye d)
     {
         var f = Form;
-        d.Kod = f.Kod.Length > 0 ? f.Kod : depo.BosKod(Gorunum.KisaKod($"{f.Isim1} {f.Isim2}"), d.Id);
+        // Bağlantı adı boşsa: yeni davetiyede isimlerden + rastgele ek (tahmin edilemesin), düzenlemede eskisi kalır
+        if (f.Kod.Length > 0) d.Kod = f.Kod;
+        else if (string.IsNullOrEmpty(d.Kod)) d.Kod = depo.YeniKod($"{f.Isim1} {(Goster("isim2") ? f.Isim2 : "")}");
         d.Yayinda = f.Yayinda;
-        d.Tur = Turler.Var(f.Tur) ? f.Tur : "diger";
+        // Tür şablondan gelir; şablonsuz davetiyede formdan seçilir
+        if (Sablon is null) d.Tur = Turler.Var(f.Tur) ? f.Tur : "diger";
+        else if (Mevcut is null) d.Tur = Sablon.Tur;
         d.UstBaslik = f.UstBaslik.Trim();
         d.Isim1 = f.Isim1.Trim();
-        d.Isim2 = f.Isim2.Trim();
+        if (Goster("isim2")) d.Isim2 = f.Isim2.Trim();
         d.DavetMetni = f.DavetMetni.Trim();
-        d.AileMetni = f.AileMetni.Trim();
+        if (Goster("aile")) d.AileMetni = f.AileMetni.Trim();
         d.KapanisMetni = f.KapanisMetni.Trim();
         d.Tarih = f.Tarih!.Value;
         d.MekanAdi = f.MekanAdi.Trim();
         d.Adres = f.Adres.Trim();
-        d.HaritaBaglantisi = f.HaritaBaglantisi.Trim();
-        d.Program = f.Program
-            .Where(p => !string.IsNullOrWhiteSpace(p.Baslik))
-            .Select(p => new ProgramMaddesi { Saat = (p.Saat ?? "").Trim(), Baslik = p.Baslik.Trim() })
-            .ToList();
+        if (Goster("harita")) d.HaritaBaglantisi = f.HaritaBaglantisi.Trim();
+        if (Goster("program"))
+            d.Program = f.Program
+                .Where(p => !string.IsNullOrWhiteSpace(p.Baslik))
+                .Select(p => new ProgramMaddesi { Saat = (p.Saat ?? "").Trim(), Baslik = p.Baslik.Trim() })
+                .ToList();
         d.Tema = Temalar.Var(f.Tema) ? f.Tema : "altin";
-        d.LcvAcik = f.LcvAcik;
-        d.LcvSonTarih = f.LcvSonTarih?.Date;
-        d.AzamiKisi = f.AzamiKisi;
-        d.LcvNotu = f.LcvNotu.Trim();
+        if (Goster("lcv"))
+        {
+            d.LcvAcik = f.LcvAcik;
+            d.LcvSonTarih = f.LcvSonTarih?.Date;
+            d.AzamiKisi = f.AzamiKisi;
+            d.LcvNotu = f.LcvNotu.Trim();
+        }
+        else if (Mevcut is null) d.LcvAcik = false;
         d.MusteriNotu = f.MusteriNotu.Trim();
+        d.MusteriTelefon = f.MusteriTelefon.Trim();
     }
+
+    private static DavetiyeFormu BosForm()
+    {
+        var tur = Turler.Liste[0];
+        return new DavetiyeFormu { Tur = tur.Kod, UstBaslik = tur.Baslik, DavetMetni = tur.Metin, KapanisMetni = "Sizleri aramızda görmekten mutluluk duyarız.", Yayinda = true };
+    }
+
+    private static DavetiyeFormu SablondanForm(Sablon s) => new()
+    {
+        Tur = s.Tur, Tema = s.Tema, UstBaslik = s.UstBaslik, DavetMetni = s.DavetMetni, KapanisMetni = s.KapanisMetni,
+        LcvAcik = s.Lcv, AzamiKisi = s.AzamiKisi, LcvNotu = s.LcvNotu, Yayinda = true
+    };
 
     private static DavetiyeFormu FormaAktar(Davetiye d) => new()
     {
@@ -186,7 +250,7 @@ public class DuzenleModel(DavetiyeDeposu depo, DosyaYukleyici yukleyici) : PageM
         MekanAdi = d.MekanAdi, Adres = d.Adres, HaritaBaglantisi = d.HaritaBaglantisi,
         Program = d.Program.Select(p => new ProgramMaddesi { Saat = p.Saat, Baslik = p.Baslik }).ToList(),
         Tema = d.Tema, LcvAcik = d.LcvAcik, LcvSonTarih = d.LcvSonTarih, AzamiKisi = d.AzamiKisi, LcvNotu = d.LcvNotu,
-        MusteriNotu = d.MusteriNotu
+        MusteriNotu = d.MusteriNotu, MusteriTelefon = d.MusteriTelefon
     };
 
     private void ProgramSatirlariniDoldur()

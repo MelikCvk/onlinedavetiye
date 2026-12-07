@@ -1,0 +1,146 @@
+@page
+@model DavetiyeWeb.Pages.Yonetim.SablonModel
+@{
+    ViewData["Title"] = Model.Mevcut is null ? "Yeni şablon" : "Şablon: " + Model.Mevcut.Ad;
+    ViewData["Aciklama"] = "Seçtiğiniz bölümler davetiye formunda görünür ve müşteriden istenir.";
+    var bolumler = new (string Alan, string Ad, string Aciklama)[]
+    {
+        ("Form.AileMetni", "Aile bilgisi", "Anne-baba isimleri gibi"),
+        ("Form.Program", "Program akışı", "Saat saat etkinlik planı"),
+        ("Form.HaritaBaglantisi", "Konum linki", "Google Haritalar bağlantısı"),
+        ("Form.Kapak", "Kapak fotoğrafı", "Davetiyenin en üstünde"),
+        ("Form.Galeri", "Fotoğraf galerisi", "En fazla 12 fotoğraf"),
+        ("Form.Muzik", "Müzik", "Davetiye açılınca çalar"),
+        ("Form.Lcv", "Katılım formu (LCV)", "Misafir geliyor/gelemiyor der")
+    };
+}
+
+<form method="post" class="form" data-sablon-formu asp-page="/Yonetim/Sablon" asp-route-id="@Model.Id">
+    <div asp-validation-summary="ModelOnly" class="uyari uyari-hata"></div>
+
+    <section class="panel">
+        <h2>Şablon</h2>
+        <div class="alan">
+            <label asp-for="Form.Ad"></label>
+            <input asp-for="Form.Ad" maxlength="60" class="buyuk" placeholder="Düğün · Klasik">
+            <span asp-validation-for="Form.Ad" class="hata"></span>
+        </div>
+        <fieldset class="alan">
+            <legend>Davetiye türü</legend>
+            <div class="tur-secim">
+                @foreach (var t in Turler.Liste)
+                {
+                    <label class="cip">
+                        <input type="radio" asp-for="Form.Tur" value="@t.Kod" data-baslik="@t.Baslik" data-metin="@t.Metin">
+                        <span>@t.Ad</span>
+                    </label>
+                }
+            </div>
+        </fieldset>
+        <div class="alanlar">
+            <div class="alan">
+                <label asp-for="Form.Isim1Etiket"></label>
+                <input asp-for="Form.Isim1Etiket" maxlength="40" placeholder="Gelin">
+                <span asp-validation-for="Form.Isim1Etiket" class="hata"></span>
+            </div>
+            <div class="alan">
+                <label asp-for="Form.Isim2Etiket"></label>
+                <input asp-for="Form.Isim2Etiket" maxlength="40" placeholder="Damat">
+                <p class="ipucu">Tek kişilik davetlerde (sünnet, doğum günü) boş bırakın.</p>
+            </div>
+        </div>
+        <fieldset class="alan">
+            <legend>Varsayılan tema</legend>
+            <div class="tema-secim">
+                @foreach (var t in Temalar.Liste)
+                {
+                    <label class="tema-kart" style="--zemin:@t.Zemin;--vurgu:@t.Vurgu">
+                        <input type="radio" asp-for="Form.Tema" value="@t.Kod">
+                        <span class="tema-ornek"><i>Aa</i></span>
+                        <span>@t.Ad</span>
+                    </label>
+                }
+            </div>
+        </fieldset>
+    </section>
+
+    <section class="panel">
+        <h2>Bölümler</h2>
+        <p class="panel-alt">İsim, tarih ve mekân her şablonda vardır. Diğerlerinden gerekenleri seçin.</p>
+        <div class="secenekler">
+            @foreach (var b in bolumler)
+            {
+                <label class="secenek">
+                    <input type="checkbox" name="@b.Alan" value="true" checked="@(b.Alan switch {
+                        "Form.AileMetni" => Model.Form.AileMetni, "Form.Program" => Model.Form.Program,
+                        "Form.HaritaBaglantisi" => Model.Form.HaritaBaglantisi, "Form.Kapak" => Model.Form.Kapak,
+                        "Form.Galeri" => Model.Form.Galeri, "Form.Muzik" => Model.Form.Muzik, _ => Model.Form.Lcv })">
+                    <span><b>@b.Ad</b><small>@b.Aciklama</small></span>
+                </label>
+            }
+        </div>
+        <input type="hidden" name="Form.AileMetni" value="false"><input type="hidden" name="Form.Program" value="false">
+        <input type="hidden" name="Form.HaritaBaglantisi" value="false"><input type="hidden" name="Form.Kapak" value="false">
+        <input type="hidden" name="Form.Galeri" value="false"><input type="hidden" name="Form.Muzik" value="false">
+        <input type="hidden" name="Form.Lcv" value="false">
+        <div class="alanlar" style="margin-top:16px">
+            <div class="alan">
+                <label asp-for="Form.AzamiKisi"></label>
+                <input asp-for="Form.AzamiKisi" type="number" min="1" max="20">
+                <span asp-validation-for="Form.AzamiKisi" class="hata"></span>
+            </div>
+            <div class="alan">
+                <label asp-for="Form.LcvNotu"></label>
+                <input asp-for="Form.LcvNotu" maxlength="200" placeholder="Lütfen katılım durumunuzu bir hafta önce bildirin.">
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Varsayılan metinler</h2>
+        <p class="panel-alt">Yeni davetiyede hazır gelir; davetiyeye göre değiştirebilirsiniz.</p>
+        <div class="alan">
+            <label asp-for="Form.UstBaslik"></label>
+            <input asp-for="Form.UstBaslik" maxlength="60" data-ust-baslik>
+            <span asp-validation-for="Form.UstBaslik" class="hata"></span>
+        </div>
+        <div class="alan">
+            <label asp-for="Form.DavetMetni"></label>
+            <textarea asp-for="Form.DavetMetni" rows="3" maxlength="600" data-davet-metni></textarea>
+        </div>
+        <div class="alan">
+            <label asp-for="Form.KapanisMetni"></label>
+            <input asp-for="Form.KapanisMetni" maxlength="200">
+        </div>
+    </section>
+
+    <section class="panel" id="bilgi-metni">
+        <h2>Bilgi isteme metni</h2>
+        <p class="panel-alt">Sipariş gelince müşteriye gönderilen mesaj. Bölüm seçimlerini değiştirdiyseniz yeniden oluşturun, sonra dilediğiniz gibi düzenleyin.</p>
+        @if (ViewData["MetinYenilendi"] is true)
+        {
+            <div class="uyari uyari-basari" role="status">Metin seçimlere göre yeniden oluşturuldu. Kaydetmeyi unutmayın.</div>
+        }
+        <div class="alan">
+            <textarea asp-for="Form.BilgiMetni" rows="16" maxlength="3000" class="mesaj-kutusu"></textarea>
+            <span asp-validation-for="Form.BilgiMetni" class="hata"></span>
+        </div>
+        <button type="submit" class="d d-kucuk d-ikincil" formaction="@Url.Page("/Yonetim/Sablon", "MetniUret", new { id = Model.Id })#bilgi-metni">Seçimlere göre yeniden oluştur</button>
+    </section>
+
+    <div class="kaydet-cubugu">
+        <a asp-page="/Yonetim/Sablonlar" class="d d-ikincil">Vazgeç</a>
+        <button type="submit" class="d d-ana">Kaydet</button>
+    </div>
+</form>
+
+@if (Model.Mevcut is not null)
+{
+    <section class="panel tehlike-bolgesi">
+        <h2>Şablonu sil</h2>
+        <p class="panel-alt">Bu şablonla oluşturulmuş davetiyeler silinmez, olduğu gibi kalır.</p>
+        <form method="post" asp-page-handler="Sil" asp-route-id="@Model.Mevcut.Id" data-onay="“@Model.Mevcut.Ad” şablonu silinsin mi?">
+            <button type="submit" class="d d-kucuk d-tehlike">Şablonu sil</button>
+        </form>
+    </section>
+}

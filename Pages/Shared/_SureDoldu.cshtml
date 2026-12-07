@@ -1,0 +1,23 @@
+@model DavetiyeWeb.Models.Davetiye
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>@Model.Isimler · Davetiye</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/fonts/fontlar.css">
+    <link rel="stylesheet" href="~/assets/davetiye.css" asp-append-version="true">
+</head>
+<body class="tema-@(Temalar.Var(Model.Tema) ? Model.Tema : "altin")">
+<main class="davetiye tanitim">
+    <section class="kapak">
+        <p class="ust-baslik">Davetiyenin süresi doldu</p>
+        <h1 class="isimler"><span>@Model.Isimler</span></h1>
+        <p class="tanitim-metin">Bu güzel gün geride kaldı. Katılımınız ve dilekleriniz için teşekkür ederiz.</p>
+        <a class="imza" href="/">ÇevikPos Davetiye</a>
+    </section>
+</main>
+</body>
+</html>

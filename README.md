@@ -7,6 +7,19 @@ Yönetici hesabı, oturum ve panel tasarımı ÇevikPos sitesiyle (`Cevikpos` re
   `?ad=Ahmet Bey` eklenirse “Sevgili Ahmet Bey,” diye açılır ve isim forma hazır gelir.
 - **Müşteri linki** `/{kod}/liste?a=…`: davet sahibi yanıtları giriş yapmadan görür, Excel'e aktarır.
 - **Yönetim paneli** `/yonetim`: davetiye oluştur/düzenle/sil, tema, kapak + galeri + müzik, LCV ayarları, yanıtlar, önizleme.
+
+## Sipariş akışı
+1. **Bilgi iste** (`/yonetim/bilgiiste`): şablonu seç → müşteriye gidecek "şu bilgileri gönderin" mesajı hazır gelir → WhatsApp'ta gönder / kopyala.
+2. **Yeni davetiye**: önce şablon seçilir; form yalnızca o şablonun alanlarını gösterir (gerekirse "Tüm alanları göster").
+3. **Oluştur**: link otomatik oluşur (`/ayse-mehmet-7k3p`, sondaki rastgele ek tahmin edilmesini engeller).
+   Teslim mesajı (davetiye linki + katılım listesi linki) hazır gelir; müşteri telefonu girildiyse WhatsApp doğrudan ona açılır.
+4. **Süre dolumu**: etkinlikten **14 gün** sonra davetiye pasife alınır. Fotoğraf, müzik, misafir yanıtları, metinler ve adres
+   silinir; misafir linki "süresi doldu" sayfası gösterir, katılım listesi linki kapanır. Panelde yalnızca isimler, tarih,
+   müşteri telefonu ve notu kalır ("Süresi dolanlar"; istenirse tamamen silinir). Kontrol saatte bir ve panel açılışında yapılır.
+   Örnek (`/ornek`) davetiyenin süresi dolmaz, tarihi kendiliğinden ileri alınır.
+
+**Şablonlar** (`/yonetim/sablonlar`): tür, varsayılan tema ve metinler, isim etiketleri (Gelin/Damat, Sünnet olacak çocuğun…),
+hangi bölümlerin olacağı (aile, program, konum linki, kapak, galeri, müzik, LCV) ve bilgi isteme metni. İlk açılışta 6 hazır şablon oluşur.
 - İlk açılışta `/ornek` adında yayında bir örnek davetiye oluşur (satış demosu olarak kullanılabilir).
 
 ```
@@ -14,14 +27,17 @@ Program.cs                     uygulama, güvenlik başlıkları, oturum, .ics /
 Models/Davetiye.cs             davetiye, yanıt, türler, temalar, panel formu
 Services/DavetiyeDeposu.cs     davetiye + yanıt deposu (JSON), App_Data yolları
 Services/DosyaYukleyici.cs     fotoğraf (JPG/PNG/WebP) ve müzik (MP3/M4A) yükleme
+Services/SablonDeposu.cs       şablonlar, bilgi isteme ve teslim mesajları
+Services/Temizlik.cs           süresi dolan davetiyeleri saatte bir pasife alır, verilerini siler
 Services/Yardimcilar.cs        tarih, harita, takvim, CSV, örnek davetiye
 Pages/Shared/_DavetiyeIcerik   misafirin gördüğü sayfa (panel önizlemesi de bunu kullanır)
 Pages/Yonetim/                 yönetim paneli
 wwwroot/                       CSS, JS, fontlar (Cormorant Garamond, Great Vibes — OFL)
 App_Data/                      ÇALIŞMA VERİSİ (yayın paketine girmez, git'e girmez)
+  sablonlar.json               şablonlar
   davetiyeler/{id}.json        davetiyeler
   yanitlar/{id}.json           LCV yanıtları
-  silinenler/                  silinen davetiye ve yanıtların yedeği
+  silinenler/                  elle silinen davetiye ve yanıtların yedeği (30 gün sonra kendiliğinden silinir)
   yuklenen/                    fotoğraf ve müzik dosyaları
   yonetici.json                yönetici kullanıcı adı + şifre özeti (PBKDF2)
   kurulum-kodu.txt             ilk kurulum kodu (hesap oluşunca silinir)

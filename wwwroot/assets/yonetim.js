@@ -70,7 +70,39 @@
         });
     });
 
-    var form = document.querySelector('[data-davetiye-formu]');
+    // Hazır mesajlar (bilgi isteme, teslim): WhatsApp bağlantısı metne ve telefona göre güncellenir
+    var numara = function (n) {
+        var r = (n || '').replace(/\D/g, '');
+        if (r.indexOf('00') === 0) r = r.slice(2);
+        if (r.length === 11 && r[0] === '0') r = '90' + r.slice(1);
+        else if (r.length === 10 && r[0] === '5') r = '90' + r;
+        return r.length >= 10 && r.length <= 15 ? r : '';
+    };
+    var metinKutusu = document.querySelector('[data-mesaj-metni]');
+    if (metinKutusu) {
+        var wa = document.querySelector('[data-mesaj-whatsapp]');
+        var tel = document.querySelector('[data-mesaj-telefon]');
+        var guncelle = function () {
+            if (!wa) return;
+            var no = tel ? numara(tel.value) : (wa.getAttribute('data-telefon') || '');
+            wa.href = 'https://wa.me/' + no + '?text=' + encodeURIComponent(metinKutusu.value);
+        };
+        metinKutusu.addEventListener('input', guncelle);
+        if (tel) tel.addEventListener('input', guncelle);
+        guncelle();
+        var kopyalaDugme = document.querySelector('[data-mesaj-kopyala]');
+        if (kopyalaDugme) kopyalaDugme.addEventListener('click', function () {
+            var bitti = function () {
+                var eski = kopyalaDugme.textContent;
+                kopyalaDugme.textContent = 'Kopyalandı ✓';
+                setTimeout(function () { kopyalaDugme.textContent = eski; }, 1600);
+            };
+            if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(metinKutusu.value).then(bitti);
+            else { metinKutusu.select(); document.execCommand('copy'); bitti(); }
+        });
+    }
+
+    var form = document.querySelector('[data-davetiye-formu]') || document.querySelector('[data-sablon-formu]');
     if (!form) return;
 
     // Tür değişince başlık ve davet metni (değiştirilmemişse) yeni türe göre dolsun
@@ -83,13 +115,13 @@
         return Array.prototype.some.call(turler, function (t) { return t.getAttribute(ozellik) === deger.trim(); });
     };
     var ciftUygula = function (t) {
-        if (isim2) isim2.querySelector('label').textContent = t.getAttribute('data-cift') === '1' ? 'İkinci isim' : 'İkinci isim (isteğe bağlı)';
+        if (isim2 && t.hasAttribute('data-cift')) isim2.querySelector('label').textContent = t.getAttribute('data-cift') === '1' ? 'İkinci isim' : 'İkinci isim (isteğe bağlı)';
     };
     turler.forEach(function (t) {
         if (t.checked) ciftUygula(t);
         t.addEventListener('change', function () {
-            if (hazirMi(ustBaslik.value, 'data-baslik')) ustBaslik.value = t.getAttribute('data-baslik');
-            if (hazirMi(davetMetni.value, 'data-metin')) {
+            if (ustBaslik && hazirMi(ustBaslik.value, 'data-baslik')) ustBaslik.value = t.getAttribute('data-baslik');
+            if (davetMetni && hazirMi(davetMetni.value, 'data-metin')) {
                 davetMetni.value = t.getAttribute('data-metin');
                 davetMetni.dispatchEvent(new Event('input'));
             }

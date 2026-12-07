@@ -41,6 +41,7 @@ public class DavetiyeModel(DavetiyeDeposu depo, LcvSiniri sinir) : PageModel
     {
         var d = Yayindaki(kod);
         if (d is null) return NotFound();
+        if (d.SuresiDoldu(Services.Gorunum.TurkiyeSaati())) return SureDoldu(d);
         var onceki = depo.YanitBul(d.Id, Request.Cookies[CerezAdi(d)]);
         var misafir = string.IsNullOrWhiteSpace(ad) ? null : ad.Trim()[..Math.Min(ad.Trim().Length, 60)];
         Veri = Olustur(d, onceki, misafir, onceki is null ? new LcvFormu { Ad = misafir ?? "" } : FormdanYanit(onceki));
@@ -51,6 +52,7 @@ public class DavetiyeModel(DavetiyeDeposu depo, LcvSiniri sinir) : PageModel
     {
         var d = Yayindaki(kod);
         if (d is null) return NotFound();
+        if (d.SuresiDoldu(Services.Gorunum.TurkiyeSaati())) return SureDoldu(d);
         var oncekiId = Request.Cookies[CerezAdi(d)];
         var onceki = depo.YanitBul(d.Id, oncekiId);
 
@@ -95,10 +97,17 @@ public class DavetiyeModel(DavetiyeDeposu depo, LcvSiniri sinir) : PageModel
         return Redirect($"/{d.Kod}?kaydedildi=1#lcv");
     }
 
+    /// <summary>Yayındaki davetiye; süresi dolup pasife alınan da döner (teşekkür sayfası gösterilir).</summary>
     private Davetiye? Yayindaki(string kod)
     {
         var d = depo.KodlaBul(kod?.ToLowerInvariant());
-        return d is { Yayinda: true } ? d : null;
+        return d is { Yayinda: true } or { Pasif: true } ? d : null;
+    }
+
+    private IActionResult SureDoldu(Davetiye d)
+    {
+        Response.StatusCode = StatusCodes.Status410Gone;
+        return Partial("_SureDoldu", d);
     }
 
     private DavetiyeGorunumu Olustur(Davetiye d, Yanit? onceki, string? misafir, LcvFormu form, string? hata = null, bool kaydedildi = false) => new()

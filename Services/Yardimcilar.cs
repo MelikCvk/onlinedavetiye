@@ -164,6 +164,7 @@ public static class OrnekDavetiye
         {
             Kod = "ornek",
             Yayinda = true,
+            Demo = true,
             Tur = "dugun",
             UstBaslik = "Evleniyoruz",
             Isim1 = "Elif",

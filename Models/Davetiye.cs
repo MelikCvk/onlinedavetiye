@@ -41,6 +41,23 @@ public class Davetiye
     public string SahipAnahtari { get; set; } = YeniAnahtar();
     /// <summary>Yalnızca panelde görünür: müşteri adı, telefon, ücret vb.</summary>
     public string MusteriNotu { get; set; } = "";
+    /// <summary>Teslim mesajı WhatsApp'ta doğrudan bu numaraya açılır. Yalnızca panelde görünür.</summary>
+    public string MusteriTelefon { get; set; } = "";
+    public string? SablonId { get; set; }
+
+    /// <summary>Süresi dolup verileri silinen davetiye: misafirler açamaz, panelde yalnızca kaydı kalır.</summary>
+    public bool Pasif { get; set; }
+    public DateTime? PasifTarihi { get; set; }
+    /// <summary>Örnek (demo) davetiye: süresi dolmaz, tarihi kendiliğinden ileri alınır.</summary>
+    public bool Demo { get; set; }
+
+    /// <summary>Etkinlikten sonra davetiyenin açık kalacağı gün sayısı.</summary>
+    public const int SaklamaGunu = 14;
+
+    /// <summary>Bu andan itibaren davetiye kapanır ve verileri silinir (Türkiye saati).</summary>
+    public DateTime BitisZamani => Tarih.Date.AddDays(SaklamaGunu + 1);
+
+    public bool SuresiDoldu(DateTime simdi) => Pasif || (!Demo && simdi >= BitisZamani);
 
     public DateTime Olusturma { get; set; }
     public DateTime Guncelleme { get; set; }
@@ -167,4 +184,72 @@ public class DavetiyeFormu
 
     [Display(Name = "Müşteri notu"), StringLength(1000)]
     public string MusteriNotu { get; set; } = "";
+    [Display(Name = "Müşteri telefonu"), StringLength(24)]
+    public string MusteriTelefon { get; set; } = "";
+}
+
+/// <summary>Davetiye şablonu: hangi bilgilerin isteneceği ve formda hangi alanların görüneceği, varsayılan metinler.</summary>
+public class Sablon
+{
+    public string Id { get; set; } = Guid.NewGuid().ToString("N");
+    public string Ad { get; set; } = "";
+    public string Tur { get; set; } = "dugun";
+    public string Tema { get; set; } = "altin";
+
+    /// <summary>Formda ve bilgi isteme metninde isimlerin adı. İkinci etiket boşsa tek isim sorulur.</summary>
+    public string Isim1Etiket { get; set; } = "Gelin";
+    public string Isim2Etiket { get; set; } = "Damat";
+
+    public string UstBaslik { get; set; } = "";
+    public string DavetMetni { get; set; } = "";
+    public string KapanisMetni { get; set; } = "";
+
+    // Formda görünecek isteğe bağlı bölümler
+    public bool AileMetni { get; set; } = true;
+    public bool Program { get; set; } = true;
+    public bool HaritaBaglantisi { get; set; } = true;
+    public bool Kapak { get; set; } = true;
+    public bool Galeri { get; set; } = true;
+    public bool Muzik { get; set; } = true;
+    public bool Lcv { get; set; } = true;
+
+    public int AzamiKisi { get; set; } = 5;
+    public string LcvNotu { get; set; } = "";
+
+    /// <summary>Müşteriye gönderilen "şu bilgileri gönderin" mesajı.</summary>
+    public string BilgiMetni { get; set; } = "";
+    public int Sira { get; set; }
+
+    public bool CiftIsim => !string.IsNullOrWhiteSpace(Isim2Etiket);
+}
+
+public class SablonFormu
+{
+    [Display(Name = "Şablon adı"), Required(ErrorMessage = "Boş olamaz."), StringLength(60)]
+    public string Ad { get; set; } = "";
+    public string Tur { get; set; } = "dugun";
+    public string Tema { get; set; } = "altin";
+    [Display(Name = "Birinci isim etiketi"), Required(ErrorMessage = "Boş olamaz."), StringLength(40)]
+    public string Isim1Etiket { get; set; } = "";
+    [Display(Name = "İkinci isim etiketi"), StringLength(40)]
+    public string Isim2Etiket { get; set; } = "";
+    [Display(Name = "Üst başlık"), Required(ErrorMessage = "Boş olamaz."), StringLength(60)]
+    public string UstBaslik { get; set; } = "";
+    [Display(Name = "Davet metni"), StringLength(600)]
+    public string DavetMetni { get; set; } = "";
+    [Display(Name = "Kapanış metni"), StringLength(200)]
+    public string KapanisMetni { get; set; } = "";
+    public bool AileMetni { get; set; }
+    public bool Program { get; set; }
+    public bool HaritaBaglantisi { get; set; }
+    public bool Kapak { get; set; }
+    public bool Galeri { get; set; }
+    public bool Muzik { get; set; }
+    public bool Lcv { get; set; }
+    [Display(Name = "Bir yanıtta en fazla kişi"), Range(1, 20, ErrorMessage = "1 ile 20 arasında olmalı.")]
+    public int AzamiKisi { get; set; } = 5;
+    [Display(Name = "LCV notu"), StringLength(200)]
+    public string LcvNotu { get; set; } = "";
+    [Display(Name = "Bilgi isteme metni"), StringLength(3000)]
+    public string BilgiMetni { get; set; } = "";
 }

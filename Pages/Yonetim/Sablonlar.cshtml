@@ -1,0 +1,43 @@
+@page
+@model DavetiyeWeb.Pages.Yonetim.SablonlarModel
+@{
+    ViewData["Title"] = "Şablonlar";
+    ViewData["Aciklama"] = "Her şablon; formda hangi alanların çıkacağını, varsayılan metinleri ve müşteriden istenecek bilgileri belirler.";
+    string Bolumler(Sablon s) => string.Join(" · ", new (bool Var, string Ad)[]
+        { (s.AileMetni, "aile"), (s.Program, "program"), (s.HaritaBaglantisi, "konum linki"), (s.Kapak, "kapak"), (s.Galeri, "galeri"), (s.Muzik, "müzik"), (s.Lcv, "LCV") }
+        .Where(x => x.Var).Select(x => x.Ad));
+}
+@section UstDugmeler {
+    <a asp-page="/Yonetim/Sablon" class="d d-ana">+ Yeni şablon</a>
+}
+
+@if (Model.Liste.Count == 0)
+{
+    <section class="panel bos">Şablon yok. <a asp-page="/Yonetim/Sablon">İlk şablonu oluşturun →</a></section>
+}
+<ul class="urun-listesi">
+    @for (var i = 0; i < Model.Liste.Count; i++)
+    {
+        var (s, kullanim) = Model.Liste[i];
+        var tema = Temalar.Liste.FirstOrDefault(t => t.Kod == s.Tema);
+        <li class="urun-satir" id="s-@s.Id" style="--c1:@tema.Vurgu;--c2:@tema.Vurgu">
+            <span class="urun-rozet">@Ikonlar.Svg("davetiye")</span>
+            <div class="urun-bilgi">
+                <b>@s.Ad</b>
+                <div class="urun-etiketler">
+                    <span class="etiket">@Turler.Ad(s.Tur)</span>
+                    <span class="etiket">@tema.Ad</span>
+                    <small>@(s.CiftIsim ? $"{s.Isim1Etiket} & {s.Isim2Etiket}" : s.Isim1Etiket)</small>
+                </div>
+                <div class="urun-etiketler"><small>@Bolumler(s)@(kullanim > 0 ? $" · {kullanim} davetiyede kullanıldı" : "")</small></div>
+            </div>
+            <div class="urun-islemler">
+                <a class="d d-kucuk d-ana" asp-page="/Yonetim/Duzenle" asp-route-sablon="@s.Id">Bu şablonla davetiye</a>
+                <a class="d d-kucuk d-ikincil" asp-page="/Yonetim/BilgiIste" asp-route-sablon="@s.Id">Bilgi iste</a>
+                <a class="d d-kucuk d-ikincil" asp-page="/Yonetim/Sablon" asp-route-id="@s.Id">Düzenle</a>
+                <form method="post" asp-page-handler="Tasi" asp-route-id="@s.Id" asp-route-yon="-1"><button class="d-ikon" type="submit" disabled="@(i == 0)" aria-label="Yukarı taşı">↑</button></form>
+                <form method="post" asp-page-handler="Tasi" asp-route-id="@s.Id" asp-route-yon="1"><button class="d-ikon" type="submit" disabled="@(i == Model.Liste.Count - 1)" aria-label="Aşağı taşı">↓</button></form>
+            </div>
+        </li>
+    }
+</ul>

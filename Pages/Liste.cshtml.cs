@@ -15,7 +15,7 @@ public class ListeModel(DavetiyeDeposu depo) : PageModel
     public IActionResult OnGet(string kod, string? a)
     {
         var d = depo.KodlaBul(kod?.ToLowerInvariant());
-        if (d is null || !Gorunum.EsitMi(a, d.SahipAnahtari)) return NotFound();
+        if (d is null || d.SuresiDoldu(Gorunum.TurkiyeSaati()) || !Gorunum.EsitMi(a, d.SahipAnahtari)) return NotFound();
         Response.Headers.CacheControl = "no-store";
         D = d;
         Anahtar = d.SahipAnahtari;

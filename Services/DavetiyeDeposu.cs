@@ -49,14 +49,16 @@ public sealed class DavetiyeDeposu
         ["yonetim", "hata", "assets", "fonts", "yuklenen", "robots", "sitemap", "favicon", "liste", "api", "admin", "www", "ornek-davetiye"];
 
     private readonly VeriYollari _yollar;
+    private readonly DosyaYukleyici _dosyalar;
     private readonly ILogger<DavetiyeDeposu> _log;
     private readonly Lock _kilit = new();
     private readonly ConcurrentDictionary<string, Davetiye> _davetiyeler = new();
     private readonly ConcurrentDictionary<string, List<Yanit>> _yanitlar = new();
 
-    public DavetiyeDeposu(VeriYollari yollar, ILogger<DavetiyeDeposu> log)
+    public DavetiyeDeposu(VeriYollari yollar, DosyaYukleyici dosyalar, ILogger<DavetiyeDeposu> log)
     {
         _yollar = yollar;
+        _dosyalar = dosyalar;
         _log = log;
         foreach (var dosya in Directory.GetFiles(yollar.DavetiyeKlasoru, "*.json"))
         {
@@ -80,13 +82,22 @@ public sealed class DavetiyeDeposu
     public bool KodKullaniliyor(string kod, string? haricId) =>
         _davetiyeler.Values.Any(d => d.Kod == kod && d.Id != haricId);
 
-    /// <summary>"ayse-mehmet" doluysa "ayse-mehmet-2", "-3"... döndürür.</summary>
-    public string BosKod(string temel, string? haricId)
+    /// <summary>
+    /// Yeni davetiye için tahmin edilemeyen bağlantı adı: "ayse-mehmet-7k3p".
+    /// Rastgele ek, isimleri bilen birinin başkasının davetiyesini bulmasını zorlaştırır.
+    /// </summary>
+    public string YeniKod(string isimler)
     {
-        if (temel.Length < 3) temel = "davetiye";
-        var kod = temel;
-        for (var i = 2; KodKullaniliyor(kod, haricId) || AyrilmisKodlar.Contains(kod); i++) kod = $"{temel}-{i}";
-        return kod;
+        const string harfler = "abcdefghjkmnpqrstuvwxyz23456789"; // karışan harfler (i, l, o, 0, 1) yok
+        var temel = Gorunum.KisaKod(isimler);
+        if (temel.Length < 2) temel = "davetiye";
+        if (temel.Length > 40) temel = temel[..40].Trim('-');
+        while (true)
+        {
+            var ek = new string(System.Security.Cryptography.RandomNumberGenerator.GetItems<char>(harfler, 4));
+            var kod = $"{temel}-{ek}";
+            if (!KodKullaniliyor(kod, null)) return kod;
+        }
     }
 
     /// <summary>Davetiyeyi kaydeder. Kayıtlı nesneyi değiştirmeyin; kopyasını düzenleyip buraya verin.</summary>
@@ -105,7 +116,10 @@ public sealed class DavetiyeDeposu
     public Davetiye Kopya(Davetiye d) =>
         JsonSerializer.Deserialize<Davetiye>(JsonSerializer.Serialize(d, JsonSecenekleri), JsonSecenekleri)!;
 
-    /// <summary>Davetiyeyi ve yanıtlarını silinenler klasörüne taşır.</summary>
+    /// <summary>
+    /// Davetiyeyi siler. Fotoğraf ve müzik dosyaları hemen silinir; davetiye ve yanıtların JSON yedeği
+    /// yanlışlıkla silmeye karşı App_Data/silinenler klasöründe <see cref="SilinenSaklamaGunu"/> gün kalır.
+    /// </summary>
     public void Sil(string id)
     {
         lock (_kilit)
@@ -115,7 +129,64 @@ public sealed class DavetiyeDeposu
             var damga = Gorunum.TurkiyeSaati().ToString("yyyyMMdd-HHmmss");
             Tasi(Path.Combine(_yollar.DavetiyeKlasoru, id + ".json"), Path.Combine(_yollar.SilinenKlasoru, $"{damga}-{d.Kod}-davetiye.json"));
             Tasi(YanitDosyasi(id), Path.Combine(_yollar.SilinenKlasoru, $"{damga}-{d.Kod}-yanitlar.json"));
+            DosyalariSil(d);
         }
+    }
+
+    public const int SilinenSaklamaGunu = 30;
+
+    /// <summary>
+    /// Etkinlikten <see cref="Davetiye.SaklamaGunu"/> gün sonra davetiyeyi pasife alır ve kişisel verileri siler:
+    /// fotoğraflar, müzik, misafir yanıtları, metinler ve adres. Panelde yalnızca isimler, tarih ve müşteri notu kalır.
+    /// Örnek (demo) davetiyenin tarihi ileri alınır. Silinenler klasöründeki eski yedekler de temizlenir.
+    /// </summary>
+    public int SuresiDolanlariTemizle()
+    {
+        var simdi = Gorunum.TurkiyeSaati();
+        var sayi = 0;
+        foreach (var d in _davetiyeler.Values.ToList())
+        {
+            if (d.Demo)
+            {
+                if (simdi.Date > d.Tarih.Date)
+                {
+                    var k = Kopya(d);
+                    while (k.Tarih.Date < simdi.Date.AddDays(60)) k.Tarih = k.Tarih.AddDays(91);
+                    Kaydet(k);
+                }
+                continue;
+            }
+            if (d.Pasif || simdi < d.BitisZamani) continue;
+
+            // Kaydet kendi kilidini alır; aynı davetiye iki kez işlense de sonuç aynıdır
+            var p = Kopya(d);
+            p.Pasif = true;
+            p.PasifTarihi = simdi;
+            p.Yayinda = false;
+            p.DavetMetni = p.AileMetni = p.KapanisMetni = p.MekanAdi = p.Adres = p.HaritaBaglantisi = p.LcvNotu = "";
+            p.Program = [];
+            p.KapakYolu = p.MuzikYolu = null;
+            p.Galeri = [];
+            p.SahipAnahtari = Davetiye.YeniAnahtar();
+            Kaydet(p);
+            DosyalariSil(d);
+            if (_yanitlar.TryGetValue(d.Id, out var l)) lock (l) l.Clear();
+            if (File.Exists(YanitDosyasi(d.Id))) File.Delete(YanitDosyasi(d.Id));
+
+            _log.LogInformation("Süresi dolan davetiye pasife alındı, verileri silindi: {Kod}", d.Kod);
+            sayi++;
+        }
+
+        foreach (var f in new DirectoryInfo(_yollar.SilinenKlasoru).GetFiles())
+            if (f.LastWriteTimeUtc < DateTime.UtcNow.AddDays(-SilinenSaklamaGunu)) f.Delete();
+        return sayi;
+    }
+
+    private void DosyalariSil(Davetiye d)
+    {
+        _dosyalar.Sil(d.KapakYolu);
+        _dosyalar.Sil(d.MuzikYolu);
+        foreach (var g in d.Galeri) _dosyalar.Sil(g);
     }
 
     // ---------- Yanıtlar ----------
@@ -192,6 +263,9 @@ public sealed class DavetiyeDeposu
 
     private static void Tasi(string kaynak, string hedef)
     {
-        if (File.Exists(kaynak)) File.Move(kaynak, hedef, overwrite: true);
+        if (!File.Exists(kaynak)) return;
+        File.Move(kaynak, hedef, overwrite: true);
+        // Saklama süresi taşındığı andan sayılsın
+        File.SetLastWriteTimeUtc(hedef, DateTime.UtcNow);
     }
 }

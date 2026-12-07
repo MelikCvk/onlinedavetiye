@@ -7,7 +7,10 @@
     var toplamKisi = Model.Liste.Sum(x => x.O.GelenKisi);
 }
 @section UstDugmeler {
-    <a asp-page="/Yonetim/Duzenle" class="d d-ana">+ Yeni davetiye</a>
+    <div class="urun-islemler">
+        <a asp-page="/Yonetim/BilgiIste" class="d d-ikincil">Bilgi iste</a>
+        <a asp-page="/Yonetim/Duzenle" class="d d-ana">+ Yeni davetiye</a>
+    </div>
 }
 
 <div class="ozet">
@@ -45,7 +48,16 @@
                 <div class="urun-etiketler">
                     <span class="etiket @(d.Yayinda ? "etiket-canli" : "etiket-gizli")">@(d.Yayinda ? "Yayında" : "Taslak")</span>
                     <span class="etiket">@Turler.Ad(d.Tur)</span>
-                    <small>@Gorunum.KisaTarih(d.Tarih) @Gorunum.Saat(d.Tarih)@(gecti ? " · geçti" : "")</small>
+                    <small>@Gorunum.KisaTarih(d.Tarih) @Gorunum.Saat(d.Tarih)</small>
+                    @if (gecti && !d.Demo)
+                    {
+                        var kalan = (int)Math.Ceiling((d.BitisZamani - simdi).TotalDays);
+                        <span class="etiket etiket-uyari">@(kalan > 0 ? $"{kalan} gün sonra silinecek" : "bugün silinecek")</span>
+                    }
+                    @if (d.Demo)
+                    {
+                        <span class="etiket">Örnek</span>
+                    }
                 </div>
                 <div class="urun-etiketler">
                     <small>/@d.Kod · <b>@o.Yanit</b> yanıt · <b>@o.GelenKisi</b> kişi geliyor</small>
@@ -65,3 +77,20 @@
         </li>
     }
 </ul>
+
+@if (Model.Pasifler.Count > 0)
+{
+    <details class="panel pasifler">
+        <summary><h2>Süresi dolanlar (@Model.Pasifler.Count)</h2></summary>
+        <p class="panel-alt">Etkinlikten @Davetiye.SaklamaGunu gün sonra pasife alındı; fotoğraflar, müzik, yanıtlar ve adres silindi.</p>
+        <ul class="yedek-listesi">
+            @foreach (var (d, _) in Model.Pasifler)
+            {
+                <li>
+                    <span><b>@d.Isimler</b><small>@Turler.Ad(d.Tur) · @Gorunum.KisaTarih(d.Tarih) · pasif: @d.PasifTarihi?.ToString("d MMMM yyyy", Gorunum.Tr)</small></span>
+                    <a class="d d-kucuk d-ikincil" asp-page="/Yonetim/Duzenle" asp-route-id="@d.Id">Kayıt</a>
+                </li>
+            }
+        </ul>
+    </details>
+}
