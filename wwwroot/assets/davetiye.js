@@ -66,17 +66,21 @@
 
     // Zarf: dokununca açılır, müzik bu dokunuşla başlar (tarayıcılar kendiliğinden çalmaya izin vermez)
     var zarf = document.querySelector('[data-zarf]');
-    var acBolumleri = function () {
+    var sahneVar = !!document.querySelector('[data-sahne]');
+    var acBolumleri = function (anlik) {
+        anlik = anlik === true;
         document.body.classList.add('acildi');
+        if (anlik && sahneVar) document.body.classList.add('sahne-anlik');
         document.querySelectorAll('.bolum, [data-anim], .susleme-ciz, [data-harf]:not(.giris-harf)').forEach(gozle);
         // Kahramandaki isimler perde kalkarken yazılır
         document.querySelectorAll('.giris-harf').forEach(function (el) {
-            var g = parseFloat(el.getAttribute('data-harf-gecikme') || '0');
+            var g = anlik && sahneVar ? 0 : parseFloat(el.getAttribute('data-harf-gecikme') || '0');
             el.querySelectorAll('.harf').forEach(function (h) { h.style.setProperty('--hg', (0.45 + g) + 's'); });
             requestAnimationFrame(function () { el.classList.add('gorundu'); });
         });
         yapraklariBaslat();
         daktiloBaslat();
+        sahneBaslat(anlik);
     };
     if (zarf && !zarf.hidden) {
         var ac = zarf.querySelector('[data-zarf-ac]');
@@ -91,7 +95,7 @@
             setTimeout(acBolumleri, Math.max(0, sure - 1300));
         });
     } else {
-        acBolumleri();
+        acBolumleri(true);
     }
 
     // Geri sayım
@@ -264,6 +268,62 @@
         };
         document.addEventListener('visibilitychange', function () { if (!document.hidden) requestAnimationFrame(kare); });
         requestAnimationFrame(kare);
+    }
+
+    // ---------- Sahneli açılış: gelin arabası, balonlar, vapur; ardından kamera gökyüzüne kayar ----------
+    function sahneBaslat(anlik) {
+        var s = document.querySelector('[data-sahne]');
+        if (!s || s.dataset.basladi) return;
+        s.dataset.basladi = '1';
+        var svg = s.querySelector('.sahne-svg');
+        // Kamera, sahnenin data-ust biriminden başlayan bölümünde durur (ufuk altta görünür kalsın)
+        var olc = function () {
+            var k = svg.clientWidth / 400, ust = parseFloat(s.getAttribute('data-ust') || '0') * k;
+            s.style.setProperty('--son', Math.max(0, svg.clientHeight - s.clientHeight - ust) + 'px');
+        };
+        olc(); window.addEventListener('resize', olc);
+        var araba = s.querySelector('#aAraba');
+        if (anlik || hareketAz) { s.classList.add('son'); if (araba) araba.style.opacity = 0; return; }
+        requestAnimationFrame(function () { requestAnimationFrame(function () { s.classList.add('oynat'); }); });
+        if (araba) arabaSur(s, araba);
+    }
+
+    function arabaSur(s, araba) {
+        var on = s.querySelector('#aOnPlan'), kemer = s.querySelector('#aKemer'), iz = s.querySelector('#aIz');
+        var kemerZ = parseFloat(kemer.getAttribute('data-z')), gecti = false;
+        on.appendChild(araba);
+        var NS = 'http://www.w3.org/2000/svg', yapraklar = [], renk = ['#ffffff', '#fbe1e4', '#fff3e6', '#f7d2d8'];
+        var cx = function (z) { return 206 + 58 * Math.sin(z * 0.33 + 0.4) / Math.pow(z, 0.55) - 30 / z; };
+        var sure = 6800, bas = null, z0 = 1.85, z1 = 34;
+        var kare = function (t) {
+            if (bas === null) bas = t;
+            var u = Math.min(1, (t - bas) / sure);
+            var z = z0 + (z1 - z0) * Math.pow(u, 1.7);
+            var y = 900 + 500 / z, x = cx(z), sc = 1 / z;
+            y += Math.sin(t / 55) * 0.8 * sc;
+            araba.setAttribute('transform', 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ') scale(' + sc.toFixed(4) + ')');
+            araba.style.opacity = z > 22 ? Math.max(0, 1 - (z - 22) / 10) : 1;
+            if (!gecti && z > kemerZ) { gecti = true; on.insertBefore(araba, kemer); }
+            // arkasından savrulan yapraklar
+            if (z < 14 && yapraklar.length < 80) {
+                for (var k = 0; k < 2; k++) {
+                    var e = document.createElementNS(NS, 'ellipse');
+                    e.setAttribute('fill', renk[Math.floor(Math.random() * renk.length)]);
+                    iz.appendChild(e);
+                    yapraklar.push({ e: e, x: x + (Math.random() - .5) * 170 * sc, y: y - (30 + Math.random() * 70) * sc, vx: (Math.random() - .5) * 1.6, vy: .6 + Math.random() * 1.4, r: (2.5 + Math.random() * 3) * Math.max(sc, .25), a: Math.random() * 180, omur: 0 });
+                }
+            }
+            for (var i = yapraklar.length - 1; i >= 0; i--) {
+                var p = yapraklar[i];
+                p.omur += 16; p.x += p.vx; p.y += p.vy; p.vy += .02; p.r *= 1.006; p.a += 4;
+                p.e.setAttribute('cx', p.x.toFixed(1)); p.e.setAttribute('cy', p.y.toFixed(1));
+                p.e.setAttribute('rx', p.r.toFixed(2)); p.e.setAttribute('ry', (p.r * (.35 + .25 * Math.abs(Math.sin(p.a / 30)))).toFixed(2));
+                p.e.setAttribute('opacity', Math.max(0, 1 - p.omur / 1800).toFixed(2));
+                if (p.omur > 1800) { p.e.remove(); yapraklar.splice(i, 1); }
+            }
+            if (u < 1 || yapraklar.length) requestAnimationFrame(kare);
+        };
+        setTimeout(function () { requestAnimationFrame(kare); }, 350);
     }
 
     // ---------- Daktilo yazısı (mektup düzeni) ----------

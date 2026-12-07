@@ -6,7 +6,8 @@ Yönetici hesabı, oturum ve panel tasarımı ÇevikPos sitesiyle (`Cevikpos` re
 - **Davetiye** `/{kod}`: zarf açılışı + müzik, geri sayım, tarih/mekân, yol tarifi, takvime ekle, program, galeri, LCV formu.
   `?ad=Ahmet Bey` eklenirse “Sevgili Ahmet Bey,” diye açılır ve isim forma hazır gelir.
 - **Müşteri linki** `/{kod}/liste?a=…`: davet sahibi yanıtları ve anı albümünü giriş yapmadan görür, Excel'e / ZIP'e aktarır.
-- **Dokuz düzen**: altı imza düzeni (Yıldızlı Gece, Botanik, Editoryal, Lale/Kına, Vintage Mektup, Masal/Sünnet) ortak
+- **On iki düzen**: üç sahneli düzen (Gelin Arabası, Kapadokya, Boğaz Gecesi: açılışta canlı SVG illüstrasyon oynar,
+  kamera gökyüzüne kayar; çizimler `araclar/sahne-uret.py` ile üretilir), altı imza düzeni (Yıldızlı Gece, Botanik, Editoryal, Lale/Kına, Vintage Mektup, Masal/Sünnet) ortak
   animasyon motoruyla (`_DuzenImza`, `body.imzastil`) kendi açılış sahnesi, paleti, yazı tipi ve parçacık efektiyle gelir;
   ayrıca Sinematik (tam ekran fotoğraf + Ken Burns, yağan yapraklar, altın yaldızlı harf harf beliren isimler,
   halkalı geri sayım, kayan galeri, simgeli program akışı), Kemer (3B açılan mühürlü kapı, kemerli bölümler, dönen
@@ -15,7 +16,7 @@ Yönetici hesabı, oturum ve panel tasarımı ÇevikPos sitesiyle (`Cevikpos` re
   kendi şarkı kütüphanenizi yüklersiniz (`App_Data/kutuphane`, süre dolunca silinmez), her davetiyede (demolar dahil) seçilir.
 - **Otomatik link**: yeni davetiyenin linki isimlerden üretilir (`/omer-ayse`, alınmışsa `/omer-ayse-2`).
   Süresi dolan davetiye ayara göre pasife alınır (aynı link “Yeniden kullan” ile yeni bilgilerle tekrar açılır) ya da silinir.
-- **Satış demoları**: `/ornek` (Sinematik), `/ornek-gece`, `/ornek-botanik`, `/ornek-editoryal`, `/ornek-kina`,
+- **Satış demoları**: `/ornek` (Sinematik), `/ornek-araba`, `/ornek-kapadokya`, `/ornek-bogaz`, `/ornek-gece`, `/ornek-botanik`, `/ornek-editoryal`, `/ornek-kina`,
   `/ornek-mektup`, `/ornek-masal`, `/ornek-kemer`, `/ornek-klasik`. Fotoğraflar `wwwroot/demo` (Unsplash lisansı,
   `KAYNAK.txt`). `OrnekDavetiye.Surum` artırılınca sunucudaki demolar bir kez yeniden oluşturulur.
 - **Hediye / IBAN**: misafir IBAN'ı tek dokunuşla kopyalar (IBAN kayıtta doğrulanır).

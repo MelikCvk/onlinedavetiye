@@ -501,8 +501,8 @@ html:has(.stil-kemer) { scroll-snap-type: y proximity; }
 @keyframes kaydir { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
 
 /* Kahraman yazıları perde açılınca sırayla gelir */
-.js .giris { opacity: 0; transform: translateY(22px); filter: blur(6px); }
-.js body.acildi .giris { opacity: 1; transform: none; filter: none; transition: opacity 1.2s ease var(--g, 0s), transform 1.2s cubic-bezier(.2, .7, .2, 1) var(--g, 0s), filter 1.2s ease var(--g, 0s); }
+.js .giris { opacity: 0; transform: translateY(22px); filter: blur(6px); visibility: hidden; }
+.js body.acildi .giris { opacity: 1; transform: none; filter: none; visibility: visible; transition: opacity 1.2s ease var(--g, 0s), transform 1.2s cubic-bezier(.2, .7, .2, 1) var(--g, 0s), filter 1.2s ease var(--g, 0s), visibility 0s linear var(--g, 0s); }
 .harf { display: inline-block; white-space: pre; }
 .kelime { display: inline-block; white-space: nowrap; }
 .altin-yazi .kelime { background: inherit; background-size: inherit; -webkit-background-clip: text; background-clip: text; animation: inherit; }
@@ -1045,4 +1045,91 @@ html:has(.stil-kemer) { scroll-snap-type: y proximity; }
     .stil-botanik { background: #cfd8bf; }
     .stil-editoryal { background: #1a1a1a; }
     .stil-mektup { background: #3a2618; }
+}
+
+/* =====================================================================
+   SAHNELİ DÜZENLER: açılışta canlı illüstrasyon (gelin arabası, Kapadokya, Boğaz),
+   ardından kamera gökyüzüne kayar ve isimler belirir
+   ===================================================================== */
+.sahne { height: 100svh; min-height: 600px; align-items: start; background: #0c1028; }
+.sahne::after { background: linear-gradient(180deg, rgba(5, 8, 25, .45) 0%, rgba(5, 8, 25, .12) 34%, transparent 55%) !important; }
+.sahne-svg { stroke: none; fill: #000; stroke-width: 1; position: absolute; left: 0; bottom: 0; z-index: -2; width: 100%; height: auto; display: block; transform: translateY(0); transition: transform var(--pan, 2.6s) cubic-bezier(.62, 0, .25, 1) var(--pd, 3.8s); will-change: transform; }
+.sahne.oynat .sahne-svg, .sahne.son .sahne-svg { transform: translateY(var(--son, 0px)); }
+.sahne.son *, .sahne.son .sahne-svg { transition: none !important; }
+.sahne .sin-kahraman-ic { padding: calc(46px + env(safe-area-inset-top)) 22px 0; }
+.sahne .kaydir { opacity: 0; transition: opacity 1s ease 7s; }
+.acildi .sahne .kaydir { opacity: 1; }
+.sahne-anlik .giris { transition-delay: .1s !important; }
+.sahne-araba { --pd: 4.1s; --pan: 2.8s; }
+.sahne-balon { --pd: .9s; --pan: 6.4s; }
+.sahne-bogaz { --pd: 4.3s; --pan: 2.8s; }
+
+/* açılış: sahnenin ilk karesi görünür, altta dokunma kartı */
+.js .perde.perde-sahne:not([hidden]) { background: linear-gradient(180deg, rgba(0, 0, 0, .1) 0%, transparent 35%, rgba(8, 6, 14, .25) 60%, rgba(8, 6, 14, .82) 100%) !important; place-items: end center; padding-bottom: calc(9vh + env(safe-area-inset-bottom)); transition: opacity .7s ease, visibility 0s linear .7s; }
+.perde-sahne::after { display: none; }
+.perde-sahne .perde-ic { gap: 10px; }
+.perde-sahne .perde-ust { font-size: 13px; }
+/* Gün batımı gökyüzünde altın yerine beyaz el yazısı (videodaki gibi) */
+.sahne-araba .altin-yazi, .sahne-araba .altin-yazi .kelime, .sahne-araba .altin-yazi .harf { background: none !important; color: #fff !important; -webkit-text-fill-color: #fff; animation: none; }
+.sahne-araba .sin-isimler { filter: drop-shadow(0 2px 4px rgba(60, 20, 30, .45)) drop-shadow(0 8px 24px rgba(60, 20, 30, .35)); }
+.js .perde.perde-sahne.acildi .perde-ic { transform: translateY(16px); }
+
+/* ortak sahne efektleri */
+.s-bulut { animation: sBulut var(--k, 24s) ease-in-out infinite alternate; }
+@keyframes sBulut { to { transform: translateX(34px); } }
+.s-nabiz { animation: sNabiz 5s ease-in-out infinite; }
+@keyframes sNabiz { 50% { opacity: .75; } }
+.s-yakamoz { animation: sYakamoz 2.2s ease-in-out var(--d, 0s) infinite alternate; }
+@keyframes sYakamoz { from { opacity: .15; } }
+.s-fener { animation: sNabiz 2.6s ease-in-out infinite; }
+.s-stop { animation: sNabiz 1.4s ease-in-out infinite; }
+.s-yildiz, .s-pirilti { animation: pirilti 2.8s ease-in-out var(--d, 0s) infinite alternate; }
+
+/* Kapadokya: balonlar yükselir ve salınır */
+.s-yuksel { transform: translateY(var(--dy)); transition: transform var(--t) cubic-bezier(.33, .08, .25, 1) var(--d); }
+.oynat .s-yuksel, .son .s-yuksel { transform: none; }
+.s-salla { animation: sSalla var(--k, 5s) ease-in-out infinite alternate; }
+@keyframes sSalla { from { transform: translateY(-5px); } to { transform: translateY(6px); } }
+.s-alev { transform-box: fill-box; transform-origin: 50% 100%; animation: sAlev .5s ease-in-out infinite alternate; }
+@keyframes sAlev { from { transform: scale(.7); opacity: .6; } to { transform: scale(1.15); opacity: 1; } }
+.s-gunes { animation: sGunes 9s ease-out forwards; }
+@keyframes sGunes { to { transform: translateY(-18px); } }
+
+/* Boğaz: vapur geçer, köprü ışıkları renk değiştirir, havai fişekler */
+.s-vapur { transform: translateX(-30px); transition: transform 8s cubic-bezier(.3, .1, .35, 1) .2s; }
+.oynat .s-vapur, .son .s-vapur { transform: translateX(270px); }
+.s-iz { animation: sYakamoz 1s ease-in-out infinite alternate; }
+.s-led circle { fill: #c9b6ff; animation: sLed 4s linear calc(var(--i) * -.06s) infinite; }
+@keyframes sLed { 0%, 100% { fill: #c9b6ff; } 33% { fill: #7fd8ff; } 66% { fill: #fff2c4; } }
+.s-havai { transform-box: fill-box; transform-origin: center; transform: scale(0); opacity: 0; }
+.oynat .s-havai { animation: sHavai 3.4s ease-out calc(var(--d) + 4.6s) infinite; }
+.son .s-havai { animation: sHavai 3.4s ease-out var(--d) infinite; }
+@keyframes sHavai { 0% { transform: scale(.05); opacity: 1; } 55% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.12) translateY(8px); opacity: 0; } }
+
+/* ---------- Gelin Arabası: sıcak krem bölümler (videodaki gibi) ---------- */
+.stil-araba {
+    --zemin: #fbf6ef; --kart: #ffffff; --yazi: #4a3b30; --soluk: #8a7866; --vurgu: #c08a5a; --vurgu-koyu: #8f5e36; --cizgi: #eedfcd; --ust: #f6e6d2;
+    --el: "Pinyon Script", cursive;
+}
+.stil-araba .sin-ust, .stil-balon .sin-ust { color: #ffe2b0; }
+/* ---------- Kapadokya: gün doğumu, kiremit ve altın ---------- */
+.stil-balon {
+    --zemin: #fbf1ea; --kart: #fffaf6; --yazi: #4a3328; --soluk: #8c6e60; --vurgu: #c8693f; --vurgu-koyu: #9a4a28; --cizgi: #f0d9c9; --ust: #f8e1d2;
+    --el: "Great Vibes", cursive;
+    --altin: linear-gradient(105deg, #b8572f 0%, #f0a35e 18%, #ffe0a6 30%, #d9773f 46%, #f6c27a 62%, #b8572f 80%, #f0a35e 100%);
+}
+.stil-balon .altin-dugme, .stil-balon .dugme-ana, .stil-balon .mekan-rozet { color: #4a2312; }
+/* ---------- Boğaz Gecesi: lacivert ve altın ---------- */
+.stil-bogaz {
+    --zemin: #0a1030; --kart: #141c48; --yazi: #eee6d6; --soluk: #a9adc6; --vurgu: #e3b96b; --vurgu-koyu: #f3d295; --cizgi: #26306a; --ust: #18215a;
+    --el: "Great Vibes", cursive; color-scheme: dark;
+    --kagit: radial-gradient(130% 50% at 50% 0%, #1b2766 0%, transparent 60%);
+}
+.stil-bogaz .sin-ust { color: #f3d295; }
+.stil-bogaz .aile-kart, .stil-bogaz .akis-oge > div, .stil-bogaz .mekan-kart2 { background: linear-gradient(160deg, rgba(30, 42, 100, .85), rgba(14, 20, 56, .85)); box-shadow: 0 20px 50px -30px #000, inset 0 0 0 1px rgba(227, 185, 107, .3); }
+.stil-bogaz .akis-simge { background: #141c48; box-shadow: 0 0 0 1px rgba(227, 185, 107, .45); }
+@media (min-width: 600px) {
+    .stil-araba { background: #2a1f2e; }
+    .stil-balon { background: #3b3560; }
+    .stil-bogaz { background: #050a1e; }
 }

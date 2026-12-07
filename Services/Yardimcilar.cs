@@ -190,7 +190,7 @@ public static class Takvim
 /// </summary>
 public static class OrnekDavetiye
 {
-    public const int Surum = 3;
+    public const int Surum = 4;
 
     public static IReadOnlyList<Davetiye> Liste()
     {
@@ -280,6 +280,18 @@ public static class OrnekDavetiye
         masal.Tarih = tarih.AddDays(1).AddHours(14);
         masal.LcvNotu = "Lütfen kaç kişi geleceğinizi bildirin; çocuklar için ayrı oyun alanı olacak.";
 
-        return [Temel("ornek", "sinematik", "altin", "Elif", "Can"), kemer, klasik, gece, botanik, editoryal, kina, mektup, masal];
+        var araba = Temel("ornek-araba", "araba", "altin", "Gizem", "Kaan");
+        araba.KapakYolu = "/demo/araba-kapak.jpg"; araba.Galeri = G(1, 3, 7, 9, 10, 5); araba.MuzikYolu = "/muzik/kanon.mp3";
+        araba.MekanAdi = "Kalkan Sahil Davet Bahçesi"; araba.Adres = "Kalkan Mahallesi, Kaş / Antalya";
+
+        var kapadokya = Temel("ornek-kapadokya", "balon", "altin", "Nil", "Efe");
+        kapadokya.KapakYolu = "/demo/kapadokya-kapak.jpg"; kapadokya.Galeri = G(12, 11, 13, 17, 19); kapadokya.MuzikYolu = "/muzik/muzik-kutusu.mp3";
+        kapadokya.UstBaslik = "Gökyüzünde bir masal başlıyor"; kapadokya.MekanAdi = "Peribacası Kaya Otel"; kapadokya.Adres = "Uçhisar, Nevşehir";
+
+        var bogaz = Temel("ornek-bogaz", "bogaz", "gece", "Ceren", "Ozan");
+        bogaz.KapakYolu = "/demo/bogaz-kapak.jpg"; bogaz.Galeri = G(18, 2, 15, 6, 16); bogaz.MuzikYolu = "/muzik/romantik-piyano.mp3";
+        bogaz.UstBaslik = "Boğaz'da bir ömür"; bogaz.MekanAdi = "Kuruçeşme Yalı"; bogaz.Adres = "Kuruçeşme Caddesi, Beşiktaş / İstanbul";
+
+        return [Temel("ornek", "sinematik", "altin", "Elif", "Can"), kemer, klasik, gece, botanik, editoryal, kina, mektup, masal, araba, kapadokya, bogaz];
     }
 }

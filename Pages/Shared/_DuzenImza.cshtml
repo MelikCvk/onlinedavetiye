@@ -33,8 +33,12 @@
     var gunAdi = d.Tarih.ToString("dddd", Gorunum.Tr);
     var harita2 = harita;
     var stil = Stiller.Imza(d.Stil) ? d.Stil : "sinematik";
-    var parcacik = stil switch { "gece" => "yildiz", "botanik" => "yesil", "lale" => "kivilcim", "masal" => "konfeti", "mektup" => "toz", "editoryal" => "", _ => "yaprak" };
+    var parcacik = stil switch { "balon" or "bogaz" => "", "gece" => "yildiz", "botanik" => "yesil", "lale" => "kivilcim", "masal" => "konfeti", "mektup" => "toz", "editoryal" => "", _ => "yaprak" };
     var cerceveli = stil is "botanik" or "lale" or "mektup" or "masal";
+    // Sahneli düzenler: açılışta canlı illüstrasyon oynar, kamera gökyüzüne kayar, isimler sonra belirir
+    var sahne = stil is "araba" or "balon" or "bogaz";
+    var gg = stil switch { "araba" => 5.2, "balon" => 5.4, "bogaz" => 5.4, _ => 0.0 };
+    string G(double v) => (v + gg).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
     var tarihKisa = d.Tarih.ToString("dd · MM · yyyy", Gorunum.Tr);
     var davetliMetni = Model.Misafir is not null ? $"Sevgili {Model.Misafir}" : "Davetlisiniz";
     // Bölüm süslemesi: stile göre
@@ -67,9 +71,9 @@
 
 @* ---------- Açılış: her imza düzeninin kendi sahnesi; dokununca .acildi ---------- *@
 @{
-    var perdeSure = stil switch { "mektup" => 2300, "lale" => 1900, "botanik" => 1700, "masal" => 1700, "editoryal" => 1300, _ => 1400 };
+    var perdeSure = stil switch { "araba" or "balon" or "bogaz" => 700, "mektup" => 2300, "lale" => 1900, "botanik" => 1700, "masal" => 1700, "editoryal" => 1300, _ => 1400 };
 }
-<div class="perde perde-@stil" data-zarf="@perdeSure" @(acilisGizli ? "hidden" : null)>
+<div class="perde perde-@stil@(sahne ? " perde-sahne" : "")" data-zarf="@perdeSure" @(acilisGizli ? "hidden" : null)>
     @switch (stil)
     {
         case "gece":
@@ -101,6 +105,8 @@
         case "editoryal":
             <div class="ed-perde-cizgi" aria-hidden="true"></div>
             break;
+        case "araba" or "balon" or "bogaz":
+            break;
         default:
             @if (kapak is not null)
             {
@@ -123,7 +129,10 @@
         else
         {
             <p class="perde-ust">@davetliMetni</p>
-            @if (stil != "mektup")
+            @if (sahne)
+            {
+            }
+            else if (stil != "mektup")
             {
                 <div class="perde-monogram" aria-hidden="true">
                     <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" pathLength="1"/><circle cx="60" cy="60" r="50" pathLength="1"/></svg>
@@ -186,7 +195,11 @@
 
 <main class="sin">
     @* ---------- Kahraman: tam ekran fotoğraf ---------- *@
-    <section class="sin-kahraman@(cerceveli ? " cerceveli" : "")">
+    <section class="sin-kahraman@(cerceveli ? " cerceveli" : "")@(sahne ? $" sahne sahne-{stil}" : "")" @(sahne ? Html.Raw($"data-sahne=\"{stil}\" data-ust=\"{(stil == "araba" ? 300 : stil == "balon" ? 380 : 240)}\"") : null)>
+        @if (sahne)
+        {
+            <partial name="@(stil switch { "araba" => "_SahneAraba", "balon" => "_SahneBalon", _ => "_SahneBogaz" })" />
+        }
         @switch (stil)
         {
             case "gece":
@@ -210,7 +223,7 @@
                 </div>
                 break;
         }
-        @if (stil != "masal" || kapak is not null)
+        @if (!sahne && (stil != "masal" || kapak is not null))
         {
             <div class="sin-foto" @(cerceveli ? null : "data-paralaks") data-monogram="@monogram">
                 @if (kapak is not null)
@@ -227,7 +240,7 @@
         <div class="sin-kahraman-ic">
             @if (Model.Misafir is not null)
             {
-                <p class="sin-misafir giris" style="--g:.1s">Sevgili @Model.Misafir,</p>
+                <p class="sin-misafir giris" style="--g:@(G(.1))s">Sevgili @Model.Misafir,</p>
             }
             @if (stil == "mektup")
             {
@@ -235,22 +248,22 @@
             }
             else
             {
-                <p class="sin-ust giris" style="--g:.25s">@d.UstBaslik</p>
+                <p class="sin-ust giris" style="--g:@(G(.25))s">@d.UstBaslik</p>
             }
             <h2 class="sin-isimler@(stil is "editoryal" or "masal" ? "" : " altin-yazi")">
-                <span class="giris-harf" data-harf>@d.Isim1</span>
+                <span class="giris-harf" data-harf data-harf-gecikme="@G(0)">@d.Isim1</span>
                 @if (cift)
                 {
-                    <span class="sin-ve giris" style="--g:1.1s">&amp;</span>
-                    <span class="giris-harf" data-harf data-harf-gecikme="1.2">@d.Isim2</span>
+                    <span class="sin-ve giris" style="--g:@(G(1.1))s">&amp;</span>
+                    <span class="giris-harf" data-harf data-harf-gecikme="@G(1.2)">@d.Isim2</span>
                 }
             </h2>
-            <div class="sin-tarih giris" style="--g:1.9s">
+            <div class="sin-tarih giris" style="--g:@(G(1.9))s">
                 <span>@gunAdi</span><b>@gun</b><span>@ayYil</span>
             </div>
             @if (!bitti)
             {
-                <div class="sin-dugmeler giris" style="--g:2.2s">
+                <div class="sin-dugmeler giris" style="--g:@(G(2.2))s">
                     <div class="sin-ikili">
                         <a class="cam-dugme" href="/@d.Kod/takvim.ics">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.5c-.9.1-2 .7-2.6 1.5-.6.7-1 1.7-.9 2.6 1 .1 2-.5 2.6-1.3.6-.8 1-1.8.9-2.8zM18.6 16.6c-.5 1.1-.7 1.6-1.3 2.6-.9 1.3-2.1 3-3.6 3-1.3 0-1.7-.9-3.5-.9s-2.2.9-3.5.9c-1.5 0-2.6-1.5-3.5-2.9C1 16 .7 11.6 2.3 9.2c1.1-1.7 2.9-2.7 4.6-2.7 1.7 0 2.8.9 4.2.9 1.4 0 2.2-.9 4.2-.9 1.5 0 3.1.8 4.2 2.2-3.7 2-3.1 7.3-.9 7.9z"/></svg>
