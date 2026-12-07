@@ -12,7 +12,8 @@
         ("Form.Galeri", "Fotoğraf galerisi", "En fazla 12 fotoğraf"),
         ("Form.Muzik", "Müzik", "Davetiye açılınca çalar"),
         ("Form.Lcv", "Katılım formu (LCV)", "Misafir geliyor/gelemiyor der"),
-        ("Form.Hediye", "Hediye / IBAN", "Takı yerine para göndermek isteyenler için")
+        ("Form.Hediye", "Hediye / IBAN", "Takı yerine para göndermek isteyenler için"),
+        ("Form.Album", "Anı albümü", "Misafirler etkinlik günü fotoğraf yükler")
     };
 }
 
@@ -76,7 +77,7 @@
                     <input type="checkbox" name="@b.Alan" value="true" checked="@(b.Alan switch {
                         "Form.AileMetni" => Model.Form.AileMetni, "Form.Program" => Model.Form.Program,
                         "Form.HaritaBaglantisi" => Model.Form.HaritaBaglantisi, "Form.Kapak" => Model.Form.Kapak,
-                        "Form.Galeri" => Model.Form.Galeri, "Form.Muzik" => Model.Form.Muzik, "Form.Hediye" => Model.Form.Hediye, _ => Model.Form.Lcv })">
+                        "Form.Galeri" => Model.Form.Galeri, "Form.Muzik" => Model.Form.Muzik, "Form.Hediye" => Model.Form.Hediye, "Form.Album" => Model.Form.Album, _ => Model.Form.Lcv })">
                     <span><b>@b.Ad</b><small>@b.Aciklama</small></span>
                 </label>
             }
@@ -84,7 +85,7 @@
         <input type="hidden" name="Form.AileMetni" value="false"><input type="hidden" name="Form.Program" value="false">
         <input type="hidden" name="Form.HaritaBaglantisi" value="false"><input type="hidden" name="Form.Kapak" value="false">
         <input type="hidden" name="Form.Galeri" value="false"><input type="hidden" name="Form.Muzik" value="false">
-        <input type="hidden" name="Form.Lcv" value="false"><input type="hidden" name="Form.Hediye" value="false">
+        <input type="hidden" name="Form.Lcv" value="false"><input type="hidden" name="Form.Hediye" value="false"><input type="hidden" name="Form.Album" value="false">
         <div class="alanlar" style="margin-top:16px">
             <div class="alan">
                 <label asp-for="Form.AzamiKisi"></label>

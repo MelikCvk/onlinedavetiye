@@ -167,6 +167,65 @@
         });
     });
 
+    // Anı albümü: açılışa kalan süre
+    document.querySelectorAll('[data-album-sayac]').forEach(function (el) {
+        var hedefZaman = Date.parse(el.getAttribute('data-album-sayac'));
+        var yazAlbum = function () {
+            var kalan = Math.max(0, hedefZaman - Date.now());
+            if (!kalan) { el.textContent = 'Yükleme açıldı, sayfayı yenileyin.'; return false; }
+            var dk = Math.floor(kalan / 60000);
+            el.textContent = Math.floor(dk / 1440) + ' gün ' + Math.floor(dk % 1440 / 60) + ' saat ' + (dk % 60) + ' dakika kaldı';
+            return true;
+        };
+        if (!isNaN(hedefZaman) && yazAlbum()) {
+            var z = setInterval(function () { if (!yazAlbum()) clearInterval(z); }, 30000);
+        }
+    });
+
+    // Anı albümü: seçilen fotoğraflar telefonda küçültülüp yüklenir (5-10 MB → ~400 KB)
+    var albumFormu = document.querySelector('[data-album-form]');
+    if (albumFormu) {
+        var secici = albumFormu.querySelector('[data-album-dosya]');
+        var secimYazi = albumFormu.querySelector('[data-album-secim]');
+        var gonder = albumFormu.querySelector('[data-album-gonder]');
+        secici.addEventListener('change', function () {
+            var n = secici.files ? secici.files.length : 0;
+            secimYazi.textContent = n ? n + ' fotoğraf seçildi' : 'Fotoğraf seç';
+        });
+        var kucult = function (dosya) {
+            return new Promise(function (tamam) {
+                if (!/^image\/(jpeg|png|webp)$/.test(dosya.type) || typeof createImageBitmap !== 'function') return tamam(dosya);
+                createImageBitmap(dosya, { imageOrientation: 'from-image' }).then(function (bmp) {
+                    var oran = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
+                    if (oran === 1 && dosya.size < 1500000) return tamam(dosya);
+                    var c = document.createElement('canvas');
+                    c.width = Math.round(bmp.width * oran);
+                    c.height = Math.round(bmp.height * oran);
+                    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+                    c.toBlob(function (b) {
+                        tamam(b ? new File([b], dosya.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' }) : dosya);
+                    }, 'image/jpeg', 0.85);
+                }, function () { tamam(dosya); });
+            });
+        };
+        var hazir = false;
+        albumFormu.addEventListener('submit', function (e) {
+            if (hazir) return;
+            if (gonder) { gonder.disabled = true; gonder.textContent = 'Hazırlanıyor…'; }
+            if (!secici.files || !secici.files.length || typeof DataTransfer === 'undefined') return;
+            e.preventDefault();
+            hazir = true;
+            Promise.all(Array.prototype.map.call(secici.files, kucult)).then(function (liste) {
+                var dt = new DataTransfer();
+                liste.forEach(function (f) { dt.items.add(f); });
+                secici.files = dt.files;
+            }).then(null, function () { }).then(function () {
+                if (gonder) gonder.textContent = 'Yükleniyor…';
+                albumFormu.submit();
+            });
+        });
+    }
+
     // LCV: "Katılamayacağım" seçilince kişi sayısı gizlensin
     var form = document.querySelector('[data-lcv-form]');
     if (form) {

@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 namespace DavetiyeWeb.Pages;
 
 /// <summary>Davetiye sayfasını çizmek için gereken her şey (yönetim önizlemesi de bunu kullanır).</summary>
-public class DavetiyeGorunumu
+public record DavetiyeGorunumu
 {
     public required Davetiye D { get; init; }
     public required string SayfaAdresi { get; init; }
@@ -16,6 +16,9 @@ public class DavetiyeGorunumu
     public LcvFormu Form { get; init; } = new();
     public string? Hata { get; init; }
     public bool Kaydedildi { get; init; }
+    /// <summary>Anı albümüne bu istekte yüklenen fotoğraf sayısı (teşekkür mesajı için).</summary>
+    public int AlbumYuklenen { get; init; }
+    public string? AlbumHata { get; init; }
     public DateTime Simdi { get; init; } = Gorunum.TurkiyeSaati();
 }
 
@@ -30,8 +33,13 @@ public class LcvFormu
     public string Web { get; set; } = "";
 }
 
-public class DavetiyeModel(DavetiyeDeposu depo, LcvSiniri sinir) : PageModel
+[RequestSizeLimit(64 * 1024 * 1024)]
+[RequestFormLimits(MultipartBodyLengthLimit = 64 * 1024 * 1024)]
+public class DavetiyeModel(DavetiyeDeposu depo, LcvSiniri sinir, AlbumSiniri albumSiniri, DosyaYukleyici yukleyici) : PageModel
 {
+    /// <summary>Tek seferde yüklenebilecek fotoğraf sayısı.</summary>
+    public const int AlbumTekSeferde = 20;
+
     [BindProperty] public LcvFormu Form { get; set; } = new();
     public DavetiyeGorunumu Veri { get; private set; } = null!;
 
@@ -97,6 +105,42 @@ public class DavetiyeModel(DavetiyeDeposu depo, LcvSiniri sinir) : PageModel
         return Redirect($"/{d.Kod}?kaydedildi=1#lcv");
     }
 
+    public async Task<IActionResult> OnPostAlbumAsync(string kod, List<IFormFile> fotolar, string? yukleyen, string? web)
+    {
+        var d = Yayindaki(kod);
+        if (d is null) return NotFound();
+        var simdi = Services.Gorunum.TurkiyeSaati();
+        if (d.SuresiDoldu(simdi)) return SureDoldu(d);
+        var onceki = depo.YanitBul(d.Id, Request.Cookies[CerezAdi(d)]);
+        IActionResult Hata(string mesaj)
+        {
+            Veri = Olustur(d, onceki, null, onceki is null ? new LcvFormu() : FormdanYanit(onceki)) with { AlbumHata = mesaj };
+            return Page();
+        }
+
+        var dosyalar = fotolar.Where(f => f.Length > 0).ToList();
+        if (!string.IsNullOrEmpty(web)) return Redirect($"/{d.Kod}?yuklendi={dosyalar.Count}#album"); // bot tuzağı
+        if (!d.AlbumYuklenebilir(simdi)) return Hata("Anı albümü şu an fotoğraf kabul etmiyor.");
+        if (dosyalar.Count == 0) return Hata("Lütfen en az bir fotoğraf seçin.");
+        if (dosyalar.Count > AlbumTekSeferde) return Hata($"Tek seferde en fazla {AlbumTekSeferde} fotoğraf yükleyebilirsiniz.");
+        if (depo.AlbumSayisi(d.Id) + dosyalar.Count > Davetiye.AzamiAlbum) return Hata("Albüm doldu, daha fazla fotoğraf eklenemiyor.");
+        if (!albumSiniri.IzinVar(Services.Gorunum.Ip(HttpContext), dosyalar.Count)) return Hata("Çok fazla fotoğraf yüklendi. Lütfen biraz sonra tekrar deneyin.");
+
+        var ad = (yukleyen ?? "").Trim();
+        if (ad.Length > 60) ad = ad[..60];
+        var yeni = new List<AlbumFoto>();
+        string? hata = null;
+        foreach (var f in dosyalar)
+        {
+            var (yol, h) = await yukleyici.GorselKaydetAsync(f);
+            if (h is not null) { hata = $"{f.FileName}: {h}"; continue; }
+            yeni.Add(new AlbumFoto { Yol = yol!, Ad = ad });
+        }
+        foreach (var x in depo.AlbumeEkle(d.Id, yeni)) { yukleyici.Sil(x.Yol); yeni.Remove(x); }
+        if (yeni.Count == 0) return Hata(hata ?? "Fotoğraflar yüklenemedi.");
+        return Redirect($"/{d.Kod}?yuklendi={yeni.Count}#album");
+    }
+
     /// <summary>Yayındaki davetiye; süresi dolup pasife alınan da döner (teşekkür sayfası gösterilir).</summary>
     private Davetiye? Yayindaki(string kod)
     {
@@ -118,7 +162,8 @@ public class DavetiyeModel(DavetiyeDeposu depo, LcvSiniri sinir) : PageModel
         Misafir = misafir,
         Form = form,
         Hata = hata,
-        Kaydedildi = kaydedildi || (Request.Query["kaydedildi"] == "1" && onceki is not null)
+        Kaydedildi = kaydedildi || (Request.Query["kaydedildi"] == "1" && onceki is not null),
+        AlbumYuklenen = int.TryParse(Request.Query["yuklendi"], out var y) ? Math.Clamp(y, 0, AlbumTekSeferde) : 0
     };
 
     internal static LcvFormu FormdanYanit(Yanit y) => new()

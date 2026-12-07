@@ -42,6 +42,14 @@ public sealed partial class DosyaYukleyici(VeriYollari yollar)
         return (WebYolu + ad, null);
     }
 
+    /// <summary>Bu sınıfın yüklediği dosyanın diskteki yolu; geçersiz yolda null.</summary>
+    public string? DiskYolu(string? webYolu)
+    {
+        if (string.IsNullOrEmpty(webYolu) || !webYolu.StartsWith(WebYolu, StringComparison.Ordinal)) return null;
+        var ad = webYolu[WebYolu.Length..];
+        return DosyaAdi().IsMatch(ad) ? Path.Combine(yollar.YuklemeKlasoru, ad) : null;
+    }
+
     /// <summary>Yalnızca bu sınıfın yüklediği dosyaları siler.</summary>
     public void Sil(string? webYolu)
     {

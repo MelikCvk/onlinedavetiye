@@ -1,0 +1,30 @@
+@model (IReadOnlyList<AlbumFoto> Fotolar, string ZipAdresi, string? SilId)
+@* Anı albümü: müşteri linkinde ve panelde. SilId verilirse (panel) her fotoğrafın altında Sil düğmesi çıkar. *@
+<section class="panel" id="album">
+    <h2>Anı albümü <small class="ipucu">(@Model.Fotolar.Count fotoğraf)</small></h2>
+    @if (Model.Fotolar.Count == 0)
+    {
+        <p class="panel-alt">Henüz fotoğraf yok. Misafirler etkinlik günü davetiyeden fotoğraf yükleyebilir.</p>
+    }
+    else
+    {
+        <div class="arac-cubugu"><a class="d d-kucuk d-ana" href="@Model.ZipAdresi">Tümünü indir (ZIP)</a></div>
+        <div class="album-izgara">
+            @foreach (var f in Model.Fotolar)
+            {
+                <figure>
+                    <a href="@f.Yol" target="_blank" rel="noopener"><img src="@f.Yol" alt="" loading="lazy" decoding="async"></a>
+                    <figcaption>
+                        <span>@(string.IsNullOrWhiteSpace(f.Ad) ? "İsimsiz" : f.Ad) · @f.Tarih.ToString("d MMM HH:mm", Gorunum.Tr)</span>
+                        @if (Model.SilId is not null)
+                        {
+                            <form method="post" asp-page="/Yonetim/Yanitlar" asp-page-handler="FotoSil" asp-route-id="@Model.SilId" asp-route-fotoId="@f.Id" data-onay="Bu fotoğraf silinsin mi?">
+                                <button type="submit" class="d d-kucuk d-tehlike">Sil</button>
+                            </form>
+                        }
+                    </figcaption>
+                </figure>
+            }
+        </div>
+    }
+</section>

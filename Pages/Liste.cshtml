@@ -27,7 +27,12 @@
         <a class="d d-kucuk d-ana" href="/@Model.D.Kod/liste.csv?a=@Model.Anahtar">Excel'e aktar</a>
     </div>
     <partial name="_YanitTablosu" model="(Model.Yanitlar, (string?)null)" />
-    <p class="ipucu ortali">Yeni yanıtları görmek için sayfayı yenileyin.</p>
+    @if (Model.D.AlbumAcik || Model.Album.Count > 0)
+    {
+        var zip = "/" + Model.D.Kod + "/album.zip?a=" + Model.Anahtar;
+        <partial name="_AlbumIzgara" model="(Model.Album, zip, (string?)null)" />
+    }
+    <p class="ipucu ortali">Yeni yanıtları ve fotoğrafları görmek için sayfayı yenileyin.</p>
 </main>
 <script src="~/assets/yonetim.js" asp-append-version="true"></script>
 </body>

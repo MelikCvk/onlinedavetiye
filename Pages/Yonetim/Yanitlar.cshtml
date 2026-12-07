@@ -13,3 +13,8 @@
     <a class="d d-kucuk d-ana" href="/yonetim/yanitlar.csv?id=@Model.D.Id">Excel'e aktar</a>
 </div>
 <partial name="_YanitTablosu" model="(Model.Liste, (string?)Model.D.Id)" />
+@if (Model.D.AlbumAcik || Model.Album.Count > 0)
+{
+    var zip = "/yonetim/album.zip?id=" + Model.D.Id;
+    <partial name="_AlbumIzgara" model="(Model.Album, zip, (string?)Model.D.Id)" />
+}

@@ -83,9 +83,9 @@
                 <a class="d d-ana" href="#" target="_blank" rel="noopener" data-mesaj-whatsapp data-telefon="@no">WhatsApp'ta gönder@(no is null ? "" : " (" + m.MusteriTelefon + ")")</a>
                 <button type="button" class="d d-ikincil" data-mesaj-kopyala>Mesajı kopyala</button>
                 <button type="button" class="d d-ikincil" data-kopyala="@adres">Davetiye linki</button>
-                @if (m.LcvAcik)
+                @if (m.LcvAcik || m.AlbumAcik)
                 {
-                    <button type="button" class="d d-ikincil" data-kopyala="@sahip">Katılım listesi linki</button>
+                    <button type="button" class="d d-ikincil" data-kopyala="@sahip">Müşteri linki (liste@(m.AlbumAcik ? " + albüm" : ""))</button>
                 }
             </div>
             <p class="ipucu" style="margin-top:12px">
@@ -312,6 +312,15 @@
                 <textarea asp-for="Form.HediyeMetni" rows="2" maxlength="300" placeholder="Varlığınız bizim için en değerli hediyedir. Dilerseniz aşağıdaki hesaba gönderebilirsiniz."></textarea>
                 <p class="ipucu">IBAN boşsa bu bölüm davetiyede görünmez. Misafir tek dokunuşla kopyalar.</p>
             </div>
+        </section>
+    }
+
+    @if (Model.Goster("album"))
+    {
+        <section class="panel">
+            <h2>Anı albümü</h2>
+            <label class="secim"><input asp-for="Form.AlbumAcik" type="checkbox"> Misafirler fotoğraf yükleyebilsin</label>
+            <p class="ipucu" style="margin-top:8px">Yükleme etkinlik günü açılır, davetiye kapanana kadar (@Davetiye.SaklamaGunu gün) sürer. Fotoğrafları yalnızca davet sahibi (müşteri linki) ve siz görürsünüz; ZIP olarak indirilebilir. En fazla @Davetiye.AzamiAlbum fotoğraf.</p>
         </section>
     }
 

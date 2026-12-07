@@ -11,6 +11,7 @@ public class ListeModel(DavetiyeDeposu depo) : PageModel
     public Davetiye D { get; private set; } = null!;
     public IReadOnlyList<Yanit> Yanitlar { get; private set; } = [];
     public string Anahtar { get; private set; } = "";
+    public IReadOnlyList<AlbumFoto> Album { get; private set; } = [];
 
     public IActionResult OnGet(string kod, string? a)
     {
@@ -20,6 +21,7 @@ public class ListeModel(DavetiyeDeposu depo) : PageModel
         D = d;
         Anahtar = d.SahipAnahtari;
         Yanitlar = depo.Yanitlar(d.Id);
+        Album = depo.Album(d.Id);
         return Page();
     }
 }

@@ -64,6 +64,7 @@ public sealed class SablonDeposu
         if (s.Galeri) maddeler.Add("Galeri için en fazla 12 fotoğraf (isteğe bağlı)");
         if (s.Muzik) maddeler.Add("Davetiye açılınca çalmasını istediğiniz şarkının adı ya da MP3 dosyası (isteğe bağlı)");
         if (s.Hediye) maddeler.Add("Hediye için IBAN ve hesap sahibinin adı (isteğe bağlı; takı/hediye göndermek isteyen misafirler için)");
+        if (s.Album) maddeler.Add("Anı albümü ister misiniz? (Misafirleriniz etkinlik günü çektikleri fotoğrafları davetiyeden size gönderir.)");
         if (s.Lcv) maddeler.Add($"Katılım yanıtları için son tarih ve bir davetlinin en fazla kaç kişiyle gelebileceği (varsayılan {s.AzamiKisi} kişi)");
         maddeler.Add("Davetiyede görmek istediğiniz özel bir metin varsa onu da yazabilirsiniz");
 
@@ -88,10 +89,12 @@ public sealed class SablonDeposu
         sb.AppendLine(davetiyeLinki);
         sb.AppendLine();
         sb.AppendLine("İpucu: Linkin sonuna ?ad=Ahmet Bey eklerseniz davetiye “Sevgili Ahmet Bey,” diye açılır.");
-        if (d.LcvAcik)
+        if (d.LcvAcik || d.AlbumAcik)
         {
             sb.AppendLine();
-            sb.AppendLine("Katılım listeniz (yalnızca sizin için, kimseyle paylaşmayın):");
+            sb.AppendLine(d.LcvAcik && d.AlbumAcik ? "Katılım listeniz ve anı albümünüz (yalnızca sizin için, kimseyle paylaşmayın):"
+                : d.LcvAcik ? "Katılım listeniz (yalnızca sizin için, kimseyle paylaşmayın):"
+                : "Anı albümünüz (yalnızca sizin için, kimseyle paylaşmayın):");
             sb.AppendLine(listeLinki);
         }
         sb.AppendLine();
@@ -134,8 +137,8 @@ public sealed class SablonDeposu
         }
         return
         [
-            S(1, "Düğün · Klasik", "dugun", "altin", "Gelin", "Damat"),
-            S(7, "Düğün · Kemer", "dugun", "gul", "Gelin", "Damat", s => { s.Stil = "kemer"; s.Hediye = true; }),
+            S(1, "Düğün · Klasik", "dugun", "altin", "Gelin", "Damat", s => s.Album = true),
+            S(7, "Düğün · Kemer", "dugun", "gul", "Gelin", "Damat", s => { s.Stil = "kemer"; s.Hediye = true; s.Album = true; }),
             S(2, "Nişan", "nisan", "gul", "Gelin adayı", "Damat adayı", s => s.Galeri = false),
             S(3, "Kına gecesi", "kina", "bordo", "Gelin", "Damat", s => s.Program = false),
             S(4, "Söz", "soz", "lavanta", "Gelin adayı", "Damat adayı", s => { s.Galeri = false; s.Program = false; }),

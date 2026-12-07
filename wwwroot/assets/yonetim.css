@@ -414,3 +414,8 @@ a.cip { text-decoration: none; }
 .sablon-secim small { color: var(--soluk); padding: 0 4px; }
 .stil-secim { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 560px) { .stil-secim { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.album-izgara { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin-top: 12px; }
+.album-izgara figure { margin: 0; border-radius: 12px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--cizgi); background: #fff; }
+.album-izgara img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.album-izgara figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 10px; font-size: 12.5px; color: var(--soluk); }

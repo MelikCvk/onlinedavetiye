@@ -75,7 +75,7 @@ public class SablonModel(SablonDeposu sablonlar) : PageModel
         s.DavetMetni = f.DavetMetni.Trim();
         s.KapanisMetni = f.KapanisMetni.Trim();
         s.AileMetni = f.AileMetni; s.Program = f.Program; s.HaritaBaglantisi = f.HaritaBaglantisi;
-        s.Kapak = f.Kapak; s.Galeri = f.Galeri; s.Muzik = f.Muzik; s.Lcv = f.Lcv; s.Hediye = f.Hediye;
+        s.Kapak = f.Kapak; s.Galeri = f.Galeri; s.Muzik = f.Muzik; s.Lcv = f.Lcv; s.Hediye = f.Hediye; s.Album = f.Album;
         s.AzamiKisi = Math.Clamp(f.AzamiKisi, 1, 20);
         s.LcvNotu = f.LcvNotu.Trim();
         s.BilgiMetni = f.BilgiMetni.Replace("\r", "").Trim();
@@ -86,7 +86,7 @@ public class SablonModel(SablonDeposu sablonlar) : PageModel
         Ad = s.Ad, Tur = s.Tur, Tema = s.Tema, Stil = s.Stil, Isim1Etiket = s.Isim1Etiket, Isim2Etiket = s.Isim2Etiket,
         UstBaslik = s.UstBaslik, DavetMetni = s.DavetMetni, KapanisMetni = s.KapanisMetni,
         AileMetni = s.AileMetni, Program = s.Program, HaritaBaglantisi = s.HaritaBaglantisi,
-        Kapak = s.Kapak, Galeri = s.Galeri, Muzik = s.Muzik, Lcv = s.Lcv, Hediye = s.Hediye,
+        Kapak = s.Kapak, Galeri = s.Galeri, Muzik = s.Muzik, Lcv = s.Lcv, Hediye = s.Hediye, Album = s.Album,
         AzamiKisi = s.AzamiKisi, LcvNotu = s.LcvNotu, BilgiMetni = s.BilgiMetni
     };
 }

@@ -5,7 +5,11 @@ Yönetici hesabı, oturum ve panel tasarımı ÇevikPos sitesiyle (`Cevikpos` re
 
 - **Davetiye** `/{kod}`: zarf açılışı + müzik, geri sayım, tarih/mekân, yol tarifi, takvime ekle, program, galeri, LCV formu.
   `?ad=Ahmet Bey` eklenirse “Sevgili Ahmet Bey,” diye açılır ve isim forma hazır gelir.
-- **Müşteri linki** `/{kod}/liste?a=…`: davet sahibi yanıtları giriş yapmadan görür, Excel'e aktarır.
+- **Müşteri linki** `/{kod}/liste?a=…`: davet sahibi yanıtları ve anı albümünü giriş yapmadan görür, Excel'e / ZIP'e aktarır.
+- **İki düzen**: Klasik (zarf + kartlar) ve Kemer (mühürlü kapı, kemerli tam ekran bölümler, çiçek süsleri).
+- **Hediye / IBAN**: misafir IBAN'ı tek dokunuşla kopyalar (IBAN kayıtta doğrulanır).
+- **Anı albümü**: misafirler etkinlik günü fotoğraf yükler (telefonda küçültülür, tek seferde 20, davetiye başına 300,
+  IP başına saatte 60). Fotoğrafları yalnızca davet sahibi ve panel görür; süre dolunca silinir.
 - **Yönetim paneli** `/yonetim`: davetiye oluştur/düzenle/sil, tema, kapak + galeri + müzik, LCV ayarları, yanıtlar, önizleme.
 - İlk açılışta `/ornek` adında yayında bir örnek davetiye oluşur (satış demosu olarak kullanılabilir).
 
@@ -37,6 +41,7 @@ App_Data/                      ÇALIŞMA VERİSİ (yayın paketine girmez, git'e
   sablonlar.json               şablonlar
   davetiyeler/{id}.json        davetiyeler
   yanitlar/{id}.json           LCV yanıtları
+  album/{id}.json              anı albümü fotoğraf listesi (dosyalar yuklenen/ içinde)
   silinenler/                  elle silinen davetiye ve yanıtların yedeği (30 gün sonra kendiliğinden silinir)
   yuklenen/                    fotoğraf ve müzik dosyaları
   yonetici.json                yönetici kullanıcı adı + şifre özeti (PBKDF2)

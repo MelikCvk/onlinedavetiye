@@ -37,6 +37,7 @@ builder.Services.AddSingleton<DavetiyeDeposu>();
 builder.Services.AddSingleton<YoneticiDeposu>();
 builder.Services.AddSingleton<DosyaYukleyici>();
 builder.Services.AddSingleton<LcvSiniri>();
+builder.Services.AddSingleton<AlbumSiniri>();
 builder.Services.AddSingleton<SablonDeposu>();
 builder.Services.AddHostedService<Temizlik>();
 
@@ -179,6 +180,20 @@ app.MapGet("/yonetim/yanitlar.csv", (string? id, DavetiyeDeposu depo) =>
     var d = depo.Bul(id);
     if (d is null) return Results.NotFound();
     return Results.File(Csv.YanitListesi(depo.Yanitlar(d.Id)), "text/csv; charset=utf-8", $"{d.Kod}-lcv-listesi.csv");
+}).RequireAuthorization();
+
+// Anı albümü (ZIP): davet sahibinin gizli bağlantısından ve panelden
+app.MapGet("/{kod}/album.zip", (string kod, string? a, DavetiyeDeposu depo) =>
+{
+    var d = depo.KodlaBul(kod);
+    if (d is null || d.SuresiDoldu(Gorunum.TurkiyeSaati()) || !Gorunum.EsitMi(a, d.SahipAnahtari) || depo.AlbumSayisi(d.Id) == 0) return Results.NotFound();
+    return Results.File(depo.AlbumZip(d), "application/zip", $"{d.Kod}-ani-albumu.zip");
+});
+app.MapGet("/yonetim/album.zip", (string? id, DavetiyeDeposu depo) =>
+{
+    var d = depo.Bul(id);
+    if (d is null || depo.AlbumSayisi(d.Id) == 0) return Results.NotFound();
+    return Results.File(depo.AlbumZip(d), "application/zip", $"{d.Kod}-ani-albumu.zip");
 }).RequireAuthorization();
 
 // Davetiyelerde kişisel bilgi (isim, adres) var: arama motorları yalnızca ana sayfayı görsün

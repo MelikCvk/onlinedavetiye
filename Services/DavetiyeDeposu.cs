@@ -1,3 +1,4 @@
+using System.IO.Compression;
 using System.Collections.Concurrent;
 using System.Text.Encodings.Web;
 using System.Text.Json;
@@ -11,7 +12,7 @@ public sealed class VeriYollari
     public VeriYollari(string kok)
     {
         Kok = kok;
-        foreach (var k in new[] { Kok, YuklemeKlasoru, DavetiyeKlasoru, YanitKlasoru, SilinenKlasoru }) Directory.CreateDirectory(k);
+        foreach (var k in new[] { Kok, YuklemeKlasoru, DavetiyeKlasoru, YanitKlasoru, AlbumKlasoru, SilinenKlasoru }) Directory.CreateDirectory(k);
     }
 
     public string Kok { get; }
@@ -21,6 +22,7 @@ public sealed class VeriYollari
     public string DavetiyeKlasoru => Path.Combine(Kok, "davetiyeler");
     public string YanitKlasoru => Path.Combine(Kok, "yanitlar");
     public string SilinenKlasoru => Path.Combine(Kok, "silinenler");
+    public string AlbumKlasoru => Path.Combine(Kok, "album");
     public string AnahtarKlasoru => Path.Combine(Kok, "anahtarlar");
 
     /// <summary>Sunucuda App_Data yazma izni yoksa burada hata verir.</summary>
@@ -54,6 +56,7 @@ public sealed class DavetiyeDeposu
     private readonly Lock _kilit = new();
     private readonly ConcurrentDictionary<string, Davetiye> _davetiyeler = new();
     private readonly ConcurrentDictionary<string, List<Yanit>> _yanitlar = new();
+    private readonly ConcurrentDictionary<string, List<AlbumFoto>> _album = new();
 
     public DavetiyeDeposu(VeriYollari yollar, DosyaYukleyici dosyalar, ILogger<DavetiyeDeposu> log)
     {
@@ -66,6 +69,7 @@ public sealed class DavetiyeDeposu
             if (d is null) continue;
             _davetiyeler[d.Id] = d;
             _yanitlar[d.Id] = Oku<List<Yanit>>(YanitDosyasi(d.Id)) ?? [];
+            _album[d.Id] = Oku<List<AlbumFoto>>(AlbumDosyasi(d.Id)) ?? [];
         }
         if (_davetiyeler.IsEmpty && !Directory.EnumerateFileSystemEntries(yollar.SilinenKlasoru).Any())
             Kaydet(OrnekDavetiye.Olustur());
@@ -126,6 +130,7 @@ public sealed class DavetiyeDeposu
         {
             if (!_davetiyeler.TryRemove(id, out var d)) return;
             _yanitlar.TryRemove(id, out _);
+            AlbumuSil(id);
             var damga = Gorunum.TurkiyeSaati().ToString("yyyyMMdd-HHmmss");
             Tasi(Path.Combine(_yollar.DavetiyeKlasoru, id + ".json"), Path.Combine(_yollar.SilinenKlasoru, $"{damga}-{d.Kod}-davetiye.json"));
             Tasi(YanitDosyasi(id), Path.Combine(_yollar.SilinenKlasoru, $"{damga}-{d.Kod}-yanitlar.json"));
@@ -173,6 +178,7 @@ public sealed class DavetiyeDeposu
             DosyalariSil(d);
             if (_yanitlar.TryGetValue(d.Id, out var l)) lock (l) l.Clear();
             if (File.Exists(YanitDosyasi(d.Id))) File.Delete(YanitDosyasi(d.Id));
+            AlbumuSil(d.Id);
 
             _log.LogInformation("Süresi dolan davetiye pasife alındı, verileri silindi: {Kod}", d.Kod);
             sayi++;
@@ -235,7 +241,87 @@ public sealed class DavetiyeDeposu
         }
     }
 
+    // ---------- Anı albümü ----------
+
+    public IReadOnlyList<AlbumFoto> Album(string davetiyeId)
+    {
+        if (!_album.TryGetValue(davetiyeId, out var l)) return [];
+        lock (l) return l.OrderByDescending(f => f.Tarih).ToList();
+    }
+
+    public int AlbumSayisi(string davetiyeId)
+    {
+        if (!_album.TryGetValue(davetiyeId, out var l)) return 0;
+        lock (l) return l.Count;
+    }
+
+    /// <summary>Fotoğrafları albüme ekler; albüm dolduysa sığmayanlar eklenmez ve eklenmeyenler döner.</summary>
+    public IReadOnlyList<AlbumFoto> AlbumeEkle(string davetiyeId, IEnumerable<AlbumFoto> fotolar)
+    {
+        var l = _album.GetOrAdd(davetiyeId, _ => []);
+        var eklenmeyen = new List<AlbumFoto>();
+        lock (l)
+        {
+            foreach (var f in fotolar)
+            {
+                if (l.Count >= Davetiye.AzamiAlbum) { eklenmeyen.Add(f); continue; }
+                f.Tarih = Gorunum.TurkiyeSaati();
+                l.Add(f);
+            }
+            Yaz(AlbumDosyasi(davetiyeId), l);
+        }
+        return eklenmeyen;
+    }
+
+    public void AlbumFotoSil(string davetiyeId, string fotoId)
+    {
+        if (!_album.TryGetValue(davetiyeId, out var l)) return;
+        lock (l)
+        {
+            var f = l.FirstOrDefault(x => x.Id == fotoId);
+            if (f is null) return;
+            l.Remove(f);
+            Yaz(AlbumDosyasi(davetiyeId), l);
+            _dosyalar.Sil(f.Yol);
+        }
+    }
+
+    /// <summary>Misafir fotoğrafları kişisel veridir: yedeği tutulmaz, hemen silinir.</summary>
+    private void AlbumuSil(string davetiyeId)
+    {
+        if (_album.TryGetValue(davetiyeId, out var l))
+        {
+            lock (l)
+            {
+                foreach (var f in l) _dosyalar.Sil(f.Yol);
+                l.Clear();
+            }
+        }
+        if (File.Exists(AlbumDosyasi(davetiyeId))) File.Delete(AlbumDosyasi(davetiyeId));
+    }
+
+    /// <summary>Albümü ZIP olarak geçici dosyaya yazar; dosya okunup kapanınca silinir.</summary>
+    public FileStream AlbumZip(Davetiye d)
+    {
+        var yol = Path.Combine(Path.GetTempPath(), "album-" + Guid.NewGuid().ToString("N") + ".zip");
+        using (var zip = System.IO.Compression.ZipFile.Open(yol, System.IO.Compression.ZipArchiveMode.Create))
+        {
+            var sira = 0;
+            foreach (var f in Album(d.Id).OrderBy(f => f.Tarih))
+            {
+                var kaynak = _dosyalar.DiskYolu(f.Yol);
+                if (kaynak is null || !File.Exists(kaynak)) continue;
+                var ad = Gorunum.KisaKod(f.Ad);
+                var giris = $"{++sira:000}{(ad.Length > 0 ? "-" + ad : "")}{Path.GetExtension(kaynak)}";
+                zip.CreateEntryFromFile(kaynak, giris, System.IO.Compression.CompressionLevel.NoCompression);
+            }
+        }
+        return new FileStream(yol, FileMode.Open, FileAccess.Read, FileShare.None, 81920, FileOptions.DeleteOnClose | FileOptions.Asynchronous);
+    }
+
     // ---------- Dosya işlemleri ----------
+
+    private string AlbumDosyasi(string id) => Path.Combine(_yollar.AlbumKlasoru, id + ".json");
 
     private string YanitDosyasi(string id) => Path.Combine(_yollar.YanitKlasoru, id + ".json");
 

@@ -39,6 +39,14 @@ public class Davetiye
     public int AzamiKisi { get; set; } = 5;
     public string LcvNotu { get; set; } = "";
 
+    /// <summary>Anı albümü: misafirler etkinlik günü fotoğraf yükler, yalnızca davet sahibi görür.</summary>
+    public bool AlbumAcik { get; set; }
+    public const int AzamiAlbum = 300;
+
+    /// <summary>Albüme yükleme etkinlik günü başlar, davetiye kapanana kadar sürer.</summary>
+    public DateTime AlbumAcilis => Tarih.Date;
+    public bool AlbumYuklenebilir(DateTime simdi) => AlbumAcik && !Demo && simdi >= AlbumAcilis && simdi < BitisZamani;
+
     /// <summary>Hediye / takı yerine para göndermek isteyenler için IBAN (isteğe bağlı).</summary>
     public string HediyeMetni { get; set; } = "";
     public string Iban { get; set; } = "";
@@ -96,6 +104,16 @@ public class Yanit
     public string Not { get; set; } = "";
     public DateTime Tarih { get; set; }
     public bool Guncellendi { get; set; }
+}
+
+/// <summary>Misafirin anı albümüne yüklediği fotoğraf. App_Data/album/{davetiyeId}.json</summary>
+public class AlbumFoto
+{
+    public string Id { get; set; } = Guid.NewGuid().ToString("N");
+    public string Yol { get; set; } = "";
+    /// <summary>Yükleyenin yazdığı isim (isteğe bağlı).</summary>
+    public string Ad { get; set; } = "";
+    public DateTime Tarih { get; set; }
 }
 
 public record YanitOzeti(int Yanit, int GelenYanit, int GelenKisi, int Gelmeyen)
@@ -193,6 +211,7 @@ public class DavetiyeFormu
 
     public string Tema { get; set; } = "altin";
     public string Stil { get; set; } = "klasik";
+    public bool AlbumAcik { get; set; }
 
     [Display(Name = "Hediye metni"), StringLength(300)]
     public string HediyeMetni { get; set; } = "";
@@ -241,6 +260,7 @@ public class Sablon
     public bool Muzik { get; set; } = true;
     public bool Lcv { get; set; } = true;
     public bool Hediye { get; set; }
+    public bool Album { get; set; }
 
     public int AzamiKisi { get; set; } = 5;
     public string LcvNotu { get; set; } = "";
@@ -277,6 +297,7 @@ public class SablonFormu
     public bool Muzik { get; set; }
     public bool Lcv { get; set; }
     public bool Hediye { get; set; }
+    public bool Album { get; set; }
     [Display(Name = "Bir yanıtta en fazla kişi"), Range(1, 20, ErrorMessage = "1 ile 20 arasında olmalı.")]
     public int AzamiKisi { get; set; } = 5;
     [Display(Name = "LCV notu"), StringLength(200)]
