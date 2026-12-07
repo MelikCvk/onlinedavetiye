@@ -294,7 +294,7 @@
         on.appendChild(araba);
         var NS = 'http://www.w3.org/2000/svg', yapraklar = [], renk = ['#ffffff', '#fbe1e4', '#fff3e6', '#f7d2d8'];
         var cx = function (z) { return 206 + 58 * Math.sin(z * 0.33 + 0.4) / Math.pow(z, 0.55) - 30 / z; };
-        var sure = 6800, bas = null, z0 = 1.85, z1 = 34;
+        var sure = 4800, bas = null, z0 = 1.85, z1 = 34;
         var kare = function (t) {
             if (bas === null) bas = t;
             var u = Math.min(1, (t - bas) / sure);
@@ -323,7 +323,7 @@
             }
             if (u < 1 || yapraklar.length) requestAnimationFrame(kare);
         };
-        setTimeout(function () { requestAnimationFrame(kare); }, 350);
+        setTimeout(function () { requestAnimationFrame(kare); }, 150);
     }
 
     // ---------- Daktilo yazısı (mektup düzeni) ----------

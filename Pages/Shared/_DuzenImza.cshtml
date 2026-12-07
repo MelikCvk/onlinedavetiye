@@ -37,7 +37,7 @@
     var cerceveli = stil is "botanik" or "lale" or "mektup" or "masal";
     // Sahneli düzenler: açılışta canlı illüstrasyon oynar, kamera gökyüzüne kayar, isimler sonra belirir
     var sahne = stil is "araba" or "balon" or "bogaz";
-    var gg = stil switch { "araba" => 5.2, "balon" => 5.4, "bogaz" => 5.4, _ => 0.0 };
+    var gg = stil switch { "araba" => 1.2, "balon" => 1.0, "bogaz" => 1.2, _ => 0.0 };
     string G(double v) => (v + gg).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
     var tarihKisa = d.Tarih.ToString("dd · MM · yyyy", Gorunum.Tr);
     var davetliMetni = Model.Misafir is not null ? $"Sevgili {Model.Misafir}" : "Davetlisiniz";

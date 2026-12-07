@@ -1057,12 +1057,12 @@ html:has(.stil-kemer) { scroll-snap-type: y proximity; }
 .sahne.oynat .sahne-svg, .sahne.son .sahne-svg { transform: translateY(var(--son, 0px)); }
 .sahne.son *, .sahne.son .sahne-svg { transition: none !important; }
 .sahne .sin-kahraman-ic { padding: calc(46px + env(safe-area-inset-top)) 22px 0; }
-.sahne .kaydir { opacity: 0; transition: opacity 1s ease 7s; }
+.sahne .kaydir { opacity: 0; transition: opacity 1s ease 3s; }
 .acildi .sahne .kaydir { opacity: 1; }
 .sahne-anlik .giris { transition-delay: .1s !important; }
-.sahne-araba { --pd: 4.1s; --pan: 2.8s; }
-.sahne-balon { --pd: .9s; --pan: 6.4s; }
-.sahne-bogaz { --pd: 4.3s; --pan: 2.8s; }
+.sahne-araba { --pd: .9s; --pan: 2.2s; }
+.sahne-balon { --pd: .3s; --pan: 3s; }
+.sahne-bogaz { --pd: 1s; --pan: 2.2s; }
 
 /* açılış: sahnenin ilk karesi görünür, altta dokunma kartı */
 .js .perde.perde-sahne:not([hidden]) { background: linear-gradient(180deg, rgba(0, 0, 0, .1) 0%, transparent 35%, rgba(8, 6, 14, .25) 60%, rgba(8, 6, 14, .82) 100%) !important; place-items: end center; padding-bottom: calc(9vh + env(safe-area-inset-bottom)); transition: opacity .7s ease, visibility 0s linear .7s; }
@@ -1086,7 +1086,7 @@ html:has(.stil-kemer) { scroll-snap-type: y proximity; }
 .s-yildiz, .s-pirilti { animation: pirilti 2.8s ease-in-out var(--d, 0s) infinite alternate; }
 
 /* Kapadokya: balonlar yükselir ve salınır */
-.s-yuksel { transform: translateY(var(--dy)); transition: transform var(--t) cubic-bezier(.33, .08, .25, 1) var(--d); }
+.s-yuksel { transform: translateY(var(--dy)); transition: transform calc(var(--t) * .62) cubic-bezier(.33, .08, .25, 1) calc(var(--d) * .5); }
 .oynat .s-yuksel, .son .s-yuksel { transform: none; }
 .s-salla { animation: sSalla var(--k, 5s) ease-in-out infinite alternate; }
 @keyframes sSalla { from { transform: translateY(-5px); } to { transform: translateY(6px); } }
@@ -1096,13 +1096,13 @@ html:has(.stil-kemer) { scroll-snap-type: y proximity; }
 @keyframes sGunes { to { transform: translateY(-18px); } }
 
 /* Boğaz: vapur geçer, köprü ışıkları renk değiştirir, havai fişekler */
-.s-vapur { transform: translateX(-30px); transition: transform 8s cubic-bezier(.3, .1, .35, 1) .2s; }
+.s-vapur { transform: translateX(-30px); transition: transform 5s cubic-bezier(.3, .1, .35, 1) .2s; }
 .oynat .s-vapur, .son .s-vapur { transform: translateX(270px); }
 .s-iz { animation: sYakamoz 1s ease-in-out infinite alternate; }
 .s-led circle { fill: #c9b6ff; animation: sLed 4s linear calc(var(--i) * -.06s) infinite; }
 @keyframes sLed { 0%, 100% { fill: #c9b6ff; } 33% { fill: #7fd8ff; } 66% { fill: #fff2c4; } }
 .s-havai { transform-box: fill-box; transform-origin: center; transform: scale(0); opacity: 0; }
-.oynat .s-havai { animation: sHavai 3.4s ease-out calc(var(--d) + 4.6s) infinite; }
+.oynat .s-havai { animation: sHavai 3.4s ease-out calc(var(--d) + 1.6s) infinite; }
 .son .s-havai { animation: sHavai 3.4s ease-out var(--d) infinite; }
 @keyframes sHavai { 0% { transform: scale(.05); opacity: 1; } 55% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.12) translateY(8px); opacity: 0; } }
 
@@ -1133,3 +1133,5 @@ html:has(.stil-kemer) { scroll-snap-type: y proximity; }
     .stil-balon { background: #3b3560; }
     .stil-bogaz { background: #050a1e; }
 }
+/* Sahnelerde isimler erken geldiği için müzik bildirimi altta çıkar */
+body:has(.sahne) .muzik-bildirim { top: auto; bottom: calc(26px + env(safe-area-inset-bottom)); }
