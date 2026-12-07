@@ -173,10 +173,25 @@ public static class Stiller
     [
         ("sinematik", "Sinematik", "Tam ekran fotoğraf, yağan yapraklar, altın yaldızlı isimler, animasyonlu bölümler"),
         ("klasik", "Klasik", "Zarf açılışı, alt alta kartlar"),
-        ("kemer", "Kemer", "Mühürlü kapı açılışı, kemerli çerçeve, her bölüm tam ekran")
+        ("kemer", "Kemer", "Mühürlü kapı açılışı, kemerli çerçeve, her bölüm tam ekran"),
+        ("gece", "İmza · Yıldızlı Gece", "Gece mavisi gökyüzü, parıldayan ve kayan yıldızlar, ay ışığında altın isimler"),
+        ("botanik", "İmza · Botanik", "Açılan yeşil dallar, suluboya yapraklar, uçuşan kelebekler, kemerli fotoğraf"),
+        ("editoryal", "İmza · Editoryal", "Dergi kapağı gibi: dev tipografi, siyah-beyaz fotoğraflar, kayan yazı şeridi"),
+        ("lale", "İmza · Lale (Kına)", "Bordo-altın Osmanlı motifleri, sallanan fenerler, yükselen altın kıvılcımlar"),
+        ("mektup", "İmza · Vintage Mektup", "Mühürlü zarf açılır, mektup çıkar; daktilo yazısı, posta pulu, polaroid"),
+        ("masal", "İmza · Masal (Sünnet & Doğum günü)", "Hediye kutusu açılır, konfeti patlar, balonlar uçar; renkli ve neşeli")
     ];
 
     public static bool Var(string? kod) => Liste.Any(t => t.Kod == kod);
+
+    /// <summary>Tam ekran, animasyon motorlu "imza" düzenleri (klasik ve kemer dışındakiler).</summary>
+    public static bool Imza(string? kod) => Var(kod) && kod is not ("klasik" or "kemer");
+
+    /// <summary>İmza düzenleri kendi renk paletiyle gelir; tarayıcı çubuğu rengi.</summary>
+    public static string? Renk(string? kod) => kod switch
+    {
+        "gece" => "#0b1430", "botanik" => "#f4f1e8", "editoryal" => "#f2efe9", "lale" => "#3b0d18", "mektup" => "#e9dcc3", "masal" => "#fff4e8", _ => null
+    };
 }
 
 /// <summary>Uygulamayla gelen, telifsiz hazır müzikler (wwwroot/muzik).</summary>

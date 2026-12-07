@@ -15,7 +15,7 @@
     var lcvAcik = d.LcvAlinabilir(Model.Simdi);
     var f = Model.Form;
     var o = Model.OncekiYanit;
-    var temaRenk = Temalar.Liste.FirstOrDefault(t => t.Kod == d.Tema).Zemin ?? "#f8f3ea";
+    var temaRenk = Stiller.Renk(d.Stil) ?? Temalar.Liste.FirstOrDefault(t => t.Kod == d.Tema).Zemin ?? "#f8f3ea";
     var kemer = d.Stil == "kemer";
     var stil = Stiller.Var(d.Stil) ? d.Stil : "klasik";
     // Form gönderiminden dönen misafir açılış ekranını tekrar görmesin, doğrudan ilgili bölüme insin
@@ -45,10 +45,20 @@
     }
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    @if (stil == "sinematik")
+    @if (Stiller.Imza(stil))
     {
-        <link rel="preload" href="/fonts/pinyon-script-latin.woff2" as="font" type="font/woff2" crossorigin>
-        <link rel="preload" href="/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
+        var onFontlar = stil switch
+        {
+            "editoryal" => new[] { "playfair-display-latin-900-normal", "playfair-display-latin-400-italic" },
+            "mektup" => new[] { "special-elite-latin-400-normal", "caveat-latin-700-normal" },
+            "masal" => new[] { "fredoka-latin-700-normal" },
+            "gece" or "lale" => new[] { "great-vibes-normal-latin", "cinzel-latin" },
+            _ => new[] { "pinyon-script-latin", "cinzel-latin" }
+        };
+        foreach (var fnt in onFontlar)
+        {
+            <link rel="preload" href="/fonts/@(fnt).woff2" as="font" type="font/woff2" crossorigin>
+        }
         @if (kapak is not null)
         {
             <link rel="preload" href="@kapak" as="image">
@@ -62,14 +72,14 @@
     <link rel="stylesheet" href="~/assets/davetiye.css" asp-append-version="true">
     <script>document.documentElement.className = 'js';</script>
 </head>
-<body class="tema-@d.Tema stil-@stil@(Model.Onizleme ? " onizleme" : "")">
+<body class="tema-@d.Tema stil-@stil@(Stiller.Imza(stil) ? " imzastil" : "")@(Model.Onizleme ? " onizleme" : "")">
 
 @if (Model.Onizleme)
 {
     <div class="onizleme-seridi">Önizleme@(d.Yayinda ? "" : " · Taslak: misafirler henüz göremez") · <a href="/yonetim/duzenle?id=@d.Id">← Düzenlemeye dön</a></div>
 }
 
-<partial name="@(stil == "sinematik" ? "_DuzenSinematik" : "_DuzenKlasik")" model="Model" />
+<partial name="@(Stiller.Imza(stil) ? "_DuzenImza" : "_DuzenKlasik")" model="Model" />
 
 @if (muzik is not null)
 {

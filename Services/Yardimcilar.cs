@@ -190,7 +190,7 @@ public static class Takvim
 /// </summary>
 public static class OrnekDavetiye
 {
-    public const int Surum = 2;
+    public const int Surum = 3;
 
     public static IReadOnlyList<Davetiye> Liste()
     {
@@ -234,6 +234,52 @@ public static class OrnekDavetiye
         var klasik = Temel("ornek-klasik", "klasik", "altin", "Zeynep", "Emre");
         klasik.KapakYolu = "/demo/g8.jpg";
         klasik.Galeri = galeri.Skip(4).Take(6).ToList();
-        return [Temel("ornek", "sinematik", "altin", "Elif", "Can"), kemer, klasik];
+
+        List<string> G(params int[] n) => n.Select(i => $"/demo/g{i}.jpg").ToList();
+        var gece = Temel("ornek-gece", "gece", "gece", "Defne", "Arda");
+        gece.KapakYolu = "/demo/gece-kapak.jpg"; gece.Galeri = G(19, 18, 2, 15, 9, 6); gece.MuzikYolu = "/muzik/kanon.mp3";
+        gece.UstBaslik = "Yıldızların altında evleniyoruz";
+
+        var botanik = Temel("ornek-botanik", "botanik", "zeytin", "Ece", "Bora");
+        botanik.KapakYolu = "/demo/botanik-kapak.jpg"; botanik.Galeri = G(11, 12, 13, 1, 17, 3); botanik.MuzikYolu = "/muzik/romantik-piyano.mp3";
+        botanik.MekanAdi = "Lavanta Bahçe Evi"; botanik.Adres = "Çamlık Yolu No:12, Urla / İzmir";
+
+        var editoryal = Temel("ornek-editoryal", "editoryal", "altin", "Lara", "Deniz");
+        editoryal.KapakYolu = "/demo/editoryal-kapak.jpg"; editoryal.Galeri = G(2, 5, 7, 4, 16, 10); editoryal.MuzikYolu = "/muzik/romantik-piyano.mp3";
+        editoryal.UstBaslik = "Save the date"; editoryal.MekanAdi = "Galata Loft"; editoryal.Adres = "Kemankeş Mahallesi, Karaköy / İstanbul";
+
+        var kina = Temel("ornek-kina", "lale", "bordo", "Aslı", "Mert");
+        kina.Tur = "kina"; kina.UstBaslik = "Kına Gecemize Davetlisiniz"; kina.KapakYolu = "/demo/kina-kapak.jpg"; kina.Galeri = G(14, 15, 16, 13, 8);
+        kina.MuzikYolu = "/muzik/kina-gecesi.mp3"; kina.MekanAdi = "Konak Bahçesi"; kina.Adres = "Kuzguncuk Mahallesi, Üsküdar / İstanbul";
+        kina.DavetMetni = "Gelinimizin baba ocağından uğurlandığı bu anlamlı gecede, kına yakıp türküler söyleyeceğiz.\n\nBu güzel geceyi sizinle paylaşmaktan mutluluk duyarız.";
+        kina.Program =
+        [
+            new() { Saat = "19:30", Baslik = "Karşılama ve ikram" },
+            new() { Saat = "20:30", Baslik = "Gelin alayı" },
+            new() { Saat = "21:00", Baslik = "Kına yakma töreni" },
+            new() { Saat = "22:00", Baslik = "Eğlence ve müzik" }
+        ];
+
+        var mektup = Temel("ornek-mektup", "mektup", "altin", "Selin", "Kaan");
+        mektup.KapakYolu = "/demo/mektup-kapak.jpg"; mektup.Galeri = G(17, 1, 19, 9, 12); mektup.MuzikYolu = "/muzik/muzik-kutusu.mp3";
+        mektup.UstBaslik = "Bir mektup var size";
+
+        var masal = Temel("ornek-masal", "masal", "altin", "Ali Efe", "");
+        masal.Tur = "sunnet"; masal.UstBaslik = "Sünnet Düğünüme Davetlisiniz"; masal.KapakYolu = null; masal.Galeri = []; masal.MuzikYolu = "/muzik/neseli-kutlama.mp3";
+        masal.DavetMetni = "Artık kocaman bir delikanlı oluyorum! Bu mutlu günümde sizi de yanımda görmek istiyorum.\n\nGelin, birlikte eğlenelim!";
+        masal.AileMetni = "Annesi & Babası\nGül & Murat Kaya";
+        masal.MekanAdi = "Masal Bahçesi Davet Salonu"; masal.Adres = "Bağdat Caddesi No:240, Kadıköy / İstanbul";
+        masal.HediyeMetni = ""; masal.Iban = ""; masal.IbanSahibi = "";
+        masal.Program =
+        [
+            new() { Saat = "14:00", Baslik = "Karşılama ve ikram" },
+            new() { Saat = "15:00", Baslik = "Sünnet töreni" },
+            new() { Saat = "16:00", Baslik = "Pasta ve hediyeler" },
+            new() { Saat = "16:30", Baslik = "Eğlence ve müzik" }
+        ];
+        masal.Tarih = tarih.AddDays(1).AddHours(14);
+        masal.LcvNotu = "Lütfen kaç kişi geleceğinizi bildirin; çocuklar için ayrı oyun alanı olacak.";
+
+        return [Temel("ornek", "sinematik", "altin", "Elif", "Can"), kemer, klasik, gece, botanik, editoryal, kina, mektup, masal];
     }
 }
