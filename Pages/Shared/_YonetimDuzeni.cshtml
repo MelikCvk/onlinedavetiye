@@ -1,0 +1,69 @@
+@{
+    var sayfa = ViewContext.RouteData.Values["page"] as string ?? "";
+    var yeni = sayfa == "/Yonetim/Duzenle" && string.IsNullOrEmpty(Context.Request.Query["id"]);
+    var menu = new (string Sayfa, string Ad, string Ikon, bool Aktif)[]
+    {
+        ("/Yonetim/Index", "Davetiyeler", "davetiye", sayfa is "/Yonetim/Index" or "/Yonetim/Yanitlar" || (sayfa == "/Yonetim/Duzenle" && !yeni)),
+        ("/Yonetim/Duzenle", "Yeni davetiye", "arti", yeni),
+        ("/Yonetim/Sifre", "Hesap ve şifre", "kalkan", sayfa == "/Yonetim/Sifre")
+    };
+    var bilgi = TempData["Bilgi"] as string;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <title>@ViewData["Title"] · Davetiye Yönetim</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="~/assets/yonetim.css" asp-append-version="true">
+</head>
+<body class="yonetim">
+<div class="duzen">
+    <aside class="yan">
+        <a class="yan-marka" href="/yonetim">
+            <img src="/favicon.svg" alt="" width="36" height="36">
+            <span><b>ÇevikPos Davetiye</b><small>Yönetim paneli</small></span>
+        </a>
+        <nav class="yan-menu" aria-label="Yönetim menüsü">
+            @foreach (var m in menu)
+            {
+                <a asp-page="@m.Sayfa" class="@(m.Aktif ? "aktif" : null)" aria-current="@(m.Aktif ? "page" : null)">
+                    @Ikonlar.Svg(m.Ikon)<span>@m.Ad</span>
+                </a>
+            }
+        </nav>
+        <div class="yan-alt">
+            <a href="/" target="_blank" rel="noopener" class="yan-site">@Ikonlar.Svg("magaza")<span>Tanıtım sayfası</span></a>
+            <form method="post" asp-page="/Yonetim/Cikis">
+                <button type="submit" class="yan-cikis">@Ikonlar.Sabit(Ikonlar.OkYolu)<span>Çıkış (@User.Identity?.Name)</span></button>
+            </form>
+        </div>
+    </aside>
+
+    <main class="icerik">
+        <header class="icerik-ust">
+            <div>
+                <h1>@ViewData["Title"]</h1>
+                @if (ViewData["Aciklama"] is string aciklama)
+                {
+                    <p>@aciklama</p>
+                }
+            </div>
+            @RenderSection("UstDugmeler", required: false)
+        </header>
+        @if (!string.IsNullOrEmpty(bilgi))
+        {
+            <div class="uyari uyari-basari" role="status" data-kaybol>@bilgi</div>
+        }
+        @if (ViewData.ModelState.ErrorCount > 0)
+        {
+            <div class="uyari uyari-hata" role="alert">Kaydedilmedi. Kırmızıyla işaretli alanları düzeltip yeniden kaydedin.</div>
+        }
+        @RenderBody()
+    </main>
+</div>
+<script src="~/assets/yonetim.js" asp-append-version="true"></script>
+</body>
+</html>

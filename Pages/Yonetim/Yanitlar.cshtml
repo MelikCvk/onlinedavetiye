@@ -1,0 +1,15 @@
+@page
+@model DavetiyeWeb.Pages.Yonetim.YanitlarModel
+@{
+    ViewData["Title"] = "Yanıtlar · " + Model.D.Isimler;
+    ViewData["Aciklama"] = $"{Turler.Ad(Model.D.Tur)} · {Gorunum.UzunTarih(Model.D.Tarih)} {Gorunum.Saat(Model.D.Tarih)}";
+}
+@section UstDugmeler {
+    <a class="d d-ikincil" asp-page="/Yonetim/Duzenle" asp-route-id="@Model.D.Id">Düzenle</a>
+}
+
+<div class="arac-cubugu">
+    <button type="button" class="d d-kucuk d-ikincil" data-kopyala="@Model.SahipLinki">Müşteri linkini kopyala</button>
+    <a class="d d-kucuk d-ana" href="/yonetim/yanitlar.csv?id=@Model.D.Id">Excel'e aktar</a>
+</div>
+<partial name="_YanitTablosu" model="(Model.Liste, (string?)Model.D.Id)" />

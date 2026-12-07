@@ -1,0 +1,190 @@
+using System.Security.Claims;
+using DavetiyeWeb.Models;
+using DavetiyeWeb.Services;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Metadata;
+using Microsoft.AspNetCore.StaticFiles;
+using Microsoft.Extensions.FileProviders;
+
+var builder = WebApplication.CreateBuilder(args);
+
+VeriYollari yollar;
+try
+{
+    yollar = new VeriYollari(Path.Combine(builder.Environment.ContentRootPath, "App_Data"));
+    yollar.YazmaDene();
+}
+catch (Exception ex) when (ex is UnauthorizedAccessException or IOException)
+{
+    // Sunucuda App_Data'ya yazma izni yoksa çökmek yerine açıklayıcı bir bakım sayfası göster
+    var bakim = builder.Build();
+    bakim.Logger.LogCritical(ex, "App_Data klasörüne yazılamıyor. Uygulama havuzu kullanıcısına yazma izni verin.");
+    bakim.Run(async ctx =>
+    {
+        ctx.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
+        ctx.Response.ContentType = "text/html; charset=utf-8";
+        await ctx.Response.WriteAsync("<!DOCTYPE html><html lang=\"tr\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Kurulum sürüyor</title><body style=\"font-family:system-ui,sans-serif;max-width:40rem;margin:15vh auto;padding:0 16px;line-height:1.6\"><h1>Site kuruluyor</h1><p>Sunucuda <code>App_Data</code> klasörüne yazma izni verilmesi gerekiyor (Plesk → Dosya Yöneticisi → App_Data → İzinler).</p></body></html>");
+    });
+    bakim.Run();
+    return;
+}
+
+const long AzamiIstek = 64 * 1024 * 1024;
+builder.Services.AddSingleton(yollar);
+builder.Services.AddSingleton<DavetiyeDeposu>();
+builder.Services.AddSingleton<YoneticiDeposu>();
+builder.Services.AddSingleton<DosyaYukleyici>();
+builder.Services.AddSingleton<LcvSiniri>();
+
+// Oturum çerezleri uygulama yeniden başlasa da geçerli kalsın
+builder.Services.AddDataProtection()
+    .PersistKeysToFileSystem(new DirectoryInfo(yollar.AnahtarKlasoru))
+    .SetApplicationName("cevikpos-davetiye");
+
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(o =>
+    {
+        o.LoginPath = "/yonetim/oturum";
+        o.AccessDeniedPath = "/yonetim/oturum";
+        o.Cookie.Name = "davetiye_yonetim";
+        o.Cookie.Path = "/yonetim";
+        o.Cookie.HttpOnly = true;
+        o.Cookie.SameSite = SameSiteMode.Strict;
+        o.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+        o.ExpireTimeSpan = TimeSpan.FromHours(8);
+        o.SlidingExpiration = true;
+        // Şifre değişince diğer cihazlardaki oturumlar kapanır
+        o.Events.OnValidatePrincipal = async ctx =>
+        {
+            var yonetici = ctx.HttpContext.RequestServices.GetRequiredService<YoneticiDeposu>();
+            if (ctx.Principal?.FindFirstValue("damga") != yonetici.Damga || !yonetici.KurulduMu)
+            {
+                ctx.RejectPrincipal();
+                await ctx.HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+            }
+        };
+    });
+builder.Services.AddAuthorization();
+
+builder.Services.AddRazorPages(o =>
+    {
+        o.Conventions.AuthorizeFolder("/Yonetim");
+        o.Conventions.AllowAnonymousToPage("/Yonetim/Oturum");
+        o.Conventions.AllowAnonymousToPage("/Yonetim/Kurulum");
+    })
+    .AddMvcOptions(o =>
+    {
+        // Boş bırakılan alanlar null değil "" olarak gelsin; boş alan zorunlu sayılmasın
+        o.ModelMetadataDetailsProviders.Add(new BosMetinSaglayici());
+        o.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
+    });
+builder.Services.Configure<RouteOptions>(o => o.LowercaseUrls = true);
+// Türkçe karakterler HTML'de &#x131; gibi kodlanmadan, olduğu gibi yazılsın
+builder.Services.Configure<Microsoft.Extensions.WebEncoders.WebEncoderOptions>(o =>
+    o.TextEncoderSettings = new System.Text.Encodings.Web.TextEncoderSettings(System.Text.Unicode.UnicodeRanges.All));
+// Fotoğraf ve müzik yüklemeleri (web.config'teki IIS sınırıyla aynı)
+builder.Services.Configure<Microsoft.AspNetCore.Http.Features.FormOptions>(o => o.MultipartBodyLengthLimit = AzamiIstek);
+builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestBodySize = AzamiIstek);
+
+var app = builder.Build();
+
+// Uygulama açılırken servisleri hazırla (kurulum kodu dosyası, örnek davetiye vb. hemen oluşsun)
+app.Services.GetRequiredService<DavetiyeDeposu>();
+app.Services.GetRequiredService<YoneticiDeposu>();
+
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/hata");
+}
+app.UseStatusCodePagesWithReExecute("/hata", "?kod={0}");
+
+app.Use(async (ctx, next) =>
+{
+    var b = ctx.Response.Headers;
+    b.XContentTypeOptions = "nosniff";
+    b.XFrameOptions = "DENY";
+    b["Referrer-Policy"] = "strict-origin-when-cross-origin";
+    if (ctx.Request.Path.StartsWithSegments("/yonetim"))
+    {
+        b.CacheControl = "no-store";
+        b["X-Robots-Tag"] = "noindex, nofollow";
+
+        // Yönetici hesabı henüz yoksa her şey kurulum sayfasına gider
+        var yonetici = ctx.RequestServices.GetRequiredService<YoneticiDeposu>();
+        if (!yonetici.KurulduMu && !ctx.Request.Path.StartsWithSegments("/yonetim/kurulum"))
+        {
+            ctx.Response.Redirect("/yonetim/kurulum");
+            return;
+        }
+    }
+    await next();
+});
+
+var turler = new FileExtensionContentTypeProvider();
+turler.Mappings[".m4a"] = "audio/mp4";
+app.UseStaticFiles(new StaticFileOptions
+{
+    OnPrepareResponse = c =>
+    {
+        // ?v= ile sürümlenen dosyalar ve fontlar uzun süre, diğerleri kısa süre önbellekte kalır
+        c.Context.Response.Headers.CacheControl =
+            c.Context.Request.Query.ContainsKey("v") || c.Context.Request.Path.StartsWithSegments("/fonts")
+                ? "public, max-age=31536000, immutable"
+                : "public, max-age=3600";
+    }
+});
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(yollar.YuklemeKlasoru),
+    RequestPath = "/yuklenen",
+    ContentTypeProvider = turler,
+    OnPrepareResponse = c => c.Context.Response.Headers.CacheControl = "public, max-age=31536000, immutable"
+});
+
+app.UseRouting();
+app.UseAuthentication();
+app.UseAuthorization();
+app.MapRazorPages();
+
+static string SayfaAdresi(HttpRequest r, Davetiye d) => $"{r.Scheme}://{r.Host.ToUriComponent()}/{d.Kod}";
+
+// Takvime ekle (.ics): telefonların takvim uygulamasında açılır
+app.MapGet("/{kod}/takvim.ics", (string kod, HttpRequest r, DavetiyeDeposu depo) =>
+{
+    var d = depo.KodlaBul(kod);
+    if (d is null || !d.Yayinda) return Results.NotFound();
+    return Results.File(System.Text.Encoding.UTF8.GetBytes(Takvim.Ics(d, SayfaAdresi(r, d))),
+        "text/calendar; charset=utf-8", d.Kod + ".ics");
+});
+
+// Davet sahibinin gizli bağlantısından yanıt listesi (Excel)
+app.MapGet("/{kod}/liste.csv", (string kod, string? a, DavetiyeDeposu depo) =>
+{
+    var d = depo.KodlaBul(kod);
+    if (d is null || !Gorunum.EsitMi(a, d.SahipAnahtari)) return Results.NotFound();
+    return Results.File(Csv.YanitListesi(depo.Yanitlar(d.Id)), "text/csv; charset=utf-8", $"{d.Kod}-lcv-listesi.csv");
+});
+
+// Panelden yanıt listesi (Excel)
+app.MapGet("/yonetim/yanitlar.csv", (string? id, DavetiyeDeposu depo) =>
+{
+    var d = depo.Bul(id);
+    if (d is null) return Results.NotFound();
+    return Results.File(Csv.YanitListesi(depo.Yanitlar(d.Id)), "text/csv; charset=utf-8", $"{d.Kod}-lcv-listesi.csv");
+}).RequireAuthorization();
+
+// Davetiyelerde kişisel bilgi (isim, adres) var: arama motorları yalnızca ana sayfayı görsün
+app.MapGet("/robots.txt", () => Results.Text("User-agent: *\nAllow: /$\nDisallow: /\n", "text/plain; charset=utf-8"));
+
+app.Run();
+
+/// <summary>Formdaki boş metin kutularını null yerine "" olarak bağlar.</summary>
+sealed class BosMetinSaglayici : IDisplayMetadataProvider
+{
+    public void CreateDisplayMetadata(DisplayMetadataProviderContext context)
+    {
+        if (context.Key.ModelType == typeof(string)) context.DisplayMetadata.ConvertEmptyStringToNull = false;
+    }
+}

@@ -1,0 +1,43 @@
+@page
+@model DavetiyeWeb.Pages.IndexModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Online Davetiye · ÇevikPos</title>
+    <meta name="description" content="Düğün, nişan, kına ve tüm özel günleriniz için müzikli, fotoğraflı online davetiye. Linki WhatsApp'tan paylaşın, katılım yanıtlarını tek ekranda toplayın.">
+    <meta property="og:title" content="Online Davetiye · ÇevikPos">
+    <meta property="og:description" content="Müzikli, fotoğraflı online davetiye ve LCV takibi.">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/fonts/fontlar.css">
+    <link rel="stylesheet" href="~/assets/davetiye.css" asp-append-version="true">
+</head>
+<body class="tema-altin">
+<main class="davetiye tanitim">
+    <section class="kapak">
+        <p class="ust-baslik">ÇevikPos</p>
+        <h1 class="isimler"><span>Online Davetiye</span></h1>
+        <p class="tanitim-metin">Düğün, nişan, kına, sünnet ve doğum gününüz için şık bir davetiye sayfası. Linki WhatsApp'tan paylaşın, kimin geleceğini tek ekrandan takip edin.</p>
+        <div class="dugmeler">
+            @if (Model.OrnekKod is not null)
+            {
+                <a class="dugme dugme-ana" href="/@Model.OrnekKod">Örnek davetiyeyi görün</a>
+            }
+            <a class="dugme" href="https://cevikpos.com/#iletisim">Bilgi alın</a>
+        </div>
+    </section>
+    <section class="bolum">
+        <ul class="ozellikler">
+            <li><b>Katılım takibi (LCV)</b><span>Misafirler “Geliyorum / Gelemiyorum” der, kişi sayısını yazar; liste anında size gelir, Excel'e aktarılır.</span></li>
+            <li><b>Geri sayım ve konum</b><span>Büyük güne kalan süre, tek dokunuşla yol tarifi ve takvime ekleme.</span></li>
+            <li><b>Fotoğraf ve müzik</b><span>Kapak fotoğrafı, galeri ve davetiye açılırken çalan şarkınız.</span></li>
+            <li><b>Size özel bağlantı</b><span>Davetiye kendi adresinde: @(Request.Host.Host)/isminiz</span></li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>

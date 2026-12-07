@@ -1,0 +1,110 @@
+# main dalına her push'ta uygulamayı derler ve Plesk'teki alt alan adına (FTPS) yükler.
+# Secret'lar (GitHub → Settings → Secrets and variables → Actions):
+#   FTP_PASSWORD  zorunlu (cevikpos.com ile aynı FTP hesabı)
+# Sunucudaki App_Data klasörüne (davetiyeler, yanıtlar, fotoğraflar, yönetici hesabı) hiçbir zaman yazılmaz.
+name: Online Davetiye yayını
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: onlinedavetiye-yayin
+  cancel-in-progress: false
+
+jobs:
+  yayin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FTP_SERVER: 104.247.162.18
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME || 'cevikpos' }}
+      # Plesk'te alt alan adı oluşturulurken verilen belge kökü (İadeGo: /iadego.cevikpos.com/)
+      SITE_HOST: onlinedavetiye.cevikpos.com
+      SITE_DIR: /onlinedavetiye.cevikpos.com/
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Yayın paketini oluştur
+        run: |
+          set -euo pipefail
+          dotnet publish DavetiyeWeb.csproj -c Release -o yayin -p:UseAppHost=false
+          # App_Data pakete girerse sunucudaki davetiyeler ezilir; asla izin verme
+          if [ -e yayin/App_Data ]; then echo "::error::App_Data yayın paketine girmiş, yükleme durduruldu."; exit 1; fi
+          find yayin -type f | sort
+
+      - name: FTP şifresi tanımlı mı
+        env:
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          if [ -z "$FTP_PASSWORD" ]; then
+            echo "::error::FTP_PASSWORD secret'ı tanımlı değil (Settings → Secrets and variables → Actions). Sunucuya dokunulmadı."
+            exit 1
+          fi
+
+      - name: Sunucuya yükle
+        env:
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          ftp() {
+            curl -fsS --ssl-reqd -k --ftp-pasv --connect-timeout 20 --max-time 240 \
+              --speed-limit 1024 --speed-time 30 -u "$FTP_USERNAME:$FTP_PASSWORD" "$@"
+          }
+          dene() {
+            for i in 1 2 3 4 5 6 7 8; do
+              if ftp "$@"; then return 0; fi
+              echo "Yeniden deneniyor ($i)..." >&2; sleep $((i * 3))
+            done
+            return 1
+          }
+          yukle() {
+            dene --ftp-create-dirs -T "$1" "ftp://$FTP_SERVER$2" || { echo "::error::Yüklenemedi: $2"; return 1; }
+          }
+
+          # 0) Alt alan adının klasörü sunucuda olmalı; yoksa yanlış yere yüklememek için dur
+          if ! dene --list-only "ftp://$FTP_SERVER$SITE_DIR" > /dev/null; then
+            echo "::error::$SITE_DIR klasörü yok. Plesk'te $SITE_HOST alt alan adını oluşturun (belge kökü: ${SITE_DIR%/})."
+            exit 1
+          fi
+
+          # 1) Bakım sayfası: IIS uygulamayı durdurur, DLL kilitleri kalkar
+          yukle deploy/app_offline.htm "${SITE_DIR}app_offline.htm"
+          sleep 10
+
+          # 2) App_Data yoksa boş olarak oluştur (varsa içeriğine dokunulmaz)
+          ftp -o /dev/null --list-only -Q "*MKD ${SITE_DIR}App_Data" "ftp://$FTP_SERVER$SITE_DIR" || true
+
+          # 3) Uygulama dosyaları; web.config en sona
+          cd yayin
+          mapfile -t dosyalar < <(find . -type f ! -name web.config | sed 's|^\./||' | sort)
+          for f in "${dosyalar[@]}"; do
+            yukle "$f" "${SITE_DIR}$f"
+          done
+          yukle web.config "${SITE_DIR}web.config"
+
+          # 4) Bakım sayfasını kaldır; site yeni sürümle açılır
+          dene -o /dev/null --list-only -Q "DELE ${SITE_DIR}app_offline.htm" "ftp://$FTP_SERVER$SITE_DIR" \
+            || { echo "::error::app_offline.htm silinemedi; site bakım sayfasında kaldı."; exit 1; }
+          echo "Yüklendi: ${#dosyalar[@]} dosya + web.config"
+
+      - name: Siteyi kontrol et
+        run: |
+          kod=$(curl -s -o /dev/null -w "%{http_code}" --max-time 60 --retry 5 --retry-delay 5 \
+            --resolve "$SITE_HOST:443:$FTP_SERVER" "https://$SITE_HOST/" || true)
+          echo "https://$SITE_HOST/ → HTTP $kod"
+          if [ "$kod" = "503" ]; then
+            echo "::warning::Site açıldı ama App_Data klasörüne yazma izni yok. Plesk → Dosya Yöneticisi → ${SITE_DIR}App_Data → İzinler: uygulama havuzu kullanıcısına yazma izni verin."
+          elif [ "$kod" != "200" ]; then
+            echo "::error::Beklenmeyen yanıt: HTTP $kod"; exit 1
+          fi
+
+      - name: Hata olursa
+        if: failure()
+        run: echo "::warning::Yükleme yarıda kaldıysa site bakım sayfasında kalmış olabilir. Actions → bu çalışma → Re-run jobs ile tekrar deneyin."

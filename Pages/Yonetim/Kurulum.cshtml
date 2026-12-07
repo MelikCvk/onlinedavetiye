@@ -1,0 +1,37 @@
+@page
+@model DavetiyeWeb.Pages.Yonetim.KurulumModel
+@{
+    Layout = "_YonetimSade";
+    ViewData["Title"] = "İlk kurulum";
+}
+<h1>İlk kurulum</h1>
+<p class="sade-alt">
+    Yönetici hesabını oluşturun. Kurulum kodu sunucudaki <code>App_Data/kurulum-kodu.txt</code> dosyasındadır
+    (Plesk → Dosya Yöneticisi). Kod bir kez kullanılır.
+</p>
+
+@if (Model.Hata is not null)
+{
+    <div class="uyari uyari-hata" role="alert">@Model.Hata</div>
+}
+
+<form method="post" class="form">
+    <div class="alan">
+        <label for="Kod">Kurulum kodu</label>
+        <input asp-for="Kod" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+    </div>
+    <div class="alan">
+        <label for="KullaniciAdi">Kullanıcı adı</label>
+        <input asp-for="KullaniciAdi" autocomplete="username" autocapitalize="none" minlength="3" maxlength="40" required>
+    </div>
+    <div class="alan">
+        <label for="Sifre">Şifre</label>
+        <input asp-for="Sifre" type="password" autocomplete="new-password" minlength="10" maxlength="128" required>
+        <p class="ipucu">En az 10 karakter.</p>
+    </div>
+    <div class="alan">
+        <label for="SifreTekrar">Şifre (tekrar)</label>
+        <input asp-for="SifreTekrar" type="password" autocomplete="new-password" minlength="10" maxlength="128" required>
+    </div>
+    <button type="submit" class="d d-ana d-tam">Hesabı oluştur</button>
+</form>

@@ -1,0 +1,27 @@
+@page
+@model DavetiyeWeb.Pages.Yonetim.OturumModel
+@{
+    Layout = "_YonetimSade";
+    ViewData["Title"] = "Giriş";
+}
+<h1>Yönetim paneline giriş</h1>
+<p class="sade-alt">Davetiyeleri yönetmek için giriş yapın.</p>
+
+@if (Model.Hata is not null)
+{
+    <div class="uyari uyari-hata" role="alert">@Model.Hata</div>
+}
+
+<form method="post" class="form">
+    <input type="hidden" asp-for="ReturnUrl">
+    <div class="alan">
+        <label for="KullaniciAdi">Kullanıcı adı</label>
+        <input asp-for="KullaniciAdi" autocomplete="username" autocapitalize="none" required autofocus>
+    </div>
+    <div class="alan">
+        <label for="Sifre">Şifre</label>
+        <input asp-for="Sifre" type="password" autocomplete="current-password" required>
+    </div>
+    <button type="submit" class="d d-ana d-tam">Giriş yap</button>
+</form>
+<p class="sade-dip"><a href="/">← Siteye dön</a></p>

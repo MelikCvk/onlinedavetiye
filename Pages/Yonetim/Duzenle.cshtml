@@ -1,0 +1,270 @@
+@page
+@model DavetiyeWeb.Pages.Yonetim.DuzenleModel
+@{
+    var m = Model.Mevcut;
+    ViewData["Title"] = m is null ? "Yeni davetiye" : m.Isimler;
+    ViewData["Aciklama"] = m is null
+        ? "Bilgileri doldurun, kaydedin. Önce taslak olarak kaydedip önizlemeden kontrol edebilirsiniz."
+        : $"{Turler.Ad(m.Tur)} · son kayıt {m.Guncelleme.ToString("d MMMM HH:mm", Gorunum.Tr)}";
+    var adres = m is null ? null : $"{Model.Kok}/{m.Kod}";
+    var sahip = m is null ? null : $"{adres}/liste?a={m.SahipAnahtari}";
+}
+@section UstDugmeler {
+    @if (m is not null)
+    {
+        <a asp-page="/Yonetim/Onizle" asp-route-id="@m.Id" target="_blank" class="d d-ikincil">Önizle ↗</a>
+    }
+}
+
+<form method="post" enctype="multipart/form-data" class="form" data-davetiye-formu>
+    <div asp-validation-summary="ModelOnly" class="uyari uyari-hata"></div>
+
+    @if (m is not null)
+    {
+        <section class="panel paylasim">
+            <h2>Paylaşım</h2>
+            <div class="paylasim-satir">
+                <div>
+                    <b>Davetiye linki</b>
+                    <code>@adres</code>
+                    @if (!m.Yayinda)
+                    {
+                        <small class="hata">Taslak: “Yayında” işaretlenene kadar misafirler açamaz.</small>
+                    }
+                </div>
+                <button type="button" class="d d-kucuk d-ikincil" data-kopyala="@adres">Kopyala</button>
+            </div>
+            <div class="paylasim-satir">
+                <div>
+                    <b>Müşteri linki (yanıt listesi)</b>
+                    <code>@sahip</code>
+                    <small class="ipucu">Davet sahibine gönderin; kimin geleceğini giriş yapmadan görür. Misafirlerle paylaşılmamalı.</small>
+                </div>
+                <button type="button" class="d d-kucuk d-ikincil" data-kopyala="@sahip">Kopyala</button>
+            </div>
+            <div class="paylasim-satir">
+                <div>
+                    <b>Kişiye özel link</b>
+                    <small class="ipucu">Sonuna <code>?ad=Ahmet Bey</code> eklenirse davetiye “Sevgili Ahmet Bey,” diye açılır ve isim LCV formuna hazır gelir.</small>
+                </div>
+            </div>
+        </section>
+    }
+
+    <section class="panel">
+        <h2>Davetiye türü ve başlık</h2>
+        <fieldset class="alan">
+            <legend>Tür</legend>
+            <div class="tur-secim">
+                @foreach (var t in Turler.Liste)
+                {
+                    <label class="cip">
+                        <input type="radio" asp-for="Form.Tur" value="@t.Kod" data-baslik="@t.Baslik" data-metin="@t.Metin" data-cift="@(t.CiftIsim ? "1" : "0")">
+                        <span>@t.Ad</span>
+                    </label>
+                }
+            </div>
+        </fieldset>
+        <div class="alan">
+            <label asp-for="Form.UstBaslik"></label>
+            <input asp-for="Form.UstBaslik" maxlength="60" data-ust-baslik>
+            <p class="ipucu">İsimlerin üstünde görünür. Türü değiştirince otomatik güncellenir.</p>
+            <span asp-validation-for="Form.UstBaslik" class="hata"></span>
+        </div>
+        <div class="alanlar">
+            <div class="alan">
+                <label asp-for="Form.Isim1"></label>
+                <input asp-for="Form.Isim1" maxlength="40" class="buyuk" placeholder="Elif" data-isim>
+                <span asp-validation-for="Form.Isim1" class="hata"></span>
+            </div>
+            <div class="alan" data-isim2>
+                <label asp-for="Form.Isim2"></label>
+                <input asp-for="Form.Isim2" maxlength="40" class="buyuk" placeholder="Can (tek kişiyse boş bırakın)" data-isim>
+            </div>
+        </div>
+        <div class="alan">
+            <label asp-for="Form.Kod"></label>
+            <div class="on-ek"><span>@(Model.Kok.Replace("https://", "").Replace("http://", ""))/</span><input asp-for="Form.Kod" maxlength="60" autocapitalize="none" spellcheck="false" placeholder="elif-can" data-kod></div>
+            <p class="ipucu">Boş bırakırsanız isimlerden üretilir. Paylaştıktan sonra değiştirmeyin: eski link açılmaz.</p>
+            <span asp-validation-for="Form.Kod" class="hata"></span>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Metinler</h2>
+        <div class="alan">
+            <label asp-for="Form.DavetMetni"></label>
+            <textarea asp-for="Form.DavetMetni" rows="4" maxlength="600" data-sayac data-davet-metni></textarea>
+            <p class="ipucu">Paragraf için bir satır boş bırakın.</p>
+        </div>
+        <div class="alan">
+            <label asp-for="Form.AileMetni"></label>
+            <textarea asp-for="Form.AileMetni" rows="2" maxlength="300" placeholder="Ayşe & Mehmet Yılmaz'ın kızı Elif ile&#10;Zeynep & Ali Demir'in oğlu Can"></textarea>
+            <p class="ipucu">İsteğe bağlı. Anne-baba isimleri gibi.</p>
+        </div>
+        <div class="alan">
+            <label asp-for="Form.KapanisMetni"></label>
+            <input asp-for="Form.KapanisMetni" maxlength="200">
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Tarih ve mekân</h2>
+        <div class="alanlar">
+            <div class="alan">
+                <label asp-for="Form.Tarih"></label>
+                <input asp-for="Form.Tarih" type="datetime-local" step="60">
+                <span asp-validation-for="Form.Tarih" class="hata"></span>
+            </div>
+            <div class="alan">
+                <label asp-for="Form.MekanAdi"></label>
+                <input asp-for="Form.MekanAdi" maxlength="80" placeholder="Boğaziçi Davet Salonu">
+            </div>
+        </div>
+        <div class="alan">
+            <label asp-for="Form.Adres"></label>
+            <textarea asp-for="Form.Adres" rows="2" maxlength="250"></textarea>
+        </div>
+        <div class="alan">
+            <label asp-for="Form.HaritaBaglantisi"></label>
+            <input asp-for="Form.HaritaBaglantisi" type="url" maxlength="500" placeholder="https://maps.app.goo.gl/...">
+            <p class="ipucu">İsteğe bağlı ama önerilir: Google Haritalar'da mekânı açıp “Paylaş → Bağlantıyı kopyala”. Boşsa “Yol tarifi” düğmesi adresten arama yapar.</p>
+            <span asp-validation-for="Form.HaritaBaglantisi" class="hata"></span>
+        </div>
+        <h3>Program <small class="ipucu">(isteğe bağlı)</small></h3>
+        <div class="program-satirlari">
+            @for (var i = 0; i < Model.Form.Program.Count; i++)
+            {
+                <div class="program-satir">
+                    <input asp-for="Form.Program[i].Saat" type="time" aria-label="Saat">
+                    <input asp-for="Form.Program[i].Baslik" maxlength="60" placeholder="@(i switch { 0 => "Karşılama", 1 => "Nikâh töreni", 2 => "Yemek ve eğlence", _ => "" })" aria-label="Başlık">
+                </div>
+                <span asp-validation-for="Form.Program[i].Baslik" class="hata"></span>
+            }
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Tasarım</h2>
+        <fieldset class="alan">
+            <legend>Renk teması</legend>
+            <div class="tema-secim">
+                @foreach (var t in Temalar.Liste)
+                {
+                    <label class="tema-kart" style="--zemin:@t.Zemin;--vurgu:@t.Vurgu">
+                        <input type="radio" asp-for="Form.Tema" value="@t.Kod">
+                        <span class="tema-ornek"><i>Aa</i></span>
+                        <span>@t.Ad</span>
+                    </label>
+                }
+            </div>
+        </fieldset>
+
+        <h3>Kapak fotoğrafı</h3>
+        <div class="logo-alani">
+            <div class="kapak-onizleme" data-onizleme-hedef>
+                @if (Gorunum.GuvenliYol(m?.KapakYolu))
+                {
+                    <img src="@m!.KapakYolu" alt="">
+                }
+                else
+                {
+                    <span>Fotoğraf yok</span>
+                }
+            </div>
+            <div class="alan">
+                <input asp-for="Kapak" type="file" accept="image/jpeg,image/png,image/webp" data-onizleme data-kucult>
+                <p class="ipucu">Dikey ya da kare fotoğraf en iyi görünür. Büyük fotoğraflar yüklenmeden önce otomatik küçültülür. WhatsApp önizlemesinde de bu fotoğraf görünür.</p>
+                <span asp-validation-for="Kapak" class="hata"></span>
+                @if (Gorunum.GuvenliYol(m?.KapakYolu))
+                {
+                    <label class="secim"><input asp-for="KapakKaldir" type="checkbox"> Kapak fotoğrafını kaldır</label>
+                }
+            </div>
+        </div>
+
+        <h3>Galeri <small class="ipucu">(en fazla @DuzenleModel.AzamiGaleri fotoğraf)</small></h3>
+        @if (m is not null && m.Galeri.Count > 0)
+        {
+            <div class="galeri-yonetim">
+                @foreach (var g in m.Galeri.Where(Gorunum.GuvenliYol))
+                {
+                    <label class="galeri-kutu">
+                        <img src="@g" alt="" loading="lazy">
+                        <span><input type="checkbox" name="GaleriKaldir" value="@g"> Kaldır</span>
+                    </label>
+                }
+            </div>
+        }
+        <div class="alan">
+            <input asp-for="GaleriYeni" type="file" accept="image/jpeg,image/png,image/webp" multiple data-kucult>
+            <p class="ipucu">Birden fazla fotoğraf seçebilirsiniz.</p>
+            <span asp-validation-for="GaleriYeni" class="hata"></span>
+        </div>
+
+        <h3>Müzik</h3>
+        @if (Gorunum.GuvenliYol(m?.MuzikYolu))
+        {
+            <audio src="@m!.MuzikYolu" controls preload="none" class="muzik-oynatici"></audio>
+        }
+        <div class="alan">
+            <input asp-for="Muzik" type="file" accept="audio/mpeg,audio/mp4,.mp3,.m4a">
+            <p class="ipucu">MP3 veya M4A, en fazla 12 MB. Misafir davetiyeyi açınca çalmaya başlar; sağ alttaki düğmeyle kapatabilir.</p>
+            <span asp-validation-for="Muzik" class="hata"></span>
+            @if (Gorunum.GuvenliYol(m?.MuzikYolu))
+            {
+                <label class="secim"><input asp-for="MuzikKaldir" type="checkbox"> Müziği kaldır</label>
+            }
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Katılım yanıtı (LCV)</h2>
+        <label class="secim"><input asp-for="Form.LcvAcik" type="checkbox"> Davetiyede katılım formu olsun</label>
+        <div class="alanlar" style="margin-top:14px">
+            <div class="alan">
+                <label asp-for="Form.LcvSonTarih"></label>
+                <input asp-for="Form.LcvSonTarih" type="date">
+                <p class="ipucu">Boşsa etkinliğe kadar açık kalır.</p>
+                <span asp-validation-for="Form.LcvSonTarih" class="hata"></span>
+            </div>
+            <div class="alan">
+                <label asp-for="Form.AzamiKisi"></label>
+                <input asp-for="Form.AzamiKisi" type="number" min="1" max="20" inputmode="numeric">
+                <span asp-validation-for="Form.AzamiKisi" class="hata"></span>
+            </div>
+        </div>
+        <div class="alan">
+            <label asp-for="Form.LcvNotu"></label>
+            <input asp-for="Form.LcvNotu" maxlength="200" placeholder="Lütfen katılım durumunuzu 1 Haziran'a kadar bildirin.">
+        </div>
+    </section>
+
+    <section class="panel panel-uyari">
+        <h2>Müşteri notu</h2>
+        <div class="alan">
+            <textarea asp-for="Form.MusteriNotu" rows="2" maxlength="1000" placeholder="Müşteri adı, telefonu, ücret, ödeme durumu…"></textarea>
+            <p class="ipucu">Yalnızca panelde görünür.</p>
+        </div>
+    </section>
+
+    <div class="kaydet-cubugu">
+        <label class="secim yayinda"><input asp-for="Form.Yayinda" type="checkbox"> Yayında</label>
+        <button type="submit" class="d d-ana" data-kaydet>Kaydet</button>
+    </div>
+</form>
+
+@if (m is not null)
+{
+    <section class="panel tehlike-bolgesi">
+        <h2>Diğer işlemler</h2>
+        <div class="urun-islemler">
+            <form method="post" asp-page-handler="YeniAnahtar" asp-route-id="@m.Id" data-onay="Müşteri linki yenilensin mi? Eski link artık açılmaz.">
+                <button type="submit" class="d d-kucuk d-ikincil">Müşteri linkini yenile</button>
+            </form>
+            <form method="post" asp-page-handler="Sil" asp-route-id="@m.Id" data-onay="“@m.Isimler” davetiyesi ve tüm yanıtları silinsin mi?">
+                <button type="submit" class="d d-kucuk d-tehlike">Davetiyeyi sil</button>
+            </form>
+        </div>
+    </section>
+}

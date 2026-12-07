@@ -1,0 +1,67 @@
+@page
+@model DavetiyeWeb.Pages.Yonetim.IndexModel
+@{
+    ViewData["Title"] = "Davetiyeler";
+    ViewData["Aciklama"] = "Davetiyeleri oluşturun, linki müşterinize gönderin, yanıtları takip edin.";
+    var simdi = Gorunum.TurkiyeSaati();
+    var toplamKisi = Model.Liste.Sum(x => x.O.GelenKisi);
+}
+@section UstDugmeler {
+    <a asp-page="/Yonetim/Duzenle" class="d d-ana">+ Yeni davetiye</a>
+}
+
+<div class="ozet">
+    <div class="ozet-kutu"><b>@Model.Liste.Count</b><span>davetiye</span></div>
+    <div class="ozet-kutu"><b>@Model.Liste.Count(x => x.D.Yayinda && x.D.Tarih >= simdi.Date)</b><span>yayında ve yaklaşan</span></div>
+    <div class="ozet-kutu"><b>@Model.Liste.Sum(x => x.O.Yanit)</b><span>LCV yanıtı (@toplamKisi kişi)</span></div>
+</div>
+
+@if (Model.Liste.Count == 0)
+{
+    <section class="panel bos">Henüz davetiye yok. <a asp-page="/Yonetim/Duzenle">İlk davetiyeyi oluşturun →</a></section>
+}
+
+<ul class="urun-listesi">
+    @foreach (var (d, o) in Model.Liste)
+    {
+        var tema = Temalar.Liste.FirstOrDefault(t => t.Kod == d.Tema);
+        var adres = $"{Model.Kok}/{d.Kod}";
+        var sahip = $"{adres}/liste?a={d.SahipAnahtari}";
+        var gecti = d.Tarih < simdi.Date;
+        var paylas = $"{d.Isimler} · {d.UstBaslik}\n{Gorunum.UzunTarih(d.Tarih)} · {Gorunum.Saat(d.Tarih)}\n\nDavetiyemiz: {adres}";
+        <li class="urun-satir @(d.Yayinda ? null : "gizli")" style="--c1:@tema.Vurgu;--c2:@tema.Vurgu">
+            <span class="urun-rozet">
+                @if (Gorunum.GuvenliYol(d.KapakYolu))
+                {
+                    <img src="@d.KapakYolu" alt="">
+                }
+                else
+                {
+                    @Ikonlar.Svg("davetiye")
+                }
+            </span>
+            <div class="urun-bilgi">
+                <b>@d.Isimler</b>
+                <div class="urun-etiketler">
+                    <span class="etiket @(d.Yayinda ? "etiket-canli" : "etiket-gizli")">@(d.Yayinda ? "Yayında" : "Taslak")</span>
+                    <span class="etiket">@Turler.Ad(d.Tur)</span>
+                    <small>@Gorunum.KisaTarih(d.Tarih) @Gorunum.Saat(d.Tarih)@(gecti ? " · geçti" : "")</small>
+                </div>
+                <div class="urun-etiketler">
+                    <small>/@d.Kod · <b>@o.Yanit</b> yanıt · <b>@o.GelenKisi</b> kişi geliyor</small>
+                </div>
+            </div>
+            <div class="urun-islemler">
+                <a class="d d-kucuk d-ana" asp-page="/Yonetim/Duzenle" asp-route-id="@d.Id">Düzenle</a>
+                <a class="d d-kucuk d-ikincil" asp-page="/Yonetim/Yanitlar" asp-route-id="@d.Id">Yanıtlar</a>
+                <a class="d d-kucuk d-ikincil" asp-page="/Yonetim/Onizle" asp-route-id="@d.Id" target="_blank">Önizle</a>
+                @if (d.Yayinda)
+                {
+                    <button type="button" class="d d-kucuk d-ikincil" data-kopyala="@adres">Linki kopyala</button>
+                    <a class="d d-kucuk d-ikincil" href="https://wa.me/?text=@Uri.EscapeDataString(paylas)" target="_blank" rel="noopener">WhatsApp</a>
+                }
+                <button type="button" class="d d-kucuk d-ikincil" data-kopyala="@sahip" title="Davet sahibinin yanıtları gördüğü gizli bağlantı">Müşteri linki</button>
+            </div>
+        </li>
+    }
+</ul>

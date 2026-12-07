@@ -1,0 +1,27 @@
+@page "/hata"
+@model DavetiyeWeb.Pages.HataModel
+@{
+    Layout = null;
+    var bulunamadi = Model.Kod == 404;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>@(bulunamadi ? "Davetiye bulunamadı" : "Bir sorun oluştu")</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/fonts/fontlar.css">
+    <link rel="stylesheet" href="~/assets/davetiye.css" asp-append-version="true">
+</head>
+<body class="tema-altin">
+<main class="davetiye tanitim">
+    <section class="kapak">
+        <p class="ust-baslik">@(bulunamadi ? "Sayfa bulunamadı" : "Bir sorun oluştu")</p>
+        <h1 class="isimler"><span>@(bulunamadi ? "Hay aksi" : "Üzgünüz")</span></h1>
+        <p class="tanitim-metin">@(bulunamadi ? "Bu bağlantıda bir davetiye yok. Bağlantıyı size gönderen kişiden kontrol etmesini isteyebilirsiniz." : "Lütfen birkaç dakika sonra tekrar deneyin.")</p>
+    </section>
+</main>
+</body>
+</html>

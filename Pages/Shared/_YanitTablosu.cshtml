@@ -1,0 +1,61 @@
+@* Yanıt listesi: yönetim panelinde ve davet sahibinin gizli bağlantısında kullanılır. *@
+@model (IReadOnlyList<DavetiyeWeb.Models.Yanit> Yanitlar, string? SilmeId)
+@{
+    var ozet = YanitOzeti.Hesapla(Model.Yanitlar);
+}
+<div class="ozet">
+    <div class="ozet-kutu"><b>@ozet.GelenKisi</b><span>kişi geliyor</span></div>
+    <div class="ozet-kutu"><b>@ozet.GelenYanit</b><span>katılım yanıtı</span></div>
+    <div class="ozet-kutu"><b>@ozet.Gelmeyen</b><span>katılamayacak</span></div>
+</div>
+
+@if (Model.Yanitlar.Count == 0)
+{
+    <section class="panel bos">Henüz yanıt yok. Davetiye linkini paylaştıkça yanıtlar burada görünür.</section>
+}
+else
+{
+    <div class="arac-cubugu filtre" data-filtre>
+        <button type="button" class="d d-kucuk d-ikincil aktif" data-filtre-sec="hepsi">Tümü (@ozet.Yanit)</button>
+        <button type="button" class="d d-kucuk d-ikincil" data-filtre-sec="gelen">Gelenler (@ozet.GelenYanit)</button>
+        <button type="button" class="d d-kucuk d-ikincil" data-filtre-sec="gelmeyen">Gelemeyenler (@ozet.Gelmeyen)</button>
+    </div>
+    <ul class="yanit-listesi">
+        @foreach (var y in Model.Yanitlar)
+        {
+            <li class="yanit @(y.Geliyor ? "gelen" : "gelmeyen")" data-yanit="@(y.Geliyor ? "gelen" : "gelmeyen")">
+                <div class="yanit-ust">
+                    <b>@y.Ad</b>
+                    <span class="etiket @(y.Geliyor ? "etiket-canli" : "etiket-gizli")">@(y.Geliyor ? $"Katılacak · {y.Kisi} kişi" : "Katılamayacak")</span>
+                </div>
+                @if (!string.IsNullOrWhiteSpace(y.Not))
+                {
+                    <p class="yanit-not">“@y.Not”</p>
+                }
+                <div class="yanit-alt">
+                    @if (!string.IsNullOrWhiteSpace(y.Telefon))
+                    {
+                        var no = Gorunum.UluslararasiNumara(y.Telefon);
+                        if (no is not null)
+                        {
+                            <a href="tel:+@no">@y.Telefon</a>
+                        }
+                        else
+                        {
+                            <span>@y.Telefon</span>
+                        }
+                    }
+                    <small>@y.Tarih.ToString("d MMMM HH:mm", Gorunum.Tr)@(y.Guncellendi ? " · güncellendi" : "")</small>
+                    @if (Model.SilmeId is not null)
+                    {
+                        <form method="post" asp-page-handler="Sil" data-onay="@(y.Ad) adlı kişinin yanıtı silinsin mi?">
+                            <input type="hidden" name="id" value="@Model.SilmeId">
+                            <input type="hidden" name="yanitId" value="@y.Id">
+                            <button type="submit" class="baglanti-tehlike">Sil</button>
+                        </form>
+                    }
+                </div>
+            </li>
+        }
+    </ul>
+}

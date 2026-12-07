@@ -1,0 +1,170 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace DavetiyeWeb.Models;
+
+/// <summary>Bir davetiye sayfası. App_Data/davetiyeler/{Id}.json dosyasında tutulur.</summary>
+public class Davetiye
+{
+    public string Id { get; set; } = Guid.NewGuid().ToString("N");
+
+    /// <summary>Adresteki kısa ad: davetiye.cevikpos.com/{Kod}</summary>
+    public string Kod { get; set; } = "";
+    public bool Yayinda { get; set; }
+
+    public string Tur { get; set; } = "dugun";
+    public string UstBaslik { get; set; } = "Evleniyoruz";
+    public string Isim1 { get; set; } = "";
+    public string Isim2 { get; set; } = "";
+    public string DavetMetni { get; set; } = "";
+    public string AileMetni { get; set; } = "";
+    public string KapanisMetni { get; set; } = "";
+
+    /// <summary>Türkiye saatiyle etkinlik başlangıcı.</summary>
+    public DateTime Tarih { get; set; }
+    public string MekanAdi { get; set; } = "";
+    public string Adres { get; set; } = "";
+    /// <summary>İsteğe bağlı Google Haritalar bağlantısı; boşsa adresten üretilir.</summary>
+    public string HaritaBaglantisi { get; set; } = "";
+    public List<ProgramMaddesi> Program { get; set; } = [];
+
+    public string Tema { get; set; } = "altin";
+    public string? KapakYolu { get; set; }
+    public List<string> Galeri { get; set; } = [];
+    public string? MuzikYolu { get; set; }
+
+    public bool LcvAcik { get; set; } = true;
+    public DateTime? LcvSonTarih { get; set; }
+    public int AzamiKisi { get; set; } = 5;
+    public string LcvNotu { get; set; } = "";
+
+    /// <summary>Davet sahibinin yanıt listesini gördüğü gizli bağlantının anahtarı.</summary>
+    public string SahipAnahtari { get; set; } = YeniAnahtar();
+    /// <summary>Yalnızca panelde görünür: müşteri adı, telefon, ücret vb.</summary>
+    public string MusteriNotu { get; set; } = "";
+
+    public DateTime Olusturma { get; set; }
+    public DateTime Guncelleme { get; set; }
+
+    public string Isimler => string.IsNullOrWhiteSpace(Isim2) ? Isim1.Trim() : $"{Isim1.Trim()} & {Isim2.Trim()}";
+
+    /// <summary>LCV formu şu an doldurulabilir mi (Türkiye saatine göre).</summary>
+    public bool LcvAlinabilir(DateTime simdi) =>
+        LcvAcik && simdi < Tarih && (LcvSonTarih is null || simdi < LcvSonTarih.Value.Date.AddDays(1));
+
+    public static string YeniAnahtar() =>
+        Convert.ToHexString(System.Security.Cryptography.RandomNumberGenerator.GetBytes(12)).ToLowerInvariant();
+}
+
+public class ProgramMaddesi
+{
+    public string Saat { get; set; } = "";
+    public string Baslik { get; set; } = "";
+}
+
+/// <summary>Bir misafirin katılım yanıtı. App_Data/yanitlar/{davetiyeId}.json</summary>
+public class Yanit
+{
+    public string Id { get; set; } = Guid.NewGuid().ToString("N");
+    public string Ad { get; set; } = "";
+    public bool Geliyor { get; set; }
+    public int Kisi { get; set; }
+    public string Telefon { get; set; } = "";
+    public string Not { get; set; } = "";
+    public DateTime Tarih { get; set; }
+    public bool Guncellendi { get; set; }
+}
+
+public record YanitOzeti(int Yanit, int GelenYanit, int GelenKisi, int Gelmeyen)
+{
+    public static YanitOzeti Hesapla(IReadOnlyCollection<Yanit> l) => new(
+        l.Count,
+        l.Count(y => y.Geliyor),
+        l.Where(y => y.Geliyor).Sum(y => y.Kisi),
+        l.Count(y => !y.Geliyor));
+}
+
+/// <summary>Davetiye türleri ve her biri için hazır başlıklar.</summary>
+public static class Turler
+{
+    public static readonly IReadOnlyList<(string Kod, string Ad, string Baslik, string Metin, bool CiftIsim)> Liste =
+    [
+        ("dugun", "Düğün", "Evleniyoruz",
+            "Hayatımızın en özel gününde sevincimizi sizinle paylaşmak istiyoruz. Düğün törenimizde sizleri de aramızda görmekten mutluluk duyarız.", true),
+        ("nisan", "Nişan", "Nişanlanıyoruz",
+            "Hayatımızı birleştirme yolundaki ilk adımımızda sizleri de yanımızda görmek istiyoruz.", true),
+        ("kina", "Kına gecesi", "Kına gecemize davetlisiniz",
+            "Gelinimizin kınasını birlikte yakmak, bu güzel geceyi birlikte yaşamak dileğiyle.", true),
+        ("soz", "Söz", "Söz törenimize davetlisiniz",
+            "Ailelerimizin bir araya geleceği bu güzel günde sizleri de aramızda görmek isteriz.", true),
+        ("sunnet", "Sünnet", "Sünnet düğünümüze davetlisiniz",
+            "Oğlumuzun sünnet düğününde mutluluğumuzu sizinle paylaşmak istiyoruz.", false),
+        ("dogumgunu", "Doğum günü", "Doğum günü partisine davetlisiniz",
+            "Yeni yaşımı sevdiklerimle kutlamak istiyorum. Sen de gel, birlikte eğlenelim!", false),
+        ("diger", "Diğer", "Davetlisiniz",
+            "Bu özel günümüzde sizleri de aramızda görmekten mutluluk duyarız.", false)
+    ];
+
+    public static bool Var(string? kod) => Liste.Any(t => t.Kod == kod);
+    public static string Ad(string? kod) => Liste.FirstOrDefault(t => t.Kod == kod).Ad ?? "Davetiye";
+}
+
+/// <summary>Davetiye sayfasının renk temaları. Asıl renkler davetiye.css içindedir.</summary>
+public static class Temalar
+{
+    public static readonly IReadOnlyList<(string Kod, string Ad, string Zemin, string Vurgu)> Liste =
+    [
+        ("altin", "Krem & altın", "#f8f3ea", "#b08d57"),
+        ("gul", "Pudra & gül", "#fbf1f0", "#c0727a"),
+        ("gece", "Gece mavisi", "#14213d", "#d4b483"),
+        ("zeytin", "Zeytin yeşili", "#f3f4ec", "#6b7a4b"),
+        ("lavanta", "Lavanta", "#f4f1f8", "#7f6aa8"),
+        ("bordo", "Bordo", "#2a0f16", "#d9a86c")
+    ];
+
+    public static bool Var(string? kod) => Liste.Any(t => t.Kod == kod);
+}
+
+/// <summary>Panelde davetiye düzenleme formu.</summary>
+public class DavetiyeFormu
+{
+    [Display(Name = "Bağlantı adı"), StringLength(60)]
+    public string Kod { get; set; } = "";
+    public bool Yayinda { get; set; }
+
+    public string Tur { get; set; } = "dugun";
+    [Display(Name = "Üst başlık"), Required(ErrorMessage = "Boş olamaz."), StringLength(60)]
+    public string UstBaslik { get; set; } = "";
+    [Display(Name = "Birinci isim"), Required(ErrorMessage = "En az bir isim yazın."), StringLength(40)]
+    public string Isim1 { get; set; } = "";
+    [Display(Name = "İkinci isim"), StringLength(40)]
+    public string Isim2 { get; set; } = "";
+    [Display(Name = "Davet metni"), StringLength(600)]
+    public string DavetMetni { get; set; } = "";
+    [Display(Name = "Aile bilgisi"), StringLength(300)]
+    public string AileMetni { get; set; } = "";
+    [Display(Name = "Kapanış metni"), StringLength(200)]
+    public string KapanisMetni { get; set; } = "";
+
+    [Display(Name = "Tarih ve saat"), Required(ErrorMessage = "Tarih ve saati seçin.")]
+    public DateTime? Tarih { get; set; }
+    [Display(Name = "Mekân adı"), StringLength(80)]
+    public string MekanAdi { get; set; } = "";
+    [Display(Name = "Adres"), StringLength(250)]
+    public string Adres { get; set; } = "";
+    [Display(Name = "Google Haritalar bağlantısı"), StringLength(500)]
+    public string HaritaBaglantisi { get; set; } = "";
+    public List<ProgramMaddesi> Program { get; set; } = [];
+
+    public string Tema { get; set; } = "altin";
+
+    public bool LcvAcik { get; set; } = true;
+    [Display(Name = "Son yanıt tarihi")]
+    public DateTime? LcvSonTarih { get; set; }
+    [Display(Name = "Bir yanıtta en fazla kişi"), Range(1, 20, ErrorMessage = "1 ile 20 arasında olmalı.")]
+    public int AzamiKisi { get; set; } = 5;
+    [Display(Name = "LCV notu"), StringLength(200)]
+    public string LcvNotu { get; set; } = "";
+
+    [Display(Name = "Müşteri notu"), StringLength(1000)]
+    public string MusteriNotu { get; set; } = "";
+}

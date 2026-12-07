@@ -1,0 +1,34 @@
+@page
+@model DavetiyeWeb.Pages.Yonetim.SifreModel
+@{
+    ViewData["Title"] = "Hesap ve şifre";
+    ViewData["Aciklama"] = "Yönetim paneline giriş bilgileri.";
+}
+
+@if (Model.Hata is not null)
+{
+    <div class="uyari uyari-hata" role="alert">@Model.Hata</div>
+}
+
+<form method="post" class="form form-dar">
+    <section class="panel">
+        <div class="alan">
+            <label for="KullaniciAdi">Kullanıcı adı</label>
+            <input asp-for="KullaniciAdi" autocomplete="username" autocapitalize="none" minlength="3" maxlength="40" required>
+        </div>
+        <div class="alan">
+            <label for="Mevcut">Mevcut şifre</label>
+            <input asp-for="Mevcut" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="alan">
+            <label for="Yeni">Yeni şifre</label>
+            <input asp-for="Yeni" type="password" autocomplete="new-password" minlength="10" maxlength="128" required>
+            <p class="ipucu">En az 10 karakter. Yalnızca kullanıcı adını değiştirmek için mevcut şifreyi tekrar yazın.</p>
+        </div>
+        <div class="alan">
+            <label for="YeniTekrar">Yeni şifre (tekrar)</label>
+            <input asp-for="YeniTekrar" type="password" autocomplete="new-password" minlength="10" maxlength="128" required>
+        </div>
+    </section>
+    <div class="kaydet-cubugu"><button type="submit" class="d d-ana">Güncelle</button></div>
+</form>

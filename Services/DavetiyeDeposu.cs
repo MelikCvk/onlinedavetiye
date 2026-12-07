@@ -1,0 +1,197 @@
+using System.Collections.Concurrent;
+using System.Text.Encodings.Web;
+using System.Text.Json;
+using DavetiyeWeb.Models;
+
+namespace DavetiyeWeb.Services;
+
+/// <summary>App_Data altındaki dosya yolları. Bu klasör yayın paketine girmez.</summary>
+public sealed class VeriYollari
+{
+    public VeriYollari(string kok)
+    {
+        Kok = kok;
+        foreach (var k in new[] { Kok, YuklemeKlasoru, DavetiyeKlasoru, YanitKlasoru, SilinenKlasoru }) Directory.CreateDirectory(k);
+    }
+
+    public string Kok { get; }
+    public string YoneticiDosyasi => Path.Combine(Kok, "yonetici.json");
+    public string KurulumKoduDosyasi => Path.Combine(Kok, "kurulum-kodu.txt");
+    public string YuklemeKlasoru => Path.Combine(Kok, "yuklenen");
+    public string DavetiyeKlasoru => Path.Combine(Kok, "davetiyeler");
+    public string YanitKlasoru => Path.Combine(Kok, "yanitlar");
+    public string SilinenKlasoru => Path.Combine(Kok, "silinenler");
+    public string AnahtarKlasoru => Path.Combine(Kok, "anahtarlar");
+
+    /// <summary>Sunucuda App_Data yazma izni yoksa burada hata verir.</summary>
+    public void YazmaDene()
+    {
+        var deneme = Path.Combine(Kok, ".yazma-denemesi");
+        File.WriteAllText(deneme, DateTime.UtcNow.ToString("O"));
+        File.Delete(deneme);
+    }
+}
+
+/// <summary>
+/// Davetiyeleri ve LCV yanıtlarını JSON dosyalarında tutar; okumalar bellekteki kopyadan yapılır.
+/// Silinen davetiye ve yanıtları App_Data/silinenler klasörüne taşınır (kalıcı silinmez).
+/// </summary>
+public sealed class DavetiyeDeposu
+{
+    internal static readonly JsonSerializerOptions JsonSecenekleri = new(JsonSerializerDefaults.Web)
+    {
+        WriteIndented = true,
+        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+    };
+
+    /// <summary>Davetiye adresi olarak kullanılamayacak adlar (sitenin kendi yolları).</summary>
+    public static readonly HashSet<string> AyrilmisKodlar =
+        ["yonetim", "hata", "assets", "fonts", "yuklenen", "robots", "sitemap", "favicon", "liste", "api", "admin", "www", "ornek-davetiye"];
+
+    private readonly VeriYollari _yollar;
+    private readonly ILogger<DavetiyeDeposu> _log;
+    private readonly Lock _kilit = new();
+    private readonly ConcurrentDictionary<string, Davetiye> _davetiyeler = new();
+    private readonly ConcurrentDictionary<string, List<Yanit>> _yanitlar = new();
+
+    public DavetiyeDeposu(VeriYollari yollar, ILogger<DavetiyeDeposu> log)
+    {
+        _yollar = yollar;
+        _log = log;
+        foreach (var dosya in Directory.GetFiles(yollar.DavetiyeKlasoru, "*.json"))
+        {
+            var d = Oku<Davetiye>(dosya);
+            if (d is null) continue;
+            _davetiyeler[d.Id] = d;
+            _yanitlar[d.Id] = Oku<List<Yanit>>(YanitDosyasi(d.Id)) ?? [];
+        }
+        if (_davetiyeler.IsEmpty && !Directory.EnumerateFileSystemEntries(yollar.SilinenKlasoru).Any())
+            Kaydet(OrnekDavetiye.Olustur());
+    }
+
+    public IReadOnlyList<Davetiye> Hepsi() =>
+        _davetiyeler.Values.OrderByDescending(d => d.Olusturma).ToList();
+
+    public Davetiye? Bul(string? id) => id is not null && _davetiyeler.TryGetValue(id, out var d) ? d : null;
+
+    public Davetiye? KodlaBul(string? kod) =>
+        string.IsNullOrEmpty(kod) ? null : _davetiyeler.Values.FirstOrDefault(d => d.Kod == kod);
+
+    public bool KodKullaniliyor(string kod, string? haricId) =>
+        _davetiyeler.Values.Any(d => d.Kod == kod && d.Id != haricId);
+
+    /// <summary>"ayse-mehmet" doluysa "ayse-mehmet-2", "-3"... döndürür.</summary>
+    public string BosKod(string temel, string? haricId)
+    {
+        if (temel.Length < 3) temel = "davetiye";
+        var kod = temel;
+        for (var i = 2; KodKullaniliyor(kod, haricId) || AyrilmisKodlar.Contains(kod); i++) kod = $"{temel}-{i}";
+        return kod;
+    }
+
+    /// <summary>Davetiyeyi kaydeder. Kayıtlı nesneyi değiştirmeyin; kopyasını düzenleyip buraya verin.</summary>
+    public void Kaydet(Davetiye d)
+    {
+        lock (_kilit)
+        {
+            d.Guncelleme = Gorunum.TurkiyeSaati();
+            if (d.Olusturma == default) d.Olusturma = d.Guncelleme;
+            Yaz(Path.Combine(_yollar.DavetiyeKlasoru, d.Id + ".json"), d);
+            _davetiyeler[d.Id] = d;
+            _yanitlar.TryAdd(d.Id, []);
+        }
+    }
+
+    public Davetiye Kopya(Davetiye d) =>
+        JsonSerializer.Deserialize<Davetiye>(JsonSerializer.Serialize(d, JsonSecenekleri), JsonSecenekleri)!;
+
+    /// <summary>Davetiyeyi ve yanıtlarını silinenler klasörüne taşır.</summary>
+    public void Sil(string id)
+    {
+        lock (_kilit)
+        {
+            if (!_davetiyeler.TryRemove(id, out var d)) return;
+            _yanitlar.TryRemove(id, out _);
+            var damga = Gorunum.TurkiyeSaati().ToString("yyyyMMdd-HHmmss");
+            Tasi(Path.Combine(_yollar.DavetiyeKlasoru, id + ".json"), Path.Combine(_yollar.SilinenKlasoru, $"{damga}-{d.Kod}-davetiye.json"));
+            Tasi(YanitDosyasi(id), Path.Combine(_yollar.SilinenKlasoru, $"{damga}-{d.Kod}-yanitlar.json"));
+        }
+    }
+
+    // ---------- Yanıtlar ----------
+
+    public IReadOnlyList<Yanit> Yanitlar(string davetiyeId)
+    {
+        if (!_yanitlar.TryGetValue(davetiyeId, out var l)) return [];
+        lock (l) return l.OrderByDescending(y => y.Tarih).ToList();
+    }
+
+    public YanitOzeti Ozet(string davetiyeId) => YanitOzeti.Hesapla(Yanitlar(davetiyeId));
+
+    public Yanit? YanitBul(string davetiyeId, string? yanitId)
+    {
+        if (yanitId is null || !_yanitlar.TryGetValue(davetiyeId, out var l)) return null;
+        lock (l) return l.FirstOrDefault(y => y.Id == yanitId);
+    }
+
+    /// <summary>Yeni yanıt ekler; aynı tarayıcıdan gelen yanıt varsa (oncekiId) onu günceller.</summary>
+    public Yanit YanitKaydet(string davetiyeId, Yanit yeni, string? oncekiId)
+    {
+        var l = _yanitlar.GetOrAdd(davetiyeId, _ => []);
+        lock (l)
+        {
+            var eski = oncekiId is null ? null : l.FirstOrDefault(y => y.Id == oncekiId);
+            if (eski is not null)
+            {
+                yeni.Id = eski.Id;
+                yeni.Guncellendi = true;
+                l.Remove(eski);
+            }
+            yeni.Tarih = Gorunum.TurkiyeSaati();
+            l.Add(yeni);
+            Yaz(YanitDosyasi(davetiyeId), l);
+            return yeni;
+        }
+    }
+
+    public void YanitSil(string davetiyeId, string yanitId)
+    {
+        if (!_yanitlar.TryGetValue(davetiyeId, out var l)) return;
+        lock (l)
+        {
+            if (l.RemoveAll(y => y.Id == yanitId) > 0) Yaz(YanitDosyasi(davetiyeId), l);
+        }
+    }
+
+    // ---------- Dosya işlemleri ----------
+
+    private string YanitDosyasi(string id) => Path.Combine(_yollar.YanitKlasoru, id + ".json");
+
+    private static void Yaz<T>(string hedef, T veri)
+    {
+        var gecici = hedef + ".tmp";
+        File.WriteAllText(gecici, JsonSerializer.Serialize(veri, JsonSecenekleri));
+        File.Move(gecici, hedef, overwrite: true);
+    }
+
+    private T? Oku<T>(string dosya) where T : class
+    {
+        if (!File.Exists(dosya)) return null;
+        try
+        {
+            return JsonSerializer.Deserialize<T>(File.ReadAllText(dosya), JsonSecenekleri);
+        }
+        catch (Exception ex)
+        {
+            // Bozuk dosyanın üzerine yazmıyoruz: elle düzeltilebilsin diye kenara alınır
+            _log.LogError(ex, "{Dosya} okunamadı, kenara alındı.", dosya);
+            Tasi(dosya, dosya + ".bozuk-" + DateTime.UtcNow.Ticks);
+            return null;
+        }
+    }
+
+    private static void Tasi(string kaynak, string hedef)
+    {
+        if (File.Exists(kaynak)) File.Move(kaynak, hedef, overwrite: true);
+    }
+}
