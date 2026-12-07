@@ -7,6 +7,7 @@ Yönetici hesabı, oturum ve panel tasarımı ÇevikPos sitesiyle (`Cevikpos` re
   `?ad=Ahmet Bey` eklenirse “Sevgili Ahmet Bey,” diye açılır ve isim forma hazır gelir.
 - **Müşteri linki** `/{kod}/liste?a=…`: davet sahibi yanıtları giriş yapmadan görür, Excel'e aktarır.
 - **Yönetim paneli** `/yonetim`: davetiye oluştur/düzenle/sil, tema, kapak + galeri + müzik, LCV ayarları, yanıtlar, önizleme.
+- İlk açılışta `/ornek` adında yayında bir örnek davetiye oluşur (satış demosu olarak kullanılabilir).
 
 ## Sipariş akışı
 1. **Bilgi iste** (`/yonetim/bilgiiste`): şablonu seç → müşteriye gidecek "şu bilgileri gönderin" mesajı hazır gelir → WhatsApp'ta gönder / kopyala.
@@ -20,7 +21,6 @@ Yönetici hesabı, oturum ve panel tasarımı ÇevikPos sitesiyle (`Cevikpos` re
 
 **Şablonlar** (`/yonetim/sablonlar`): tür, varsayılan tema ve metinler, isim etiketleri (Gelin/Damat, Sünnet olacak çocuğun…),
 hangi bölümlerin olacağı (aile, program, konum linki, kapak, galeri, müzik, LCV) ve bilgi isteme metni. İlk açılışta 6 hazır şablon oluşur.
-- İlk açılışta `/ornek` adında yayında bir örnek davetiye oluşur (satış demosu olarak kullanılabilir).
 
 ```
 Program.cs                     uygulama, güvenlik başlıkları, oturum, .ics / .csv uçları
