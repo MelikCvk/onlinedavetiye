@@ -25,7 +25,7 @@ jobs:
       SITE_DIR: /onlinedavetiye.cevikpos.com/
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       # Art arda push'larda sırada bekleyen eski bir çalışma, yeni sürümün üzerine eskisini yüklemesin
       - name: En güncel sürüm mü
@@ -37,7 +37,7 @@ jobs:
             echo "atla=1" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v5
         if: steps.guncel.outputs.atla != '1'
         with:
           dotnet-version: 10.0.x

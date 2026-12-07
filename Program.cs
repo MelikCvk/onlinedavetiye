@@ -100,6 +100,9 @@ app.Services.GetRequiredService<SablonDeposu>();
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/hata");
+    // Panel şifresi ve misafir bilgileri şifresiz gitmesin: http → https
+    app.UseHsts();
+    app.UseHttpsRedirection();
 }
 app.UseStatusCodePagesWithReExecute("/hata", "?kod={0}");
 

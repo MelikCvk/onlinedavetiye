@@ -30,11 +30,14 @@
     <meta property="og:title" content="@baslik">
     <meta property="og:description" content="@aciklama">
     <meta property="og:url" content="@Model.SayfaAdresi">
-    @if (kapak is not null)
+    @* Kapak yoksa temanın renginde hazır "Davetlisiniz" görseli: WhatsApp önizlemesi boş kalmasın *@
+    <meta property="og:image" content="@(kok + (kapak ?? $"/img/paylasim-{(Temalar.Var(d.Tema) ? d.Tema : "altin")}.png"))">
+    @if (kapak is null)
     {
-        <meta property="og:image" content="@(kok + kapak)">
-        <meta name="twitter:card" content="summary_large_image">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
     }
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="/fonts/great-vibes-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/fontlar.css">
@@ -275,6 +278,7 @@
                             <span>Notunuz <small>(isteğe bağlı)</small></span>
                             <textarea name="Form.Not" rows="3" maxlength="500" placeholder="Güzel dileklerinizi de yazabilirsiniz">@f.Not</textarea>
                         </label>
+                        <p class="kvkk">Bilgileriniz yalnızca davet sahibiyle paylaşılır ve etkinlikten @Davetiye.SaklamaGunu gün sonra silinir.</p>
                         @if (Model.Onizleme)
                         {
                             <button type="button" class="dugme dugme-ana dugme-tam" disabled>Gönder (önizlemede kapalı)</button>

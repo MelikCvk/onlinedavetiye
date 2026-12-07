@@ -184,6 +184,7 @@ a { color: var(--vurgu-koyu); }
 .secim-kart input:checked + span { background: var(--vurgu); color: #fff; box-shadow: none; }
 .tema-gece .secim-kart input:checked + span, .tema-bordo .secim-kart input:checked + span { color: var(--zemin); }
 .secim-kart input:focus-visible + span { outline: 2px solid var(--vurgu); outline-offset: 2px; }
+.kvkk { margin: -4px 0 0; font: 13px/1.5 var(--sans); color: var(--soluk); text-align: center; }
 .gizli-alan { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .lcv-hata { padding: 12px 14px; border-radius: 6px; background: #fdecec; color: #9b1c1c; font: 600 15px var(--sans); }
 .lcv-tesekkur, .lcv-bilgi { display: grid; gap: 4px; margin-bottom: 16px; padding: 18px; border-radius: 6px; background: color-mix(in srgb, var(--vurgu) 12%, var(--kart)); box-shadow: inset 0 0 0 1px var(--cizgi); }
