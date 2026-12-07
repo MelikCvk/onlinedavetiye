@@ -17,6 +17,8 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
     [BindProperty(SupportsGet = true, Name = "sablon")] public string? SablonId { get; set; }
     /// <summary>Şablonun gizlediği alanları da göster.</summary>
     [BindProperty(SupportsGet = true)] public bool Tum { get; set; }
+    /// <summary>Süresi dolmuş (pasif) davetiyenin linkini yeni bilgilerle tekrar kullan.</summary>
+    [BindProperty(SupportsGet = true)] public bool Yeniden { get; set; }
 
     [BindProperty] public DavetiyeFormu Form { get; set; } = new();
     [BindProperty] public IFormFile? Kapak { get; set; }
@@ -76,6 +78,7 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
             if (Mevcut is null) return NotFound();
             Sablon = sablonlar.Bul(Mevcut.SablonId);
             Form = FormaAktar(Mevcut);
+            if (Mevcut.Pasif && Yeniden) { Form.Tarih = null; Form.Yayinda = true; Form.LcvSonTarih = null; }
         }
         ProgramSatirlariniDoldur();
         return Page();
@@ -85,13 +88,15 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
     {
         Mevcut = Id is null ? null : depo.Bul(Id);
         if (Id is not null && Mevcut is null) return NotFound();
-        if (Mevcut is { Pasif: true }) return RedirectToPage(new { id = Mevcut.Id });
+        if (Mevcut is { Pasif: true } && !Yeniden) return RedirectToPage(new { id = Mevcut.Id });
         Sablon = sablonlar.Bul(Mevcut is null ? SablonId : Mevcut.SablonId);
 
         Dogrula();
         if (!ModelState.IsValid) return Hatali();
 
         var d = Mevcut is null ? new Davetiye { SablonId = Sablon?.Id } : depo.Kopya(Mevcut);
+        var yenidenKullanildi = d.Pasif;
+        if (d.Pasif) { d.Pasif = false; d.PasifTarihi = null; }
         FormdanAl(d);
 
         // Yeni dosyaları yükle; biri hatalıysa bu istekte yüklenenleri geri sil
@@ -143,7 +148,9 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
         depo.Kaydet(d);
         foreach (var s in silinecek) yukleyici.Sil(s);
 
-        TempData["Bilgi"] = Mevcut is null
+        TempData["Bilgi"] = yenidenKullanildi
+            ? $"/{d.Kod} linki yeni bilgilerle tekrar aktif edildi. Teslim mesajını müşteriye gönderebilirsiniz."
+            : Mevcut is null
             ? (d.Yayinda ? "Davetiye oluşturuldu. Aşağıdaki teslim mesajını müşteriye gönderebilirsiniz." : "Davetiye taslak olarak oluşturuldu. Hazır olunca “Yayında” kutusunu işaretleyin.")
             : "Değişiklikler kaydedildi.";
         return RedirectToPage(new { id = d.Id });
@@ -189,6 +196,8 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
         }
         if (Goster("harita") && Form.HaritaBaglantisi.Trim().Length > 0 && !Gorunum.GecerliAdres(Form.HaritaBaglantisi))
             ModelState.AddModelError("Form.HaritaBaglantisi", "https:// ile başlayan bir bağlantı yapıştırın.");
+        if (Mevcut is { Pasif: true } && Form.Tarih is { } yt && yt.Date.AddDays(Davetiye.SaklamaGunu + 1) <= Gorunum.TurkiyeSaati())
+            ModelState.AddModelError("Form.Tarih", "Yeniden kullanmak için yeni etkinlik tarihini girin.");
         if (Form.Tarih is { } t && Form.LcvSonTarih is { } s && s.Date > t.Date)
             ModelState.AddModelError("Form.LcvSonTarih", "Son yanıt tarihi etkinlikten sonra olamaz.");
         if (Goster("hediye") && Form.Iban.Trim().Length > 0 && !Gorunum.GecerliIban(Form.Iban))

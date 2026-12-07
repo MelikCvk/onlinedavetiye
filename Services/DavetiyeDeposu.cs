@@ -58,8 +58,11 @@ public sealed class DavetiyeDeposu
     private readonly ConcurrentDictionary<string, List<Yanit>> _yanitlar = new();
     private readonly ConcurrentDictionary<string, List<AlbumFoto>> _album = new();
 
-    public DavetiyeDeposu(VeriYollari yollar, DosyaYukleyici dosyalar, ILogger<DavetiyeDeposu> log)
+    private readonly AyarDeposu _ayarlar;
+
+    public DavetiyeDeposu(VeriYollari yollar, DosyaYukleyici dosyalar, AyarDeposu ayarlar, ILogger<DavetiyeDeposu> log)
     {
+        _ayarlar = ayarlar;
         _yollar = yollar;
         _dosyalar = dosyalar;
         _log = log;
@@ -106,20 +109,18 @@ public sealed class DavetiyeDeposu
         _davetiyeler.Values.Any(d => d.Kod == kod && d.Id != haricId);
 
     /// <summary>
-    /// Yeni davetiye için tahmin edilemeyen bağlantı adı: "ayse-mehmet-7k3p".
-    /// Rastgele ek, isimleri bilen birinin başkasının davetiyesini bulmasını zorlaştırır.
+    /// Yeni davetiye için isimlerden temiz bağlantı adı: "Ömer & Ayşe" → "omer-ayse".
+    /// Alınmışsa ya da sistem adıysa sonuna sayı eklenir: "omer-ayse-2".
     /// </summary>
     public string YeniKod(string isimler)
     {
-        const string harfler = "abcdefghjkmnpqrstuvwxyz23456789"; // karışan harfler (i, l, o, 0, 1) yok
         var temel = Gorunum.KisaKod(isimler);
-        if (temel.Length < 2) temel = "davetiye";
+        if (temel.Length < 3) temel = "davetiye";
         if (temel.Length > 40) temel = temel[..40].Trim('-');
-        while (true)
+        for (var i = 1; ; i++)
         {
-            var ek = new string(System.Security.Cryptography.RandomNumberGenerator.GetItems<char>(harfler, 4));
-            var kod = $"{temel}-{ek}";
-            if (!KodKullaniliyor(kod, null)) return kod;
+            var kod = i == 1 ? temel : $"{temel}-{i}";
+            if (!AyrilmisKodlar.Contains(kod) && !kod.StartsWith("ornek", StringComparison.Ordinal) && !KodKullaniliyor(kod, null)) return kod;
         }
     }
 
@@ -198,6 +199,7 @@ public sealed class DavetiyeDeposu
             if (_yanitlar.TryGetValue(d.Id, out var l)) lock (l) l.Clear();
             if (File.Exists(YanitDosyasi(d.Id))) File.Delete(YanitDosyasi(d.Id));
             AlbumuSil(d.Id);
+            if (_ayarlar.Oku().SureDolunca == "sil") Sil(d.Id);
 
             _log.LogInformation("Süresi dolan davetiye pasife alındı, verileri silindi: {Kod}", d.Kod);
             sayi++;

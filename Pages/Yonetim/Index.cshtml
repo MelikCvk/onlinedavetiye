@@ -78,9 +78,19 @@
     }
 </ul>
 
+<section class="panel">
+    <h2>Süresi dolan davetiyeler</h2>
+    <p class="panel-alt">Etkinlikten @Davetiye.SaklamaGunu gün sonra fotoğraflar, müzik, yanıtlar ve adres her durumda silinir. Kaydın kendisi için seçin:</p>
+    <form method="post" asp-page-handler="Ayar" class="stil-secim">
+        <label class="secenek"><input type="radio" name="sureDolunca" value="pasif" checked="@(Model.SureDolunca != "sil")" onchange="this.form.submit()"><span><b>Pasife alınsın</b><small>Link boşta kalır; “Yeniden kullan” ile aynı linki yeni bilgilerle tekrar aktif edersiniz.</small></span></label>
+        <label class="secenek"><input type="radio" name="sureDolunca" value="sil" checked="@(Model.SureDolunca == "sil")" onchange="this.form.submit()"><span><b>Tamamen silinsin</b><small>Kayıt ve link panelden kalkar; link başka davetiyede kullanılabilir.</small></span></label>
+        <noscript><button type="submit" class="d d-kucuk d-ikincil">Kaydet</button></noscript>
+    </form>
+</section>
+
 @if (Model.Pasifler.Count > 0)
 {
-    <details class="panel pasifler">
+    <details class="panel pasifler" open>
         <summary><h2>Süresi dolanlar (@Model.Pasifler.Count)</h2></summary>
         <p class="panel-alt">Etkinlikten @Davetiye.SaklamaGunu gün sonra pasife alındı; fotoğraflar, müzik, yanıtlar ve adres silindi.</p>
         <ul class="yedek-listesi">
@@ -88,7 +98,10 @@
             {
                 <li>
                     <span><b>@d.Isimler</b><small>@Turler.Ad(d.Tur) · @Gorunum.KisaTarih(d.Tarih) · pasif: @d.PasifTarihi?.ToString("d MMMM yyyy", Gorunum.Tr)</small></span>
-                    <a class="d d-kucuk d-ikincil" asp-page="/Yonetim/Duzenle" asp-route-id="@d.Id">Kayıt</a>
+                    <span class="urun-islemler">
+                        <a class="d d-kucuk d-ana" asp-page="/Yonetim/Duzenle" asp-route-id="@d.Id" asp-route-yeniden="true">Yeniden kullan</a>
+                        <a class="d d-kucuk d-ikincil" asp-page="/Yonetim/Duzenle" asp-route-id="@d.Id">Kayıt</a>
+                    </span>
                 </li>
             }
         </ul>

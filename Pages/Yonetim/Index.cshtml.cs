@@ -4,8 +4,10 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace DavetiyeWeb.Pages.Yonetim;
 
-public class IndexModel(DavetiyeDeposu depo) : PageModel
+public class IndexModel(DavetiyeDeposu depo, AyarDeposu ayarlar) : PageModel
 {
+    public string SureDolunca => ayarlar.Oku().SureDolunca;
+
     public IReadOnlyList<(Davetiye D, YanitOzeti O)> Liste { get; private set; } = [];
     public string Kok { get; private set; } = "";
 
@@ -25,5 +27,14 @@ public class IndexModel(DavetiyeDeposu depo) : PageModel
             .OrderBy(x => x.d.Tarih < simdi)
             .ThenBy(x => x.d.Tarih < simdi ? -x.d.Tarih.Ticks : x.d.Tarih.Ticks)
             .ToList();
+    }
+
+    public Microsoft.AspNetCore.Mvc.IActionResult OnPostAyar(string? sureDolunca)
+    {
+        ayarlar.Kaydet(new Ayarlar { SureDolunca = sureDolunca == "sil" ? "sil" : "pasif" });
+        TempData["Bilgi"] = sureDolunca == "sil"
+            ? "Süresi dolan davetiyeler artık tamamen silinecek."
+            : "Süresi dolan davetiyeler pasife alınacak; linki yeniden kullanabilirsiniz.";
+        return RedirectToPage();
     }
 }

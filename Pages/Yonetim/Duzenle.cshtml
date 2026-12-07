@@ -46,12 +46,17 @@
     return;
 }
 
-@if (m is { Pasif: true })
+@if (m is { Pasif: true } && !Model.Yeniden)
 {
     <section class="panel panel-uyari">
         <h2>Süresi doldu</h2>
         <p>Bu davetiye @m.PasifTarihi?.ToString("d MMMM yyyy", Gorunum.Tr) tarihinde pasife alındı. Fotoğraflar, müzik, misafir yanıtları, metinler ve adres silindi; misafirler linki açınca “süresi doldu” sayfasını görür.</p>
         <p style="margin-top:10px"><b>Kalan kayıt:</b> @m.Isimler · @Turler.Ad(m.Tur) · @Gorunum.KisaTarih(m.Tarih)@(string.IsNullOrWhiteSpace(m.MusteriNotu) ? "" : " · Not: " + m.MusteriNotu)</p>
+    </section>
+    <section class="panel">
+        <h2>Linki yeniden kullan</h2>
+        <p class="panel-alt">/@m.Kod linkini yeni bir etkinlik ya da yeni bir müşteri için tekrar aktif edin. Form açılır; yeni bilgileri girip kaydedin.</p>
+        <a class="d d-ana" asp-page="/Yonetim/Duzenle" asp-route-id="@m.Id" asp-route-yeniden="true">Yeniden kullan</a>
     </section>
     <section class="panel tehlike-bolgesi">
         <form method="post" asp-page-handler="Sil" asp-route-id="@m.Id" data-onay="Kayıt tamamen silinsin mi?">
@@ -63,8 +68,13 @@
 
 <form method="post" enctype="multipart/form-data" class="form" data-davetiye-formu>
     <div asp-validation-summary="ModelOnly" class="uyari uyari-hata"></div>
+    @if (m is { Pasif: true })
+    {
+        <input type="hidden" name="Yeniden" value="true">
+        <div class="uyari">Yeniden kullanım: /@m.Kod linki için yeni bilgileri girin. Kaydettiğinizde davetiye tekrar aktif olur; eski yanıtlar ve fotoğraflar zaten silinmişti.</div>
+    }
 
-    @if (m is not null)
+    @if (m is { Pasif: false })
     {
         var teslim = DavetiyeWeb.Services.SablonDeposu.TeslimMetni(m, adres!, sahip!);
         var no = Gorunum.UluslararasiNumara(m.MusteriTelefon);
