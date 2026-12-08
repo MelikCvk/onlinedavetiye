@@ -430,3 +430,5 @@ a.cip { text-decoration: none; }
 .muzik-bilgi { display: grid; gap: 2px; min-width: 0; }
 .muzik-bilgi small { color: var(--soluk, #6b7280); }
 @media (max-width: 640px) { .muzik-liste li { grid-template-columns: 1fr auto; } .muzik-liste .muzik-oynatici { grid-column: 1 / -1; grid-row: 2; max-width: none; } }
+.satir-form { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.satir-form input { flex: 1 1 220px; max-width: 320px; }

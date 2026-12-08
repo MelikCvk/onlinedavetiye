@@ -113,7 +113,8 @@ app.Use(async (ctx, next) =>
 {
     var b = ctx.Response.Headers;
     b.XContentTypeOptions = "nosniff";
-    b.XFrameOptions = "DENY";
+    // Panel hiçbir çerçevede açılmaz; davetiyeler yalnızca kendi tanıtım sayfamızdaki telefon önizlemesinde açılabilir
+    b.XFrameOptions = ctx.Request.Path.StartsWithSegments("/yonetim") ? "DENY" : "SAMEORIGIN";
     b["Referrer-Policy"] = "strict-origin-when-cross-origin";
     if (ctx.Request.Path.StartsWithSegments("/yonetim"))
     {

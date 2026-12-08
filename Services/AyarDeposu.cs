@@ -7,6 +7,9 @@ public sealed class Ayarlar
 {
     /// <summary>Süresi dolan davetiye: "pasif" (link kalır, yeniden kullanılabilir) ya da "sil" (kayıt tamamen silinir).</summary>
     public string SureDolunca { get; set; } = "pasif";
+
+    /// <summary>Tanıtım sayfasındaki WhatsApp butonlarının numarası (yalnızca rakam, ülke koduyla: 905xxxxxxxxx). Boşsa iletişim sayfasına gider.</summary>
+    public string WhatsApp { get; set; } = "";
 }
 
 public sealed class AyarDeposu(VeriYollari yollar)

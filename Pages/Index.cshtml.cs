@@ -4,8 +4,17 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace DavetiyeWeb.Pages;
 
-public class IndexModel(DavetiyeDeposu depo) : PageModel
+public class IndexModel(DavetiyeDeposu depo, AyarDeposu ayarlar) : PageModel
 {
+    /// <summary>WhatsApp numarası ayarlıysa hazır mesajlı wa.me linki, değilse iletişim sayfası.</summary>
+    public string Iletisim(string mesaj)
+    {
+        var no = ayarlar.Oku().WhatsApp;
+        return no.Length > 0 ? $"https://wa.me/{no}?text={Uri.EscapeDataString(mesaj)}" : "https://cevikpos.com/#iletisim";
+    }
+    public bool WhatsAppVar => ayarlar.Oku().WhatsApp.Length > 0;
+    public int DemoSayisi => Kategoriler.Sum(k => k.Demolar.Count);
+
     public record DemoKart(string Kod, string Duzen, string Isimler, string? Kapak, string Stil);
     public record Kategori(string Id, string Ad, string Aciklama, List<DemoKart> Demolar);
 
