@@ -1,0 +1,36 @@
+@model VitrinCerceve
+@{ var s = Model.S; var paketler = s.Paketler.Where(p => !string.IsNullOrWhiteSpace(p.Ad)).ToList(); }
+@if (paketler.Count > 0)
+{
+    <section class="v-bolum v-bolum-krem" id="paketler">
+        <div class="v-bolum-baslik" data-v>
+            @if (!string.IsNullOrWhiteSpace(s.PaketEtiket)) {<p class="v-etiket">@s.PaketEtiket</p>}
+            <h2>@SiteDeposu.Vurgula(s.PaketBaslik)</h2>
+            @if (!string.IsNullOrWhiteSpace(s.PaketMetin)) {<p>@s.PaketMetin</p>}
+        </div>
+        <div class="v-paketler" style="--sutun:@Math.Min(paketler.Count, 4)">
+            @foreach (var p in paketler)
+            {
+                var link = Vitrin.Iletisim(s, s.PaketMesaji.Replace("{paket}", p.Ad));
+                var dis = link.StartsWith("http");
+                <article class="v-paket@(p.Onerilen ? " onerilen" : "")" data-v>
+                    @if (p.Onerilen) {<span class="v-paket-rozet">Önerilen</span>}
+                    <h3>@p.Ad</h3>
+                    @if (!string.IsNullOrWhiteSpace(p.Aciklama)) {<p class="v-paket-aciklama">@p.Aciklama</p>}
+                    <div class="v-paket-fiyat">
+                        @if (string.IsNullOrWhiteSpace(p.Fiyat)) {<b class="yok">Fiyat için yazın</b>} else {<b>@p.Fiyat</b>}
+                        @if (!string.IsNullOrWhiteSpace(p.FiyatNotu)) {<small>@p.FiyatNotu</small>}
+                    </div>
+                    <ul>
+                        @foreach (var m in p.Ozellikler.Replace("\r", "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+                        {
+                            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>@m</li>
+                        }
+                    </ul>
+                    <a class="v-dugme@(p.Onerilen ? " v-dugme-altin" : " v-dugme-cizgi")" href="@link" target="@(dis ? "_blank" : null)" rel="@(dis ? "noopener" : null)">@(string.IsNullOrWhiteSpace(p.Dugme) ? "Bilgi al" : p.Dugme)</a>
+                </article>
+            }
+        </div>
+        @if (!string.IsNullOrWhiteSpace(s.PaketNotu)) {<p class="v-paket-not" data-v>@s.PaketNotu</p>}
+    </section>
+}

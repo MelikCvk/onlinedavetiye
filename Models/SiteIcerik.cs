@@ -35,6 +35,12 @@ public sealed class SiteIcerik
     /// <summary>Tasarım kartındaki "Bunu istiyorum" mesajı. {tur}, {tasarim}, {link} yer tutucuları kullanılabilir.</summary>
     public string TasarimMesaji { get; set; } = "Merhaba, {tur} için “{tasarim}” tasarımıyla davetiye yaptırmak istiyorum: {link}";
     public string IletisimLinki { get; set; } = "https://cevikpos.com/#iletisim";
+    /// <summary>İletişim kutusunda (ek sayfalar) gösterilen bilgiler; boş olanlar gizlenir.</summary>
+    public string Telefon { get; set; } = "";
+    public string Eposta { get; set; } = "";
+    public string Adres { get; set; } = "";
+    public string CalismaSaatleri { get; set; } = "";
+    public string Instagram { get; set; } = "";
 
     // ---------- Hero ----------
     public string HeroRozet { get; set; } = "Düğün · Nişan · Kına · Sünnet · Doğum günü";
@@ -117,6 +123,24 @@ public sealed class SiteIcerik
         new() { Baslik = "Linki paylaşın", Metin = "Davetiyeniz aynı gün hazır. Misafirlerinize gönderin, yanıtları size özel sayfadan izleyin." }
     ];
 
+    // ---------- Paketler ----------
+    public bool PaketGoster { get; set; }
+    public string PaketEtiket { get; set; } = "Paketler";
+    public string PaketBaslik { get; set; } = "Size uygun *paketi* seçin";
+    public string PaketMetin { get; set; } = "Tüm paketlerde müzikli açılış, geri sayım, konum ve katılım takibi dahildir.";
+    public string PaketNotu { get; set; } = "Fiyatlara KDV dahildir. Özel istekleriniz için bize yazın.";
+    /// <summary>Paket düğmesinin WhatsApp mesajı; {paket} paket adıyla değişir.</summary>
+    public string PaketMesaji { get; set; } = "Merhaba, {paket} paketi hakkında bilgi almak istiyorum.";
+    public List<SitePaket> Paketler { get; set; } =
+    [
+        new() { Ad = "Klasik", Aciklama = "Şık ve sade bir davetiye", Fiyat = "", FiyatNotu = "", Dugme = "Bilgi al",
+            Ozellikler = "Klasik ve Kemer tasarımları\nMüzikli açılış\nGeri sayım ve konum\nKatılım takibi (LCV)" },
+        new() { Ad = "İmza", Aciklama = "En çok tercih edilen", Fiyat = "", FiyatNotu = "", Dugme = "Bunu istiyorum", Onerilen = true,
+            Ozellikler = "Tüm imza tasarımlar (Nişan, Kına, Sünnet, Doğum günü…)\nAnimasyonlu açılış sahnesi\nKendi şarkınız\nKatılım takibi ve anı albümü\nHediye / IBAN" },
+        new() { Ad = "Sahne", Aciklama = "Sinematik illüstrasyonlu", Fiyat = "", FiyatNotu = "", Dugme = "Bilgi al",
+            Ozellikler = "Gelin Arabası, Kapadokya, Boğaz sahneleri\nİmza paketindeki her şey\nKişiye özel karşılama\nÖncelikli teslim" }
+    ];
+
     // ---------- SSS ----------
     public bool SssGoster { get; set; } = true;
     public string SssEtiket { get; set; } = "Merak edilenler";
@@ -156,7 +180,7 @@ public static class SiteBolumleri
     public static readonly IReadOnlyList<(string Kod, string Ad)> Liste =
     [
         ("serit", "Rakam şeridi"), ("tasarimlar", "Tasarımlar"), ("ozellikler", "Özellikler"), ("karsilastirma", "Karşılaştırma tablosu"),
-        ("adimlar", "Nasıl çalışır"), ("sss", "Sıkça sorulan sorular"), ("cagri", "Son çağrı")
+        ("adimlar", "Nasıl çalışır"), ("paketler", "Paketler"), ("sss", "Sıkça sorulan sorular"), ("cagri", "Son çağrı")
     ];
 
     /// <summary>Kayıtlı sırayı doğrular; eksik bölümleri sona ekler.</summary>
@@ -164,7 +188,12 @@ public static class SiteBolumleri
     {
         var gecerli = Liste.Select(b => b.Kod).ToList();
         var sonuc = (sira ?? []).Where(gecerli.Contains).Distinct().ToList();
-        sonuc.AddRange(gecerli.Except(sonuc));
+        // Sonradan eklenen bölüm, varsayılan sıradaki kendinden önceki bölümün hemen arkasına yerleşir
+        foreach (var eksik in gecerli.Except(sonuc).ToList())
+        {
+            var once = gecerli.Take(gecerli.IndexOf(eksik)).LastOrDefault(sonuc.Contains);
+            sonuc.Insert(once is null ? 0 : sonuc.IndexOf(once) + 1, eksik);
+        }
         return sonuc;
     }
 
@@ -174,6 +203,19 @@ public static class SiteBolumleri
         ("Altın", "#b8893b", "#1d1712", "#faf6f0"), ("Gül kurusu", "#b9786c", "#3b2328", "#fbf3ee"), ("Zümrüt", "#2f8f6b", "#10231c", "#f3f7f4"),
         ("Lacivert & altın", "#c9a052", "#0f2259", "#f5f6fb"), ("Lavanta", "#8b5cf6", "#1e1035", "#f8f5ff"), ("Bordo", "#a3243b", "#2a0a12", "#fbf5f2")
     ];
+}
+
+public sealed class SitePaket
+{
+    public string Ad { get; set; } = "";
+    public string Aciklama { get; set; } = "";
+    /// <summary>Serbest metin (ör. "₺1.490"); boşsa "Fiyat için yazın" gösterilir.</summary>
+    public string Fiyat { get; set; } = "";
+    public string FiyatNotu { get; set; } = "";
+    /// <summary>Her satır bir madde.</summary>
+    public string Ozellikler { get; set; } = "";
+    public string Dugme { get; set; } = "";
+    public bool Onerilen { get; set; }
 }
 
 public sealed class SiteOnizleme { public string Ad { get; set; } = ""; public string Kod { get; set; } = ""; }

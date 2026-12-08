@@ -35,6 +35,7 @@ const long AzamiIstek = 64 * 1024 * 1024;
 builder.Services.AddSingleton(yollar);
 builder.Services.AddSingleton<AyarDeposu>();
 builder.Services.AddSingleton<SiteDeposu>();
+builder.Services.AddSingleton<SayfaDeposu>();
 builder.Services.AddSingleton<BakimYazici>();
 builder.Services.AddSingleton<MuzikKutuphanesi>();
 builder.Services.AddSingleton<DavetiyeDeposu>();

@@ -1,0 +1,85 @@
+@page "/yonetim/sayfa-duzenle/{id?}"
+@model DavetiyeWeb.Pages.Yonetim.SayfaDuzenleModel
+@{
+    var p = Model.Sayfa;
+    ViewData["Title"] = Model.Yeni ? "Yeni sayfa" : p.Baslik.Replace("*", "");
+    ViewData["Aciklama"] = "Başlıkta *yıldız içine* aldığınız kelime altın italik görünür. İçerik için aşağıdaki kısa biçim kurallarını kullanabilirsiniz.";
+}
+@section UstDugmeler {
+    <a asp-page="/Yonetim/Sayfalar" class="d d-ikincil">← Sayfalar</a>
+    @if (!Model.Yeni)
+    {
+        <a class="d d-ikincil" href="/yonetim/sayfa-onizle/@p.Id" target="_blank" rel="noopener">Önizle ↗</a>
+    }
+}
+
+@if (Model.Hata is not null)
+{
+    <div class="uyari uyari-hata" role="alert">@Model.Hata</div>
+}
+
+<form method="post" enctype="multipart/form-data" class="form site-form">
+    <section class="panel">
+        <div class="alanlar">
+            <div class="alan"><label for="Baslik">Sayfa başlığı</label><input id="Baslik" name="Sayfa.Baslik" value="@p.Baslik" maxlength="80" required placeholder="Hakkımızda"></div>
+            <div class="alan">
+                <label for="Kod">Adres</label>
+                <input id="Kod" name="Sayfa.Kod" value="@p.Kod" maxlength="60" placeholder="boşsa başlıktan üretilir">
+                <span class="ipucu">@(Request.Scheme)://@(Request.Host)/sayfa/@(string.IsNullOrEmpty(p.Kod) ? "…" : p.Kod)</span>
+            </div>
+        </div>
+        <div class="alanlar">
+            <div class="alan"><label for="UstBaslik">Üst etiket</label><input id="UstBaslik" name="Sayfa.UstBaslik" value="@p.UstBaslik" maxlength="40" placeholder="Biz kimiz"></div>
+            <div class="alan"><label for="Ozet">Kısa açıklama</label><input id="Ozet" name="Sayfa.Ozet" value="@p.Ozet" maxlength="240"><span class="ipucu">Başlığın altında ve Google sonuçlarında görünür.</span></div>
+        </div>
+        <div class="alan">
+            <label>Görsel (isteğe bağlı)</label>
+            <div class="site-gorsel">
+                <span class="site-gorsel-onizleme">@if (p.GorselYolu is not null) {<img src="@p.GorselYolu" alt="">} else {<i>Yok</i>}</span>
+                <div>
+                    <input type="file" name="Gorsel" accept="image/png,image/jpeg,image/webp">
+                    <p class="ipucu">Başlığın yanında gösterilir; paylaşım önizlemesinde de kullanılır.</p>
+                    @if (p.GorselYolu is not null) {<label class="secim kucuk"><input type="checkbox" name="GorselKaldir" value="true"> Görseli kaldır</label>}
+                </div>
+            </div>
+        </div>
+        <div class="alan">
+            <label for="Icerik">İçerik</label>
+            <textarea id="Icerik" name="Sayfa.Icerik" rows="16" maxlength="20000" class="sayfa-metin">@p.Icerik</textarea>
+            <details class="bicim-yardim">
+                <summary>Biçim kuralları</summary>
+                <ul>
+                    <li>Boş satır → yeni paragraf</li>
+                    <li><code>## Başlık</code> büyük ara başlık, <code>### Başlık</code> küçük ara başlık</li>
+                    <li><code>- madde</code> madde işaretli liste, <code>1. madde</code> numaralı liste</li>
+                    <li><code>> söz</code> alıntı kutusu</li>
+                    <li><code>**kalın**</code>, <code>*italik*</code>, <code>[yazı](https://adres)</code> bağlantı</li>
+                </ul>
+            </details>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Görünüm</h2>
+        <label class="secim"><input type="checkbox" name="Sayfa.Yayinda" value="true" checked="@p.Yayinda"><input type="hidden" name="Sayfa.Yayinda" value="false"> Yayında (kapalıysa taslaktır, yalnızca önizlemede görünür)</label>
+        <label class="secim"><input type="checkbox" name="Sayfa.UstMenude" value="true" checked="@p.UstMenude"><input type="hidden" name="Sayfa.UstMenude" value="false"> Üst menüde göster</label>
+        <label class="secim"><input type="checkbox" name="Sayfa.AltBilgide" value="true" checked="@p.AltBilgide"><input type="hidden" name="Sayfa.AltBilgide" value="false"> Alt bilgide (en alttaki satırda) göster</label>
+        <label class="secim"><input type="checkbox" name="Sayfa.IletisimKutusu" value="true" checked="@p.IletisimKutusu"><input type="hidden" name="Sayfa.IletisimKutusu" value="false"> İletişim kartlarını ekle (WhatsApp, telefon, e-posta, adres… <a asp-page="/Yonetim/Site">Site içeriği → Genel</a>’den)</label>
+        <label class="secim"><input type="checkbox" name="Sayfa.PaketlerGoster" value="true" checked="@p.PaketlerGoster"><input type="hidden" name="Sayfa.PaketlerGoster" value="false"> Paket kartlarını ekle (<a asp-page="/Yonetim/Site">Site içeriği → Paketler</a>’den)</label>
+    </section>
+
+    <div class="site-kaydet">
+        <button type="submit" class="d d-ana">Kaydet</button>
+        @if (!Model.Yeni)
+        {
+            <a class="d d-ikincil" href="/yonetim/sayfa-onizle/@p.Id" target="_blank" rel="noopener">Önizle ↗</a>
+        }
+    </div>
+</form>
+
+@if (!Model.Yeni)
+{
+    <form method="post" asp-page-handler="Sil" asp-route-id="@p.Id" onsubmit="return confirm('“@p.Baslik” sayfası silinsin mi? Bu işlem geri alınamaz.')" class="site-sifirla">
+        <button type="submit" class="d d-kucuk d-tehlike">Sayfayı sil</button>
+    </form>
+}

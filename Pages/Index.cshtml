@@ -24,44 +24,11 @@
     <meta property="og:description" content="@s.SayfaAciklamasi">
     <meta property="og:image" content="@($"{kok}{paylasimGorseli}")">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="@Model.Renk(s.RenkZemin, "#faf6f0")">
-    <link rel="icon" href="@(s.LogoYolu ?? "/favicon.svg")">
-    <link rel="preload" href="/fonts/cormorant-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/fonts/fontlar.css">
-    <link rel="stylesheet" href="~/assets/vitrin.css" asp-append-version="true">
-    <style>:root { --altin: @Model.Renk(s.RenkVurgu, "#b8893b"); --murekkep: @Model.Renk(s.RenkKoyu, "#1d1712"); --zemin: @Model.Renk(s.RenkZemin, "#faf6f0"); }</style>
+    <partial name="_VitrinBas" model="Model.Cerceve" />
 </head>
 <body class="vitrin">
 
-<header class="v-ust">
-    <a class="v-logo" href="/">
-        @if (s.LogoYolu is not null)
-        {
-            <img class="v-logo-resim" src="@s.LogoYolu" alt="">
-        }
-        else
-        {
-            <span class="v-logo-isaret" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 10.5 16 18l12-7.5M5.5 7h21A1.5 1.5 0 0 1 28 8.5v15a1.5 1.5 0 0 1-1.5 1.5h-21A1.5 1.5 0 0 1 4 23.5v-15A1.5 1.5 0 0 1 5.5 7z"/></svg></span>
-        }
-        @if (!string.IsNullOrWhiteSpace(s.SiteAdi) || !string.IsNullOrWhiteSpace(s.SiteAltAdi))
-        {
-            <span><b>@s.SiteAdi</b>@if (!string.IsNullOrWhiteSpace(s.SiteAltAdi)) {<small>@s.SiteAltAdi</small>}</span>
-        }
-    </a>
-    @if (s.Menu.Count > 0)
-    {
-        <nav class="v-menu" aria-label="Sayfa">
-            @foreach (var m in s.Menu)
-            {
-                <a href="@SiteDeposu.GuvenliLink(m.Adres)">@m.Ad</a>
-            }
-        </nav>
-    }
-    @if (!string.IsNullOrWhiteSpace(s.UstMenuDugmesi))
-    {
-        <a class="v-dugme v-dugme-kucuk" href="@bilgiLinki" target="@hedef" rel="@rel">@s.UstMenuDugmesi</a>
-    }
-</header>
+<partial name="_VitrinUst" model="Model.Cerceve" />
 
 <main>
     <section class="v-hero@(s.HeroTelefon && onizlemeler.Count > 0 ? "" : " v-hero-tek")">
@@ -222,6 +189,12 @@
                 </section>
             }
                 break;
+            case "paketler":
+            @if (s.PaketGoster)
+            {
+                <partial name="_VitrinPaketler" model="Model.Cerceve" />
+            }
+                break;
             case "sss":
             @if (s.SssGoster && s.Sorular.Count > 0)
             {
@@ -263,33 +236,6 @@
     }
 </main>
 
-<footer class="v-alt">
-    <span>@Model.Doldur(s.AltMetin)</span>
-    @if (s.AltLinkler.Count > 0)
-    {
-        <span>
-            @foreach (var (l, i) in s.AltLinkler.Select((x, i) => (x, i)))
-            {
-                @if (i > 0) {<text> · </text>}<a href="@SiteDeposu.GuvenliLink(l.Adres)">@l.Ad</a>
-            }
-        </span>
-    }
-</footer>
-
-@if (s.YuzenDugme)
-{
-    <a class="v-yuzen" href="@bilgiLinki" target="@hedef" rel="@rel" aria-label="İletişim">
-        @if (Model.WhatsAppVar)
-        {
-            @Html.Raw(waSimge)
-        }
-        else
-        {
-            <svg viewBox="0 0 24 24" aria-hidden="true" class="balon-simge"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/></svg>
-        }
-    </a>
-}
-
-<script src="~/assets/vitrin.js" asp-append-version="true"></script>
+<partial name="_VitrinAlt" model="Model.Cerceve" />
 </body>
 </html>

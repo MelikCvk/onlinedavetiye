@@ -1,0 +1,45 @@
+@model VitrinCerceve
+@{
+    var s = Model.S;
+    var menu = s.Menu.Select(m => (m.Ad, Adres: Vitrin.Link(m.Adres, Model.AltSayfa)))
+        .Concat(Model.Sayfalar.Where(p => p.UstMenude).Select(p => (Ad: p.Baslik.Replace("*", ""), Adres: "/sayfa/" + p.Kod)))
+        .GroupBy(x => x.Ad.Trim().ToLowerInvariant()).Select(g => g.Last()).ToList();
+    var yol = Context.Request.Path.Value;
+}
+<header class="v-ust">
+    <a class="v-logo" href="/">
+        @if (s.LogoYolu is not null)
+        {
+            <img class="v-logo-resim" src="@s.LogoYolu" alt="@s.SiteAdi">
+        }
+        else
+        {
+            <span class="v-logo-isaret" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 10.5 16 18l12-7.5M5.5 7h21A1.5 1.5 0 0 1 28 8.5v15a1.5 1.5 0 0 1-1.5 1.5h-21A1.5 1.5 0 0 1 4 23.5v-15A1.5 1.5 0 0 1 5.5 7z"/></svg></span>
+        }
+        @if (!string.IsNullOrWhiteSpace(s.SiteAdi) || !string.IsNullOrWhiteSpace(s.SiteAltAdi))
+        {
+            <span><b>@s.SiteAdi</b>@if (!string.IsNullOrWhiteSpace(s.SiteAltAdi)) {<small>@s.SiteAltAdi</small>}</span>
+        }
+    </a>
+    @if (menu.Count > 0)
+    {
+        <nav class="v-menu" id="v-menu" aria-label="Menü">
+            @foreach (var m in menu)
+            {
+                <a href="@m.Adres" aria-current="@(m.Adres == yol ? "page" : null)">@m.Ad</a>
+            }
+            @if (!string.IsNullOrWhiteSpace(s.UstMenuDugmesi))
+            {
+                <a class="v-menu-cagri" href="@Model.BilgiLinki" target="@Model.Hedef" rel="@Model.Rel">@s.UstMenuDugmesi</a>
+            }
+        </nav>
+    }
+    @if (!string.IsNullOrWhiteSpace(s.UstMenuDugmesi))
+    {
+        <a class="v-dugme v-dugme-kucuk v-ust-cagri" href="@Model.BilgiLinki" target="@Model.Hedef" rel="@Model.Rel">@s.UstMenuDugmesi</a>
+    }
+    @if (menu.Count > 0)
+    {
+        <button type="button" class="v-menu-ac" aria-controls="v-menu" aria-expanded="false" aria-label="Menüyü aç"><i></i><i></i><i></i></button>
+    }
+</header>

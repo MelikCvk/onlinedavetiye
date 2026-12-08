@@ -76,6 +76,22 @@
             <textarea name="Form.Sorular[@i].Cevap" rows="3" maxlength="600" placeholder="Cevap" aria-label="Cevap">@o.Cevap</textarea>
         </div>@{ Kontroller(); }</div>
     }
+    void Paket(string i, SitePaket o)
+    {
+        <div class="tekrar-satir"><div class="tekrar-alanlar">
+            <div class="tekrar-alanlar iki">
+                <input name="Form.Paketler[@i].Ad" value="@o.Ad" maxlength="30" placeholder="Paket adı (ör. İmza)" aria-label="Paket adı">
+                <input name="Form.Paketler[@i].Aciklama" value="@o.Aciklama" maxlength="120" placeholder="Kısa açıklama" aria-label="Kısa açıklama">
+                <input name="Form.Paketler[@i].Fiyat" value="@o.Fiyat" maxlength="30" placeholder="Fiyat (boşsa “Fiyat için yazın”)" aria-label="Fiyat">
+                <input name="Form.Paketler[@i].FiyatNotu" value="@o.FiyatNotu" maxlength="40" placeholder="Fiyat notu (ör. KDV dahil)" aria-label="Fiyat notu">
+            </div>
+            <textarea name="Form.Paketler[@i].Ozellikler" rows="4" maxlength="800" placeholder="Özellikler, her satıra bir tane" aria-label="Özellikler">@o.Ozellikler</textarea>
+            <div class="tekrar-alanlar iki">
+                <input name="Form.Paketler[@i].Dugme" value="@o.Dugme" maxlength="30" placeholder="Düğme (ör. Bu paketi istiyorum)" aria-label="Düğme yazısı">
+                <label class="secim kucuk"><input type="checkbox" name="Form.Paketler[@i].Onerilen" value="true" checked="@o.Onerilen"> Önerilen olarak öne çıkar</label>
+            </div>
+        </div>@{ Kontroller(); }</div>
+    }
     void MenuLink(string i, SiteLink o)
     {
         <div class="tekrar-satir"><div class="tekrar-alanlar iki">
@@ -116,7 +132,7 @@
 }
 
 <datalist id="bolum-adresleri">
-    <option value="#tasarimlar">Tasarımlar</option><option value="#ozellikler">Özellikler</option><option value="#nasil">Nasıl çalışır</option><option value="#sss">SSS</option>
+    <option value="#tasarimlar">Tasarımlar</option><option value="#ozellikler">Özellikler</option><option value="#nasil">Nasıl çalışır</option><option value="#paketler">Paketler</option><option value="#sss">SSS</option>
 </datalist>
 <datalist id="davetiye-kodlari">
     @foreach (var d in Model.Davetiyeler)
@@ -149,6 +165,17 @@
                 <input id="IletisimLinki" name="Form.IletisimLinki" value="@f.IletisimLinki" maxlength="200" placeholder="https://cevikpos.com/#iletisim">
             </div>
         </div>
+        <h3>İletişim bilgileri</h3>
+        <p class="ipucu">İletişim kutusu açık ek sayfalarda kart olarak görünür. Boş bıraktıklarınız gizlenir.</p>
+        <div class="alanlar">
+            <div class="alan"><label for="Telefon">Telefon</label><input id="Telefon" name="Form.Telefon" type="tel" value="@f.Telefon" maxlength="30" placeholder="0 (5xx) xxx xx xx"></div>
+            <div class="alan"><label for="Eposta">E-posta</label><input id="Eposta" name="Form.Eposta" type="email" value="@f.Eposta" maxlength="100"></div>
+        </div>
+        <div class="alanlar">
+            <div class="alan"><label for="Instagram">Instagram kullanıcı adı</label><input id="Instagram" name="Form.Instagram" value="@f.Instagram" maxlength="40" placeholder="@@kullaniciadi"></div>
+            <div class="alan"><label for="CalismaSaatleri">Çalışma saatleri</label><input id="CalismaSaatleri" name="Form.CalismaSaatleri" value="@f.CalismaSaatleri" maxlength="80" placeholder="Hafta içi 09:00–19:00"></div>
+        </div>
+        <div class="alan"><label for="Adres">Adres</label><input id="Adres" name="Form.Adres" value="@f.Adres" maxlength="200"></div>
         <div class="alan"><label for="WhatsAppMesaji">Genel WhatsApp mesajı</label><input id="WhatsAppMesaji" name="Form.WhatsAppMesaji" value="@f.WhatsAppMesaji" maxlength="200"></div>
         <div class="alan">
             <label for="TasarimMesaji">“Bunu istiyorum” mesajı</label>
@@ -313,6 +340,26 @@
             @for (var i = 0; i < f.Adimlar.Count; i++) { Adim(i.ToString(), f.Adimlar[i]); }
             <template>@{ Adim("__i__", new()); }</template>
             <button type="button" class="d d-kucuk d-ikincil" data-ekle>+ Adım ekle</button>
+        </div>
+    </details>
+
+    <details class="panel site-bolum">
+        <summary><h2>Paketler ve fiyat</h2><small>İstediğinizde açıp kapatabileceğiniz paket kartları</small></summary>
+        <label class="secim"><input type="checkbox" name="Form.PaketGoster" value="true" checked="@f.PaketGoster"><input type="hidden" name="Form.PaketGoster" value="false"> Ana sayfada göster</label>
+        <p class="ipucu">Kapalıyken de ek sayfalarda (“Paketleri göster” işaretliyse) kullanılabilir. Fiyatı boş bırakılan pakette “Fiyat için yazın” yazar.</p>
+        <div class="alanlar" style="margin-top:14px">
+            <div class="alan"><label for="PaketEtiket">Üst etiket</label><input id="PaketEtiket" name="Form.PaketEtiket" value="@f.PaketEtiket" maxlength="40"></div>
+            <div class="alan"><label for="PaketBaslik">Başlık</label><input id="PaketBaslik" name="Form.PaketBaslik" value="@f.PaketBaslik" maxlength="80"></div>
+        </div>
+        <div class="alan"><label for="PaketMetin">Açıklama</label><input id="PaketMetin" name="Form.PaketMetin" value="@f.PaketMetin" maxlength="200"></div>
+        <div class="alanlar">
+            <div class="alan"><label for="PaketMesaji">WhatsApp mesajı</label><input id="PaketMesaji" name="Form.PaketMesaji" value="@f.PaketMesaji" maxlength="200"><span class="ipucu">{paket} paket adıyla değişir.</span></div>
+            <div class="alan"><label for="PaketNotu">Alt not</label><input id="PaketNotu" name="Form.PaketNotu" value="@f.PaketNotu" maxlength="200" placeholder="Tüm paketlerde sınırsız revizyon…"></div>
+        </div>
+        <div class="tekrar" data-tekrar="Form.Paketler">
+            @for (var i = 0; i < f.Paketler.Count; i++) { Paket(i.ToString(), f.Paketler[i]); }
+            <template>@{ Paket("__i__", new()); }</template>
+            <button type="button" class="d d-kucuk d-ikincil" data-ekle>+ Paket ekle</button>
         </div>
     </details>
 

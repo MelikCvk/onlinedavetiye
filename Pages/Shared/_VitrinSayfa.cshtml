@@ -1,0 +1,67 @@
+@model VitrinSayfaGorunum
+@{
+    var c = Model.Cerceve; var s = c.S; var p = Model.Sayfa;
+    var kok = $"{Context.Request.Scheme}://{Context.Request.Host.ToUriComponent()}";
+    var aciklama = string.IsNullOrWhiteSpace(p.Ozet) ? s.SayfaAciklamasi : p.Ozet;
+    var gorsel = p.GorselYolu ?? s.PaylasimGorseli ?? "/img/paylasim-altin.png";
+    var duz = p.Baslik.Replace("*", "");
+    var baslik = string.IsNullOrWhiteSpace(s.SiteAdi) ? duz : $"{duz} · {s.SiteAdi}";
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>@baslik</title>
+    <meta name="description" content="@aciklama">
+    <meta property="og:title" content="@baslik">
+    <meta property="og:description" content="@aciklama">
+    <meta property="og:image" content="@(kok + gorsel)">
+    <meta name="twitter:card" content="summary_large_image">
+    @if (Model.Onizleme) {<meta name="robots" content="noindex">}
+    <partial name="_VitrinBas" model="c" />
+</head>
+<body class="vitrin v-altsayfa">
+@if (Model.Onizleme)
+{
+    <div class="v-onizleme-serit">Önizleme@(p.Yayinda ? "" : " · Bu sayfa taslak, ziyaretçiler göremez") — <a href="/yonetim/sayfa-duzenle/@p.Id">Düzenlemeye dön</a></div>
+}
+<partial name="_VitrinUst" model="c" />
+
+<main>
+    <section class="v-sayfa-hero@(p.GorselYolu is null ? "" : " gorselli")">
+        <div class="v-hero-zemin" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="v-sayfa-hero-metin">
+            @if (!string.IsNullOrWhiteSpace(p.UstBaslik)) {<p class="v-etiket" data-v>@p.UstBaslik</p>}
+            <h1 data-v>@SiteDeposu.Vurgula(p.Baslik)</h1>
+            @if (!string.IsNullOrWhiteSpace(p.Ozet)) {<p class="v-hero-alt" data-v>@p.Ozet</p>}
+        </div>
+        @if (p.GorselYolu is not null)
+        {
+            <figure class="v-sayfa-gorsel" data-v><img src="@p.GorselYolu" alt=""></figure>
+        }
+    </section>
+
+    @if (!string.IsNullOrWhiteSpace(p.Icerik))
+    {
+        <section class="v-bolum v-sayfa-govde">
+            <div class="v-metin" data-v>@Vitrin.Bicimle(p.Icerik)</div>
+        </section>
+    }
+
+    @if (p.IletisimKutusu)
+    {
+        <section class="v-bolum v-bolum-krem v-sayfa-iletisim">
+            <partial name="_VitrinIletisim" model="c" />
+        </section>
+    }
+
+    @if (p.PaketlerGoster)
+    {
+        <partial name="_VitrinPaketler" model="c" />
+    }
+</main>
+
+<partial name="_VitrinAlt" model="c" />
+</body>
+</html>

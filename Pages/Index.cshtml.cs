@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 namespace DavetiyeWeb.Pages;
 
 /// <summary>Tanıtım sayfası: tüm içerik yönetim panelindeki "Site içeriği" sayfasından gelir.</summary>
-public class IndexModel(DavetiyeDeposu depo, SiteDeposu site) : PageModel
+public class IndexModel(DavetiyeDeposu depo, SiteDeposu site, SayfaDeposu sayfalar) : PageModel
 {
     public record DemoKart(string Kod, string Duzen, string Isimler, string? Kapak, string Stil);
     public record Kategori(string Id, string Ad, List<DemoKart> Demolar);
@@ -14,6 +14,7 @@ public class IndexModel(DavetiyeDeposu depo, SiteDeposu site) : PageModel
     public List<Kategori> Kategoriler { get; } = [];
     public int DemoSayisi => Kategoriler.Sum(k => k.Demolar.Count);
     public bool WhatsAppVar => Icerik.WhatsApp.Length > 0;
+    public VitrinCerceve Cerceve => new(Icerik, false, sayfalar.Yayinda(), DemoSayisi, Kategoriler.Count);
     public string? IlkKapak => Kategoriler.SelectMany(k => k.Demolar).FirstOrDefault(x => x.Kapak is not null)?.Kapak;
 
     /// <summary>WhatsApp numarası varsa hazır mesajlı wa.me linki, yoksa iletişim linki.</summary>

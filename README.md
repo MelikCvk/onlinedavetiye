@@ -88,3 +88,9 @@ Güncelleme yüklerken `App_Data` klasörünü **silmeyin, üzerine yazmayın**:
 - LCV formunda bot tuzağı ve IP başına saatte 15 yanıt sınırı var; aynı tarayıcıdan tekrar gönderim yeni kayıt açmaz, yanıtı günceller.
 - Yüklenen dosyaların türü içerikten kontrol edilir; SVG kabul edilmez. Fotoğraflar tarayıcıda 1800 px'e küçültülüp yüklenir.
 - Panel girişinde 5 hatalı denemeden sonra o IP 15 dakika kilitlenir; şifre değişince diğer oturumlar kapanır.
+
+## Ek sayfalar ve paketler
+
+- **Yönetim → Sayfalar**: Hakkımızda, İletişim, KVKK gibi sayfalar (`/sayfa/{adres}`). Basit biçim: `## başlık`, `- madde`, `> alıntı`, `**kalın**`, `[yazı](adres)`. Taslaklar yalnızca panel önizlemesinde görünür; yayındakiler seçime göre üst menüye ve alt bilgiye otomatik eklenir. İletişim kartları ve paketler sayfaya tek tıkla eklenebilir. Veri: `App_Data/sayfalar.json`.
+- **Site içeriği → Paketler ve fiyat**: ana sayfada açılıp kapatılabilen paket kartları. Fiyat boşsa “Fiyat için yazın” görünür; düğme WhatsApp'ı `{paket}` adıyla açar.
+- **Site içeriği → Genel → İletişim bilgileri**: telefon, e-posta, Instagram, adres, çalışma saatleri.

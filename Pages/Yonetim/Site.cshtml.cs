@@ -51,10 +51,11 @@ public class SiteModel(SiteDeposu site, DosyaYukleyici yukleyici, DavetiyeDeposu
         if (Yok(nameof(f.Sorular))) f.Sorular = [];
         if (Yok(nameof(f.AltLinkler))) f.AltLinkler = [];
         if (Yok(nameof(f.Menu))) f.Menu = [];
+        if (Yok(nameof(f.Paketler))) f.Paketler = [];
 
         // Boş bırakılan alanlar null gelir: hepsini "" yap (görsel yolları hariç)
         BosluklariDoldur(f);
-        foreach (var liste in new System.Collections.IEnumerable[] { f.Menu, f.HeroOnizlemeler, f.Serit, f.Kategoriler, f.Ozellikler, f.Karsilastirma, f.Adimlar, f.Sorular, f.AltLinkler })
+        foreach (var liste in new System.Collections.IEnumerable[] { f.Menu, f.HeroOnizlemeler, f.Serit, f.Kategoriler, f.Ozellikler, f.Karsilastirma, f.Adimlar, f.Sorular, f.AltLinkler, f.Paketler })
             foreach (var o in liste) BosluklariDoldur(o);
         f.HeroMaddeler = f.HeroMaddeler.Select(x => x ?? "").ToList();
 
@@ -71,6 +72,8 @@ public class SiteModel(SiteDeposu site, DosyaYukleyici yukleyici, DavetiyeDeposu
         f.Sorular = f.Sorular.Where(x => !Bos(x.Soru) && !Bos(x.Cevap)).ToList();
         f.AltLinkler = f.AltLinkler.Where(x => !Bos(x.Ad) && !Bos(x.Adres)).ToList();
         f.Menu = f.Menu.Where(x => !Bos(x.Ad) && !Bos(x.Adres)).ToList();
+        f.Paketler = f.Paketler.Where(x => !Bos(x.Ad)).ToList();
+        f.Instagram = Kirp(f.Instagram).TrimStart('@').Split('/', StringSplitOptions.RemoveEmptyEntries).LastOrDefault() ?? "";
         f.BolumSirasi = SiteBolumleri.Duzelt(f.BolumSirasi);
         var varsayilan = new SiteIcerik();
         f.RenkVurgu = Renk(f.RenkVurgu, varsayilan.RenkVurgu);

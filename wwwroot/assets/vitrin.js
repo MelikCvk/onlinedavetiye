@@ -4,12 +4,25 @@
     d.documentElement.classList.add('js-hazir');
 
     // Üst bar gölgesi ve yüzen WhatsApp butonu
-    var ust = d.querySelector('.v-ust'), yuzen = d.querySelector('.v-yuzen'), hero = d.querySelector('.v-hero');
+    var ust = d.querySelector('.v-ust'), yuzen = d.querySelector('.v-yuzen'), hero = d.querySelector('.v-hero, .v-sayfa-hero');
     var kaydir = function () {
         var y = window.scrollY;
         if (ust) ust.classList.toggle('golgeli', y > 8);
-        if (yuzen && hero) yuzen.classList.toggle('gorunur', y > hero.offsetHeight * .6);
+        if (yuzen) yuzen.classList.toggle('gorunur', y > (hero ? hero.offsetHeight * .6 : 200));
     };
+
+    // Mobil menü
+    var menuAc = d.querySelector('.v-menu-ac');
+    if (menuAc && ust) {
+        var menuyuKapat = function () { ust.classList.remove('menu-acik'); menuAc.setAttribute('aria-expanded', 'false'); menuAc.setAttribute('aria-label', 'Menüyü aç'); };
+        menuAc.addEventListener('click', function () {
+            var acik = ust.classList.toggle('menu-acik');
+            menuAc.setAttribute('aria-expanded', acik ? 'true' : 'false');
+            menuAc.setAttribute('aria-label', acik ? 'Menüyü kapat' : 'Menüyü aç');
+        });
+        d.querySelectorAll('.v-menu a').forEach(function (a) { a.addEventListener('click', menuyuKapat); });
+        d.addEventListener('keydown', function (e) { if (e.key === 'Escape') menuyuKapat(); });
+    }
     window.addEventListener('scroll', kaydir, { passive: true });
     kaydir();
 

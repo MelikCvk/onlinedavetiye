@@ -1,0 +1,35 @@
+@model VitrinCerceve
+@{ var s = Model.S; var wa = Vitrin.WhatsAppVar(s); }
+<div class="v-iletisim" data-v>
+    @if (wa)
+    {
+        <a class="v-iletisim-kart wa" href="@Model.BilgiLinki" target="_blank" rel="noopener">
+            <span class="v-simge">@Html.Raw(Vitrin.WaSimge)</span><b>WhatsApp</b><small>+@s.WhatsApp</small>
+        </a>
+    }
+    @if (!string.IsNullOrWhiteSpace(s.Telefon))
+    {
+        <a class="v-iletisim-kart" href="@Vitrin.Telefonlink(s.Telefon)"><span class="v-simge">@Ikonlar.Sabit(Ikonlar.TelefonYolu)</span><b>Telefon</b><small>@s.Telefon</small></a>
+    }
+    @if (!string.IsNullOrWhiteSpace(s.Eposta))
+    {
+        <a class="v-iletisim-kart" href="mailto:@s.Eposta"><span class="v-simge">@Ikonlar.Sabit(Ikonlar.EpostaYolu)</span><b>E-posta</b><small>@s.Eposta</small></a>
+    }
+    @if (!string.IsNullOrWhiteSpace(s.Instagram))
+    {
+        var ig = s.Instagram.TrimStart('@');
+        <a class="v-iletisim-kart" href="https://instagram.com/@ig" target="_blank" rel="noopener"><span class="v-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7h.01"/></svg></span><b>Instagram</b><small>@("@" + ig)</small></a>
+    }
+    @if (!string.IsNullOrWhiteSpace(s.Adres))
+    {
+        <a class="v-iletisim-kart" href="https://www.google.com/maps/search/?api=1&query=@Uri.EscapeDataString(s.Adres)" target="_blank" rel="noopener"><span class="v-simge">@Ikonlar.Sabit(Ikonlar.AdresYolu)</span><b>Adres</b><small>@s.Adres</small></a>
+    }
+    @if (!string.IsNullOrWhiteSpace(s.CalismaSaatleri))
+    {
+        <div class="v-iletisim-kart"><span class="v-simge">@Ikonlar.Svg("saat")</span><b>Çalışma saatleri</b><small>@s.CalismaSaatleri</small></div>
+    }
+    @if (!wa && string.IsNullOrWhiteSpace(s.Telefon) && string.IsNullOrWhiteSpace(s.Eposta))
+    {
+        <a class="v-iletisim-kart" href="@Model.BilgiLinki" target="@Model.Hedef" rel="@Model.Rel"><span class="v-simge">@Ikonlar.Svg("sohbet")</span><b>Bize yazın</b><small>İletişim formu</small></a>
+    }
+</div>

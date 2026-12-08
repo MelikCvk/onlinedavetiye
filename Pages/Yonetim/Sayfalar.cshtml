@@ -1,0 +1,46 @@
+@page
+@model DavetiyeWeb.Pages.Yonetim.SayfalarModel
+@{
+    ViewData["Title"] = "Sayfalar";
+    ViewData["Aciklama"] = "Hakkımızda, İletişim, KVKK gibi ek sayfalar. Yayındaki sayfalar seçiminize göre üst menüde ve alt bilgide otomatik görünür.";
+}
+@section UstDugmeler {
+    <a asp-page="/Yonetim/SayfaDuzenle" class="d d-ana">+ Yeni sayfa</a>
+}
+
+@if (Model.Liste.Count == 0)
+{
+    <section class="panel bos">Henüz sayfa yok. <a asp-page="/Yonetim/SayfaDuzenle">İlk sayfayı oluşturun →</a></section>
+}
+<ul class="urun-listesi">
+    @for (var i = 0; i < Model.Liste.Count; i++)
+    {
+        var p = Model.Liste[i];
+        <li class="urun-satir" id="s-@p.Id">
+            <span class="urun-rozet">@Ikonlar.Svg("liste")</span>
+            <div class="urun-bilgi">
+                <b>@p.Baslik.Replace("*", "")</b>
+                <div class="urun-etiketler">
+                    <span class="etiket@(p.Yayinda ? " etiket-canli" : "")">@(p.Yayinda ? "Yayında" : "Taslak")</span>
+                    @if (p.UstMenude) {<span class="etiket">Üst menü</span>}
+                    @if (p.AltBilgide) {<span class="etiket">Alt bilgi</span>}
+                    <small>/sayfa/@p.Kod</small>
+                </div>
+            </div>
+            <div class="urun-islemler">
+                <a class="d d-kucuk d-ana" asp-page="/Yonetim/SayfaDuzenle" asp-route-id="@p.Id">Düzenle</a>
+                @if (p.Yayinda)
+                {
+                    <a class="d d-kucuk d-ikincil" href="/sayfa/@p.Kod" target="_blank" rel="noopener">Aç ↗</a>
+                }
+                else
+                {
+                    <a class="d d-kucuk d-ikincil" href="/yonetim/sayfa-onizle/@p.Id" target="_blank" rel="noopener">Önizle ↗</a>
+                }
+                <form method="post" asp-page-handler="Tasi" asp-route-id="@p.Id" asp-route-yon="-1"><button class="d-ikon" type="submit" disabled="@(i == 0)" aria-label="Yukarı taşı">↑</button></form>
+                <form method="post" asp-page-handler="Tasi" asp-route-id="@p.Id" asp-route-yon="1"><button class="d-ikon" type="submit" disabled="@(i == Model.Liste.Count - 1)" aria-label="Aşağı taşı">↓</button></form>
+            </div>
+        </li>
+    }
+</ul>
+<p class="ipucu" style="margin-top:14px">Sıra, menüdeki ve alt bilgideki sırayı belirler.</p>

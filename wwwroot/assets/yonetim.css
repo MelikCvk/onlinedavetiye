@@ -473,3 +473,10 @@ a.cip { text-decoration: none; }
 .tema-dugme.secili { box-shadow: inset 0 0 0 2px #a855f7; }
 input[type="color"] { width: 100%; height: 46px; padding: 4px; border-radius: 12px; border: 1px solid var(--cizgi); background: #fff; cursor: pointer; }
 .sira-ad { font-weight: 700; }
+
+/* Ek sayfa düzenleyici */
+.sayfa-metin { font: 14.5px/1.65 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.bicim-yardim { margin-top: 8px; font-size: 13px; color: #475569; }
+.bicim-yardim summary { cursor: pointer; font-weight: 600; }
+.bicim-yardim ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+.bicim-yardim code { padding: 1px 6px; border-radius: 6px; background: #f1f2f8; font-size: 12.5px; }
