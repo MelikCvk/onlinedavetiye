@@ -26,6 +26,10 @@ public class IndexModel(DavetiyeDeposu depo, SiteDeposu site) : PageModel
         .Replace("{tasarim}", DemoSayisi.ToString()).Replace("{kategori}", Kategoriler.Count.ToString())
         .Replace("{yil}", DateTime.Now.Year.ToString());
 
+    /// <summary>Yalnızca #rrggbb biçimindeki renk sayfaya yazılır.</summary>
+    public string Renk(string? deger, string varsayilan) =>
+        deger is { Length: 7 } && deger[0] == '#' && deger.Skip(1).All(Uri.IsHexDigit) ? deger : varsayilan;
+
     public void OnGet()
     {
         Icerik = site.Oku();

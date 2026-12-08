@@ -14,6 +14,19 @@ public sealed class SiteIcerik
     public string SayfaAciklamasi { get; set; } = "Düğün, nişan, kına, sünnet ve doğum günü için müzikli, animasyonlu online davetiye. Linki WhatsApp'tan paylaşın; katılım yanıtları ve misafir fotoğrafları tek ekranda.";
     public string? PaylasimGorseli { get; set; }
     public string UstMenuDugmesi { get; set; } = "Bilgi al";
+    public List<SiteLink> Menu { get; set; } =
+    [
+        new() { Ad = "Tasarımlar", Adres = "#tasarimlar" }, new() { Ad = "Özellikler", Adres = "#ozellikler" },
+        new() { Ad = "Nasıl çalışır", Adres = "#nasil" }, new() { Ad = "SSS", Adres = "#sss" }
+    ];
+
+    // ---------- Renkler ----------
+    public string RenkVurgu { get; set; } = "#b8893b";
+    public string RenkKoyu { get; set; } = "#1d1712";
+    public string RenkZemin { get; set; } = "#faf6f0";
+
+    // ---------- Bölüm sırası ----------
+    public List<string> BolumSirasi { get; set; } = [.. SiteBolumleri.Liste.Select(b => b.Kod)];
 
     // ---------- İletişim ----------
     /// <summary>Yalnızca rakam, ülke koduyla (905xxxxxxxxx). Boşsa <see cref="IletisimLinki"/> kullanılır.</summary>
@@ -135,6 +148,32 @@ public sealed class SiteIcerik
         new() { Ad = "Tasarımlar", Adres = "#tasarimlar" }, new() { Ad = "SSS", Adres = "#sss" }, new() { Ad = "İletişim", Adres = "https://cevikpos.com/#iletisim" }
     ];
     public bool YuzenDugme { get; set; } = true;
+}
+
+/// <summary>Ana sayfada sırası değiştirilebilen bölümler (giriş ekranı her zaman en üstte).</summary>
+public static class SiteBolumleri
+{
+    public static readonly IReadOnlyList<(string Kod, string Ad)> Liste =
+    [
+        ("serit", "Rakam şeridi"), ("tasarimlar", "Tasarımlar"), ("ozellikler", "Özellikler"), ("karsilastirma", "Karşılaştırma tablosu"),
+        ("adimlar", "Nasıl çalışır"), ("sss", "Sıkça sorulan sorular"), ("cagri", "Son çağrı")
+    ];
+
+    /// <summary>Kayıtlı sırayı doğrular; eksik bölümleri sona ekler.</summary>
+    public static List<string> Duzelt(IEnumerable<string>? sira)
+    {
+        var gecerli = Liste.Select(b => b.Kod).ToList();
+        var sonuc = (sira ?? []).Where(gecerli.Contains).Distinct().ToList();
+        sonuc.AddRange(gecerli.Except(sonuc));
+        return sonuc;
+    }
+
+    /// <summary>Hazır renk temaları: (ad, vurgu, koyu, zemin).</summary>
+    public static readonly IReadOnlyList<(string Ad, string Vurgu, string Koyu, string Zemin)> Temalar =
+    [
+        ("Altın", "#b8893b", "#1d1712", "#faf6f0"), ("Gül kurusu", "#b9786c", "#3b2328", "#fbf3ee"), ("Zümrüt", "#2f8f6b", "#10231c", "#f3f7f4"),
+        ("Lacivert & altın", "#c9a052", "#0f2259", "#f5f6fb"), ("Lavanta", "#8b5cf6", "#1e1035", "#f8f5ff"), ("Bordo", "#a3243b", "#2a0a12", "#fbf5f2")
+    ];
 }
 
 public sealed class SiteOnizleme { public string Ad { get; set; } = ""; public string Kod { get; set; } = ""; }

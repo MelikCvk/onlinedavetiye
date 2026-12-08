@@ -230,4 +230,15 @@
             });
         });
     });
+
+    // ---------- Site içeriği: hazır renk temaları ----------
+    document.querySelectorAll('[data-tema]').forEach(function (d) {
+        d.addEventListener('click', function () {
+            var r = d.getAttribute('data-tema').split(',');
+            [['RenkVurgu', r[0]], ['RenkKoyu', r[1]], ['RenkZemin', r[2]]].forEach(function (x) {
+                var g = document.getElementById(x[0]); if (g) g.value = x[1];
+            });
+            document.querySelectorAll('[data-tema]').forEach(function (b) { b.classList.toggle('secili', b === d); });
+        });
+    });
 })();

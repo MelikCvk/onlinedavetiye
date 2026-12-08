@@ -76,6 +76,13 @@
             <textarea name="Form.Sorular[@i].Cevap" rows="3" maxlength="600" placeholder="Cevap" aria-label="Cevap">@o.Cevap</textarea>
         </div>@{ Kontroller(); }</div>
     }
+    void MenuLink(string i, SiteLink o)
+    {
+        <div class="tekrar-satir"><div class="tekrar-alanlar iki">
+            <input name="Form.Menu[@i].Ad" value="@o.Ad" maxlength="24" placeholder="Menü adı" aria-label="Menü adı">
+            <input name="Form.Menu[@i].Adres" value="@o.Adres" maxlength="200" list="bolum-adresleri" placeholder="#sss veya https://…" aria-label="Adres">
+        </div>@{ Kontroller(); }</div>
+    }
     void AltLink(string i, SiteLink o)
     {
         <div class="tekrar-satir"><div class="tekrar-alanlar iki">
@@ -108,6 +115,9 @@
     <div class="uyari uyari-hata" role="alert">@Model.Hata</div>
 }
 
+<datalist id="bolum-adresleri">
+    <option value="#tasarimlar">Tasarımlar</option><option value="#ozellikler">Özellikler</option><option value="#nasil">Nasıl çalışır</option><option value="#sss">SSS</option>
+</datalist>
 <datalist id="davetiye-kodlari">
     @foreach (var d in Model.Davetiyeler)
     {
@@ -146,6 +156,13 @@
             <span class="ipucu">{tur} davet türü, {tasarim} tasarım adı, {link} demonun linki ile değişir.</span>
         </div>
         <div class="alan"><label for="UstMenuDugmesi">Üst menü düğmesi</label><input id="UstMenuDugmesi" name="Form.UstMenuDugmesi" value="@f.UstMenuDugmesi" maxlength="24"><span class="ipucu">Boş bırakırsanız gizlenir.</span></div>
+        <h3>Üst menü linkleri</h3>
+        <p class="ipucu">Masaüstünde logonun yanında görünür. Bölümlere gitmek için #tasarimlar, #ozellikler, #nasil, #sss yazın (listeden seçebilirsiniz).</p>
+        <div class="tekrar" data-tekrar="Form.Menu">
+            @for (var i = 0; i < f.Menu.Count; i++) { MenuLink(i.ToString(), f.Menu[i]); }
+            <template>@{ MenuLink("__i__", new()); }</template>
+            <button type="button" class="d d-kucuk d-ikincil" data-ekle>+ Menü linki ekle</button>
+        </div>
         <h3>Google ve paylaşım önizlemesi</h3>
         <div class="alan"><label for="SayfaBasligi">Sayfa başlığı</label><input id="SayfaBasligi" name="Form.SayfaBasligi" value="@f.SayfaBasligi" maxlength="90"></div>
         <div class="alan"><label for="SayfaAciklamasi">Sayfa açıklaması</label><textarea id="SayfaAciklamasi" name="Form.SayfaAciklamasi" rows="2" maxlength="300">@f.SayfaAciklamasi</textarea></div>
@@ -154,6 +171,38 @@
             @{ Gorsel("Paylasim", "PaylasimKaldir", f.PaylasimGorseli, "Yatay, 1200×630 önerilir. Boşsa ilk demonun kapağı kullanılır."); }
         </div>
         <label class="secim"><input type="checkbox" name="Form.YuzenDugme" value="true" checked="@f.YuzenDugme"><input type="hidden" name="Form.YuzenDugme" value="false"> Sağ altta yüzen WhatsApp/iletişim düğmesi</label>
+    </details>
+
+    <details class="panel site-bolum">
+        <summary><h2>Renkler</h2><small>Hazır tema seçin ya da üç ana rengi kendiniz belirleyin</small></summary>
+        <div class="tema-secim">
+            @foreach (var t in SiteBolumleri.Temalar)
+            {
+                <button type="button" class="tema-dugme" data-tema="@t.Vurgu,@t.Koyu,@t.Zemin" style="--v:@t.Vurgu;--k:@t.Koyu;--z:@t.Zemin"><i></i>@t.Ad</button>
+            }
+        </div>
+        <div class="alanlar">
+            <div class="alan"><label for="RenkVurgu">Vurgu rengi</label><input id="RenkVurgu" type="color" name="Form.RenkVurgu" value="@f.RenkVurgu"><span class="ipucu">Altın yazılar, ikonlar, düğmeler</span></div>
+            <div class="alan"><label for="RenkKoyu">Koyu renk</label><input id="RenkKoyu" type="color" name="Form.RenkKoyu" value="@f.RenkKoyu"><span class="ipucu">Başlıklar, koyu bölümler, ana düğme</span></div>
+            <div class="alan"><label for="RenkZemin">Zemin rengi</label><input id="RenkZemin" type="color" name="Form.RenkZemin" value="@f.RenkZemin"><span class="ipucu">Sayfa arka planı (açık bir renk seçin)</span></div>
+        </div>
+    </details>
+
+    <details class="panel site-bolum">
+        <summary><h2>Bölüm sırası</h2><small>Giriş ekranının altındaki bölümlerin sırası</small></summary>
+        <p class="ipucu">↑ ↓ ile sıralayın. Bir bölümü gizlemek için kendi panelindeki “Bu bölümü göster” kutusunu kaldırın.</p>
+        <div class="tekrar" data-tekrar="Form.BolumSirasi">
+            @foreach (var (kod, i) in SiteBolumleri.Duzelt(f.BolumSirasi).Select((k, i) => (k, i)))
+            {
+                <div class="tekrar-satir tek">
+                    <span class="sira-ad"><input type="hidden" name="Form.BolumSirasi[@i]" value="@kod">@SiteBolumleri.Liste.First(b => b.Kod == kod).Ad</span>
+                    <div class="tekrar-kontrol">
+                        <button type="button" class="d d-kucuk d-ikincil" data-yukari aria-label="Yukarı taşı">↑</button>
+                        <button type="button" class="d d-kucuk d-ikincil" data-asagi aria-label="Aşağı taşı">↓</button>
+                    </div>
+                </div>
+            }
+        </div>
     </details>
 
     <details class="panel site-bolum">

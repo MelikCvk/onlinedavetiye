@@ -50,10 +50,11 @@ public class SiteModel(SiteDeposu site, DosyaYukleyici yukleyici, DavetiyeDeposu
         if (Yok(nameof(f.Adimlar))) f.Adimlar = [];
         if (Yok(nameof(f.Sorular))) f.Sorular = [];
         if (Yok(nameof(f.AltLinkler))) f.AltLinkler = [];
+        if (Yok(nameof(f.Menu))) f.Menu = [];
 
         // Boş bırakılan alanlar null gelir: hepsini "" yap (görsel yolları hariç)
         BosluklariDoldur(f);
-        foreach (var liste in new System.Collections.IEnumerable[] { f.HeroOnizlemeler, f.Serit, f.Kategoriler, f.Ozellikler, f.Karsilastirma, f.Adimlar, f.Sorular, f.AltLinkler })
+        foreach (var liste in new System.Collections.IEnumerable[] { f.Menu, f.HeroOnizlemeler, f.Serit, f.Kategoriler, f.Ozellikler, f.Karsilastirma, f.Adimlar, f.Sorular, f.AltLinkler })
             foreach (var o in liste) BosluklariDoldur(o);
         f.HeroMaddeler = f.HeroMaddeler.Select(x => x ?? "").ToList();
 
@@ -69,6 +70,12 @@ public class SiteModel(SiteDeposu site, DosyaYukleyici yukleyici, DavetiyeDeposu
         f.Adimlar = f.Adimlar.Where(x => !Bos(x.Baslik)).ToList();
         f.Sorular = f.Sorular.Where(x => !Bos(x.Soru) && !Bos(x.Cevap)).ToList();
         f.AltLinkler = f.AltLinkler.Where(x => !Bos(x.Ad) && !Bos(x.Adres)).ToList();
+        f.Menu = f.Menu.Where(x => !Bos(x.Ad) && !Bos(x.Adres)).ToList();
+        f.BolumSirasi = SiteBolumleri.Duzelt(f.BolumSirasi);
+        var varsayilan = new SiteIcerik();
+        f.RenkVurgu = Renk(f.RenkVurgu, varsayilan.RenkVurgu);
+        f.RenkKoyu = Renk(f.RenkKoyu, varsayilan.RenkKoyu);
+        f.RenkZemin = Renk(f.RenkZemin, varsayilan.RenkZemin);
         foreach (var o in f.Ozellikler) if (!Ikonlar.Var(o.Ikon)) o.Ikon = "yildiz";
 
         site.Kaydet(f);
@@ -110,6 +117,9 @@ public class SiteModel(SiteDeposu site, DosyaYukleyici yukleyici, DavetiyeDeposu
         foreach (var p in o.GetType().GetProperties())
             if (p.PropertyType == typeof(string) && p.CanWrite && !GorselAlanlari.Contains(p.Name) && p.GetValue(o) is null) p.SetValue(o, "");
     }
+
+    private static string Renk(string? d, string varsayilan) =>
+        d is { Length: 7 } && d[0] == '#' && d.Skip(1).All(Uri.IsHexDigit) ? d.ToLowerInvariant() : varsayilan;
 
     private static bool Bos(string? s) => string.IsNullOrWhiteSpace(s);
     private static string Kirp(string? s) => (s ?? "").Trim();

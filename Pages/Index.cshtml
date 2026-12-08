@@ -24,11 +24,12 @@
     <meta property="og:description" content="@s.SayfaAciklamasi">
     <meta property="og:image" content="@($"{kok}{paylasimGorseli}")">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="#faf6f0">
+    <meta name="theme-color" content="@Model.Renk(s.RenkZemin, "#faf6f0")">
     <link rel="icon" href="@(s.LogoYolu ?? "/favicon.svg")">
     <link rel="preload" href="/fonts/cormorant-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/fontlar.css">
     <link rel="stylesheet" href="~/assets/vitrin.css" asp-append-version="true">
+    <style>:root { --altin: @Model.Renk(s.RenkVurgu, "#b8893b"); --murekkep: @Model.Renk(s.RenkKoyu, "#1d1712"); --zemin: @Model.Renk(s.RenkZemin, "#faf6f0"); }</style>
 </head>
 <body class="vitrin">
 
@@ -47,12 +48,15 @@
             <span><b>@s.SiteAdi</b>@if (!string.IsNullOrWhiteSpace(s.SiteAltAdi)) {<small>@s.SiteAltAdi</small>}</span>
         }
     </a>
-    <nav class="v-menu" aria-label="Sayfa">
-        @if (s.TasarimGoster && Model.Kategoriler.Count > 0) {<a href="#tasarimlar">Tasarımlar</a>}
-        @if (s.OzellikGoster) {<a href="#ozellikler">Özellikler</a>}
-        @if (s.AdimGoster) {<a href="#nasil">Nasıl çalışır</a>}
-        @if (s.SssGoster) {<a href="#sss">SSS</a>}
-    </nav>
+    @if (s.Menu.Count > 0)
+    {
+        <nav class="v-menu" aria-label="Sayfa">
+            @foreach (var m in s.Menu)
+            {
+                <a href="@SiteDeposu.GuvenliLink(m.Adres)">@m.Ad</a>
+            }
+        </nav>
+    }
     @if (!string.IsNullOrWhiteSpace(s.UstMenuDugmesi))
     {
         <a class="v-dugme v-dugme-kucuk" href="@bilgiLinki" target="@hedef" rel="@rel">@s.UstMenuDugmesi</a>
@@ -102,146 +106,160 @@
         }
     </section>
 
-    @if (s.SeritGoster && s.Serit.Any(x => !string.IsNullOrWhiteSpace(x.Deger)))
+    @foreach (var bolum in SiteBolumleri.Duzelt(s.BolumSirasi))
     {
-        var serit = s.Serit.Where(x => !string.IsNullOrWhiteSpace(x.Deger)).ToList();
-        <section class="v-serit" style="--sutun:@serit.Count" aria-label="Kısaca">
-            @foreach (var x in serit)
+        switch (bolum)
+        {
+            case "serit":
+            @if (s.SeritGoster && s.Serit.Any(x => !string.IsNullOrWhiteSpace(x.Deger)))
             {
-                <div><b>@Model.Doldur(x.Deger)</b><span>@x.Etiket</span></div>
+                var serit = s.Serit.Where(x => !string.IsNullOrWhiteSpace(x.Deger)).ToList();
+                <section class="v-serit" style="--sutun:@serit.Count" aria-label="Kısaca">
+                    @foreach (var x in serit)
+                    {
+                        <div><b>@Model.Doldur(x.Deger)</b><span>@x.Etiket</span></div>
+                    }
+                </section>
             }
-        </section>
-    }
-
-    @if (s.TasarimGoster && Model.Kategoriler.Count > 0)
-    {
-        <section class="v-bolum" id="tasarimlar">
-            <div class="v-bolum-baslik" data-v>
-                @if (!string.IsNullOrWhiteSpace(s.TasarimEtiket)) {<p class="v-etiket">@s.TasarimEtiket</p>}
-                <h2>@SiteDeposu.Vurgula(s.TasarimBaslik)</h2>
-                @if (!string.IsNullOrWhiteSpace(s.TasarimMetin)) {<p>@s.TasarimMetin</p>}
-            </div>
-            @if (Model.Kategoriler.Count > 1)
+                break;
+            case "tasarimlar":
+            @if (s.TasarimGoster && Model.Kategoriler.Count > 0)
             {
-                <div class="v-filtre" role="tablist" aria-label="Davet türü">
-                    <button type="button" class="aktif" data-filtre="hepsi">Tümü <small>@Model.DemoSayisi</small></button>
-                    @foreach (var k in Model.Kategoriler)
-                    {
-                        <button type="button" data-filtre="@k.Id">@k.Ad <small>@k.Demolar.Count</small></button>
-                    }
-                </div>
-            }
-            <div class="v-kartlar">
-                @foreach (var k in Model.Kategoriler)
-                {
-                    foreach (var demo in k.Demolar)
-                    {
-                        var istek = Model.Iletisim(s.TasarimMesaji.Replace("{tur}", k.Ad.ToLower(Gorunum.Tr)).Replace("{tasarim}", demo.Duzen).Replace("{link}", $"{kok}/{demo.Kod}"));
-                        <article class="v-kart" data-kategori="@k.Id" data-v>
-                            <a class="v-kart-gorsel" href="/@demo.Kod" target="_blank" rel="noopener" aria-label="@demo.Isimler · @demo.Duzen tasarımını aç">
-                                <span class="v-kart-foto" data-stil="@demo.Stil">@if (demo.Kapak is not null) {<img src="@demo.Kapak" alt="" loading="lazy">}</span>
-                                <span class="v-kart-tur">@k.Ad</span>
-                                <span class="v-kart-isim">@demo.Isimler</span>
-                                <span class="v-kart-oynat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-                            </a>
-                            <div class="v-kart-alt">
-                                <div><b>@demo.Duzen</b><small>@k.Ad davetiyesi</small></div>
-                                @if (!string.IsNullOrWhiteSpace(s.TasarimDugme)) {<a href="@istek" target="@hedef" rel="@rel">@s.TasarimDugme</a>}
-                            </div>
-                        </article>
-                    }
-                }
-            </div>
-        </section>
-    }
-
-    @if (s.OzellikGoster && s.Ozellikler.Count > 0)
-    {
-        <section class="v-bolum v-bolum-koyu" id="ozellikler">
-            <div class="v-bolum-baslik" data-v>
-                @if (!string.IsNullOrWhiteSpace(s.OzellikEtiket)) {<p class="v-etiket">@s.OzellikEtiket</p>}
-                <h2>@SiteDeposu.Vurgula(s.OzellikBaslik)</h2>
-                @if (!string.IsNullOrWhiteSpace(s.OzellikMetin)) {<p>@s.OzellikMetin</p>}
-            </div>
-            <div class="v-bento">
-                @foreach (var o in s.Ozellikler)
-                {
-                    <div class="v-ozellik@(o.Genis ? " genis" : "")" data-v>
-                        <span class="v-simge">@Ikonlar.Svg(o.Ikon)</span>
-                        <b>@o.Baslik</b>
-                        <p>@o.Metin</p>
+                <section class="v-bolum" id="tasarimlar">
+                    <div class="v-bolum-baslik" data-v>
+                        @if (!string.IsNullOrWhiteSpace(s.TasarimEtiket)) {<p class="v-etiket">@s.TasarimEtiket</p>}
+                        <h2>@SiteDeposu.Vurgula(s.TasarimBaslik)</h2>
+                        @if (!string.IsNullOrWhiteSpace(s.TasarimMetin)) {<p>@s.TasarimMetin</p>}
                     </div>
-                }
-            </div>
-        </section>
-    }
-
-    @if (s.KarsilastirmaGoster && s.Karsilastirma.Count > 0)
-    {
-        <section class="v-bolum">
-            <div class="v-bolum-baslik" data-v>
-                @if (!string.IsNullOrWhiteSpace(s.KarsilastirmaEtiket)) {<p class="v-etiket">@s.KarsilastirmaEtiket</p>}
-                <h2>@SiteDeposu.Vurgula(s.KarsilastirmaBaslik)</h2>
-            </div>
-            <div class="v-tablo" data-v>
-                <div class="v-tablo-bas"><span></span><span>@s.KarsilastirmaSol</span><span>@s.KarsilastirmaSag</span></div>
-                @foreach (var x in s.Karsilastirma)
-                {
-                    <div class="v-tablo-satir"><b>@x.Konu</b><span>@x.Sol</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>@x.Sag</span></div>
-                }
-            </div>
-        </section>
-    }
-
-    @if (s.AdimGoster && s.Adimlar.Count > 0)
-    {
-        <section class="v-bolum v-bolum-krem" id="nasil">
-            <div class="v-bolum-baslik" data-v>
-                @if (!string.IsNullOrWhiteSpace(s.AdimEtiket)) {<p class="v-etiket">@s.AdimEtiket</p>}
-                <h2>@SiteDeposu.Vurgula(s.AdimBaslik)</h2>
-            </div>
-            <ol class="v-adimlar" style="--sutun:@Math.Min(s.Adimlar.Count, 4)">
-                @foreach (var (a, i) in s.Adimlar.Select((x, i) => (x, i)))
-                {
-                    <li data-v><span>@(i + 1)</span><b>@a.Baslik</b><p>@a.Metin</p></li>
-                }
-            </ol>
-        </section>
-    }
-
-    @if (s.SssGoster && s.Sorular.Count > 0)
-    {
-        <section class="v-bolum" id="sss">
-            <div class="v-bolum-baslik" data-v>
-                @if (!string.IsNullOrWhiteSpace(s.SssEtiket)) {<p class="v-etiket">@s.SssEtiket</p>}
-                <h2>@SiteDeposu.Vurgula(s.SssBaslik)</h2>
-            </div>
-            <div class="v-sss">
-                @foreach (var (x, i) in s.Sorular.Select((x, i) => (x, i)))
-                {
-                    <details data-v open="@(i == 0)">
-                        <summary>@x.Soru<i aria-hidden="true"></i></summary>
-                        <p>@x.Cevap</p>
-                    </details>
-                }
-            </div>
-        </section>
-    }
-
-    @if (s.CagriGoster)
-    {
-        <section class="v-cagri">
-            @if (cagriGorseli is not null)
-            {
-                <div class="v-cagri-foto" style="background-image:url('@cagriGorseli')" aria-hidden="true"></div>
+                    @if (Model.Kategoriler.Count > 1)
+                    {
+                        <div class="v-filtre" role="tablist" aria-label="Davet türü">
+                            <button type="button" class="aktif" data-filtre="hepsi">Tümü <small>@Model.DemoSayisi</small></button>
+                            @foreach (var k in Model.Kategoriler)
+                            {
+                                <button type="button" data-filtre="@k.Id">@k.Ad <small>@k.Demolar.Count</small></button>
+                            }
+                        </div>
+                    }
+                    <div class="v-kartlar">
+                        @foreach (var k in Model.Kategoriler)
+                        {
+                            foreach (var demo in k.Demolar)
+                            {
+                                var istek = Model.Iletisim(s.TasarimMesaji.Replace("{tur}", k.Ad.ToLower(Gorunum.Tr)).Replace("{tasarim}", demo.Duzen).Replace("{link}", $"{kok}/{demo.Kod}"));
+                                <article class="v-kart" data-kategori="@k.Id" data-v>
+                                    <a class="v-kart-gorsel" href="/@demo.Kod" target="_blank" rel="noopener" aria-label="@demo.Isimler · @demo.Duzen tasarımını aç">
+                                        <span class="v-kart-foto" data-stil="@demo.Stil">@if (demo.Kapak is not null) {<img src="@demo.Kapak" alt="" loading="lazy">}</span>
+                                        <span class="v-kart-tur">@k.Ad</span>
+                                        <span class="v-kart-isim">@demo.Isimler</span>
+                                        <span class="v-kart-oynat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                                    </a>
+                                    <div class="v-kart-alt">
+                                        <div><b>@demo.Duzen</b><small>@k.Ad davetiyesi</small></div>
+                                        @if (!string.IsNullOrWhiteSpace(s.TasarimDugme)) {<a href="@istek" target="@hedef" rel="@rel">@s.TasarimDugme</a>}
+                                    </div>
+                                </article>
+                            }
+                        }
+                    </div>
+                </section>
             }
-            <div class="v-cagri-ic" data-v>
-                @if (!string.IsNullOrWhiteSpace(s.CagriUst)) {<p class="v-el">@s.CagriUst</p>}
-                <h2>@SiteDeposu.Vurgula(s.CagriBaslik)</h2>
-                @if (!string.IsNullOrWhiteSpace(s.CagriMetin)) {<p>@s.CagriMetin</p>}
-                @if (!string.IsNullOrWhiteSpace(s.CagriDugme)) {<a class="v-dugme v-dugme-altin" href="@bilgiLinki" target="@hedef" rel="@rel">@if (Model.WhatsAppVar) {@Html.Raw(waSimge)}@s.CagriDugme</a>}
-            </div>
-        </section>
+                break;
+            case "ozellikler":
+            @if (s.OzellikGoster && s.Ozellikler.Count > 0)
+            {
+                <section class="v-bolum v-bolum-koyu" id="ozellikler">
+                    <div class="v-bolum-baslik" data-v>
+                        @if (!string.IsNullOrWhiteSpace(s.OzellikEtiket)) {<p class="v-etiket">@s.OzellikEtiket</p>}
+                        <h2>@SiteDeposu.Vurgula(s.OzellikBaslik)</h2>
+                        @if (!string.IsNullOrWhiteSpace(s.OzellikMetin)) {<p>@s.OzellikMetin</p>}
+                    </div>
+                    <div class="v-bento">
+                        @foreach (var o in s.Ozellikler)
+                        {
+                            <div class="v-ozellik@(o.Genis ? " genis" : "")" data-v>
+                                <span class="v-simge">@Ikonlar.Svg(o.Ikon)</span>
+                                <b>@o.Baslik</b>
+                                <p>@o.Metin</p>
+                            </div>
+                        }
+                    </div>
+                </section>
+            }
+                break;
+            case "karsilastirma":
+            @if (s.KarsilastirmaGoster && s.Karsilastirma.Count > 0)
+            {
+                <section class="v-bolum">
+                    <div class="v-bolum-baslik" data-v>
+                        @if (!string.IsNullOrWhiteSpace(s.KarsilastirmaEtiket)) {<p class="v-etiket">@s.KarsilastirmaEtiket</p>}
+                        <h2>@SiteDeposu.Vurgula(s.KarsilastirmaBaslik)</h2>
+                    </div>
+                    <div class="v-tablo" data-v>
+                        <div class="v-tablo-bas"><span></span><span>@s.KarsilastirmaSol</span><span>@s.KarsilastirmaSag</span></div>
+                        @foreach (var x in s.Karsilastirma)
+                        {
+                            <div class="v-tablo-satir"><b>@x.Konu</b><span>@x.Sol</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>@x.Sag</span></div>
+                        }
+                    </div>
+                </section>
+            }
+                break;
+            case "adimlar":
+            @if (s.AdimGoster && s.Adimlar.Count > 0)
+            {
+                <section class="v-bolum v-bolum-krem" id="nasil">
+                    <div class="v-bolum-baslik" data-v>
+                        @if (!string.IsNullOrWhiteSpace(s.AdimEtiket)) {<p class="v-etiket">@s.AdimEtiket</p>}
+                        <h2>@SiteDeposu.Vurgula(s.AdimBaslik)</h2>
+                    </div>
+                    <ol class="v-adimlar" style="--sutun:@Math.Min(s.Adimlar.Count, 4)">
+                        @foreach (var (a, i) in s.Adimlar.Select((x, i) => (x, i)))
+                        {
+                            <li data-v><span>@(i + 1)</span><b>@a.Baslik</b><p>@a.Metin</p></li>
+                        }
+                    </ol>
+                </section>
+            }
+                break;
+            case "sss":
+            @if (s.SssGoster && s.Sorular.Count > 0)
+            {
+                <section class="v-bolum" id="sss">
+                    <div class="v-bolum-baslik" data-v>
+                        @if (!string.IsNullOrWhiteSpace(s.SssEtiket)) {<p class="v-etiket">@s.SssEtiket</p>}
+                        <h2>@SiteDeposu.Vurgula(s.SssBaslik)</h2>
+                    </div>
+                    <div class="v-sss">
+                        @foreach (var (x, i) in s.Sorular.Select((x, i) => (x, i)))
+                        {
+                            <details data-v open="@(i == 0)">
+                                <summary>@x.Soru<i aria-hidden="true"></i></summary>
+                                <p>@x.Cevap</p>
+                            </details>
+                        }
+                    </div>
+                </section>
+            }
+                break;
+            case "cagri":
+            @if (s.CagriGoster)
+            {
+                <section class="v-cagri">
+                    @if (cagriGorseli is not null)
+                    {
+                        <div class="v-cagri-foto" style="background-image:url('@cagriGorseli')" aria-hidden="true"></div>
+                    }
+                    <div class="v-cagri-ic" data-v>
+                        @if (!string.IsNullOrWhiteSpace(s.CagriUst)) {<p class="v-el">@s.CagriUst</p>}
+                        <h2>@SiteDeposu.Vurgula(s.CagriBaslik)</h2>
+                        @if (!string.IsNullOrWhiteSpace(s.CagriMetin)) {<p>@s.CagriMetin</p>}
+                        @if (!string.IsNullOrWhiteSpace(s.CagriDugme)) {<a class="v-dugme v-dugme-altin" href="@bilgiLinki" target="@hedef" rel="@rel">@if (Model.WhatsAppVar) {@Html.Raw(waSimge)}@s.CagriDugme</a>}
+                    </div>
+                </section>
+            }
+                break;
+        }
     }
 </main>
 
