@@ -35,6 +35,7 @@ em { font-style: italic; background: var(--yaldiz); background-size: 220% 100%; 
 .v-ust { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 16px; padding: 12px max(18px, env(safe-area-inset-left)); padding-top: calc(12px + env(safe-area-inset-top)); background: color-mix(in srgb, var(--zemin) 82%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); transition: box-shadow .3s ease; }
 .v-ust.golgeli { box-shadow: 0 1px 0 var(--cizgi), 0 10px 30px -24px rgba(60, 40, 20, .5); }
 .v-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; }
+.v-logo-resim { height: 40px; width: auto; max-width: 160px; object-fit: contain; }
 .v-logo-isaret { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--murekkep); color: var(--altin-acik); }
 .v-logo-isaret svg { width: 22px; height: 22px; stroke-width: 1.6; }
 .v-logo b { display: block; font: 600 22px/1 var(--serif); color: var(--murekkep); }
@@ -190,11 +191,11 @@ em { font-style: italic; background: var(--yaldiz); background-size: 220% 100%; 
 
 /* ---------- Geniş ekran ---------- */
 @media (min-width: 640px) {
-    .v-serit { grid-template-columns: repeat(4, 1fr); max-width: 1080px; margin: 0 auto; }
+    .v-serit { grid-template-columns: repeat(var(--sutun, 4), 1fr); max-width: 1080px; margin: 0 auto; }
     .v-kartlar { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
     .v-bento { grid-template-columns: repeat(2, 1fr); }
     .v-ozellik.genis { grid-column: span 2; }
-    .v-adimlar { grid-template-columns: repeat(3, 1fr); }
+    .v-adimlar { grid-template-columns: repeat(var(--sutun, 3), 1fr); }
     .v-tablo-satir > *, .v-tablo-bas span { padding: 18px 22px; font-size: 14.5px; }
     .v-tablo-bas span { font-size: 11px; }
 }
@@ -204,6 +205,10 @@ em { font-style: italic; background: var(--yaldiz); background-size: 220% 100%; 
     .v-hero { grid-template-columns: 1.1fr .9fr; align-items: center; gap: 40px; max-width: 1240px; margin: 0 auto; padding: 60px 40px 90px; min-height: calc(100svh - 64px); overflow: visible; }
     .v-hero-zemin { left: -50vw; right: -50vw; }
     .v-hero-metin { text-align: left; }
+    .v-hero-tek { grid-template-columns: 1fr; min-height: 70svh; }
+    .v-hero-tek .v-hero-metin { text-align: center; }
+    .v-hero-tek .v-hero-alt { margin-left: auto; }
+    .v-hero-tek .v-dugmeler, .v-hero-tek .v-guven { justify-content: center; }
     .v-hero-alt { margin-left: 0; font-size: 18px; }
     .v-dugmeler, .v-guven { justify-content: flex-start; }
     .v-dugmeler .v-dugme { flex: 0 0 auto; }

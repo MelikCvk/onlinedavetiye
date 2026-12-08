@@ -199,3 +199,35 @@
         }, function () { form.submit(); });
     });
 })();
+
+(function () {
+    'use strict';
+    // ---------- Site içeriği: tekrarlanan satırlar (ekle, sil, sırala) ----------
+    document.querySelectorAll('[data-tekrar]').forEach(function (kap) {
+        var onek = kap.getAttribute('data-tekrar');
+        var sablon = kap.querySelector(':scope > template');
+        var ekle = kap.querySelector(':scope > [data-ekle]');
+        if (ekle && sablon) ekle.addEventListener('click', function () {
+            var parca = sablon.content.cloneNode(true);
+            var satir = parca.firstElementChild;
+            kap.insertBefore(parca, ekle);
+            var ilk = satir && satir.querySelector('input, textarea, select');
+            if (ilk) ilk.focus();
+        });
+        kap.addEventListener('click', function (e) {
+            var d = e.target.closest('button'); if (!d) return;
+            var satir = d.closest('.tekrar-satir'); if (!satir || satir.parentNode !== kap) return;
+            if (d.hasAttribute('data-sil')) satir.remove();
+            else if (d.hasAttribute('data-yukari') && satir.previousElementSibling && satir.previousElementSibling.classList.contains('tekrar-satir')) kap.insertBefore(satir, satir.previousElementSibling);
+            else if (d.hasAttribute('data-asagi') && satir.nextElementSibling && satir.nextElementSibling.classList.contains('tekrar-satir')) kap.insertBefore(satir.nextElementSibling, satir);
+        });
+        // Gönderirken satırları 0'dan yeniden numarala
+        var form = kap.closest('form');
+        if (form) form.addEventListener('submit', function () {
+            var desen = new RegExp('^' + onek.replace(/\./g, '\\.') + '\\[(\\d+|__i__)\\]');
+            Array.prototype.forEach.call(kap.querySelectorAll(':scope > .tekrar-satir'), function (satir, n) {
+                satir.querySelectorAll('[name]').forEach(function (g) { g.name = g.name.replace(desen, onek + '[' + n + ']'); });
+            });
+        });
+    });
+})();

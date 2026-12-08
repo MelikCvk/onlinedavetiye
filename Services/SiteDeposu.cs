@@ -1,0 +1,67 @@
+using System.Net;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using DavetiyeWeb.Models;
+using Microsoft.AspNetCore.Html;
+
+namespace DavetiyeWeb.Services;
+
+/// <summary>Tanıtım sayfası içeriği (App_Data/site.json). Dosya yoksa varsayılan içerik kullanılır.</summary>
+public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, ILogger<SiteDeposu> log)
+{
+    private readonly Lock _kilit = new();
+    private SiteIcerik? _icerik;
+    private string Dosya => Path.Combine(yollar.Kok, "site.json");
+
+    public SiteIcerik Oku()
+    {
+        lock (_kilit)
+        {
+            if (_icerik is not null) return _icerik;
+            if (File.Exists(Dosya))
+            {
+                try { _icerik = JsonSerializer.Deserialize<SiteIcerik>(File.ReadAllText(Dosya), DavetiyeDeposu.JsonSecenekleri); }
+                catch (JsonException ex) { log.LogError(ex, "site.json okunamadı; varsayılan içerik kullanılıyor."); }
+            }
+            // Önceki sürümde WhatsApp numarası panel ayarlarındaydı
+            return _icerik ??= new SiteIcerik { WhatsApp = ayarlar.Oku().WhatsApp };
+        }
+    }
+
+    public void Kaydet(SiteIcerik icerik)
+    {
+        lock (_kilit)
+        {
+            File.WriteAllText(Dosya + ".tmp", JsonSerializer.Serialize(icerik, DavetiyeDeposu.JsonSecenekleri));
+            File.Move(Dosya + ".tmp", Dosya, overwrite: true);
+            _icerik = icerik;
+        }
+    }
+
+    /// <summary>Metni güvenle kodlar; *yıldız içindeki* kısmı &lt;em&gt; ile vurgular.</summary>
+    public static IHtmlContent Vurgula(string? metin) =>
+        new HtmlString(Yildiz().Replace(WebUtility.HtmlEncode(metin ?? ""), "<em>$1</em>"));
+
+    /// <summary>Vurgu işaretlerini kaldırılmış düz metin (sayfa başlığı vb. için).</summary>
+    public static string Duz(string? metin) => (metin ?? "").Replace("*", "");
+
+    /// <summary>Telefon numarasını wa.me biçimine çevirir: "0532 …" → "90532…".</summary>
+    public static string NumaraTemizle(string? no)
+    {
+        var r = new string((no ?? "").Where(char.IsAsciiDigit).ToArray());
+        if (r.StartsWith('0')) r = "9" + r;
+        else if (r.Length == 10 && r.StartsWith('5')) r = "90" + r;
+        return r;
+    }
+
+    /// <summary>Kullanıcının girdiği link yalnızca http(s), mailto, tel ya da sayfa içi (#) olabilir.</summary>
+    public static string GuvenliLink(string? adres)
+    {
+        adres = (adres ?? "").Trim();
+        if (adres.StartsWith('#') || adres.StartsWith('/') && !adres.StartsWith("//")) return adres;
+        return Uri.TryCreate(adres, UriKind.Absolute, out var u) && u.Scheme is "http" or "https" or "mailto" or "tel" ? adres : "#";
+    }
+
+    [GeneratedRegex(@"\*([^*\n]+)\*")]
+    private static partial Regex Yildiz();
+}

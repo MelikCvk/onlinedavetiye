@@ -1,0 +1,146 @@
+namespace DavetiyeWeb.Models;
+
+/// <summary>
+/// Tanıtım sayfasının (ana sayfa) yönetim panelinden düzenlenen tüm içeriği. App_Data/site.json'da saklanır.
+/// Başlıklarda *yıldız içindeki* kelimeler altın italik vurguyla gösterilir.
+/// </summary>
+public sealed class SiteIcerik
+{
+    // ---------- Genel ----------
+    public string SiteAdi { get; set; } = "Online Davetiye";
+    public string SiteAltAdi { get; set; } = "ÇevikPos";
+    public string? LogoYolu { get; set; }
+    public string SayfaBasligi { get; set; } = "Online Davetiye · Müzikli, animasyonlu davetiyeler · ÇevikPos";
+    public string SayfaAciklamasi { get; set; } = "Düğün, nişan, kına, sünnet ve doğum günü için müzikli, animasyonlu online davetiye. Linki WhatsApp'tan paylaşın; katılım yanıtları ve misafir fotoğrafları tek ekranda.";
+    public string? PaylasimGorseli { get; set; }
+    public string UstMenuDugmesi { get; set; } = "Bilgi al";
+
+    // ---------- İletişim ----------
+    /// <summary>Yalnızca rakam, ülke koduyla (905xxxxxxxxx). Boşsa <see cref="IletisimLinki"/> kullanılır.</summary>
+    public string WhatsApp { get; set; } = "";
+    public string WhatsAppMesaji { get; set; } = "Merhaba, online davetiye hakkında bilgi almak istiyorum.";
+    /// <summary>Tasarım kartındaki "Bunu istiyorum" mesajı. {tur}, {tasarim}, {link} yer tutucuları kullanılabilir.</summary>
+    public string TasarimMesaji { get; set; } = "Merhaba, {tur} için “{tasarim}” tasarımıyla davetiye yaptırmak istiyorum: {link}";
+    public string IletisimLinki { get; set; } = "https://cevikpos.com/#iletisim";
+
+    // ---------- Hero ----------
+    public string HeroRozet { get; set; } = "Düğün · Nişan · Kına · Sünnet · Doğum günü";
+    public string HeroBaslik { get; set; } = "Davetiyeniz açıldığı an *büyülesin.*";
+    public string HeroMetin { get; set; } = "Müzikli, animasyonlu, size özel bir davetiye sayfası. Linki WhatsApp'tan paylaşın; katılım yanıtları ve misafir fotoğrafları tek ekranda toplansın.";
+    public string HeroDugme1 { get; set; } = "Tasarımları inceleyin";
+    public string HeroDugme2 { get; set; } = "WhatsApp'tan yazın";
+    public List<string> HeroMaddeler { get; set; } = ["Aynı gün teslim", "Uygulama gerekmez", "LCV ve anı albümü dahil"];
+    public bool HeroTelefon { get; set; } = true;
+    public string HeroTelefonNotu { get; set; } = "Canlı önizleme · ekrana dokunup davetiyeyi açın";
+    public List<SiteOnizleme> HeroOnizlemeler { get; set; } =
+    [
+        new() { Ad = "Düğün", Kod = "ornek-araba" }, new() { Ad = "Nişan", Kod = "ornek-nisan" }, new() { Ad = "Kına", Kod = "ornek-kina" },
+        new() { Ad = "Sünnet", Kod = "ornek-sunnet" }, new() { Ad = "Doğum günü", Kod = "ornek-dogumgunu" }
+    ];
+
+    // ---------- Rakam şeridi ----------
+    public bool SeritGoster { get; set; } = true;
+    /// <summary>Değerde {tasarim} ve {kategori} yer tutucuları gerçek sayılarla değişir.</summary>
+    public List<SiteDegerEtiket> Serit { get; set; } =
+    [
+        new() { Deger = "{tasarim}", Etiket = "canlı tasarım" }, new() { Deger = "{kategori}", Etiket = "davet türü" },
+        new() { Deger = "1 link", Etiket = "sınırsız paylaşım" }, new() { Deger = "Aynı gün", Etiket = "teslim" }
+    ];
+
+    // ---------- Tasarımlar ----------
+    public bool TasarimGoster { get; set; } = true;
+    public string TasarimEtiket { get; set; } = "Canlı örnekler";
+    public string TasarimBaslik { get; set; } = "Her davet için *imza* bir tasarım";
+    public string TasarimMetin { get; set; } = "Bir karta dokunun, davetiye telefonunuzda açılsın. Sesi açmayı unutmayın.";
+    public string TasarimDugme { get; set; } = "Bunu istiyorum";
+    public List<SiteKategori> Kategoriler { get; set; } =
+    [
+        new() { Ad = "Düğün", Kodlar = "ornek-araba, ornek, ornek-kapadokya, ornek-bogaz, ornek-gece, ornek-editoryal, ornek-botanik, ornek-mektup, ornek-kemer, ornek-klasik" },
+        new() { Ad = "Nişan & Söz", Kodlar = "ornek-nisan, ornek-nisan-botanik, ornek-soz" },
+        new() { Ad = "Kına", Kodlar = "ornek-kina, ornek-kina-sinematik" },
+        new() { Ad = "Sünnet", Kodlar = "ornek-sunnet, ornek-masal" },
+        new() { Ad = "Doğum Günü", Kodlar = "ornek-dogumgunu, ornek-dogumgunu-masal, ornek-30-yas" }
+    ];
+
+    // ---------- Özellikler ----------
+    public bool OzellikGoster { get; set; } = true;
+    public string OzellikEtiket { get; set; } = "Hepsi dahil";
+    public string OzellikBaslik { get; set; } = "Bir davetiyeden *fazlası*";
+    public string OzellikMetin { get; set; } = "Misafirlerinizi etkileyen bir açılış, sizi yoran işlerden kurtaran araçlar.";
+    public List<SiteKart> Ozellikler { get; set; } =
+    [
+        new() { Ikon = "muzik", Baslik = "Müzikli, animasyonlu açılış", Metin = "Davetiye bir dokunuşla açılır: zarf, perde, yüzük kutusu ya da gelin arabası… Sizin şarkınız ya da hazır müziklerimiz çalar.", Genis = true },
+        new() { Ikon = "tik", Baslik = "Katılım takibi (LCV)", Metin = "Misafir “Katılacağım” der, kişi sayısını yazar; liste anında size gelir, Excel'e aktarılır." },
+        new() { Ikon = "kamera", Baslik = "Anı albümü", Metin = "Misafirler o gün çektikleri fotoğrafları davetiyeden size gönderir; tek tıkla indirirsiniz." },
+        new() { Ikon = "kisi", Baslik = "Kişiye özel karşılama", Metin = "Linke misafirin adını ekleyin; davetiye “Sevgili Ahmet Bey,” diye açılsın." },
+        new() { Ikon = "saat", Baslik = "Geri sayım, konum, hatırlatıcı", Metin = "Büyük güne kalan süre, tek dokunuşla yol tarifi, iPhone ve Android takvim hatırlatıcısı." },
+        new() { Ikon = "hediye", Baslik = "Hediye / IBAN", Metin = "Takı göndermek isteyenler için IBAN, tek dokunuşla kopyalanır." },
+        new() { Ikon = "baglanti", Baslik = "Size özel bağlantı", Metin = "onlinedavetiye.cevikpos.com/isimleriniz — WhatsApp'ta fotoğraflı önizlemeyle paylaşılır." }
+    ];
+
+    // ---------- Karşılaştırma ----------
+    public bool KarsilastirmaGoster { get; set; } = true;
+    public string KarsilastirmaEtiket { get; set; } = "Neden online?";
+    public string KarsilastirmaBaslik { get; set; } = "Kağıt mı, *online* mı?";
+    public string KarsilastirmaSol { get; set; } = "Kağıt davetiye";
+    public string KarsilastirmaSag { get; set; } = "Online davetiye";
+    public List<SiteKarsilastirma> Karsilastirma { get; set; } =
+    [
+        new() { Konu = "Hazırlık", Sol = "Tasarım, baskı ve kargo bekler", Sag = "Aynı gün hazır" },
+        new() { Konu = "Dağıtım", Sol = "Elden ya da postayla tek tek", Sag = "Tek link, WhatsApp'tan saniyeler içinde" },
+        new() { Konu = "Katılım yanıtı", Sol = "Telefonla tek tek sorulur", Sag = "Otomatik liste, kişi sayısıyla" },
+        new() { Konu = "Değişiklik", Sol = "Yeniden baskı gerekir", Sag = "Anında güncellenir" },
+        new() { Konu = "Deneyim", Sol = "Sessiz bir kart", Sag = "Müzik, animasyon, geri sayım, konum" }
+    ];
+
+    // ---------- Adımlar ----------
+    public bool AdimGoster { get; set; } = true;
+    public string AdimEtiket { get; set; } = "3 adımda";
+    public string AdimBaslik { get; set; } = "Nasıl *çalışır?*";
+    public List<SiteKart> Adimlar { get; set; } =
+    [
+        new() { Baslik = "Tasarımı seçin", Metin = "Örneklerden beğendiğinizi seçin, “Bunu istiyorum” ile bize yazın." },
+        new() { Baslik = "Bilgileri gönderin", Metin = "İsimler, tarih, mekân, fotoğraflar ve istediğiniz müzik. Gerisini biz hazırlarız." },
+        new() { Baslik = "Linki paylaşın", Metin = "Davetiyeniz aynı gün hazır. Misafirlerinize gönderin, yanıtları size özel sayfadan izleyin." }
+    ];
+
+    // ---------- SSS ----------
+    public bool SssGoster { get; set; } = true;
+    public string SssEtiket { get; set; } = "Merak edilenler";
+    public string SssBaslik { get; set; } = "Sıkça sorulan *sorular*";
+    public List<SiteSoru> Sorular { get; set; } =
+    [
+        new() { Soru = "Davetiyem ne kadar sürede hazır olur?", Cevap = "Bilgileriniz ve fotoğraflarınız bize ulaştıktan sonra davetiyenizi genellikle aynı gün hazırlayıp linkini gönderiyoruz." },
+        new() { Soru = "Misafirlerin uygulama indirmesi gerekiyor mu?", Cevap = "Hayır. Davetiye bir web sayfasıdır; WhatsApp'tan gelen linke dokunan herkes telefonunda hemen açar." },
+        new() { Soru = "Müziği kendim seçebilir miyim?", Cevap = "Evet. Hazır müziklerimizden birini seçebilir ya da kendi şarkınızı MP3 olarak gönderebilirsiniz." },
+        new() { Soru = "Fotoğrafım yoksa ne olur?", Cevap = "Gelin Arabası, Kapadokya, Boğaz, Şehzade ve Parti gibi illüstrasyonlu tasarımlarımız fotoğrafsız da çok şık görünür." },
+        new() { Soru = "Katılım yanıtlarını nasıl göreceğim?", Cevap = "Size özel bir link veriyoruz. Kimin kaç kişiyle geleceğini anlık görür, listeyi Excel'e aktarabilirsiniz." },
+        new() { Soru = "Davetiye ne kadar süre yayında kalır?", Cevap = $"Etkinliğinizden {Davetiye.SaklamaGunu} gün sonra yayından kaldırılır; fotoğraflar ve misafir yanıtları silinir." },
+        new() { Soru = "Sonradan değişiklik yapılabilir mi?", Cevap = "Evet. Saat, mekân ya da metin değişirse güncelleriz; link aynı kalır, misafirleriniz hep son hâli görür." }
+    ];
+
+    // ---------- Son çağrı ----------
+    public bool CagriGoster { get; set; } = true;
+    public string CagriUst { get; set; } = "En özel gününüze yakışan bir davet";
+    public string CagriBaslik { get; set; } = "Hemen başlayalım";
+    public string CagriMetin { get; set; } = "Tasarımınızı seçin, bilgilerinizi gönderin; davetiyeniz aynı gün hazır.";
+    public string CagriDugme { get; set; } = "WhatsApp'tan yazın";
+    /// <summary>Boşsa ilk demonun kapak fotoğrafı kullanılır.</summary>
+    public string? CagriGorseli { get; set; }
+
+    // ---------- Alt bilgi ----------
+    public string AltMetin { get; set; } = "© {yil} ÇevikPos · Online Davetiye";
+    public List<SiteLink> AltLinkler { get; set; } =
+    [
+        new() { Ad = "Tasarımlar", Adres = "#tasarimlar" }, new() { Ad = "SSS", Adres = "#sss" }, new() { Ad = "İletişim", Adres = "https://cevikpos.com/#iletisim" }
+    ];
+    public bool YuzenDugme { get; set; } = true;
+}
+
+public sealed class SiteOnizleme { public string Ad { get; set; } = ""; public string Kod { get; set; } = ""; }
+public sealed class SiteDegerEtiket { public string Deger { get; set; } = ""; public string Etiket { get; set; } = ""; }
+public sealed class SiteKategori { public string Ad { get; set; } = ""; public string Kodlar { get; set; } = ""; }
+public sealed class SiteKart { public string Ikon { get; set; } = ""; public string Baslik { get; set; } = ""; public string Metin { get; set; } = ""; public bool Genis { get; set; } }
+public sealed class SiteKarsilastirma { public string Konu { get; set; } = ""; public string Sol { get; set; } = ""; public string Sag { get; set; } = ""; }
+public sealed class SiteSoru { public string Soru { get; set; } = ""; public string Cevap { get; set; } = ""; }
+public sealed class SiteLink { public string Ad { get; set; } = ""; public string Adres { get; set; } = ""; }

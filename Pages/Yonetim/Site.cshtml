@@ -1,0 +1,316 @@
+@page
+@model DavetiyeWeb.Pages.Yonetim.SiteModel
+@{
+    ViewData["Title"] = "Site içeriği";
+    ViewData["Aciklama"] = "Ana sayfanın logosu, tüm yazıları, görselleri ve bölümleri. Başlıklarda *yıldız içine* aldığınız kelimeler altın italik vurguyla görünür.";
+    var f = Model.Form;
+
+    void Kontroller()
+    {
+        <div class="tekrar-kontrol">
+            <button type="button" class="d d-kucuk d-ikincil" data-yukari title="Yukarı taşı" aria-label="Yukarı taşı">↑</button>
+            <button type="button" class="d d-kucuk d-ikincil" data-asagi title="Aşağı taşı" aria-label="Aşağı taşı">↓</button>
+            <button type="button" class="d d-kucuk d-tehlike" data-sil title="Satırı sil" aria-label="Satırı sil">Sil</button>
+        </div>
+    }
+    void Madde(string i, string v)
+    {
+        <div class="tekrar-satir tek"><input name="Form.HeroMaddeler[@i]" value="@v" maxlength="40" aria-label="Madde">@{ Kontroller(); }</div>
+    }
+    void Onizleme(string i, SiteOnizleme o)
+    {
+        <div class="tekrar-satir"><div class="tekrar-alanlar iki">
+            <input name="Form.HeroOnizlemeler[@i].Ad" value="@o.Ad" maxlength="20" placeholder="Düğme adı (ör. Düğün)" aria-label="Düğme adı">
+            <input name="Form.HeroOnizlemeler[@i].Kod" value="@o.Kod" maxlength="80" list="davetiye-kodlari" placeholder="Davetiye linki (ör. ornek-araba)" aria-label="Davetiye linki">
+        </div>@{ Kontroller(); }</div>
+    }
+    void Serit(string i, SiteDegerEtiket o)
+    {
+        <div class="tekrar-satir"><div class="tekrar-alanlar iki">
+            <input name="Form.Serit[@i].Deger" value="@o.Deger" maxlength="20" placeholder="Değer (ör. {tasarim})" aria-label="Değer">
+            <input name="Form.Serit[@i].Etiket" value="@o.Etiket" maxlength="30" placeholder="Etiket (ör. canlı tasarım)" aria-label="Etiket">
+        </div>@{ Kontroller(); }</div>
+    }
+    void Kategori(string i, SiteKategori o)
+    {
+        <div class="tekrar-satir"><div class="tekrar-alanlar">
+            <input name="Form.Kategoriler[@i].Ad" value="@o.Ad" maxlength="30" placeholder="Kategori adı (ör. Düğün)" aria-label="Kategori adı">
+            <textarea name="Form.Kategoriler[@i].Kodlar" rows="2" placeholder="Davetiye linkleri, virgülle: ornek-araba, ornek-gece" aria-label="Davetiye linkleri">@o.Kodlar</textarea>
+        </div>@{ Kontroller(); }</div>
+    }
+    void Ozellik(string i, SiteKart o)
+    {
+        <div class="tekrar-satir"><div class="tekrar-alanlar">
+            <div class="tekrar-alanlar iki">
+                <!select name="Form.Ozellikler[@i].Ikon" aria-label="İkon">
+                    @foreach (var ik in Ikonlar.Liste)
+                    {
+                        <!option value="@ik.Kod" selected="@(ik.Kod == o.Ikon)">@ik.Ad</!option>
+                    }
+                </!select>
+                <input name="Form.Ozellikler[@i].Baslik" value="@o.Baslik" maxlength="50" placeholder="Başlık" aria-label="Başlık">
+            </div>
+            <textarea name="Form.Ozellikler[@i].Metin" rows="2" maxlength="220" placeholder="Açıklama" aria-label="Açıklama">@o.Metin</textarea>
+            <label class="secim kucuk"><input type="checkbox" name="Form.Ozellikler[@i].Genis" value="true" checked="@o.Genis"> Geniş kart (masaüstünde iki sütun)</label>
+        </div>@{ Kontroller(); }</div>
+    }
+    void Karsilastirma(string i, SiteKarsilastirma o)
+    {
+        <div class="tekrar-satir"><div class="tekrar-alanlar uc">
+            <input name="Form.Karsilastirma[@i].Konu" value="@o.Konu" maxlength="30" placeholder="Konu" aria-label="Konu">
+            <input name="Form.Karsilastirma[@i].Sol" value="@o.Sol" maxlength="80" placeholder="Sol sütun" aria-label="Sol sütun">
+            <input name="Form.Karsilastirma[@i].Sag" value="@o.Sag" maxlength="80" placeholder="Sağ sütun" aria-label="Sağ sütun">
+        </div>@{ Kontroller(); }</div>
+    }
+    void Adim(string i, SiteKart o)
+    {
+        <div class="tekrar-satir"><div class="tekrar-alanlar">
+            <input name="Form.Adimlar[@i].Baslik" value="@o.Baslik" maxlength="40" placeholder="Adım başlığı" aria-label="Adım başlığı">
+            <textarea name="Form.Adimlar[@i].Metin" rows="2" maxlength="200" placeholder="Açıklama" aria-label="Açıklama">@o.Metin</textarea>
+        </div>@{ Kontroller(); }</div>
+    }
+    void Soru(string i, SiteSoru o)
+    {
+        <div class="tekrar-satir"><div class="tekrar-alanlar">
+            <input name="Form.Sorular[@i].Soru" value="@o.Soru" maxlength="120" placeholder="Soru" aria-label="Soru">
+            <textarea name="Form.Sorular[@i].Cevap" rows="3" maxlength="600" placeholder="Cevap" aria-label="Cevap">@o.Cevap</textarea>
+        </div>@{ Kontroller(); }</div>
+    }
+    void AltLink(string i, SiteLink o)
+    {
+        <div class="tekrar-satir"><div class="tekrar-alanlar iki">
+            <input name="Form.AltLinkler[@i].Ad" value="@o.Ad" maxlength="30" placeholder="Bağlantı adı" aria-label="Bağlantı adı">
+            <input name="Form.AltLinkler[@i].Adres" value="@o.Adres" maxlength="200" placeholder="https://… veya #sss" aria-label="Adres">
+        </div>@{ Kontroller(); }</div>
+    }
+    void Gorsel(string ad, string kaldirAd, string? yol, string bilgi, bool koyu = false)
+    {
+        <div class="site-gorsel">
+            <span class="site-gorsel-onizleme@(koyu ? " koyu" : "")">@if (yol is not null) {<img src="@yol" alt="">} else {<i>Varsayılan</i>}</span>
+            <div>
+                <input type="file" name="@ad" accept="image/png,image/jpeg,image/webp">
+                <p class="ipucu">@bilgi</p>
+                @if (yol is not null)
+                {
+                    <label class="secim kucuk"><input type="checkbox" name="@kaldirAd" value="true"> Kaldır, varsayılana dön</label>
+                }
+            </div>
+        </div>
+    }
+}
+
+@section UstDugmeler {
+    <a href="/" target="_blank" rel="noopener" class="d d-ikincil">Siteyi aç ↗</a>
+}
+
+@if (Model.Hata is not null)
+{
+    <div class="uyari uyari-hata" role="alert">@Model.Hata</div>
+}
+
+<datalist id="davetiye-kodlari">
+    @foreach (var d in Model.Davetiyeler)
+    {
+        <option value="@d.Kod">@d.Ad</option>
+    }
+</datalist>
+
+<form method="post" enctype="multipart/form-data" class="form site-form" data-site-form>
+
+    <details class="panel site-bolum" open>
+        <summary><h2>Genel · logo ve iletişim</h2><small>Logo, site adı, WhatsApp, Google ve paylaşım bilgileri</small></summary>
+        <div class="alan">
+            <label>Logo</label>
+            @{ Gorsel("Logo", "LogoKaldir", f.LogoYolu, "PNG, JPG veya WebP. Şeffaf PNG önerilir; yüksekliği 40px gösterilir. Tarayıcı sekmesi simgesi olarak da kullanılır."); }
+        </div>
+        <div class="alanlar">
+            <div class="alan"><label for="SiteAdi">Site adı</label><input id="SiteAdi" name="Form.SiteAdi" value="@f.SiteAdi" maxlength="40"></div>
+            <div class="alan"><label for="SiteAltAdi">Alt yazı (logonun altında)</label><input id="SiteAltAdi" name="Form.SiteAltAdi" value="@f.SiteAltAdi" maxlength="30"></div>
+        </div>
+        <p class="ipucu" style="margin-top:-8px;margin-bottom:16px">Logonuzda yazı varsa iki alanı da boş bırakabilirsiniz.</p>
+        <div class="alanlar">
+            <div class="alan">
+                <label for="WhatsApp">WhatsApp numarası</label>
+                <input id="WhatsApp" name="Form.WhatsApp" type="tel" inputmode="tel" value="@(f.WhatsApp.Length > 0 ? "+" + f.WhatsApp : "")" placeholder="+90 5xx xxx xx xx">
+                <span class="ipucu">Doluysa tüm butonlar WhatsApp'ı hazır mesajla açar.</span>
+            </div>
+            <div class="alan">
+                <label for="IletisimLinki">WhatsApp yoksa gidilecek adres</label>
+                <input id="IletisimLinki" name="Form.IletisimLinki" value="@f.IletisimLinki" maxlength="200" placeholder="https://cevikpos.com/#iletisim">
+            </div>
+        </div>
+        <div class="alan"><label for="WhatsAppMesaji">Genel WhatsApp mesajı</label><input id="WhatsAppMesaji" name="Form.WhatsAppMesaji" value="@f.WhatsAppMesaji" maxlength="200"></div>
+        <div class="alan">
+            <label for="TasarimMesaji">“Bunu istiyorum” mesajı</label>
+            <input id="TasarimMesaji" name="Form.TasarimMesaji" value="@f.TasarimMesaji" maxlength="250">
+            <span class="ipucu">{tur} davet türü, {tasarim} tasarım adı, {link} demonun linki ile değişir.</span>
+        </div>
+        <div class="alan"><label for="UstMenuDugmesi">Üst menü düğmesi</label><input id="UstMenuDugmesi" name="Form.UstMenuDugmesi" value="@f.UstMenuDugmesi" maxlength="24"><span class="ipucu">Boş bırakırsanız gizlenir.</span></div>
+        <h3>Google ve paylaşım önizlemesi</h3>
+        <div class="alan"><label for="SayfaBasligi">Sayfa başlığı</label><input id="SayfaBasligi" name="Form.SayfaBasligi" value="@f.SayfaBasligi" maxlength="90"></div>
+        <div class="alan"><label for="SayfaAciklamasi">Sayfa açıklaması</label><textarea id="SayfaAciklamasi" name="Form.SayfaAciklamasi" rows="2" maxlength="300">@f.SayfaAciklamasi</textarea></div>
+        <div class="alan">
+            <label>Paylaşım görseli (WhatsApp/Instagram önizlemesi)</label>
+            @{ Gorsel("Paylasim", "PaylasimKaldir", f.PaylasimGorseli, "Yatay, 1200×630 önerilir. Boşsa ilk demonun kapağı kullanılır."); }
+        </div>
+        <label class="secim"><input type="checkbox" name="Form.YuzenDugme" value="true" checked="@f.YuzenDugme"><input type="hidden" name="Form.YuzenDugme" value="false"> Sağ altta yüzen WhatsApp/iletişim düğmesi</label>
+    </details>
+
+    <details class="panel site-bolum">
+        <summary><h2>Giriş ekranı (hero)</h2><small>Başlık, açıklama, düğmeler ve telefondaki canlı önizleme</small></summary>
+        <div class="alan"><label for="HeroRozet">Üst rozet</label><input id="HeroRozet" name="Form.HeroRozet" value="@f.HeroRozet" maxlength="80"></div>
+        <div class="alan"><label for="HeroBaslik">Ana başlık</label><input id="HeroBaslik" name="Form.HeroBaslik" value="@f.HeroBaslik" maxlength="90" class="buyuk"><span class="ipucu">Örnek: Davetiyeniz açıldığı an *büyülesin.*</span></div>
+        <div class="alan"><label for="HeroMetin">Açıklama</label><textarea id="HeroMetin" name="Form.HeroMetin" rows="3" maxlength="300">@f.HeroMetin</textarea></div>
+        <div class="alanlar">
+            <div class="alan"><label for="HeroDugme1">1. düğme (tasarımlara gider)</label><input id="HeroDugme1" name="Form.HeroDugme1" value="@f.HeroDugme1" maxlength="30"></div>
+            <div class="alan"><label for="HeroDugme2">2. düğme (iletişim)</label><input id="HeroDugme2" name="Form.HeroDugme2" value="@f.HeroDugme2" maxlength="30"></div>
+        </div>
+        <h3>Onay maddeleri</h3>
+        <div class="tekrar" data-tekrar="Form.HeroMaddeler">
+            @for (var i = 0; i < f.HeroMaddeler.Count; i++) { Madde(i.ToString(), f.HeroMaddeler[i]); }
+            <template>@{ Madde("__i__", ""); }</template>
+            <button type="button" class="d d-kucuk d-ikincil" data-ekle>+ Madde ekle</button>
+        </div>
+        <h3>Telefondaki canlı önizleme</h3>
+        <label class="secim"><input type="checkbox" name="Form.HeroTelefon" value="true" checked="@f.HeroTelefon"><input type="hidden" name="Form.HeroTelefon" value="false"> Telefon maketini göster</label>
+        <div class="alan" style="margin-top:12px"><label for="HeroTelefonNotu">Telefonun altındaki not</label><input id="HeroTelefonNotu" name="Form.HeroTelefonNotu" value="@f.HeroTelefonNotu" maxlength="80"></div>
+        <p class="ipucu">Her satır telefonun altında bir düğme olur. Linke herhangi bir yayındaki davetiyenin adresini yazın (listeden seçebilirsiniz).</p>
+        <div class="tekrar" data-tekrar="Form.HeroOnizlemeler">
+            @for (var i = 0; i < f.HeroOnizlemeler.Count; i++) { Onizleme(i.ToString(), f.HeroOnizlemeler[i]); }
+            <template>@{ Onizleme("__i__", new()); }</template>
+            <button type="button" class="d d-kucuk d-ikincil" data-ekle>+ Önizleme ekle</button>
+        </div>
+    </details>
+
+    <details class="panel site-bolum">
+        <summary><h2>Rakam şeridi</h2><small>Girişin altındaki koyu şerit</small></summary>
+        <label class="secim"><input type="checkbox" name="Form.SeritGoster" value="true" checked="@f.SeritGoster"><input type="hidden" name="Form.SeritGoster" value="false"> Bu bölümü göster</label>
+        <p class="ipucu" style="margin:10px 0">Değerde {tasarim} sitedeki tasarım sayısı, {kategori} kategori sayısıyla otomatik değişir.</p>
+        <div class="tekrar" data-tekrar="Form.Serit">
+            @for (var i = 0; i < f.Serit.Count; i++) { Serit(i.ToString(), f.Serit[i]); }
+            <template>@{ Serit("__i__", new()); }</template>
+            <button type="button" class="d d-kucuk d-ikincil" data-ekle>+ Kutu ekle</button>
+        </div>
+    </details>
+
+    <details class="panel site-bolum">
+        <summary><h2>Tasarımlar (demo vitrini)</h2><small>Kategoriler ve hangi davetiyelerin gösterileceği</small></summary>
+        <label class="secim"><input type="checkbox" name="Form.TasarimGoster" value="true" checked="@f.TasarimGoster"><input type="hidden" name="Form.TasarimGoster" value="false"> Bu bölümü göster</label>
+        <div class="alanlar" style="margin-top:14px">
+            <div class="alan"><label for="TasarimEtiket">Üst etiket</label><input id="TasarimEtiket" name="Form.TasarimEtiket" value="@f.TasarimEtiket" maxlength="40"></div>
+            <div class="alan"><label for="TasarimBaslik">Başlık</label><input id="TasarimBaslik" name="Form.TasarimBaslik" value="@f.TasarimBaslik" maxlength="80"></div>
+        </div>
+        <div class="alan"><label for="TasarimMetin">Açıklama</label><input id="TasarimMetin" name="Form.TasarimMetin" value="@f.TasarimMetin" maxlength="200"></div>
+        <div class="alan"><label for="TasarimDugme">Kart düğmesi</label><input id="TasarimDugme" name="Form.TasarimDugme" value="@f.TasarimDugme" maxlength="24"><span class="ipucu">Boş bırakırsanız kartlarda düğme çıkmaz.</span></div>
+        <h3>Kategoriler</h3>
+        <p class="ipucu">Sıralama sitedeki sırayla aynıdır. Linkleri virgülle ayırın; yalnızca yayında olan davetiyeler görünür. Müşteri davetiyelerini de örnek olarak ekleyebilirsiniz.</p>
+        <div class="tekrar" data-tekrar="Form.Kategoriler">
+            @for (var i = 0; i < f.Kategoriler.Count; i++) { Kategori(i.ToString(), f.Kategoriler[i]); }
+            <template>@{ Kategori("__i__", new()); }</template>
+            <button type="button" class="d d-kucuk d-ikincil" data-ekle>+ Kategori ekle</button>
+        </div>
+        <details class="kod-listesi">
+            <summary>Yayındaki davetiyelerin linkleri (@Model.Davetiyeler.Count)</summary>
+            <ul>
+                @foreach (var d in Model.Davetiyeler)
+                {
+                    <li><code>@d.Kod</code> <span>@d.Ad</span></li>
+                }
+            </ul>
+        </details>
+    </details>
+
+    <details class="panel site-bolum">
+        <summary><h2>Özellikler</h2><small>Koyu zeminli özellik kartları</small></summary>
+        <label class="secim"><input type="checkbox" name="Form.OzellikGoster" value="true" checked="@f.OzellikGoster"><input type="hidden" name="Form.OzellikGoster" value="false"> Bu bölümü göster</label>
+        <div class="alanlar" style="margin-top:14px">
+            <div class="alan"><label for="OzellikEtiket">Üst etiket</label><input id="OzellikEtiket" name="Form.OzellikEtiket" value="@f.OzellikEtiket" maxlength="40"></div>
+            <div class="alan"><label for="OzellikBaslik">Başlık</label><input id="OzellikBaslik" name="Form.OzellikBaslik" value="@f.OzellikBaslik" maxlength="80"></div>
+        </div>
+        <div class="alan"><label for="OzellikMetin">Açıklama</label><input id="OzellikMetin" name="Form.OzellikMetin" value="@f.OzellikMetin" maxlength="200"></div>
+        <div class="tekrar" data-tekrar="Form.Ozellikler">
+            @for (var i = 0; i < f.Ozellikler.Count; i++) { Ozellik(i.ToString(), f.Ozellikler[i]); }
+            <template>@{ Ozellik("__i__", new() { Ikon = "yildiz" }); }</template>
+            <button type="button" class="d d-kucuk d-ikincil" data-ekle>+ Özellik ekle</button>
+        </div>
+    </details>
+
+    <details class="panel site-bolum">
+        <summary><h2>Karşılaştırma tablosu</h2><small>Kağıt davetiye / online davetiye</small></summary>
+        <label class="secim"><input type="checkbox" name="Form.KarsilastirmaGoster" value="true" checked="@f.KarsilastirmaGoster"><input type="hidden" name="Form.KarsilastirmaGoster" value="false"> Bu bölümü göster</label>
+        <div class="alanlar" style="margin-top:14px">
+            <div class="alan"><label for="KarsilastirmaEtiket">Üst etiket</label><input id="KarsilastirmaEtiket" name="Form.KarsilastirmaEtiket" value="@f.KarsilastirmaEtiket" maxlength="40"></div>
+            <div class="alan"><label for="KarsilastirmaBaslik">Başlık</label><input id="KarsilastirmaBaslik" name="Form.KarsilastirmaBaslik" value="@f.KarsilastirmaBaslik" maxlength="80"></div>
+        </div>
+        <div class="alanlar">
+            <div class="alan"><label for="KarsilastirmaSol">Sol sütun başlığı</label><input id="KarsilastirmaSol" name="Form.KarsilastirmaSol" value="@f.KarsilastirmaSol" maxlength="30"></div>
+            <div class="alan"><label for="KarsilastirmaSag">Sağ sütun başlığı (vurgulu)</label><input id="KarsilastirmaSag" name="Form.KarsilastirmaSag" value="@f.KarsilastirmaSag" maxlength="30"></div>
+        </div>
+        <div class="tekrar" data-tekrar="Form.Karsilastirma">
+            @for (var i = 0; i < f.Karsilastirma.Count; i++) { Karsilastirma(i.ToString(), f.Karsilastirma[i]); }
+            <template>@{ Karsilastirma("__i__", new()); }</template>
+            <button type="button" class="d d-kucuk d-ikincil" data-ekle>+ Satır ekle</button>
+        </div>
+    </details>
+
+    <details class="panel site-bolum">
+        <summary><h2>Nasıl çalışır</h2><small>Numaralı adımlar</small></summary>
+        <label class="secim"><input type="checkbox" name="Form.AdimGoster" value="true" checked="@f.AdimGoster"><input type="hidden" name="Form.AdimGoster" value="false"> Bu bölümü göster</label>
+        <div class="alanlar" style="margin-top:14px">
+            <div class="alan"><label for="AdimEtiket">Üst etiket</label><input id="AdimEtiket" name="Form.AdimEtiket" value="@f.AdimEtiket" maxlength="40"></div>
+            <div class="alan"><label for="AdimBaslik">Başlık</label><input id="AdimBaslik" name="Form.AdimBaslik" value="@f.AdimBaslik" maxlength="80"></div>
+        </div>
+        <div class="tekrar" data-tekrar="Form.Adimlar">
+            @for (var i = 0; i < f.Adimlar.Count; i++) { Adim(i.ToString(), f.Adimlar[i]); }
+            <template>@{ Adim("__i__", new()); }</template>
+            <button type="button" class="d d-kucuk d-ikincil" data-ekle>+ Adım ekle</button>
+        </div>
+    </details>
+
+    <details class="panel site-bolum">
+        <summary><h2>Sıkça sorulan sorular</h2><small>Açılır kapanır soru-cevaplar</small></summary>
+        <label class="secim"><input type="checkbox" name="Form.SssGoster" value="true" checked="@f.SssGoster"><input type="hidden" name="Form.SssGoster" value="false"> Bu bölümü göster</label>
+        <div class="alanlar" style="margin-top:14px">
+            <div class="alan"><label for="SssEtiket">Üst etiket</label><input id="SssEtiket" name="Form.SssEtiket" value="@f.SssEtiket" maxlength="40"></div>
+            <div class="alan"><label for="SssBaslik">Başlık</label><input id="SssBaslik" name="Form.SssBaslik" value="@f.SssBaslik" maxlength="80"></div>
+        </div>
+        <div class="tekrar" data-tekrar="Form.Sorular">
+            @for (var i = 0; i < f.Sorular.Count; i++) { Soru(i.ToString(), f.Sorular[i]); }
+            <template>@{ Soru("__i__", new()); }</template>
+            <button type="button" class="d d-kucuk d-ikincil" data-ekle>+ Soru ekle</button>
+        </div>
+    </details>
+
+    <details class="panel site-bolum">
+        <summary><h2>Son çağrı ve alt bilgi</h2><small>Sayfa sonundaki büyük bölüm ve en alttaki satır</small></summary>
+        <label class="secim"><input type="checkbox" name="Form.CagriGoster" value="true" checked="@f.CagriGoster"><input type="hidden" name="Form.CagriGoster" value="false"> Son çağrı bölümünü göster</label>
+        <div class="alanlar" style="margin-top:14px">
+            <div class="alan"><label for="CagriUst">El yazısı üst satır</label><input id="CagriUst" name="Form.CagriUst" value="@f.CagriUst" maxlength="60"></div>
+            <div class="alan"><label for="CagriBaslik">Başlık</label><input id="CagriBaslik" name="Form.CagriBaslik" value="@f.CagriBaslik" maxlength="40"></div>
+        </div>
+        <div class="alanlar">
+            <div class="alan"><label for="CagriMetin">Açıklama</label><input id="CagriMetin" name="Form.CagriMetin" value="@f.CagriMetin" maxlength="200"></div>
+            <div class="alan"><label for="CagriDugme">Düğme</label><input id="CagriDugme" name="Form.CagriDugme" value="@f.CagriDugme" maxlength="30"></div>
+        </div>
+        <div class="alan">
+            <label>Arka plan fotoğrafı</label>
+            @{ Gorsel("CagriFoto", "CagriFotoKaldir", f.CagriGorseli, "Boşsa ilk demonun kapağı kullanılır. Fotoğraf koyulaştırılarak gösterilir.", true); }
+        </div>
+        <h3>Alt bilgi</h3>
+        <div class="alan"><label for="AltMetin">Telif satırı</label><input id="AltMetin" name="Form.AltMetin" value="@f.AltMetin" maxlength="100"><span class="ipucu">{yil} bu yılla değişir.</span></div>
+        <div class="tekrar" data-tekrar="Form.AltLinkler">
+            @for (var i = 0; i < f.AltLinkler.Count; i++) { AltLink(i.ToString(), f.AltLinkler[i]); }
+            <template>@{ AltLink("__i__", new()); }</template>
+            <button type="button" class="d d-kucuk d-ikincil" data-ekle>+ Bağlantı ekle</button>
+        </div>
+    </details>
+
+    <div class="site-kaydet">
+        <button type="submit" class="d d-ana">Kaydet ve yayınla</button>
+        <a href="/" target="_blank" rel="noopener" class="d d-ikincil">Siteyi aç ↗</a>
+    </div>
+</form>
+
+<form method="post" asp-page-handler="Sifirla" onsubmit="return confirm('Tüm yazılar ve bölümler ilk hâline dönsün mü? (WhatsApp numarası ve görseller korunur)')" class="site-sifirla">
+    <button type="submit" class="d d-kucuk d-tehlike">Varsayılan içeriğe dön</button>
+</form>

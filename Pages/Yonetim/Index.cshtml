@@ -79,15 +79,6 @@
 </ul>
 
 <section class="panel">
-    <h2>Tanıtım sayfası WhatsApp numarası</h2>
-    <p class="panel-alt">Ana sayfadaki “WhatsApp'tan yazın” butonları bu numaraya hazır mesajla açılır. Boş bırakırsanız ÇevikPos iletişim sayfasına gider.</p>
-    <form method="post" asp-page-handler="WhatsApp" class="satir-form">
-        <input type="tel" name="whatsapp" value="@(Model.WhatsApp.Length > 0 ? "+" + Model.WhatsApp : "")" placeholder="+90 5xx xxx xx xx" inputmode="tel" autocomplete="off">
-        <button type="submit" class="d d-kucuk">Kaydet</button>
-    </form>
-</section>
-
-<section class="panel">
     <h2>Süresi dolan davetiyeler</h2>
     <p class="panel-alt">Etkinlikten @Davetiye.SaklamaGunu gün sonra fotoğraflar, müzik, yanıtlar ve adres her durumda silinir. Kaydın kendisi için seçin:</p>
     <form method="post" asp-page-handler="Ayar" class="stil-secim">

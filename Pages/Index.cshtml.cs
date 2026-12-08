@@ -4,51 +4,49 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace DavetiyeWeb.Pages;
 
-public class IndexModel(DavetiyeDeposu depo, AyarDeposu ayarlar) : PageModel
+/// <summary>Tanıtım sayfası: tüm içerik yönetim panelindeki "Site içeriği" sayfasından gelir.</summary>
+public class IndexModel(DavetiyeDeposu depo, SiteDeposu site) : PageModel
 {
-    /// <summary>WhatsApp numarası ayarlıysa hazır mesajlı wa.me linki, değilse iletişim sayfası.</summary>
-    public string Iletisim(string mesaj)
-    {
-        var no = ayarlar.Oku().WhatsApp;
-        return no.Length > 0 ? $"https://wa.me/{no}?text={Uri.EscapeDataString(mesaj)}" : "https://cevikpos.com/#iletisim";
-    }
-    public bool WhatsAppVar => ayarlar.Oku().WhatsApp.Length > 0;
-    public int DemoSayisi => Kategoriler.Sum(k => k.Demolar.Count);
-
     public record DemoKart(string Kod, string Duzen, string Isimler, string? Kapak, string Stil);
-    public record Kategori(string Id, string Ad, string Aciklama, List<DemoKart> Demolar);
+    public record Kategori(string Id, string Ad, List<DemoKart> Demolar);
 
-    /// <summary>Yayındaki satış demoları, davet türüne göre gruplanmış.</summary>
+    public SiteIcerik Icerik { get; private set; } = new();
     public List<Kategori> Kategoriler { get; } = [];
+    public int DemoSayisi => Kategoriler.Sum(k => k.Demolar.Count);
+    public bool WhatsAppVar => Icerik.WhatsApp.Length > 0;
+    public string? IlkKapak => Kategoriler.SelectMany(k => k.Demolar).FirstOrDefault(x => x.Kapak is not null)?.Kapak;
 
-    private static readonly (string Id, string Ad, string Aciklama, string[] Kodlar)[] Sira =
-    [
-        ("dugun", "Düğün", "Gelin arabasından Boğaz gecesine, sinematik açılışlı düğün davetiyeleri.",
-            ["ornek-araba", "ornek", "ornek-kapadokya", "ornek-bogaz", "ornek-gece", "ornek-editoryal", "ornek-botanik", "ornek-mektup", "ornek-kemer", "ornek-klasik"]),
-        ("nisan", "Nişan & Söz", "Yüzük kutusu açılır, pırlanta parlar: nişan ve söz için zarif tasarımlar.",
-            ["ornek-nisan", "ornek-nisan-botanik", "ornek-soz"]),
-        ("kina", "Kına", "Kırmızı-altın, fenerli ve türkülü kına gecesi davetiyeleri.",
-            ["ornek-kina", "ornek-kina-sinematik"]),
-        ("sunnet", "Sünnet", "Şehzade perdesi ve masal temalı sünnet düğünü davetiyeleri.",
-            ["ornek-sunnet", "ornek-masal"]),
-        ("dogumgunu", "Doğum Günü", "Mumları üfle, konfeti patlasın: çocuk ve yetişkin doğum günü davetiyeleri.",
-            ["ornek-dogumgunu", "ornek-dogumgunu-masal", "ornek-30-yas"])
-    ];
+    /// <summary>WhatsApp numarası varsa hazır mesajlı wa.me linki, yoksa iletişim linki.</summary>
+    public string Iletisim(string mesaj) => WhatsAppVar
+        ? $"https://wa.me/{Icerik.WhatsApp}?text={Uri.EscapeDataString(mesaj)}"
+        : SiteDeposu.GuvenliLink(Icerik.IletisimLinki);
+
+    /// <summary>Şerit değerlerindeki {tasarim}/{kategori} yer tutucularını doldurur.</summary>
+    public string Doldur(string metin) => metin
+        .Replace("{tasarim}", DemoSayisi.ToString()).Replace("{kategori}", Kategoriler.Count.ToString())
+        .Replace("{yil}", DateTime.Now.Year.ToString());
 
     public void OnGet()
     {
-        foreach (var (id, ad, aciklama, kodlar) in Sira)
+        Icerik = site.Oku();
+        var kullanilan = new HashSet<string>();
+        foreach (var k in Icerik.Kategoriler)
         {
+            if (string.IsNullOrWhiteSpace(k.Ad)) continue;
             var liste = new List<DemoKart>();
-            foreach (var kod in kodlar)
+            foreach (var kod in k.Kodlar.Split([',', ' ', '\n', ';'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
             {
-                if (depo.KodlaBul(kod) is not { Yayinda: true } d) continue;
+                var temiz = kod.Trim('/').Split('/').Last();
+                if (depo.KodlaBul(temiz) is not { Yayinda: true, Pasif: false } d) continue;
                 var duzen = (Stiller.Liste.FirstOrDefault(s => s.Kod == d.Stil).Ad ?? "Klasik").Replace("İmza · ", "").Replace("Sahne · ", "");
                 var parantez = duzen.IndexOf(" (", StringComparison.Ordinal);
                 if (parantez > 0) duzen = duzen[..parantez];
-                liste.Add(new(kod, duzen, d.Isimler, Gorunum.GuvenliYol(d.KapakYolu) ? d.KapakYolu : null, d.Stil));
+                liste.Add(new(d.Kod, duzen, d.Isimler, Gorunum.GuvenliYol(d.KapakYolu) ? d.KapakYolu : null, d.Stil));
             }
-            if (liste.Count > 0) Kategoriler.Add(new(id, ad, aciklama, liste));
+            if (liste.Count == 0) continue;
+            var id = Gorunum.KisaKod(k.Ad);
+            while (!kullanilan.Add(id)) id += "-2";
+            Kategoriler.Add(new(id, k.Ad, liste));
         }
     }
 }

@@ -34,6 +34,7 @@ catch (Exception ex) when (ex is UnauthorizedAccessException or IOException)
 const long AzamiIstek = 64 * 1024 * 1024;
 builder.Services.AddSingleton(yollar);
 builder.Services.AddSingleton<AyarDeposu>();
+builder.Services.AddSingleton<SiteDeposu>();
 builder.Services.AddSingleton<MuzikKutuphanesi>();
 builder.Services.AddSingleton<DavetiyeDeposu>();
 builder.Services.AddSingleton<YoneticiDeposu>();

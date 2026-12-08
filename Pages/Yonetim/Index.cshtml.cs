@@ -7,7 +7,6 @@ namespace DavetiyeWeb.Pages.Yonetim;
 public class IndexModel(DavetiyeDeposu depo, AyarDeposu ayarlar) : PageModel
 {
     public string SureDolunca => ayarlar.Oku().SureDolunca;
-    public string WhatsApp => ayarlar.Oku().WhatsApp;
 
     public IReadOnlyList<(Davetiye D, YanitOzeti O)> Liste { get; private set; } = [];
     public string Kok { get; private set; } = "";
@@ -36,16 +35,6 @@ public class IndexModel(DavetiyeDeposu depo, AyarDeposu ayarlar) : PageModel
         TempData["Bilgi"] = sureDolunca == "sil"
             ? "Süresi dolan davetiyeler artık tamamen silinecek."
             : "Süresi dolan davetiyeler pasife alınacak; linki yeniden kullanabilirsiniz.";
-        return RedirectToPage();
-    }
-
-    public Microsoft.AspNetCore.Mvc.IActionResult OnPostWhatsApp(string? whatsapp)
-    {
-        var no = new string((whatsapp ?? "").Where(char.IsAsciiDigit).ToArray());
-        if (no.StartsWith('0')) no = "9" + no;               // 05xx → 905xx
-        else if (no.Length == 10 && no.StartsWith('5')) no = "90" + no; // 5xx → 905xx
-        ayarlar.Kaydet(new Ayarlar { SureDolunca = ayarlar.Oku().SureDolunca, WhatsApp = no });
-        TempData["Bilgi"] = no.Length == 0 ? "WhatsApp numarası kaldırıldı; butonlar iletişim sayfasına gider." : $"Tanıtım sayfasındaki WhatsApp butonları +{no} numarasına yönlenecek.";
         return RedirectToPage();
     }
 }
