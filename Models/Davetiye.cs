@@ -180,6 +180,9 @@ public static class Stiller
         ("lale", "İmza · Lale (Kına)", "Bordo-altın Osmanlı motifleri, sallanan fenerler, yükselen altın kıvılcımlar"),
         ("mektup", "İmza · Vintage Mektup", "Mühürlü zarf açılır, mektup çıkar; daktilo yazısı, posta pulu, polaroid"),
         ("masal", "İmza · Masal (Sünnet & Doğum günü)", "Hediye kutusu açılır, konfeti patlar, balonlar uçar; renkli ve neşeli"),
+        ("yuzuk", "İmza · Yüzük (Nişan)", "Kadife yüzük kutusu açılır, pırlanta parlar; rose gold renkler, yüzük çerçeveli fotoğraf"),
+        ("sehzade", "İmza · Şehzade (Sünnet)", "Kırmızı kadife perde aralanır, altın taç belirir; lacivert-altın saray havası"),
+        ("parti", "İmza · Parti (Doğum günü)", "Mumlu pasta: mumları üfleyince konfeti patlar; bayraklar, parlak balonlar"),
         ("araba", "Sahne · Gelin Arabası", "Çiçekli gelin arabası gün batımında sahil yolunda uzaklaşır, kamera gökyüzüne kayar, isimler belirir"),
         ("balon", "Sahne · Kapadokya", "Gün doğumunda peribacalarının üzerinden sıcak hava balonları yükselir"),
         ("bogaz", "Sahne · Boğaz Gecesi", "Işıklı köprünün altından vapur geçer, gökyüzünde havai fişekler patlar")
@@ -193,7 +196,7 @@ public static class Stiller
     /// <summary>İmza düzenleri kendi renk paletiyle gelir; tarayıcı çubuğu rengi.</summary>
     public static string? Renk(string? kod) => kod switch
     {
-        "gece" => "#0b1430", "botanik" => "#f4f1e8", "editoryal" => "#f2efe9", "lale" => "#3b0d18", "mektup" => "#e9dcc3", "masal" => "#fff4e8", "araba" => "#1d2754", "balon" => "#2a3a78", "bogaz" => "#040922", _ => null
+        "gece" => "#0b1430", "botanik" => "#f4f1e8", "editoryal" => "#f2efe9", "lale" => "#3b0d18", "mektup" => "#e9dcc3", "masal" => "#fff4e8", "yuzuk" => "#fbf3ee", "sehzade" => "#0f2259", "parti" => "#1f1236", "araba" => "#1d2754", "balon" => "#2a3a78", "bogaz" => "#040922", _ => null
     };
 }
 

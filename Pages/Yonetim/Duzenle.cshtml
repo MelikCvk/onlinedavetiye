@@ -22,18 +22,25 @@
 
 @if (Model.SablonSecimi)
 {
+    @foreach (var grup in Model.Sablonlar.GroupBy(x => x.Tur).OrderBy(g => Turler.Liste.ToList().FindIndex(t => t.Kod == g.Key)))
+    {
+        <h3 class="sablon-grup">@Turler.Ad(grup.Key)</h3>
+        <ul class="sablon-secim">
+            @foreach (var s in grup)
+            {
+                var tema = Temalar.Liste.FirstOrDefault(t => t.Kod == s.Tema);
+                var imza = Stiller.Imza(s.Stil);
+                <li>
+                    <a asp-page="/Yonetim/Duzenle" asp-route-sablon="@s.Id" style="--zemin:@(imza ? Stiller.Renk(s.Stil) ?? tema.Zemin : tema.Zemin);--vurgu:@tema.Vurgu">
+                        <span class="sablon-ornek@(imza ? " imza" : "")"><i>@s.UstBaslik</i></span>
+                        <b>@s.Ad</b>
+                        <small>@(s.CiftIsim ? $"{s.Isim1Etiket} & {s.Isim2Etiket}" : s.Isim1Etiket)</small>
+                    </a>
+                </li>
+            }
+        </ul>
+    }
     <ul class="sablon-secim">
-        @foreach (var s in Model.Sablonlar)
-        {
-            var tema = Temalar.Liste.FirstOrDefault(t => t.Kod == s.Tema);
-            <li>
-                <a asp-page="/Yonetim/Duzenle" asp-route-sablon="@s.Id" style="--zemin:@tema.Zemin;--vurgu:@tema.Vurgu">
-                    <span class="sablon-ornek"><i>@s.UstBaslik</i></span>
-                    <b>@s.Ad</b>
-                    <small>@Turler.Ad(s.Tur) · @(s.CiftIsim ? $"{s.Isim1Etiket} & {s.Isim2Etiket}" : s.Isim1Etiket)</small>
-                </a>
-            </li>
-        }
         <li>
             <a asp-page="/Yonetim/Duzenle" asp-route-sablon="hepsi" class="sablon-bos">
                 <span class="sablon-ornek"><i>Tüm alanlar</i></span>

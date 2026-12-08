@@ -33,8 +33,13 @@
     var gunAdi = d.Tarih.ToString("dddd", Gorunum.Tr);
     var harita2 = harita;
     var stil = Stiller.Imza(d.Stil) ? d.Stil : "sinematik";
-    var parcacik = stil switch { "balon" or "bogaz" => "", "gece" => "yildiz", "botanik" => "yesil", "lale" => "kivilcim", "masal" => "konfeti", "mektup" => "toz", "editoryal" => "", _ => "yaprak" };
-    var cerceveli = stil is "botanik" or "lale" or "mektup" or "masal";
+    var parcacik = stil switch { "yuzuk" or "sehzade" => "parilti", "parti" => "konfeti", "balon" or "bogaz" => "", "gece" => "yildiz", "botanik" => "yesil", "lale" => "kivilcim", "masal" => "konfeti", "mektup" => "toz", "editoryal" => "", _ => "yaprak" };
+    var cerceveli = stil is "botanik" or "lale" or "mektup" or "masal" or "yuzuk" or "parti" or "sehzade";
+    // Fotoğraf yoksa yerine illüstrasyon gösteren düzenler
+    var fotosuzOlur = stil is "masal" or "parti" or "sehzade";
+    var dikeyPerde = stil is "masal" or "yuzuk" or "parti" or "sehzade";
+    // Şehzade tacı (açılış ve kahraman)
+    const string tac = "<svg class=\"tac\" viewBox=\"0 0 120 104\" aria-hidden=\"true\"><defs><linearGradient id=\"tacA\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#a8741f\"/><stop offset=\".35\" stop-color=\"#ffe9a3\"/><stop offset=\".6\" stop-color=\"#d4a03c\"/><stop offset=\"1\" stop-color=\"#fff1c4\"/></linearGradient></defs><path d=\"M14 74 9 32l25 20 12-34 14 26 14-26 12 34 25-20-5 42z\" fill=\"url(#tacA)\" stroke=\"#8a5a14\" stroke-width=\".8\"/><rect x=\"13\" y=\"72\" width=\"94\" height=\"18\" rx=\"3\" fill=\"url(#tacA)\" stroke=\"#8a5a14\" stroke-width=\".8\"/><circle cx=\"9\" cy=\"30\" r=\"4.5\" fill=\"#fff8e6\"/><circle cx=\"46\" cy=\"16\" r=\"4.5\" fill=\"#fff8e6\"/><circle cx=\"74\" cy=\"16\" r=\"4.5\" fill=\"#fff8e6\"/><circle cx=\"111\" cy=\"30\" r=\"4.5\" fill=\"#fff8e6\"/><circle cx=\"60\" cy=\"10\" r=\"6\" fill=\"url(#tacA)\" stroke=\"#8a5a14\" stroke-width=\".8\"/><path d=\"M60 0v8M56 4h8\" stroke=\"#d4a03c\" stroke-width=\"2.4\"/><circle cx=\"36\" cy=\"81\" r=\"4\" fill=\"#c1121f\"/><circle cx=\"60\" cy=\"81\" r=\"5\" fill=\"#1d4ed8\"/><circle cx=\"84\" cy=\"81\" r=\"4\" fill=\"#0f9d58\"/><path d=\"M60 46l5 9-5 9-5-9z\" fill=\"#c1121f\"/><circle cx=\"30\" cy=\"60\" r=\"2.6\" fill=\"#1d4ed8\"/><circle cx=\"90\" cy=\"60\" r=\"2.6\" fill=\"#1d4ed8\"/></svg>";
     // Sahneli düzenler: açılışta canlı illüstrasyon oynar, kamera gökyüzüne kayar, isimler sonra belirir
     var sahne = stil is "araba" or "balon" or "bogaz";
     var gg = stil switch { "araba" => 1.2, "balon" => 1.0, "bogaz" => 1.2, _ => 0.0 };
@@ -47,6 +52,9 @@
         "lale" => "M4 15h80M156 15h80M120 3c-7 4-9 10-6 16 2 3 4 5 6 8 2-3 4-5 6-8 3-6 1-12-6-16zM120 9v18M113 12c-6-2-12 1-13 7 4 0 8-1 11-4M127 12c6-2 12 1 13 7-4 0-8-1-11-4M88 15c4-4 9-4 12 0-3 4-8 4-12 0zM152 15c-4-4-9-4-12 0 3 4 8 4 12 0z",
         "gece" => "M4 15h92M144 15h92M120 3l3 8.5 9 .5-7 5.5 2.5 8.5-7.5-5-7.5 5 2.5-8.5-7-5.5 9-.5zM104 15h0M136 15h0",
         "botanik" => "M4 15h84M152 15h84M120 26V6M120 12c-5-5-12-5-16-1 4 4 11 5 16 1zM120 12c5-5 12-5 16-1-4 4-11 5-16 1zM120 20c-5-4-11-3-14 1 4 3 10 3 14-1zM120 20c5-4 11-3 14 1-4 3-10 3-14-1z",
+        "yuzuk" => "M4 15h92M144 15h92M108 10l6-6h12l6 6-12 15zM108 10h24M114 4l6 21M126 4l-6 21",
+        "parti" => "M4 15h80M156 15h80M100 8l2.6 5.4 5.4 2.6-5.4 2.6-2.6 5.4-2.6-5.4-5.4-2.6 5.4-2.6zM120 3l2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2zM140 10l2.4 5 5 2.4-5 2.4-2.4 5-2.4-5-5-2.4 5-2.4z",
+        "sehzade" => "M4 15h84M152 15h84M100 25h40M100 25l-4-15 11 8 9-13 4 9 4-9 9 13 11-8-4 15",
         "masal" => "M4 15c10-8 20 8 30 0s20 8 30 0 20 8 30 0M146 15c10-8 20 8 30 0s20 8 30 0 20 8 30 0M120 5l2.8 6 6.6.8-4.9 4.5 1.3 6.5-5.8-3.3-5.8 3.3 1.3-6.5-4.9-4.5 6.6-.8z",
         "mektup" => "M4 15h236M4 19h236",
         "editoryal" => "M4 15h232",
@@ -71,9 +79,9 @@
 
 @* ---------- Açılış: her imza düzeninin kendi sahnesi; dokununca .acildi ---------- *@
 @{
-    var perdeSure = stil switch { "araba" or "balon" or "bogaz" => 700, "mektup" => 2300, "lale" => 1900, "botanik" => 1700, "masal" => 1700, "editoryal" => 1300, _ => 1400 };
+    var perdeSure = stil switch { "araba" or "balon" or "bogaz" => 700, "yuzuk" => 2200, "parti" => 1900, "sehzade" => 1800, "mektup" => 2300, "lale" => 1900, "botanik" => 1700, "masal" => 1700, "editoryal" => 1300, _ => 1400 };
 }
-<div class="perde perde-@stil@(sahne ? " perde-sahne" : "")" data-zarf="@perdeSure" @(acilisGizli ? "hidden" : null)>
+<div class="perde perde-@stil@(sahne ? " perde-sahne" : "")@(dikeyPerde ? " perde-dikey" : "")" data-zarf="@perdeSure" @(acilisGizli ? "hidden" : null)>
     @switch (stil)
     {
         case "gece":
@@ -105,6 +113,37 @@
         case "editoryal":
             <div class="ed-perde-cizgi" aria-hidden="true"></div>
             break;
+        case "yuzuk":
+            <div class="isik-huzme" aria-hidden="true"></div>
+            <div class="yuzuk-kutu" aria-hidden="true">
+                <div class="yk-govde"><i class="yk-yastik"></i></div>
+                <svg class="yk-yuzuk" viewBox="0 0 100 100">
+                    <defs>
+                        <linearGradient id="ykAltin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9c6b2f"/><stop offset=".35" stop-color="#f7e2a4"/><stop offset=".6" stop-color="#c8963f"/><stop offset="1" stop-color="#fff0c2"/></linearGradient>
+                        <linearGradient id="ykTas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#dbeeff"/><stop offset="1" stop-color="#9cc6f0"/></linearGradient>
+                    </defs>
+                    <ellipse cx="50" cy="68" rx="25" ry="21" fill="none" stroke="url(#ykAltin)" stroke-width="6"/>
+                    <path d="M44 47l6-5 6 5z" fill="url(#ykAltin)"/>
+                    <path d="M37 31l7-9h12l7 9-13 17z" fill="url(#ykTas)" stroke="#ffffff" stroke-width=".7"/>
+                    <path d="M37 31h26M44 22l3 9 3 17 3-17 3-9" stroke="#b9d6f2" stroke-width=".6" fill="none"/>
+                    <path class="yk-isilti" d="M68 14l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#ffffff"/>
+                    <path class="yk-isilti y2" d="M30 22l1.1 3 3 1.1-3 1.1-1.1 3-1.1-3-3-1.1 3-1.1z" fill="#ffffff"/>
+                </svg>
+                <div class="yk-kapak"><i></i></div>
+            </div>
+            break;
+        case "parti":
+            <div class="bayraklar" aria-hidden="true">@for (var b = 0; b < 13; b++) {<i></i>}</div>
+            <div class="pasta" aria-hidden="true">
+                <div class="mumlar"><i></i><i></i><i></i></div>
+                <div class="kat kat-ust"></div><div class="kat kat-orta"></div><div class="kat kat-alt"></div><div class="tabak"></div>
+            </div>
+            break;
+        case "sehzade":
+            <div class="kadife-bant" aria-hidden="true"></div>
+            <div class="kadife kadife-sol" aria-hidden="true"></div>
+            <div class="kadife kadife-sag" aria-hidden="true"></div>
+            break;
         case "araba" or "balon" or "bogaz":
             break;
         default:
@@ -128,9 +167,18 @@
         }
         else
         {
-            <p class="perde-ust">@davetliMetni</p>
+            <p class="perde-ust">@(stil == "parti" ? (Model.Misafir is not null ? $"Sevgili {Model.Misafir}, bir dilek tut…" : "Bir dilek tut…") : davetliMetni)</p>
             @if (sahne)
             {
+            }
+            else if (stil is "yuzuk" or "parti" or "sehzade")
+            {
+                @if (stil == "sehzade")
+                {
+                    @Html.Raw(tac)
+                }
+                <h1 class="perde-isimler altin-yazi">@d.Isim1@if (cift) {<i> &amp; </i>@d.Isim2}</h1>
+                <p class="perde-tarih">@tarihKisa</p>
             }
             else if (stil != "mektup")
             {
@@ -149,7 +197,7 @@
             }
             else
             {
-                <span>@(stil switch { "masal" => "Hediyeyi Aç", "lale" => "Kapıyı Arala", "botanik" => "Davetiyeyi Aç", _ => "Davetiyeyi Aç" })</span>
+                <span>@(stil switch { "masal" => "Hediyeyi Aç", "lale" => "Kapıyı Arala", "botanik" => "Davetiyeyi Aç", "yuzuk" => "Kutuyu Aç", "parti" => "Mumları Üfle", "sehzade" => "Perdeyi Arala", _ => "Davetiyeyi Aç" })</span>
             }
         </button>
         @if (muzik is not null)
@@ -213,6 +261,25 @@
                 <svg class="dal kose-sol" viewBox="0 0 300 800" aria-hidden="true"><use href="#dalSekli"/></svg>
                 <svg class="dal kose-sag" viewBox="0 0 300 800" aria-hidden="true"><use href="#dalSekli"/></svg>
                 break;
+            case "parti":
+                <div class="parti-gok" aria-hidden="true">
+                    <div class="bayraklar">@for (var b = 0; b < 13; b++) {<i></i>}</div>
+                    @foreach (var (renk, sol, gec, boy) in new[] { ("#e9c46a", 6, 0.0, .9), ("#ff5d8f", 82, 1.6, .8), ("#c0c4cc", 18, 3.0, .7), ("#e9c46a", 70, 4.4, .85), ("#ff5d8f", 92, 2.2, .65), ("#4cc9f0", 30, 5.2, .6) })
+                    {
+                        <i class="balon parlak" style="--r:@renk;--x:@(sol)%;--d:@(gec.ToString(System.Globalization.CultureInfo.InvariantCulture))s;--s:@(boy.ToString(System.Globalization.CultureInfo.InvariantCulture))"></i>
+                    }
+                </div>
+                @if (kapak is null)
+                {
+                    <div class="pasta pasta-kahraman" aria-hidden="true">
+                        <div class="mumlar"><i></i><i></i><i></i></div>
+                        <div class="kat kat-ust"></div><div class="kat kat-orta"></div><div class="kat kat-alt"></div><div class="tabak"></div>
+                    </div>
+                }
+                break;
+            case "sehzade":
+                <div class="tac-kahraman giris" style="--g:.15s">@Html.Raw(tac.Replace("tacA", "tacB"))</div>
+                break;
             case "masal":
                 <div class="masal-gok" aria-hidden="true">
                     <span class="gunes"></span><span class="bulut b1"></span><span class="bulut b2"></span>
@@ -223,7 +290,7 @@
                 </div>
                 break;
         }
-        @if (!sahne && (stil != "masal" || kapak is not null))
+        @if (!sahne && (!fotosuzOlur || kapak is not null))
         {
             <div class="sin-foto" @(cerceveli ? null : "data-paralaks") data-monogram="@monogram">
                 @if (kapak is not null)

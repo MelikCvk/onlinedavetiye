@@ -21,7 +21,28 @@ public sealed class SablonDeposu
         {
             _liste = Varsayilanlar();
             Yaz();
+            File.WriteAllText(_surumDosyasi, Surum.ToString());
         }
+        else EksikleriEkle();
+    }
+
+    /// <summary>Hazır şablon seti büyüdükçe artırılır; eksik hazır şablonlar (ada göre) bir kez eklenir.</summary>
+    public const int Surum = 2;
+    private string _surumDosyasi => Path.Combine(Path.GetDirectoryName(_dosya)!, "sablon-surumu.txt");
+
+    private void EksikleriEkle()
+    {
+        var mevcut = File.Exists(_surumDosyasi) && int.TryParse(File.ReadAllText(_surumDosyasi).Trim(), out var v) ? v : 1;
+        if (mevcut >= Surum) return;
+        var adlar = _liste.Select(x => x.Ad).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var eksik = Varsayilanlar().Where(x => !adlar.Contains(x.Ad)).ToList();
+        if (eksik.Count > 0)
+        {
+            _liste = [.. _liste, .. eksik];
+            Yaz();
+            _log.LogInformation("{Sayi} yeni hazır şablon eklendi.", eksik.Count);
+        }
+        File.WriteAllText(_surumDosyasi, Surum.ToString());
     }
 
     public IReadOnlyList<Sablon> Hepsi() => Volatile.Read(ref _liste).OrderBy(s => s.Sira).ThenBy(s => s.Ad).ToList();
@@ -138,6 +159,35 @@ public sealed class SablonDeposu
         return
         [
             S(0, "Düğün · Sinematik", "dugun", "altin", "Gelin", "Damat", s => { s.Stil = "sinematik"; s.Hediye = true; s.Album = true; }),
+            S(10, "Düğün · Gelin Arabası", "dugun", "altin", "Gelin", "Damat", s => { s.Stil = "araba"; s.Hediye = true; s.Album = true; }),
+            S(11, "Düğün · Kapadokya", "dugun", "altin", "Gelin", "Damat", s => { s.Stil = "balon"; s.Hediye = true; s.Album = true; }),
+            S(12, "Düğün · Boğaz Gecesi", "dugun", "gece", "Gelin", "Damat", s => { s.Stil = "bogaz"; s.Hediye = true; s.Album = true; }),
+            S(13, "Düğün · Yıldızlı Gece", "dugun", "gece", "Gelin", "Damat", s => { s.Stil = "gece"; s.Hediye = true; s.Album = true; }),
+            S(14, "Düğün · Botanik", "dugun", "zeytin", "Gelin", "Damat", s => { s.Stil = "botanik"; s.Hediye = true; s.Album = true; }),
+            S(15, "Düğün · Editoryal", "dugun", "altin", "Gelin", "Damat", s => { s.Stil = "editoryal"; s.Hediye = true; s.Album = true; }),
+            S(16, "Düğün · Vintage Mektup", "dugun", "altin", "Gelin", "Damat", s => { s.Stil = "mektup"; s.Hediye = true; s.Album = true; }),
+            S(20, "Nişan · Yüzük", "nisan", "gul", "Gelin adayı", "Damat adayı", s => { s.Stil = "yuzuk"; s.UstBaslik = "Nişanlanıyoruz"; }),
+            S(21, "Nişan · Botanik", "nisan", "zeytin", "Gelin adayı", "Damat adayı", s => { s.Stil = "botanik"; s.Galeri = false; }),
+            S(30, "Söz · Mektup", "soz", "altin", "Gelin adayı", "Damat adayı", s => { s.Stil = "mektup"; s.UstBaslik = "Söz kesiyoruz"; s.Galeri = false; s.Album = false; }),
+            S(40, "Kına · Lale", "kina", "bordo", "Gelin", "Damat", s => s.Stil = "lale"),
+            S(41, "Kına · Sinematik", "kina", "bordo", "Gelin", "Damat", s => s.Stil = "sinematik"),
+            S(50, "Sünnet · Şehzade", "sunnet", "altin", "Sünnet olacak çocuğun", "", s => { s.Stil = "sehzade"; s.Galeri = false; s.Kapak = false; s.Hediye = true; }),
+            S(51, "Sünnet · Masal", "sunnet", "altin", "Sünnet olacak çocuğun", "", s => { s.Stil = "masal"; s.Galeri = false; s.Kapak = false; }),
+            S(60, "Doğum günü · Parti", "dogumgunu", "altin", "Doğum günü sahibinin", "", s =>
+            {
+                s.Stil = "parti"; s.AileMetni = false; s.Galeri = false; s.Kapak = false; s.AzamiKisi = 4; s.UstBaslik = "Doğum Günü Partime Davetlisin!";
+                s.KapanisMetni = "Seni partimde görmek beni çok mutlu edecek!";
+            }),
+            S(61, "Doğum günü · Masal", "dogumgunu", "altin", "Doğum günü sahibinin", "", s =>
+            {
+                s.Stil = "masal"; s.AileMetni = false; s.Galeri = false; s.Kapak = false; s.AzamiKisi = 4;
+                s.KapanisMetni = "Seni de aramızda görmek isteriz!";
+            }),
+            S(62, "Doğum günü · Yetişkin", "dogumgunu", "altin", "Doğum günü sahibinin", "", s =>
+            {
+                s.Stil = "editoryal"; s.AileMetni = false; s.AzamiKisi = 2; s.UstBaslik = "Let's celebrate";
+                s.KapanisMetni = "Görüşmek üzere!";
+            }),
             S(1, "Düğün · Klasik", "dugun", "altin", "Gelin", "Damat", s => s.Album = true),
             S(7, "Düğün · Kemer", "dugun", "gul", "Gelin", "Damat", s => { s.Stil = "kemer"; s.Hediye = true; s.Album = true; }),
             S(2, "Nişan", "nisan", "gul", "Gelin adayı", "Damat adayı", s => s.Galeri = false),

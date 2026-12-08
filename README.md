@@ -7,8 +7,9 @@ Yönetici hesabı, oturum ve panel tasarımı ÇevikPos sitesiyle (`Cevikpos` re
   `?ad=Ahmet Bey` eklenirse “Sevgili Ahmet Bey,” diye açılır ve isim forma hazır gelir.
 - **Müşteri linki** `/{kod}/liste?a=…`: davet sahibi yanıtları ve anı albümünü giriş yapmadan görür, Excel'e / ZIP'e aktarır.
 - **On iki düzen**: üç sahneli düzen (Gelin Arabası, Kapadokya, Boğaz Gecesi: açılışta canlı SVG illüstrasyon oynar,
-  kamera gökyüzüne kayar; çizimler `araclar/sahne-uret.py` ile üretilir), altı imza düzeni (Yıldızlı Gece, Botanik, Editoryal, Lale/Kına, Vintage Mektup, Masal/Sünnet) ortak
+  kamera gökyüzüne kayar; çizimler `araclar/sahne-uret.py` ile üretilir), imza düzenleri (Yıldızlı Gece, Botanik, Editoryal, Lale/Kına, Vintage Mektup, Masal, Yüzük/Nişan, Şehzade/Sünnet, Parti/Doğum günü) ortak
   animasyon motoruyla (`_DuzenImza`, `body.imzastil`) kendi açılış sahnesi, paleti, yazı tipi ve parçacık efektiyle gelir;
+  Tanıtım sayfasında demolar davet türüne göre (Düğün, Nişan & Söz, Kına, Sünnet, Doğum günü) sekmeli bölümlerde listelenir; hazır şablonlar da kategoriye göre gruplanır ve yeni hazır şablonlar `sablon-surumu.txt` ile mevcut kurulumlara bir kez eklenir.
   ayrıca Sinematik (tam ekran fotoğraf + Ken Burns, yağan yapraklar, altın yaldızlı harf harf beliren isimler,
   halkalı geri sayım, kayan galeri, simgeli program akışı), Kemer (3B açılan mühürlü kapı, kemerli bölümler, dönen
   madalyon yazısı) ve Klasik (zarf + kartlar).

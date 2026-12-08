@@ -411,6 +411,8 @@ a.cip { text-decoration: none; }
 .sablon-ornek { display: grid; place-items: center; height: 110px; margin-bottom: 8px; padding: 10px; border-radius: 12px; text-align: center; background: var(--zemin, #f1f2f8); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06); }
 .sablon-ornek i { font: italic 600 20px/1.2 Georgia, serif; color: var(--vurgu, #64748b); }
 .sablon-secim b { font-size: 16px; padding: 0 4px; }
+.sablon-grup { margin: 22px 0 10px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--soluk); }
+.sablon-ornek.imza { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06), inset 0 0 0 5px rgba(255, 255, 255, .25); }
 .sablon-secim small { color: var(--soluk); padding: 0 4px; }
 .stil-secim { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 560px) { .stil-secim { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

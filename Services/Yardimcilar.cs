@@ -190,7 +190,7 @@ public static class Takvim
 /// </summary>
 public static class OrnekDavetiye
 {
-    public const int Surum = 4;
+    public const int Surum = 5;
 
     public static IReadOnlyList<Davetiye> Liste()
     {
@@ -292,6 +292,88 @@ public static class OrnekDavetiye
         bogaz.KapakYolu = "/demo/bogaz-kapak.jpg"; bogaz.Galeri = G(18, 2, 15, 6, 16); bogaz.MuzikYolu = "/muzik/romantik-piyano.mp3";
         bogaz.UstBaslik = "Boğaz'da bir ömür"; bogaz.MekanAdi = "Kuruçeşme Yalı"; bogaz.Adres = "Kuruçeşme Caddesi, Beşiktaş / İstanbul";
 
-        return [Temel("ornek", "sinematik", "altin", "Elif", "Can"), kemer, klasik, gece, botanik, editoryal, kina, mektup, masal, araba, kapadokya, bogaz];
+        // ---------- Nişan & Söz ----------
+        var nisan = Temel("ornek-nisan", "yuzuk", "gul", "İrem", "Burak");
+        nisan.Tur = "nisan"; nisan.UstBaslik = "Nişanlanıyoruz"; nisan.KapakYolu = "/demo/g16.jpg"; nisan.Galeri = G(17, 10, 4, 19, 15);
+        nisan.MuzikYolu = "/muzik/romantik-piyano.mp3"; nisan.MekanAdi = "Rose Garden Davet Evi"; nisan.Adres = "Florya Caddesi No:18, Bakırköy / İstanbul";
+        nisan.DavetMetni = "Ailelerimizin izni ve sevgisiyle, birlikte bir ömre ilk adımı atıyoruz.\n\nYüzüklerimizin takılacağı bu güzel akşamda sizleri de aramızda görmek isteriz.";
+        nisan.Program =
+        [
+            new() { Saat = "19:00", Baslik = "Karşılama" },
+            new() { Saat = "19:45", Baslik = "Yüzük töreni" },
+            new() { Saat = "20:15", Baslik = "Akşam yemeği" },
+            new() { Saat = "21:30", Baslik = "Pasta ve müzik" }
+        ];
+        nisan.HediyeMetni = ""; nisan.Iban = ""; nisan.IbanSahibi = "";
+        nisan.LcvNotu = "Lütfen katılım durumunuzu nişandan bir hafta önce bildirin.";
+
+        var nisanBotanik = Temel("ornek-nisan-botanik", "botanik", "zeytin", "Duru", "Kerem");
+        nisanBotanik.Tur = "nisan"; nisanBotanik.UstBaslik = "Nişanımıza Davetlisiniz"; nisanBotanik.KapakYolu = "/demo/g4.jpg"; nisanBotanik.Galeri = G(11, 13, 9, 16);
+        nisanBotanik.MuzikYolu = "/muzik/muzik-kutusu.mp3"; nisanBotanik.MekanAdi = "Zeytinlik Bahçe"; nisanBotanik.Adres = "Sığacık Mahallesi, Seferihisar / İzmir";
+        nisanBotanik.DavetMetni = nisan.DavetMetni; nisanBotanik.Program = nisan.Program; nisanBotanik.HediyeMetni = ""; nisanBotanik.Iban = ""; nisanBotanik.IbanSahibi = "";
+
+        var soz = Temel("ornek-soz", "mektup", "altin", "Beren", "Yiğit");
+        soz.Tur = "soz"; soz.UstBaslik = "Söz kesiyoruz"; soz.KapakYolu = "/demo/g19.jpg"; soz.Galeri = G(4, 16, 17); soz.MuzikYolu = "/muzik/muzik-kutusu.mp3";
+        soz.MekanAdi = "Kız evi"; soz.Adres = "Moda Caddesi No:41, Kadıköy / İstanbul";
+        soz.DavetMetni = "Büyüklerimizin hayır duasıyla söz kesiyor, ilk adımımızı atıyoruz.\n\nBu samimi akşamda sevdiklerimizi yanımızda görmek isteriz.";
+        soz.Program = [new() { Saat = "19:30", Baslik = "Karşılama ve çay" }, new() { Saat = "20:00", Baslik = "Söz yüzükleri" }, new() { Saat = "20:30", Baslik = "Tatlı ikramı" }];
+        soz.HediyeMetni = ""; soz.Iban = ""; soz.IbanSahibi = ""; soz.AlbumAcik = false;
+
+        // ---------- Kına ----------
+        var kinaSin = Temel("ornek-kina-sinematik", "sinematik", "bordo", "Büşra", "Onur");
+        kinaSin.Tur = "kina"; kinaSin.UstBaslik = "Kınamıza Davetlisiniz"; kinaSin.KapakYolu = "/demo/g14.jpg"; kinaSin.Galeri = G(15, 13, 16, 9);
+        kinaSin.MuzikYolu = "/muzik/kina-gecesi.mp3"; kinaSin.MekanAdi = kina.MekanAdi; kinaSin.Adres = kina.Adres; kinaSin.DavetMetni = kina.DavetMetni; kinaSin.Program = kina.Program;
+
+        // ---------- Sünnet ----------
+        var sunnet = Temel("ornek-sunnet", "sehzade", "altin", "Yusuf Emir", "");
+        sunnet.Tur = "sunnet"; sunnet.UstBaslik = "Sünnet Düğünüme Davetlisiniz"; sunnet.KapakYolu = null; sunnet.Galeri = []; sunnet.MuzikYolu = "/muzik/neseli-kutlama.mp3";
+        sunnet.DavetMetni = "Şehzademizin erkekliğe ilk adımını attığı bu mutlu günde, sevincimizi sizlerle paylaşmak istiyoruz.\n\nGelin, bu güzel günü birlikte taçlandıralım.";
+        sunnet.AileMetni = "Annesi & Babası\nHatice & Ahmet Arslan";
+        sunnet.MekanAdi = "Saray Bahçesi Davet Salonu"; sunnet.Adres = "Eyüpsultan Mahallesi, Eyüpsultan / İstanbul";
+        sunnet.Program =
+        [
+            new() { Saat = "13:00", Baslik = "Mevlid-i Şerif" },
+            new() { Saat = "14:00", Baslik = "Şehzade alayı" },
+            new() { Saat = "15:00", Baslik = "Yemek ikramı" },
+            new() { Saat = "16:00", Baslik = "Eğlence, sihirbaz ve müzik" }
+        ];
+        sunnet.Tarih = tarih.AddDays(1).AddHours(13);
+        sunnet.HediyeMetni = "Varlığınız şehzademiz için en güzel hediyedir. Dilerseniz aşağıdaki hesaba altın takabilirsiniz.";
+        sunnet.LcvNotu = "Lütfen kaç kişi geleceğinizi bildirin.";
+        masal.UstBaslik = "Sünnet Düğünüme Gelir misin?";
+
+        // ---------- Doğum günü ----------
+        var parti = Temel("ornek-dogumgunu", "parti", "altin", "Deniz", "");
+        parti.Tur = "dogumgunu"; parti.UstBaslik = "7 Yaşıma Giriyorum!"; parti.KapakYolu = null; parti.Galeri = []; parti.MuzikYolu = "/muzik/neseli-kutlama.mp3";
+        parti.DavetMetni = "Pastam hazır, balonlar şişti, mumlar yanmayı bekliyor!\n\nDoğum günü partimde seni de görmek istiyorum. Gel, birlikte eğlenelim!";
+        parti.AileMetni = "";
+        parti.MekanAdi = "Oyun Dünyası Parti Evi"; parti.Adres = "Atatürk Bulvarı No:12, Ataşehir / İstanbul";
+        parti.Program = [new() { Saat = "14:00", Baslik = "Hoş geldin!" }, new() { Saat = "14:30", Baslik = "Oyunlar ve animasyon" }, new() { Saat = "15:30", Baslik = "Pasta ve mumlar" }, new() { Saat = "16:00", Baslik = "Hediye açılışı" }];
+        parti.Tarih = tarih.AddDays(-5).AddHours(14);
+        parti.HediyeMetni = ""; parti.Iban = ""; parti.IbanSahibi = ""; parti.AzamiKisi = 4;
+        parti.KapanisMetni = "Seni partimde görmek beni çok mutlu edecek!";
+        parti.LcvNotu = "Lütfen kaç kişi geleceğinizi bildirin; anne-babalar da davetli.";
+
+        var dogumMasal = Temel("ornek-dogumgunu-masal", "masal", "altin", "Ela", "");
+        dogumMasal.Tur = "dogumgunu"; dogumMasal.UstBaslik = "Prensesin 5. Doğum Günü"; dogumMasal.KapakYolu = null; dogumMasal.Galeri = []; dogumMasal.MuzikYolu = "/muzik/neseli-kutlama.mp3";
+        dogumMasal.DavetMetni = "Masal gibi bir gün için geri sayım başladı!\n\nDoğum günümde balonlar, pasta ve bolca kahkaha olacak. Seni de bekliyorum!";
+        dogumMasal.AileMetni = ""; dogumMasal.MekanAdi = "Peri Bahçesi"; dogumMasal.Adres = "Caddebostan Sahil Parkı, Kadıköy / İstanbul";
+        dogumMasal.Program = parti.Program; dogumMasal.Tarih = tarih.AddDays(-12).AddHours(15); dogumMasal.HediyeMetni = ""; dogumMasal.Iban = ""; dogumMasal.IbanSahibi = "";
+        dogumMasal.KapanisMetni = parti.KapanisMetni; dogumMasal.LcvNotu = parti.LcvNotu;
+
+        var otuz = Temel("ornek-30-yas", "editoryal", "altin", "Selin", "");
+        otuz.Tur = "dogumgunu"; otuz.UstBaslik = "Otuz yaşıma giriyorum"; otuz.KapakYolu = "/demo/dogum-kapak.jpg";
+        otuz.Galeri = ["/demo/dogum-g1.jpg", "/demo/dogum-g2.jpg", "/demo/dogum-g3.jpg", "/demo/dogum-g4.jpg"];
+        otuz.MuzikYolu = "/muzik/neseli-kutlama.mp3";
+        otuz.DavetMetni = "Otuz yılın şerefine kadeh kaldırıyoruz.\n\nMüzik, kokteyl ve en sevdiğim insanlarla dolu bir gece için seni de aramda görmek isterim.";
+        otuz.AileMetni = ""; otuz.MekanAdi = "Rooftop 34"; otuz.Adres = "Asmalımescit Mahallesi, Beyoğlu / İstanbul";
+        otuz.Program = [new() { Saat = "21:00", Baslik = "Kokteyl" }, new() { Saat = "22:00", Baslik = "DJ performansı" }, new() { Saat = "00:00", Baslik = "Pasta ve kutlama" }];
+        otuz.Tarih = tarih.AddDays(-20).AddHours(21);
+        otuz.HediyeMetni = ""; otuz.Iban = ""; otuz.IbanSahibi = "";
+        otuz.KapanisMetni = "Dress code: Black & Gold. Görüşmek üzere!";
+        otuz.LcvNotu = "Lütfen geleceğini birkaç gün önceden haber ver.";
+
+        return [Temel("ornek", "sinematik", "altin", "Elif", "Can"), kemer, klasik, gece, botanik, editoryal, kina, mektup, masal, araba, kapadokya, bogaz,
+            nisan, nisanBotanik, soz, kinaSin, sunnet, parti, dogumMasal, otuz];
     }
 }

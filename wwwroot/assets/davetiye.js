@@ -156,7 +156,7 @@
             yesil: [['#a9c49a', '#5f8a5c'], ['#c8d9b4', '#7fa070'], ['#8fb08a', '#4d744f'], ['#d9e4c6', '#9bb68a']],
             konfeti: ['#ff6b8b', '#ffc34d', '#5cc8ff', '#8be28b', '#b38cff', '#ff9f5a']
         };
-        var sayi = { yaprak: mobil ? 16 : 28, yesil: mobil ? 14 : 24, yildiz: mobil ? 70 : 120, kivilcim: mobil ? 26 : 44, konfeti: mobil ? 60 : 100, toz: mobil ? 26 : 40 }[tur] || 20;
+        var sayi = { yaprak: mobil ? 16 : 28, yesil: mobil ? 14 : 24, yildiz: mobil ? 70 : 120, kivilcim: mobil ? 26 : 44, konfeti: mobil ? 60 : 100, toz: mobil ? 26 : 40, parilti: mobil ? 34 : 56 }[tur] || 20;
         var parcalar = [];
         var yeni = function (ilk) {
             var p = { x: R() * en, y: ilk ? R() * boy - (tur === 'kivilcim' ? 0 : boy) : -30 - R() * 120, a: R() * 6.28, ev: R() * 6.28 };
@@ -168,6 +168,10 @@
                 p.r = renkler.konfeti[Math.floor(R() * 6)]; p.b = 4 + R() * 5; p.hy = 1 + R() * 1.6; p.hx = -.5 + R(); p.da = (-.5 + R()) * .2; p.dev = .05 + R() * .1; p.op = .9;
                 if (ilk === 'patla') { p.x = en / 2 + (-.5 + R()) * 60; p.y = boy * .55; var aci = -Math.PI / 2 + (-.5 + R()) * 2.2, h = 6 + R() * 10; p.vx = Math.cos(aci) * h; p.vy = Math.sin(aci) * h; }
                 else if (ilk) { p.y = -R() * boy; }
+            } else if (tur === 'parilti') {
+                var altin = document.body.classList.contains('stil-sehzade');
+                var pr = altin ? ['#ffe7a3', '#f3c969', '#fff6dc'] : ['#ffffff', '#f6c9cf', '#f3d9a8'];
+                p.r = pr[Math.floor(R() * 3)]; p.y = ilk ? R() * boy : -10; p.b = 2 + R() * 5; p.hy = .08 + R() * .25; p.hx = -.1 + R() * .2; p.dev = .02 + R() * .05; p.op = .5 + R() * .5;
             } else if (tur === 'toz') {
                 p.y = R() * boy; p.b = .8 + R() * 2.2; p.hy = -.05 - R() * .15; p.hx = -.15 + R() * .3; p.dev = .01 + R() * .02; p.op = .15 + R() * .35;
             } else {
@@ -219,6 +223,16 @@
                     p.y += p.hy * dt; p.x += (p.hx + Math.sin(p.ev) * .4) * dt;
                     parlakNokta(p.x, p.y, p.b, '#ffd27a', p.op * (.6 + .4 * Math.sin(p.ev * 3)));
                     if (p.y < -20) parcalar[i] = yeni(false);
+                    continue;
+                }
+                if (tur === 'parilti') {
+                    p.y += p.hy * dt; p.x += p.hx * dt;
+                    var sk = Math.max(0, Math.sin(p.ev)), r = p.b * (.25 + sk * .75);
+                    parlakNokta(p.x, p.y, r * .35, p.r, p.op * sk * .7);
+                    ctx.globalAlpha = p.op * (.2 + sk * .8); ctx.fillStyle = p.r; ctx.beginPath();
+                    ctx.moveTo(p.x, p.y - r * 2); ctx.quadraticCurveTo(p.x, p.y, p.x + r * 2, p.y); ctx.quadraticCurveTo(p.x, p.y, p.x, p.y + r * 2);
+                    ctx.quadraticCurveTo(p.x, p.y, p.x - r * 2, p.y); ctx.quadraticCurveTo(p.x, p.y, p.x, p.y - r * 2); ctx.fill();
+                    if (p.y > boy + 10) parcalar[i] = yeni(false);
                     continue;
                 }
                 if (tur === 'toz') {
@@ -558,5 +572,21 @@
             var d = form.querySelector('button[type=submit]');
             if (d) { d.disabled = true; d.textContent = 'Gönderiliyor…'; }
         });
+    }
+
+    // ---------- Vitrin: kategori sekmelerinde görünen bölümü işaretle ----------
+    var sekme = document.querySelector('.kategori-sekme');
+    if (sekme && 'IntersectionObserver' in window) {
+        var gozcu = new IntersectionObserver(function (girdiler) {
+            girdiler.forEach(function (g) {
+                if (!g.isIntersecting) return;
+                sekme.querySelectorAll('a').forEach(function (a) {
+                    var aktif = a.getAttribute('href') === '#' + g.target.id;
+                    a.classList.toggle('aktif', aktif);
+                    if (aktif) sekme.scrollTo({ left: a.offsetLeft - 22, behavior: 'smooth' });
+                });
+            });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        document.querySelectorAll('.kategori').forEach(function (k) { gozcu.observe(k); });
     }
 })();

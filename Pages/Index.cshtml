@@ -2,7 +2,7 @@
 @model DavetiyeWeb.Pages.IndexModel
 @{
     Layout = null;
-    var ilk = Model.Demolar.FirstOrDefault();
+    var ilkKapak = Model.Kategoriler.SelectMany(k => k.Demolar).FirstOrDefault(x => x.Kapak is not null)?.Kapak;
     var ozellikler = new (string Simge, string Baslik, string Metin)[]
     {
         ("<path d='M9 18V6l10-2v12'/><circle cx='6.5' cy='18' r='2.5'/><circle cx='16.5' cy='16' r='2.5'/>", "Müzikli açılış", "Davetiye dokunuşla açılır, sizin şarkınız ya da hazır müziklerimiz çalar."),
@@ -22,7 +22,7 @@
     <meta name="description" content="Düğün, nişan, kına ve tüm özel günleriniz için müzikli, animasyonlu online davetiye. Linki WhatsApp'tan paylaşın, katılım yanıtlarını ve misafir fotoğraflarını tek ekranda toplayın.">
     <meta property="og:title" content="Online Davetiye · ÇevikPos">
     <meta property="og:description" content="Müzikli, animasyonlu online davetiye, LCV takibi ve anı albümü.">
-    <meta property="og:image" content="@($"{Request.Scheme}://{Request.Host.ToUriComponent()}{ilk.Kapak ?? "/img/paylasim-altin.png"}")">
+    <meta property="og:image" content="@($"{Request.Scheme}://{Request.Host.ToUriComponent()}{ilkKapak ?? "/img/paylasim-altin.png"}")">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#15100c">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -35,9 +35,9 @@
 <main class="sin">
     <section class="sin-kahraman">
         <div class="sin-foto" data-paralaks>
-            @if (ilk.Kapak is not null)
+            @if (ilkKapak is not null)
             {
-                <img src="@ilk.Kapak" alt="" fetchpriority="high">
+                <img src="@ilkKapak" alt="" fetchpriority="high">
             }
         </div>
         <div class="sin-kahraman-ic">
@@ -52,21 +52,36 @@
         <a class="kaydir" href="#demolar" aria-label="Aşağı kaydır"><span></span></a>
     </section>
 
-    @if (Model.Demolar.Count > 0)
+    @if (Model.Kategoriler.Count > 0)
     {
-        <section class="sin-bolum" id="demolar">
+        <section class="sin-bolum demo-bolum" id="demolar">
             <p class="sin-etiket" data-anim>Canlı örnekler</p>
             <h2 class="sin-baslik" data-harf>Tasarımlar</h2>
-            <p class="sin-metin tanitim-not" data-anim>Telefonunuzdan açın, sesi açık olsun.</p>
-            <div class="demo-kartlar">
-                @foreach (var (demo, i) in Model.Demolar.Select((x, i) => (x, i)))
+            <p class="sin-metin tanitim-not" data-anim>Her davet türü için ayrı imza tasarımlar. Telefonunuzdan açın, sesi açık olsun.</p>
+            <nav class="kategori-sekme" aria-label="Davet türleri">
+                @foreach (var k in Model.Kategoriler)
                 {
-                    <a class="demo-kart" href="/@demo.Kod" data-anim style="--g:@(i * .12)s">
-                        <span class="demo-foto">@if (demo.Kapak is not null) {<img src="@demo.Kapak" alt="" loading="lazy">}</span>
-                        <span class="demo-bilgi"><small>@demo.Duzen</small><b>@demo.Isimler</b><i>Davetiyeyi aç →</i></span>
-                    </a>
+                    <a href="#kategori-@k.Id">@k.Ad <small>@k.Demolar.Count</small></a>
                 }
-            </div>
+            </nav>
+            @foreach (var k in Model.Kategoriler)
+            {
+                <div class="kategori" id="kategori-@k.Id">
+                    <div class="kategori-baslik" data-anim>
+                        <h3>@k.Ad</h3>
+                        <p>@k.Aciklama</p>
+                    </div>
+                    <div class="demo-kartlar">
+                        @foreach (var (demo, i) in k.Demolar.Select((x, i) => (x, i)))
+                        {
+                            <a class="demo-kart" href="/@demo.Kod" data-anim style="--g:@(Math.Min(i, 3) * .1)s">
+                                <span class="demo-foto" data-stil="@demo.Stil">@if (demo.Kapak is not null) {<img src="@demo.Kapak" alt="" loading="lazy">}</span>
+                                <span class="demo-bilgi"><small>@demo.Duzen</small><b>@demo.Isimler</b><i>Davetiyeyi aç →</i></span>
+                            </a>
+                        }
+                    </div>
+                </div>
+            }
         </section>
     }
 
@@ -97,9 +112,9 @@
     </section>
 
     <footer class="sin-kapanis">
-        @if (ilk.Kapak is not null)
+        @if (ilkKapak is not null)
         {
-            <div class="sin-kapanis-foto" style="background-image:url('@ilk.Kapak')"></div>
+            <div class="sin-kapanis-foto" style="background-image:url('@ilkKapak')"></div>
         }
         <div class="sin-kapanis-ic">
             <p class="sin-kapanis-metni" data-anim>En özel gününüze yakışan bir davet.</p>

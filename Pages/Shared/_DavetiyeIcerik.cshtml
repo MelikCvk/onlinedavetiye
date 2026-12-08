@@ -50,9 +50,10 @@
         var onFontlar = stil switch
         {
             "editoryal" => new[] { "playfair-display-latin-900-normal", "playfair-display-latin-400-italic" },
+            "parti" => new[] { "playfair-display-latin-700-italic", "fredoka-latin-700-normal" },
             "mektup" => new[] { "special-elite-latin-400-normal", "caveat-latin-700-normal" },
             "masal" => new[] { "fredoka-latin-700-normal" },
-            "gece" or "lale" or "balon" or "bogaz" => new[] { "great-vibes-normal-latin", "cinzel-latin" },
+            "gece" or "lale" or "balon" or "bogaz" or "yuzuk" or "sehzade" => new[] { "great-vibes-normal-latin", "cinzel-latin" },
             _ => new[] { "pinyon-script-latin", "cinzel-latin" }
         };
         foreach (var fnt in onFontlar)

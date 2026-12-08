@@ -6,16 +6,40 @@ namespace DavetiyeWeb.Pages;
 
 public class IndexModel(DavetiyeDeposu depo) : PageModel
 {
-    /// <summary>Yayındaki satış demoları: (kod, düzen adı, isimler, kapak).</summary>
-    public List<(string Kod, string Duzen, string Isimler, string? Kapak)> Demolar { get; } = [];
+    public record DemoKart(string Kod, string Duzen, string Isimler, string? Kapak, string Stil);
+    public record Kategori(string Id, string Ad, string Aciklama, List<DemoKart> Demolar);
+
+    /// <summary>Yayındaki satış demoları, davet türüne göre gruplanmış.</summary>
+    public List<Kategori> Kategoriler { get; } = [];
+
+    private static readonly (string Id, string Ad, string Aciklama, string[] Kodlar)[] Sira =
+    [
+        ("dugun", "Düğün", "Gelin arabasından Boğaz gecesine, sinematik açılışlı düğün davetiyeleri.",
+            ["ornek-araba", "ornek", "ornek-kapadokya", "ornek-bogaz", "ornek-gece", "ornek-editoryal", "ornek-botanik", "ornek-mektup", "ornek-kemer", "ornek-klasik"]),
+        ("nisan", "Nişan & Söz", "Yüzük kutusu açılır, pırlanta parlar: nişan ve söz için zarif tasarımlar.",
+            ["ornek-nisan", "ornek-nisan-botanik", "ornek-soz"]),
+        ("kina", "Kına", "Kırmızı-altın, fenerli ve türkülü kına gecesi davetiyeleri.",
+            ["ornek-kina", "ornek-kina-sinematik"]),
+        ("sunnet", "Sünnet", "Şehzade perdesi ve masal temalı sünnet düğünü davetiyeleri.",
+            ["ornek-sunnet", "ornek-masal"]),
+        ("dogumgunu", "Doğum Günü", "Mumları üfle, konfeti patlasın: çocuk ve yetişkin doğum günü davetiyeleri.",
+            ["ornek-dogumgunu", "ornek-dogumgunu-masal", "ornek-30-yas"])
+    ];
 
     public void OnGet()
     {
-        foreach (var kod in new[] { "ornek-araba", "ornek", "ornek-kapadokya", "ornek-bogaz", "ornek-gece", "ornek-editoryal", "ornek-botanik", "ornek-kina", "ornek-mektup", "ornek-masal", "ornek-kemer", "ornek-klasik" })
+        foreach (var (id, ad, aciklama, kodlar) in Sira)
         {
-            if (depo.KodlaBul(kod) is not { Yayinda: true } d) continue;
-            var duzen = (Stiller.Liste.FirstOrDefault(s => s.Kod == d.Stil).Ad ?? "Klasik").Replace("İmza · ", "").Replace("Sahne · ", "");
-            Demolar.Add((kod, duzen, d.Isimler, Gorunum.GuvenliYol(d.KapakYolu) ? d.KapakYolu : null));
+            var liste = new List<DemoKart>();
+            foreach (var kod in kodlar)
+            {
+                if (depo.KodlaBul(kod) is not { Yayinda: true } d) continue;
+                var duzen = (Stiller.Liste.FirstOrDefault(s => s.Kod == d.Stil).Ad ?? "Klasik").Replace("İmza · ", "").Replace("Sahne · ", "");
+                var parantez = duzen.IndexOf(" (", StringComparison.Ordinal);
+                if (parantez > 0) duzen = duzen[..parantez];
+                liste.Add(new(kod, duzen, d.Isimler, Gorunum.GuvenliYol(d.KapakYolu) ? d.KapakYolu : null, d.Stil));
+            }
+            if (liste.Count > 0) Kategoriler.Add(new(id, ad, aciklama, liste));
         }
     }
 }
