@@ -322,3 +322,28 @@ a.v-iletisim-kart:hover { transform: translateY(-2px); }
     .v-sayfa-hero.gorselli .v-hero-alt { margin-left: 0; }
     .v-iletisim > * { flex-basis: calc((100% - 28px) / 3); }
 }
+
+/* ---------- Bilgi al formu ---------- */
+.v-form-sayfa { justify-items: center; }
+.v-form-kutu { width: 100%; max-width: 640px; margin: 0 auto; padding: 30px 22px; border-radius: 28px; background: var(--kart); box-shadow: var(--golge), inset 0 0 0 1px var(--cizgi); text-align: left; }
+.v-form-kutu h2 { font: 500 clamp(36px, 8vw, 50px)/1.08 var(--serif); color: var(--murekkep); text-align: center; }
+.v-form-alt { margin: 10px auto 24px; max-width: 30rem; text-align: center; color: var(--soluk); font-size: 15.5px; line-height: 1.6; }
+.v-form { display: grid; gap: 14px; }
+.v-form-iki { display: grid; gap: 14px; }
+.v-form label { display: grid; gap: 6px; font: 600 13px var(--sans); color: var(--yazi); }
+.v-form label small { font-weight: 500; color: var(--soluk); }
+.v-form input, .v-form select, .v-form textarea { width: 100%; padding: 13px 15px; border: 0; border-radius: 14px; background: var(--zemin); box-shadow: inset 0 0 0 1px var(--cizgi); font: 500 15.5px var(--sans); color: var(--murekkep); transition: box-shadow .2s ease; }
+.v-form input:focus, .v-form select:focus, .v-form textarea:focus { outline: none; box-shadow: inset 0 0 0 2px var(--altin); }
+.v-form textarea { resize: vertical; min-height: 110px; line-height: 1.5; }
+.v-form .v-dugme { width: 100%; margin-top: 4px; border: 0; cursor: pointer; }
+.v-form-not { text-align: center; font-size: 12.5px; color: var(--soluk); }
+.v-form-hata { padding: 12px 14px; border-radius: 12px; background: #fde8e8; color: #9b1c1c; font: 600 14px var(--sans); }
+.v-form-tuzak { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.v-form-tamam { display: grid; justify-items: center; gap: 14px; padding: 10px 0; text-align: center; }
+.v-form-tamam > svg { width: 56px; height: 56px; padding: 14px; border-radius: 50%; background: #e7f8ee; fill: none; stroke: #1f9d55; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.v-form-tamam p { max-width: 28rem; font-size: 16px; line-height: 1.6; color: var(--yazi); }
+.v-sayfa-iletisim .v-form-kutu { margin-top: 26px; }
+@media (min-width: 640px) {
+    .v-form-kutu { padding: 40px 40px 34px; }
+    .v-form-iki { grid-template-columns: 1fr 1fr; }
+}

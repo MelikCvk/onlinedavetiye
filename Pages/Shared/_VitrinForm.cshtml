@@ -1,0 +1,53 @@
+@model BilgiFormu
+@{
+    var s = Model.Cerceve.S; var g = Model.Girdi;
+    var turler = SiteVarsayilan.DavetTurleri.ToList();
+    foreach (var k in s.Kategoriler.Select(k => k.Ad).Where(a => !string.IsNullOrWhiteSpace(a) && !turler.Contains(a))) turler.Insert(turler.Count - 1, k);
+}
+<div class="v-form-kutu" id="bilgi-formu" data-v>
+    @if (Model.Baslikli)
+    {
+        <h2>@SiteDeposu.Vurgula(s.FormBaslik)</h2>
+        @if (!string.IsNullOrWhiteSpace(s.FormMetin)) {<p class="v-form-alt">@s.FormMetin</p>}
+    }
+    @if (Model.Tamam)
+    {
+        <div class="v-form-tamam" role="status">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>
+            <p>@s.FormTesekkur</p>
+            @if (Vitrin.WhatsAppVar(s))
+            {
+                <a class="v-dugme v-dugme-cizgi" href="@Vitrin.WhatsAppLinki(s, s.WhatsAppMesaji)" target="_blank" rel="noopener">@Html.Raw(Vitrin.WaSimge)Beklemeden WhatsApp'tan yazın</a>
+            }
+        </div>
+    }
+    else
+    {
+        <form method="post" action="/bilgi-al#bilgi-formu" class="v-form" asp-antiforgery="true">
+            @if (Model.Hata is not null) {<p class="v-form-hata" role="alert">@Model.Hata</p>}
+            <div class="v-form-iki">
+                <label>Adınız soyadınız<input name="Girdi.AdSoyad" value="@g.AdSoyad" maxlength="80" required autocomplete="name"></label>
+                <label>Telefon<input name="Girdi.Telefon" value="@g.Telefon" type="tel" inputmode="tel" maxlength="30" required autocomplete="tel" placeholder="05xx xxx xx xx"></label>
+            </div>
+            <div class="v-form-iki">
+                <label>Davet türü
+                    <select name="Girdi.DavetTuru">
+                        <!option value="">Seçin</!option>
+                        @foreach (var t in turler)
+                        {
+                            <!option value="@t" selected="@(t == g.DavetTuru)">@t</!option>
+                        }
+                    </select>
+                </label>
+                <label>Etkinlik tarihi <small>(isteğe bağlı)</small><input name="Girdi.Tarih" value="@g.Tarih" type="date"></label>
+            </div>
+            <label>E-posta <small>(isteğe bağlı)</small><input name="Girdi.Eposta" value="@g.Eposta" type="email" maxlength="100" autocomplete="email"></label>
+            <label>Mesajınız<textarea name="Girdi.Mesaj" rows="4" maxlength="1500" placeholder="Hangi tasarımı beğendiniz, ne zaman lazım?">@g.Mesaj</textarea></label>
+            <div class="v-form-tuzak" aria-hidden="true"><label>Web sitesi<input name="Site" tabindex="-1" autocomplete="off"></label></div>
+            <input type="hidden" name="Girdi.Kaynak" value="@(string.IsNullOrEmpty(g.Kaynak) ? Context.Request.Path.Value : g.Kaynak)">
+            <input type="hidden" name="Zaman" value="@DateTimeOffset.UtcNow.ToUnixTimeSeconds()">
+            <button type="submit" class="v-dugme v-dugme-altin">Gönder</button>
+            <p class="v-form-not">Bilgileriniz yalnızca size dönüş yapmak için kullanılır.</p>
+        </form>
+    }
+</div>

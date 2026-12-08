@@ -21,7 +21,7 @@
 @if (s.YuzenDugme)
 {
     <a class="v-yuzen" href="@Model.BilgiLinki" target="@Model.Hedef" rel="@Model.Rel" aria-label="İletişim">
-        @if (Vitrin.WhatsAppVar(s))
+        @if (Vitrin.WhatsAppla(s))
         {
             @Html.Raw(Vitrin.WaSimge)
         }

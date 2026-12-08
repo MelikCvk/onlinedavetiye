@@ -25,6 +25,7 @@
     <meta property="og:image" content="@($"{kok}{paylasimGorseli}")">
     <meta name="twitter:card" content="summary_large_image">
     <partial name="_VitrinBas" model="Model.Cerceve" />
+    @if (Seo.Sss(s) is { } sss) {@Seo.JsonLd(sss)}
 </head>
 <body class="vitrin">
 

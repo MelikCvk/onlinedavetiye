@@ -24,9 +24,25 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
                 catch (JsonException ex) { log.LogError(ex, "site.json okunamadı; varsayılan içerik kullanılıyor."); }
             }
             // Önceki sürümde WhatsApp numarası panel ayarlarındaydı
-            return _icerik ??= new SiteIcerik { WhatsApp = ayarlar.Oku().WhatsApp };
+            _icerik ??= new SiteIcerik { WhatsApp = ayarlar.Oku().WhatsApp };
+            Gecir(_icerik);
+            return _icerik;
         }
     }
+
+    /// <summary>Eski kayıtları günceller: dış site (cevikpos.com) iletişim linkleri site içi forma, eski varsayılan başlıklar yenisine.</summary>
+    private static void Gecir(SiteIcerik s)
+    {
+        s.IletisimLinki = null;
+        foreach (var l in s.AltLinkler.Concat(s.Menu))
+            if (l.Adres.Contains("cevikpos.com/#iletisim", StringComparison.OrdinalIgnoreCase)) { l.Adres = "/bilgi-al"; if (l.Ad == "İletişim") l.Ad = "Bilgi al"; }
+        if (s.SayfaBasligi == SiteVarsayilan.EskiBaslik) s.SayfaBasligi = SiteVarsayilan.Baslik;
+        if (s.HeroRozet == SiteVarsayilan.EskiRozet) s.HeroRozet = SiteVarsayilan.Rozet;
+        if (s.IletisimYontemi is not ("whatsapp" or "form")) s.IletisimYontemi = "whatsapp";
+    }
+
+    /// <summary>site.json'un son değişme zamanı (site haritası için).</summary>
+    public DateTime SonGuncelleme => File.Exists(Dosya) ? File.GetLastWriteTimeUtc(Dosya) : DateTime.UtcNow;
 
     /// <summary>Kayıttan sonra tetiklenir (güncelleme sayfası bununla yenilenir).</summary>
     public event Action? Kaydedildi;

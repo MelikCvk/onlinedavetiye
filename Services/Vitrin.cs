@@ -12,11 +12,15 @@ public static partial class Vitrin
     public const string WaSimge = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" class=\"wa\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z\"/></svg>";
 
     public static bool WhatsAppVar(SiteIcerik s) => s.WhatsApp.Length > 0;
+    /// <summary>Düğmeler WhatsApp'ı mı açıyor (yoksa site içi form mu)?</summary>
+    public static bool WhatsAppla(SiteIcerik s) => WhatsAppVar(s) && s.IletisimYontemi != "form";
 
-    /// <summary>WhatsApp numarası varsa hazır mesajlı wa.me linki, yoksa iletişim linki.</summary>
-    public static string Iletisim(SiteIcerik s, string mesaj) => WhatsAppVar(s)
-        ? $"https://wa.me/{s.WhatsApp}?text={Uri.EscapeDataString(mesaj)}"
-        : SiteDeposu.GuvenliLink(s.IletisimLinki);
+    /// <summary>WhatsApp seçiliyse hazır mesajlı wa.me linki, değilse site içi "Bilgi al" formu (mesaj konu olarak taşınır).</summary>
+    public static string Iletisim(SiteIcerik s, string mesaj) => WhatsAppla(s)
+        ? WhatsAppLinki(s, mesaj)
+        : "/bilgi-al" + (string.IsNullOrWhiteSpace(mesaj) || mesaj == s.WhatsAppMesaji ? "" : "?konu=" + Uri.EscapeDataString(mesaj));
+
+    public static string WhatsAppLinki(SiteIcerik s, string mesaj) => $"https://wa.me/{s.WhatsApp}?text={Uri.EscapeDataString(mesaj)}";
 
     /// <summary>Alt sayfada "#sss" gibi bölüm linkleri ana sayfaya ("/#sss") gider.</summary>
     public static string Link(string? adres, bool altSayfa)
@@ -107,3 +111,86 @@ public sealed record VitrinCerceve(SiteIcerik S, bool AltSayfa, IReadOnlyList<Si
 
 /// <summary>Ek sayfanın tam görünümü için veri.</summary>
 public sealed record VitrinSayfaGorunum(VitrinCerceve Cerceve, SiteSayfa Sayfa, bool Onizleme = false);
+
+/// <summary>"Bilgi al" formunun görünümü.</summary>
+public sealed record BilgiFormu(VitrinCerceve Cerceve, Talep Girdi, string? Hata = null, bool Tamam = false, bool Baslikli = true);
+
+/// <summary>Google için yapılandırılmış veri (JSON-LD) ve site haritası.</summary>
+public static class Seo
+{
+    private static readonly System.Text.Json.JsonSerializerOptions Secenek = new() { DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull };
+
+    public static IHtmlContent JsonLd(object veri) =>
+        new HtmlString("<script type=\"application/ld+json\">" + System.Text.Json.JsonSerializer.Serialize(veri, Secenek) + "</script>");
+
+    public static string Duz(string? metin) => (metin ?? "").Replace("*", "").Trim();
+
+    /// <summary>İşletme ve web sitesi bilgisi (tüm vitrin sayfalarında).</summary>
+    public static object Isletme(SiteIcerik s, string kok)
+    {
+        var ad = string.Join(" ", new[] { s.SiteAdi, s.SiteAltAdi }.Where(x => !string.IsNullOrWhiteSpace(x)));
+        var sameAs = string.IsNullOrWhiteSpace(s.Instagram) ? null : new[] { "https://instagram.com/" + s.Instagram.TrimStart('@') };
+        var telefon = !string.IsNullOrWhiteSpace(s.Telefon) ? s.Telefon : s.WhatsApp.Length > 0 ? "+" + s.WhatsApp : null;
+        return new Dictionary<string, object?>
+        {
+            ["@context"] = "https://schema.org",
+            ["@graph"] = new object[]
+            {
+                new Dictionary<string, object?>
+                {
+                    ["@type"] = "Organization", ["@id"] = kok + "/#isletme", ["name"] = string.IsNullOrWhiteSpace(ad) ? "Online Davetiye" : ad,
+                    ["url"] = kok + "/", ["logo"] = kok + "/site-ikonu", ["description"] = Duz(s.SayfaAciklamasi),
+                    ["telephone"] = telefon, ["email"] = string.IsNullOrWhiteSpace(s.Eposta) ? null : s.Eposta,
+                    ["address"] = string.IsNullOrWhiteSpace(s.Adres) ? null : new Dictionary<string, object?> { ["@type"] = "PostalAddress", ["streetAddress"] = s.Adres, ["addressCountry"] = "TR" },
+                    ["sameAs"] = sameAs
+                },
+                new Dictionary<string, object?>
+                {
+                    ["@type"] = "WebSite", ["@id"] = kok + "/#site", ["url"] = kok + "/", ["name"] = string.IsNullOrWhiteSpace(s.SiteAdi) ? "Online Davetiye" : s.SiteAdi,
+                    ["inLanguage"] = "tr-TR", ["publisher"] = new Dictionary<string, object?> { ["@id"] = kok + "/#isletme" }
+                }
+            }
+        };
+    }
+
+    public static object? Sss(SiteIcerik s)
+    {
+        var sorular = s.Sorular.Where(x => !string.IsNullOrWhiteSpace(x.Soru) && !string.IsNullOrWhiteSpace(x.Cevap)).ToList();
+        if (!s.SssGoster || sorular.Count == 0) return null;
+        return new Dictionary<string, object?>
+        {
+            ["@context"] = "https://schema.org", ["@type"] = "FAQPage",
+            ["mainEntity"] = sorular.Select(x => new Dictionary<string, object?>
+            {
+                ["@type"] = "Question", ["name"] = x.Soru,
+                ["acceptedAnswer"] = new Dictionary<string, object?> { ["@type"] = "Answer", ["text"] = x.Cevap }
+            }).ToList()
+        };
+    }
+
+    public static object Iz(string kok, string ad, string yol) => new Dictionary<string, object?>
+    {
+        ["@context"] = "https://schema.org", ["@type"] = "BreadcrumbList",
+        ["itemListElement"] = new object[]
+        {
+            new Dictionary<string, object?> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "Ana sayfa", ["item"] = kok + "/" },
+            new Dictionary<string, object?> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = ad, ["item"] = kok + yol }
+        }
+    };
+
+    public static string Robots(string kok) =>
+        "# Davetiyelerde kişisel bilgi var: yalnızca tanıtım sayfaları taranır\n" +
+        "User-agent: *\nAllow: /$\nAllow: /sayfa/\nAllow: /bilgi-al\nAllow: /assets/\nAllow: /fonts/\nAllow: /img/\nAllow: /favicon.svg\nAllow: /site-ikonu\nDisallow: /\n\n" +
+        $"Sitemap: {kok}/sitemap.xml\n";
+
+    public static string SiteHaritasi(string kok, DateTime siteGuncelleme, IEnumerable<SiteSayfa> sayfalar)
+    {
+        var sb = new StringBuilder("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n");
+        void Ekle(string yol, DateTime t, string oncelik) =>
+            sb.Append($"  <url><loc>{WebUtility.HtmlEncode(kok + yol)}</loc><lastmod>{t:yyyy-MM-dd}</lastmod><priority>{oncelik}</priority></url>\n");
+        Ekle("/", siteGuncelleme, "1.0");
+        foreach (var p in sayfalar) Ekle("/sayfa/" + p.Kod, p.Guncelleme, p.Kod.StartsWith("online-") ? "0.9" : "0.6");
+        Ekle("/bilgi-al", siteGuncelleme, "0.5");
+        return sb.Append("</urlset>\n").ToString();
+    }
+}

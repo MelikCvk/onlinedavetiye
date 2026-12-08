@@ -73,6 +73,13 @@ public class SiteModel(SiteDeposu site, DosyaYukleyici yukleyici, DavetiyeDeposu
         f.AltLinkler = f.AltLinkler.Where(x => !Bos(x.Ad) && !Bos(x.Adres)).ToList();
         f.Menu = f.Menu.Where(x => !Bos(x.Ad) && !Bos(x.Adres)).ToList();
         f.Paketler = f.Paketler.Where(x => !Bos(x.Ad)).ToList();
+        f.IletisimLinki = null;
+        if (f.IletisimYontemi is not ("whatsapp" or "form")) f.IletisimYontemi = "whatsapp";
+        // Search Console bazen tüm etiketi verir: yalnızca content değerini al
+        var dg = Kirp(f.GoogleDogrulama);
+        var ci = dg.IndexOf("content=", StringComparison.OrdinalIgnoreCase);
+        if (ci >= 0) dg = dg[(ci + 8)..].Trim('"', '\'', ' ', '/', '>').Split('"', '\'')[0];
+        f.GoogleDogrulama = new string(dg.Where(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '_').ToArray());
         f.Instagram = Kirp(f.Instagram).TrimStart('@').Split('/', StringSplitOptions.RemoveEmptyEntries).LastOrDefault() ?? "";
         f.BolumSirasi = SiteBolumleri.Duzelt(f.BolumSirasi);
         var varsayilan = new SiteIcerik();

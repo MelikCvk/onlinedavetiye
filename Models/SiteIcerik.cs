@@ -10,7 +10,7 @@ public sealed class SiteIcerik
     public string SiteAdi { get; set; } = "Online Davetiye";
     public string SiteAltAdi { get; set; } = "ÇevikPos";
     public string? LogoYolu { get; set; }
-    public string SayfaBasligi { get; set; } = "Online Davetiye · Müzikli, animasyonlu davetiyeler · ÇevikPos";
+    public string SayfaBasligi { get; set; } = SiteVarsayilan.Baslik;
     public string SayfaAciklamasi { get; set; } = "Düğün, nişan, kına, sünnet ve doğum günü için müzikli, animasyonlu online davetiye. Linki WhatsApp'tan paylaşın; katılım yanıtları ve misafir fotoğrafları tek ekranda.";
     public string? PaylasimGorseli { get; set; }
     public string UstMenuDugmesi { get; set; } = "Bilgi al";
@@ -29,12 +29,20 @@ public sealed class SiteIcerik
     public List<string> BolumSirasi { get; set; } = [.. SiteBolumleri.Liste.Select(b => b.Kod)];
 
     // ---------- İletişim ----------
-    /// <summary>Yalnızca rakam, ülke koduyla (905xxxxxxxxx). Boşsa <see cref="IletisimLinki"/> kullanılır.</summary>
+    /// <summary>Yalnızca rakam, ülke koduyla (905xxxxxxxxx). Boşsa düğmeler site içi "Bilgi al" formuna gider.</summary>
     public string WhatsApp { get; set; } = "";
     public string WhatsAppMesaji { get; set; } = "Merhaba, online davetiye hakkında bilgi almak istiyorum.";
     /// <summary>Tasarım kartındaki "Bunu istiyorum" mesajı. {tur}, {tasarim}, {link} yer tutucuları kullanılabilir.</summary>
     public string TasarimMesaji { get; set; } = "Merhaba, {tur} için “{tasarim}” tasarımıyla davetiye yaptırmak istiyorum: {link}";
-    public string IletisimLinki { get; set; } = "https://cevikpos.com/#iletisim";
+    /// <summary>"whatsapp": numara varsa WhatsApp'ı açar, yoksa form. "form": tüm düğmeler site içi "Bilgi al" formuna gider.</summary>
+    public string IletisimYontemi { get; set; } = "whatsapp";
+    /// <summary>Eski sürümden kalan dış iletişim linki; artık kullanılmıyor (site içi forma geçildi).</summary>
+    public string? IletisimLinki { get; set; }
+    public string FormBaslik { get; set; } = "Bilgi *alın*";
+    public string FormMetin { get; set; } = "Formu doldurun, en kısa sürede sizi arayalım ya da WhatsApp'tan yazalım.";
+    public string FormTesekkur { get; set; } = "Talebiniz bize ulaştı. En kısa sürede sizinle iletişime geçeceğiz.";
+    /// <summary>Google Search Console "HTML etiketi" doğrulama kodu (yalnızca content değeri).</summary>
+    public string GoogleDogrulama { get; set; } = "";
     /// <summary>İletişim kutusunda (ek sayfalar) gösterilen bilgiler; boş olanlar gizlenir.</summary>
     public string Telefon { get; set; } = "";
     public string Eposta { get; set; } = "";
@@ -43,7 +51,7 @@ public sealed class SiteIcerik
     public string Instagram { get; set; } = "";
 
     // ---------- Hero ----------
-    public string HeroRozet { get; set; } = "Düğün · Nişan · Kına · Sünnet · Doğum günü";
+    public string HeroRozet { get; set; } = SiteVarsayilan.Rozet;
     public string HeroBaslik { get; set; } = "Davetiyeniz açıldığı an *büyülesin.*";
     public string HeroMetin { get; set; } = "Müzikli, animasyonlu, size özel bir davetiye sayfası. Linki WhatsApp'tan paylaşın; katılım yanıtları ve misafir fotoğrafları tek ekranda toplansın.";
     public string HeroDugme1 { get; set; } = "Tasarımları inceleyin";
@@ -169,7 +177,7 @@ public sealed class SiteIcerik
     public string AltMetin { get; set; } = "© {yil} ÇevikPos · Online Davetiye";
     public List<SiteLink> AltLinkler { get; set; } =
     [
-        new() { Ad = "Tasarımlar", Adres = "#tasarimlar" }, new() { Ad = "SSS", Adres = "#sss" }, new() { Ad = "İletişim", Adres = "https://cevikpos.com/#iletisim" }
+        new() { Ad = "Tasarımlar", Adres = "#tasarimlar" }, new() { Ad = "SSS", Adres = "#sss" }, new() { Ad = "Bilgi al", Adres = "/bilgi-al" }
     ];
     public bool YuzenDugme { get; set; } = true;
 }
@@ -225,3 +233,13 @@ public sealed class SiteKart { public string Ikon { get; set; } = ""; public str
 public sealed class SiteKarsilastirma { public string Konu { get; set; } = ""; public string Sol { get; set; } = ""; public string Sag { get; set; } = ""; }
 public sealed class SiteSoru { public string Soru { get; set; } = ""; public string Cevap { get; set; } = ""; }
 public sealed class SiteLink { public string Ad { get; set; } = ""; public string Adres { get; set; } = ""; }
+
+/// <summary>Varsayılan metinler ve eski sürüm değerleri (geçiş için).</summary>
+public static class SiteVarsayilan
+{
+    public const string Baslik = "Online Davetiye | Müzikli Dijital Düğün, Nişan, Kına Davetiyesi";
+    public const string EskiBaslik = "Online Davetiye · Müzikli, animasyonlu davetiyeler · ÇevikPos";
+    public const string Rozet = "Online davetiye · Düğün · Nişan · Kına · Sünnet";
+    public const string EskiRozet = "Düğün · Nişan · Kına · Sünnet · Doğum günü";
+    public static readonly string[] DavetTurleri = ["Düğün", "Nişan", "Kına", "Söz", "Sünnet", "Doğum günü", "Mevlit", "Diğer"];
+}

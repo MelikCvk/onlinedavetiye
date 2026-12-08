@@ -36,6 +36,7 @@ builder.Services.AddSingleton(yollar);
 builder.Services.AddSingleton<AyarDeposu>();
 builder.Services.AddSingleton<SiteDeposu>();
 builder.Services.AddSingleton<SayfaDeposu>();
+builder.Services.AddSingleton<TalepDeposu>();
 builder.Services.AddSingleton<BakimYazici>();
 builder.Services.AddSingleton<MuzikKutuphanesi>();
 builder.Services.AddSingleton<DavetiyeDeposu>();
@@ -221,8 +222,11 @@ app.MapGet("/yonetim/album.zip", (string? id, DavetiyeDeposu depo) =>
     return Results.File(depo.AlbumZip(d), "application/zip", $"{d.Kod}-ani-albumu.zip");
 }).RequireAuthorization();
 
-// Davetiyelerde kişisel bilgi (isim, adres) var: arama motorları yalnızca ana sayfayı görsün
-app.MapGet("/robots.txt", () => Results.Text("User-agent: *\nAllow: /$\nDisallow: /\n", "text/plain; charset=utf-8"));
+// Davetiyelerde kişisel bilgi (isim, adres) var: arama motorları yalnızca tanıtım sayfalarını görsün
+static string Kok(HttpRequest r) => $"{r.Scheme}://{r.Host.ToUriComponent()}";
+app.MapGet("/robots.txt", (HttpRequest r) => Results.Text(Seo.Robots(Kok(r)), "text/plain; charset=utf-8"));
+app.MapGet("/sitemap.xml", (HttpRequest r, SiteDeposu site, SayfaDeposu sayfalar) =>
+    Results.Text(Seo.SiteHaritasi(Kok(r), site.SonGuncelleme, sayfalar.Yayinda()), "application/xml; charset=utf-8"));
 
 app.Run();
 

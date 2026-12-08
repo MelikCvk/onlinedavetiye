@@ -1,0 +1,48 @@
+@page
+@model DavetiyeWeb.Pages.Yonetim.TaleplerModel
+@{
+    ViewData["Title"] = "Talepler";
+    ViewData["Aciklama"] = "Sitedeki “Bilgi al” formundan gelen talepler. Telefona dokunarak arayabilir ya da WhatsApp'tan hazır mesajla yazabilirsiniz.";
+    var tr = TimeZoneInfo.FindSystemTimeZoneById("Europe/Istanbul");
+}
+@section UstDugmeler {
+    @if (Model.Liste.Any(t => !t.Okundu))
+    {
+        <form method="post" asp-page-handler="TumunuOku"><button class="d d-ikincil" type="submit">Tümünü okundu yap</button></form>
+    }
+    <a href="/bilgi-al" target="_blank" rel="noopener" class="d d-ikincil">Formu aç ↗</a>
+}
+
+@if (Model.Liste.Count == 0)
+{
+    <section class="panel bos">Henüz talep yok. Form adresi: <a href="/bilgi-al" target="_blank" rel="noopener">/bilgi-al</a></section>
+}
+<ul class="talep-listesi">
+    @foreach (var t in Model.Liste)
+    {
+        var numara = SiteDeposu.NumaraTemizle(t.Telefon);
+        var wa = $"https://wa.me/{numara}?text={Uri.EscapeDataString($"Merhaba {t.AdSoyad.Split(' ')[0]}, online davetiye talebiniz için yazıyorum.")}";
+        <li class="panel talep@(t.Okundu ? "" : " yeni")" id="t-@t.Id">
+            <div class="talep-ust">
+                <div>
+                    <b>@t.AdSoyad</b>
+                    @if (!t.Okundu) {<span class="etiket etiket-uyari">Yeni</span>}
+                    @if (!string.IsNullOrEmpty(t.DavetTuru)) {<span class="etiket">@t.DavetTuru</span>}
+                    @if (!string.IsNullOrEmpty(t.Tarih) && DateOnly.TryParse(t.Tarih, out var tarih)) {<span class="etiket">@tarih.ToString("d MMMM yyyy", Gorunum.Tr)</span>}
+                </div>
+                <small>@TimeZoneInfo.ConvertTimeFromUtc(t.Zaman, tr).ToString("d MMM yyyy HH:mm", Gorunum.Tr)</small>
+            </div>
+            @if (!string.IsNullOrEmpty(t.Mesaj)) {<p class="talep-mesaj">@t.Mesaj</p>}
+            <div class="talep-alt">
+                <a class="d d-kucuk d-ana" href="@wa" target="_blank" rel="noopener">WhatsApp'tan yaz</a>
+                <a class="d d-kucuk d-ikincil" href="@Vitrin.Telefonlink(t.Telefon)">@t.Telefon</a>
+                @if (!string.IsNullOrEmpty(t.Eposta)) {<a class="d d-kucuk d-ikincil" href="mailto:@t.Eposta">@t.Eposta</a>}
+                @if (!string.IsNullOrEmpty(t.Kaynak)) {<small>Kaynak: @t.Kaynak</small>}
+                <span class="talep-islem">
+                    <form method="post" asp-page-handler="Isaretle" asp-route-id="@t.Id" asp-route-okundu="@(!t.Okundu)"><button class="d d-kucuk d-ikincil" type="submit">@(t.Okundu ? "Okunmadı yap" : "Okundu")</button></form>
+                    <form method="post" asp-page-handler="Sil" asp-route-id="@t.Id" onsubmit="return confirm('Bu talep silinsin mi?')"><button class="d d-kucuk d-tehlike" type="submit">Sil</button></form>
+                </span>
+            </div>
+        </li>
+    }
+</ul>

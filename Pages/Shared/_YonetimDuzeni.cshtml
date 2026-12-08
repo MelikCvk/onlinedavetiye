@@ -1,4 +1,5 @@
 @inject AyarDeposu MarkaAyarlari
+@inject TalepDeposu TalepKutusu
 @{
     var sayfa = ViewContext.RouteData.Values["page"] as string ?? "";
     var yeni = sayfa == "/Yonetim/Duzenle" && string.IsNullOrEmpty(Context.Request.Query["id"]);
@@ -6,6 +7,7 @@
     {
         ("/Yonetim/Index", "Davetiyeler", "davetiye", sayfa is "/Yonetim/Index" or "/Yonetim/Yanitlar" || (sayfa == "/Yonetim/Duzenle" && !yeni)),
         ("/Yonetim/Duzenle", "Yeni davetiye", "arti", yeni),
+        ("/Yonetim/Talepler", "Talepler", "kisi", sayfa == "/Yonetim/Talepler"),
         ("/Yonetim/BilgiIste", "Bilgi iste", "sohbet", sayfa == "/Yonetim/BilgiIste"),
         ("/Yonetim/Sablonlar", "Şablonlar", "liste", sayfa is "/Yonetim/Sablonlar" or "/Yonetim/Sablon"),
         ("/Yonetim/Muzikler", "Müzikler", "muzik", sayfa == "/Yonetim/Muzikler"),
@@ -37,7 +39,7 @@
             @foreach (var m in menu)
             {
                 <a asp-page="@m.Sayfa" class="@(m.Aktif ? "aktif" : null)" aria-current="@(m.Aktif ? "page" : null)">
-                    @Ikonlar.Svg(m.Ikon)<span>@m.Ad</span>
+                    @Ikonlar.Svg(m.Ikon)<span>@m.Ad</span>@if (m.Sayfa == "/Yonetim/Talepler" && TalepKutusu.Okunmamis > 0) {<em class="yan-sayac">@TalepKutusu.Okunmamis</em>}
                 </a>
             }
         </nav>

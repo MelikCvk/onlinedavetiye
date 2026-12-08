@@ -1,5 +1,16 @@
 @model VitrinCerceve
-@{ var s = Model.S; }
+@{
+    var s = Model.S;
+    var kok = $"{Context.Request.Scheme}://{Context.Request.Host.ToUriComponent()}";
+    var adres = kok + (Context.Request.Path.Value ?? "/").ToLowerInvariant();
+}
+<link rel="canonical" href="@adres">
+<meta property="og:url" content="@adres">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+@if (!string.IsNullOrWhiteSpace(s.SiteAdi)) {<meta property="og:site_name" content="@s.SiteAdi">}
+@if (!string.IsNullOrWhiteSpace(s.GoogleDogrulama)) {<meta name="google-site-verification" content="@s.GoogleDogrulama">}
+@Seo.JsonLd(Seo.Isletme(s, kok))
 <meta name="theme-color" content="@Vitrin.Renk(s.RenkZemin, "#faf6f0")">
 <link rel="icon" href="@(s.LogoYolu ?? "/favicon.svg")">
 <link rel="preload" href="/fonts/cormorant-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>

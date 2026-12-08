@@ -158,13 +158,21 @@
             <div class="alan">
                 <label for="WhatsApp">WhatsApp numarası</label>
                 <input id="WhatsApp" name="Form.WhatsApp" type="tel" inputmode="tel" value="@(f.WhatsApp.Length > 0 ? "+" + f.WhatsApp : "")" placeholder="+90 5xx xxx xx xx">
-                <span class="ipucu">Doluysa tüm butonlar WhatsApp'ı hazır mesajla açar.</span>
+                <span class="ipucu">Boşsa düğmeler site içi formu açar.</span>
             </div>
             <div class="alan">
-                <label for="IletisimLinki">WhatsApp yoksa gidilecek adres</label>
-                <input id="IletisimLinki" name="Form.IletisimLinki" value="@f.IletisimLinki" maxlength="200" placeholder="https://cevikpos.com/#iletisim">
+                <label>“Bilgi al” düğmeleri</label>
+                <label class="secim kucuk"><input type="radio" name="Form.IletisimYontemi" value="whatsapp" checked="@(f.IletisimYontemi != "form")"> WhatsApp'ı açsın (numara yoksa site içi form)</label>
+                <label class="secim kucuk"><input type="radio" name="Form.IletisimYontemi" value="form" checked="@(f.IletisimYontemi == "form")"> Site içi formu açsın (talepler panelde “Talepler”e düşer)</label>
             </div>
         </div>
+        <h3>Bilgi al formu</h3>
+        <p class="ipucu">Adres: <a href="/bilgi-al" target="_blank" rel="noopener">/bilgi-al</a>. İletişim kutusu açık sayfalarda da görünür.</p>
+        <div class="alanlar">
+            <div class="alan"><label for="FormBaslik">Form başlığı</label><input id="FormBaslik" name="Form.FormBaslik" value="@f.FormBaslik" maxlength="60"></div>
+            <div class="alan"><label for="FormMetin">Form açıklaması</label><input id="FormMetin" name="Form.FormMetin" value="@f.FormMetin" maxlength="200"></div>
+        </div>
+        <div class="alan"><label for="FormTesekkur">Gönderim sonrası mesaj</label><input id="FormTesekkur" name="Form.FormTesekkur" value="@f.FormTesekkur" maxlength="200"></div>
         <h3>İletişim bilgileri</h3>
         <p class="ipucu">İletişim kutusu açık ek sayfalarda kart olarak görünür. Boş bıraktıklarınız gizlenir.</p>
         <div class="alanlar">
@@ -191,8 +199,14 @@
             <button type="button" class="d d-kucuk d-ikincil" data-ekle>+ Menü linki ekle</button>
         </div>
         <h3>Google ve paylaşım önizlemesi</h3>
+        <p class="ipucu">Başlık ve açıklamada insanların aradığı kelimeleri kullanın: “online davetiye”, “dijital düğün davetiyesi”, “müzikli davetiye”… Başlık 60, açıklama 155 karakteri geçmesin.</p>
         <div class="alan"><label for="SayfaBasligi">Sayfa başlığı</label><input id="SayfaBasligi" name="Form.SayfaBasligi" value="@f.SayfaBasligi" maxlength="90"></div>
         <div class="alan"><label for="SayfaAciklamasi">Sayfa açıklaması</label><textarea id="SayfaAciklamasi" name="Form.SayfaAciklamasi" rows="2" maxlength="300">@f.SayfaAciklamasi</textarea></div>
+        <div class="alan">
+            <label for="GoogleDogrulama">Google Search Console doğrulama kodu</label>
+            <input id="GoogleDogrulama" name="Form.GoogleDogrulama" value="@f.GoogleDogrulama" maxlength="200" placeholder="&lt;meta name=&quot;google-site-verification&quot; content=&quot;…&quot;&gt; etiketini olduğu gibi yapıştırabilirsiniz">
+            <span class="ipucu">Search Console → Mülk ekle → URL ön eki → HTML etiketi. Sonra “Site haritaları”na <b>sitemap.xml</b> yazıp gönderin.</span>
+        </div>
         <div class="alan">
             <label>Paylaşım görseli (WhatsApp/Instagram önizlemesi)</label>
             @{ Gorsel("Paylasim", "PaylasimKaldir", f.PaylasimGorseli, "Yatay, 1200×630 önerilir. Boşsa ilk demonun kapağı kullanılır."); }

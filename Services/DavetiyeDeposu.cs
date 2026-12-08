@@ -48,7 +48,7 @@ public sealed class DavetiyeDeposu
 
     /// <summary>Davetiye adresi olarak kullanılamayacak adlar (sitenin kendi yolları).</summary>
     public static readonly HashSet<string> AyrilmisKodlar =
-        ["yonetim", "hata", "assets", "fonts", "yuklenen", "robots", "sitemap", "favicon", "liste", "api", "admin", "www", "ornek-davetiye"];
+        ["yonetim", "hata", "assets", "fonts", "yuklenen", "robots", "sitemap", "favicon", "liste", "api", "admin", "www", "ornek-davetiye", "bilgi-al", "sayfa", "site-ikonu"];
 
     private readonly VeriYollari _yollar;
     private readonly DosyaYukleyici _dosyalar;

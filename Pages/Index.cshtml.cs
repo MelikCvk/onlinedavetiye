@@ -13,14 +13,11 @@ public class IndexModel(DavetiyeDeposu depo, SiteDeposu site, SayfaDeposu sayfal
     public SiteIcerik Icerik { get; private set; } = new();
     public List<Kategori> Kategoriler { get; } = [];
     public int DemoSayisi => Kategoriler.Sum(k => k.Demolar.Count);
-    public bool WhatsAppVar => Icerik.WhatsApp.Length > 0;
+    public bool WhatsAppVar => Vitrin.WhatsAppla(Icerik);
     public VitrinCerceve Cerceve => new(Icerik, false, sayfalar.Yayinda(), DemoSayisi, Kategoriler.Count);
     public string? IlkKapak => Kategoriler.SelectMany(k => k.Demolar).FirstOrDefault(x => x.Kapak is not null)?.Kapak;
 
-    /// <summary>WhatsApp numarası varsa hazır mesajlı wa.me linki, yoksa iletişim linki.</summary>
-    public string Iletisim(string mesaj) => WhatsAppVar
-        ? $"https://wa.me/{Icerik.WhatsApp}?text={Uri.EscapeDataString(mesaj)}"
-        : SiteDeposu.GuvenliLink(Icerik.IletisimLinki);
+    public string Iletisim(string mesaj) => Vitrin.Iletisim(Icerik, mesaj);
 
     /// <summary>Şerit değerlerindeki {tasarim}/{kategori} yer tutucularını doldurur.</summary>
     public string Doldur(string metin) => metin

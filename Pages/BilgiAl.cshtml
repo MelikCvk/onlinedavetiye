@@ -1,0 +1,32 @@
+@page "/bilgi-al"
+@model DavetiyeWeb.Pages.BilgiAlModel
+@{
+    Layout = null;
+    var c = Model.Cerceve; var s = c.S;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Bilgi al@(string.IsNullOrWhiteSpace(s.SiteAdi) ? "" : " · " + s.SiteAdi)</title>
+    <meta name="description" content="@s.FormMetin">
+    <partial name="_VitrinBas" model="c" />
+</head>
+<body class="vitrin v-altsayfa">
+<partial name="_VitrinUst" model="c" />
+<main>
+    <section class="v-sayfa-hero v-form-sayfa">
+        <div class="v-hero-zemin" aria-hidden="true"><i></i><i></i><i></i></div>
+        <partial name="_VitrinForm" model="Model.Form" />
+    </section>
+    @if (Vitrin.WhatsAppVar(s) || !string.IsNullOrWhiteSpace(s.Telefon) || !string.IsNullOrWhiteSpace(s.Eposta))
+    {
+        <section class="v-bolum v-bolum-krem v-sayfa-iletisim">
+            <partial name="_VitrinIletisim" model="c" />
+        </section>
+    }
+</main>
+<partial name="_VitrinAlt" model="c" />
+</body>
+</html>

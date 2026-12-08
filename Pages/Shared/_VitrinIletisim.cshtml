@@ -3,7 +3,7 @@
 <div class="v-iletisim" data-v>
     @if (wa)
     {
-        <a class="v-iletisim-kart wa" href="@Model.BilgiLinki" target="_blank" rel="noopener">
+        <a class="v-iletisim-kart wa" href="@Vitrin.WhatsAppLinki(s, s.WhatsAppMesaji)" target="_blank" rel="noopener">
             <span class="v-simge">@Html.Raw(Vitrin.WaSimge)</span><b>WhatsApp</b><small>+@s.WhatsApp</small>
         </a>
     }
@@ -27,9 +27,5 @@
     @if (!string.IsNullOrWhiteSpace(s.CalismaSaatleri))
     {
         <div class="v-iletisim-kart"><span class="v-simge">@Ikonlar.Svg("saat")</span><b>Çalışma saatleri</b><small>@s.CalismaSaatleri</small></div>
-    }
-    @if (!wa && string.IsNullOrWhiteSpace(s.Telefon) && string.IsNullOrWhiteSpace(s.Eposta))
-    {
-        <a class="v-iletisim-kart" href="@Model.BilgiLinki" target="@Model.Hedef" rel="@Model.Rel"><span class="v-simge">@Ikonlar.Svg("sohbet")</span><b>Bize yazın</b><small>İletişim formu</small></a>
     }
 </div>

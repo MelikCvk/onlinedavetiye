@@ -20,6 +20,7 @@
     <meta name="twitter:card" content="summary_large_image">
     @if (Model.Onizleme) {<meta name="robots" content="noindex">}
     <partial name="_VitrinBas" model="c" />
+    @if (!Model.Onizleme) {@Seo.JsonLd(Seo.Iz(kok, duz, "/sayfa/" + p.Kod))}
 </head>
 <body class="vitrin v-altsayfa">
 @if (Model.Onizleme)
@@ -53,6 +54,7 @@
     {
         <section class="v-bolum v-bolum-krem v-sayfa-iletisim">
             <partial name="_VitrinIletisim" model="c" />
+            <partial name="_VitrinForm" model="new BilgiFormu(c, new Talep())" />
         </section>
     }
 

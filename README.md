@@ -94,3 +94,10 @@ Güncelleme yüklerken `App_Data` klasörünü **silmeyin, üzerine yazmayın**:
 - **Yönetim → Sayfalar**: Hakkımızda, İletişim, KVKK gibi sayfalar (`/sayfa/{adres}`). Basit biçim: `## başlık`, `- madde`, `> alıntı`, `**kalın**`, `[yazı](adres)`. Taslaklar yalnızca panel önizlemesinde görünür; yayındakiler seçime göre üst menüye ve alt bilgiye otomatik eklenir. İletişim kartları ve paketler sayfaya tek tıkla eklenebilir. Veri: `App_Data/sayfalar.json`.
 - **Site içeriği → Paketler ve fiyat**: ana sayfada açılıp kapatılabilen paket kartları. Fiyat boşsa “Fiyat için yazın” görünür; düğme WhatsApp'ı `{paket}` adıyla açar.
 - **Site içeriği → Genel → İletişim bilgileri**: telefon, e-posta, Instagram, adres, çalışma saatleri.
+
+## Bilgi al formu ve Google
+
+- **Site içi form** (`/bilgi-al`): “Bilgi al” düğmeleri artık dış siteye gitmez. Site içeriği → Genel'de “WhatsApp'ı açsın” ya da “Site içi formu açsın” seçilir; numara yoksa her zaman form açılır. Talepler **Yönetim → Talepler**'e düşer (`App_Data/talepler.json`), okunmamış sayısı menüde görünür. Gizli tuzak alanı, süre kontrolü ve IP başına 10 dakikada 5 talep sınırı vardır.
+- **Google**: `/robots.txt` yalnızca tanıtım sayfalarını açar (davetiyeler kapalı), `/sitemap.xml` ana sayfa + yayındaki sayfaları listeler. Her vitrin sayfasında canonical, Open Graph, işletme/web sitesi JSON-LD; ana sayfada SSS (FAQPage), alt sayfalarda breadcrumb verisi bulunur.
+- **Search Console**: Site içeriği → Genel → “Google Search Console doğrulama kodu” alanına HTML etiketini yapıştırın, sonra Search Console'da `sitemap.xml` gönderin.
+- **Hazır anahtar kelime sayfaları**: online düğün, nişan, kına, sünnet ve doğum günü davetiyesi sayfaları (`/sayfa/online-…`) yayında gelir; Sayfalar'dan düzenlenebilir.
