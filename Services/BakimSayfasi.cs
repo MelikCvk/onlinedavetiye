@@ -7,6 +7,32 @@ namespace DavetiyeWeb.Services;
 /// Yayın iş akışı bu dosyayı FTP'den indirip app_offline.htm olarak koyar. O sırada uygulama kapalı
 /// olduğu için sayfa başka dosya yükleyemez; logo bu yüzden dosyanın içine gömülür.
 /// </summary>
+public sealed class BakimYazici
+{
+    private readonly AyarDeposu _ayarlar;
+    private readonly SiteDeposu _site;
+    private readonly VeriYollari _yollar;
+    private readonly ILogger<BakimYazici> _log;
+
+    public BakimYazici(AyarDeposu ayarlar, SiteDeposu site, VeriYollari yollar, ILogger<BakimYazici> log)
+    {
+        (_ayarlar, _site, _yollar, _log) = (ayarlar, site, yollar, log);
+        // Marka ayarları ya da Site içeriği logosu değişince sayfa yenilenir
+        ayarlar.Kaydedildi += Yaz;
+        site.Kaydedildi += Yaz;
+    }
+
+    /// <summary>App_Data/bakim.htm dosyasını paneldeki marka ayarları ve Site içeriği logosuyla yeniler.</summary>
+    public void Yaz()
+    {
+        try { BakimSayfasi.Yaz(_ayarlar.Oku(), _site.Oku().LogoYolu, _yollar); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { _log.LogWarning(ex, "bakim.htm yazılamadı."); }
+    }
+
+    /// <summary>Kayıtlı ayarlarla üretilen sayfa (önizleme için).</summary>
+    public string Onizleme() => BakimSayfasi.Uret(_ayarlar.Oku(), BakimSayfasi.LogoVerisi(_site.Oku().LogoYolu, _yollar));
+}
+
 public static class BakimSayfasi
 {
     /// <summary>Gömülecek logonun üst sınırı; daha büyükse varsayılan işaret kullanılır.</summary>
@@ -14,10 +40,10 @@ public static class BakimSayfasi
 
     private const string VarsayilanIsaret = "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#6366f1\"/><stop offset=\".55\" stop-color=\"#d946ef\"/><stop offset=\"1\" stop-color=\"#f97316\"/></linearGradient></defs><rect width=\"48\" height=\"48\" rx=\"13\" fill=\"url(#g)\"/><path d=\"M15 14.5 24.5 24 15 33.5M25 14.5 34.5 24 25 33.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
 
-    public static void Yaz(Ayarlar ayarlar, VeriYollari yollar)
+    public static void Yaz(Ayarlar ayarlar, string? logoYolu, VeriYollari yollar)
     {
         var hedef = Path.Combine(yollar.Kok, "bakim.htm");
-        File.WriteAllText(hedef + ".tmp", Uret(ayarlar, LogoVerisi(ayarlar.LogoYolu, yollar)));
+        File.WriteAllText(hedef + ".tmp", Uret(ayarlar, LogoVerisi(logoYolu, yollar)));
         File.Move(hedef + ".tmp", hedef, overwrite: true);
     }
 

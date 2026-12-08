@@ -35,6 +35,7 @@ const long AzamiIstek = 64 * 1024 * 1024;
 builder.Services.AddSingleton(yollar);
 builder.Services.AddSingleton<AyarDeposu>();
 builder.Services.AddSingleton<SiteDeposu>();
+builder.Services.AddSingleton<BakimYazici>();
 builder.Services.AddSingleton<MuzikKutuphanesi>();
 builder.Services.AddSingleton<DavetiyeDeposu>();
 builder.Services.AddSingleton<YoneticiDeposu>();
@@ -101,7 +102,7 @@ app.Services.GetRequiredService<DavetiyeDeposu>();
 app.Services.GetRequiredService<YoneticiDeposu>();
 app.Services.GetRequiredService<SablonDeposu>();
 // Güncelleme sayfası her açılışta paneldeki marka ayarlarıyla yenilenir
-app.Services.GetRequiredService<AyarDeposu>().BakimSayfasiniYaz();
+app.Services.GetRequiredService<BakimYazici>().Yaz();
 
 if (!app.Environment.IsDevelopment())
 {
@@ -171,10 +172,10 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.MapRazorPages();
 
-// Sekme ikonu: panelde logo yüklüyse o, değilse varsayılan işaret
-app.MapGet("/site-ikonu", (AyarDeposu ayarlar) =>
+// Sekme ikonu: Site içeriği'nde logo yüklüyse o, değilse varsayılan işaret
+app.MapGet("/site-ikonu", (SiteDeposu site) =>
 {
-    var logo = ayarlar.Oku().LogoYolu;
+    var logo = site.Oku().LogoYolu ?? "";
     return Results.Redirect(logo.StartsWith(DosyaYukleyici.WebYolu, StringComparison.Ordinal) ? logo : "/favicon.svg");
 });
 

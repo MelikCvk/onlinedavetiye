@@ -28,6 +28,9 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
         }
     }
 
+    /// <summary>Kayıttan sonra tetiklenir (güncelleme sayfası bununla yenilenir).</summary>
+    public event Action? Kaydedildi;
+
     public void Kaydet(SiteIcerik icerik)
     {
         lock (_kilit)
@@ -36,6 +39,7 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
             File.Move(Dosya + ".tmp", Dosya, overwrite: true);
             _icerik = icerik;
         }
+        Kaydedildi?.Invoke();
     }
 
     /// <summary>Metni güvenle kodlar; *yıldız içindeki* kısmı &lt;em&gt; ile vurgular.</summary>

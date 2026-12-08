@@ -11,9 +11,6 @@ public sealed class Ayarlar
     /// <summary>Tanıtım sayfasındaki WhatsApp butonlarının numarası (yalnızca rakam, ülke koduyla: 905xxxxxxxxx). Boşsa iletişim sayfasına gider.</summary>
     public string WhatsApp { get; set; } = "";
 
-    /// <summary>Panelde yüklenen logo (/yuklenen/...). Boşsa varsayılan işaret kullanılır.</summary>
-    public string LogoYolu { get; set; } = "";
-
     /// <summary>Güncelleme sayfasında ve panelde görünen marka adı.</summary>
     public string MarkaAdi { get; set; } = VarsayilanMarka;
 
@@ -48,6 +45,9 @@ public sealed class AyarDeposu(VeriYollari yollar)
         }
     }
 
+    /// <summary>Kayıttan sonra tetiklenir (güncelleme sayfası bununla yenilenir).</summary>
+    public event Action? Kaydedildi;
+
     public void Kaydet(Ayarlar a)
     {
         lock (_kilit)
@@ -56,14 +56,6 @@ public sealed class AyarDeposu(VeriYollari yollar)
             File.Move(Dosya + ".tmp", Dosya, overwrite: true);
             _ayarlar = a;
         }
-        BakimSayfasiniYaz();
-    }
-
-    /// <summary>Güncelleme sırasında gösterilecek App_Data/bakim.htm dosyasını güncel ayarlarla yeniler.</summary>
-    public void BakimSayfasiniYaz()
-    {
-        try { BakimSayfasi.Yaz(Oku(), yollar); }
-        catch (IOException) { }
-        catch (UnauthorizedAccessException) { }
+        Kaydedildi?.Invoke();
     }
 }
