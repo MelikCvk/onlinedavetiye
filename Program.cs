@@ -87,6 +87,7 @@ builder.Services.AddRazorPages(o =>
     {
         // Boş bırakılan alanlar null değil "" olarak gelsin; boş alan zorunlu sayılmasın
         o.ModelMetadataDetailsProviders.Add(new BosMetinSaglayici());
+        TurkceDogrulama.Ekle(o);
         o.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
     });
 builder.Services.Configure<RouteOptions>(o => o.LowercaseUrls = true);
