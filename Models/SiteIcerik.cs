@@ -42,7 +42,9 @@ public sealed class SiteIcerik
     public string FormMetin { get; set; } = "Formu doldurun, en kısa sürede sizi arayalım ya da WhatsApp'tan yazalım.";
     public string FormTesekkur { get; set; } = "Talebiniz bize ulaştı. En kısa sürede sizinle iletişime geçeceğiz.";
     /// <summary>KVKK metinlerindeki veri sorumlusu (şirket yoksa işletme sahibinin adı soyadı).</summary>
-    public string VeriSorumlusu { get; set; } = "";
+    public string VeriSorumlusu { get; set; } = VarsayilanVeriSorumlusu;
+    /// <summary>Panelde boş bırakılırsa kullanılan veri sorumlusu.</summary>
+    public const string VarsayilanVeriSorumlusu = "Melik Çevik";
     /// <summary>KVKK yazılı başvuru adresi; boşsa iletişim adresi kullanılır.</summary>
     public string VeriSorumlusuAdres { get; set; } = "";
     /// <summary>KVKK başvuru e-postası; boşsa iletişim e-postası kullanılır.</summary>

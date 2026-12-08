@@ -39,6 +39,13 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
         if (s.SayfaBasligi == SiteVarsayilan.EskiBaslik) s.SayfaBasligi = SiteVarsayilan.Baslik;
         if (s.HeroRozet == SiteVarsayilan.EskiRozet) s.HeroRozet = SiteVarsayilan.Rozet;
         if (s.IletisimYontemi is not ("whatsapp" or "form")) s.IletisimYontemi = "whatsapp";
+        VeriSorumlusunuDoldur(s);
+    }
+
+    /// <summary>KVKK metni sahipsiz kalmasın: boşsa varsayılan veri sorumlusu.</summary>
+    private static void VeriSorumlusunuDoldur(SiteIcerik s)
+    {
+        if (string.IsNullOrWhiteSpace(s.VeriSorumlusu)) s.VeriSorumlusu = SiteIcerik.VarsayilanVeriSorumlusu;
     }
 
     /// <summary>site.json'un son değişme zamanı (site haritası için).</summary>
@@ -49,6 +56,7 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
 
     public void Kaydet(SiteIcerik icerik)
     {
+        VeriSorumlusunuDoldur(icerik);
         lock (_kilit)
         {
             File.WriteAllText(Dosya + ".tmp", JsonSerializer.Serialize(icerik, DavetiyeDeposu.JsonSecenekleri));
