@@ -41,6 +41,12 @@ public sealed class SiteIcerik
     public string FormBaslik { get; set; } = "Bilgi *alın*";
     public string FormMetin { get; set; } = "Formu doldurun, en kısa sürede sizi arayalım ya da WhatsApp'tan yazalım.";
     public string FormTesekkur { get; set; } = "Talebiniz bize ulaştı. En kısa sürede sizinle iletişime geçeceğiz.";
+    /// <summary>KVKK metinlerindeki veri sorumlusu (şirket yoksa işletme sahibinin adı soyadı).</summary>
+    public string VeriSorumlusu { get; set; } = "";
+    /// <summary>KVKK yazılı başvuru adresi; boşsa iletişim adresi kullanılır.</summary>
+    public string VeriSorumlusuAdres { get; set; } = "";
+    /// <summary>KVKK başvuru e-postası; boşsa iletişim e-postası kullanılır.</summary>
+    public string KvkkEposta { get; set; } = "";
     /// <summary>Google Search Console "HTML etiketi" doğrulama kodu (yalnızca content değeri).</summary>
     public string GoogleDogrulama { get; set; } = "";
     /// <summary>İletişim kutusunda (ek sayfalar) gösterilen bilgiler; boş olanlar gizlenir.</summary>

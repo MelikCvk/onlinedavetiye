@@ -21,7 +21,8 @@ public sealed class TalepDeposu
             try { okunan = JsonSerializer.Deserialize<List<Talep>>(File.ReadAllText(_dosya), DavetiyeDeposu.JsonSecenekleri); }
             catch (JsonException ex) { log.LogError(ex, "talepler.json okunamadı."); }
         }
-        _liste = okunan ?? [];
+        // Talepler en fazla 2 yıl saklanır (KVKK aydınlatma metninde belirtilen süre)
+        _liste = (okunan ?? []).Where(t => t.Zaman > DateTime.UtcNow.AddYears(-2)).ToList();
     }
 
     public IReadOnlyList<Talep> Hepsi() => Volatile.Read(ref _liste).OrderByDescending(t => t.Zaman).ToList();
@@ -42,7 +43,7 @@ public sealed class TalepDeposu
         }
     }
 
-    public void Ekle(Talep t) => Degistir(l => l.Prepend(t).Take(2000).ToList());
+    public void Ekle(Talep t) => Degistir(l => l.Prepend(t).Where(x => x.Zaman > DateTime.UtcNow.AddYears(-2)).Take(2000).ToList());
     public void Isaretle(string id, bool okundu) => Degistir(l => { foreach (var t in l.Where(t => t.Id == id)) t.Okundu = okundu; return l; });
     public void TumunuOku() => Degistir(l => { foreach (var t in l) t.Okundu = true; return l; });
     public void Sil(string id) => Degistir(l => l.Where(t => t.Id != id).ToList());

@@ -1343,3 +1343,4 @@ html:has(.stil-kemer) { scroll-snap-type: y proximity; }
 }
 /* Sahnelerde isimler erken geldiği için müzik bildirimi altta çıkar */
 body:has(.sahne) .muzik-bildirim { top: auto; bottom: calc(26px + env(safe-area-inset-bottom)); }
+.kvkk-not { margin-top: 12px; font-size: 12px; line-height: 1.5; color: var(--soluk); text-align: center; } .kvkk-not a { color: inherit; text-decoration: underline; }

@@ -47,7 +47,7 @@
             <input type="hidden" name="Girdi.Kaynak" value="@(string.IsNullOrEmpty(g.Kaynak) ? Context.Request.Path.Value : g.Kaynak)">
             <input type="hidden" name="Zaman" value="@DateTimeOffset.UtcNow.ToUnixTimeSeconds()">
             <button type="submit" class="v-dugme v-dugme-altin">Gönder</button>
-            <p class="v-form-not">Bilgileriniz yalnızca size dönüş yapmak için kullanılır.</p>
+            <p class="v-form-not">Bilgileriniz yalnızca size dönüş yapmak için kullanılır.@if (Model.Cerceve.Sayfalar.Any(x => x.Kod == YasalSayfalar.KvkkKod)) {<text> Ayrıntılar: <a href="/sayfa/@YasalSayfalar.KvkkKod" target="_blank">KVKK Aydınlatma Metni</a>.</text>}</p>
         </form>
     }
 </div>

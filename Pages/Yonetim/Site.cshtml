@@ -198,6 +198,14 @@
             <template>@{ MenuLink("__i__", new()); }</template>
             <button type="button" class="d d-kucuk d-ikincil" data-ekle>+ Menü linki ekle</button>
         </div>
+        <h3>Yasal bilgiler (KVKK)</h3>
+        <p class="ipucu">KVKK Aydınlatma Metni ve Gizlilik Politikası sayfalarında görünür. Şirketiniz yoksa veri sorumlusu olarak kendi adınızı soyadınızı yazın. Metinleri <a href="/yonetim/sayfalar">Sayfalar</a>'dan düzenleyebilirsiniz.</p>
+        @if (string.IsNullOrWhiteSpace(f.VeriSorumlusu)) {<div class="uyari uyari-hata" style="margin-bottom:12px">Veri sorumlusu boş: KVKK metninde şimdilik site adı görünüyor. Yasal olarak ad soyad (ya da şirket unvanı) yazılmalı.</div>}
+        <div class="alanlar">
+            <div class="alan"><label for="VeriSorumlusu">Veri sorumlusu</label><input id="VeriSorumlusu" name="Form.VeriSorumlusu" value="@f.VeriSorumlusu" maxlength="120" placeholder="Ad Soyad ya da şirket unvanı"></div>
+            <div class="alan"><label for="KvkkEposta">KVKK başvuru e-postası</label><input id="KvkkEposta" name="Form.KvkkEposta" type="email" value="@f.KvkkEposta" maxlength="100" placeholder="Boşsa iletişim e-postası"></div>
+        </div>
+        <div class="alan"><label for="VeriSorumlusuAdres">Yazılı başvuru adresi</label><input id="VeriSorumlusuAdres" name="Form.VeriSorumlusuAdres" value="@f.VeriSorumlusuAdres" maxlength="250" placeholder="Boşsa iletişim adresi"></div>
         <h3>Google ve paylaşım önizlemesi</h3>
         <p class="ipucu">Başlık ve açıklamada insanların aradığı kelimeleri kullanın: “online davetiye”, “dijital düğün davetiyesi”, “müzikli davetiye”… Başlık 60, açıklama 155 karakteri geçmesin.</p>
         <div class="alan"><label for="SayfaBasligi">Sayfa başlığı</label><input id="SayfaBasligi" name="Form.SayfaBasligi" value="@f.SayfaBasligi" maxlength="90"></div>

@@ -22,7 +22,7 @@ public sealed class SayfaDeposu
             try { okunan = JsonSerializer.Deserialize<List<SiteSayfa>>(File.ReadAllText(_dosya), DavetiyeDeposu.JsonSecenekleri); }
             catch (JsonException ex) { log.LogError(ex, "sayfalar.json okunamadı."); }
         }
-        _liste = okunan ?? [.. Ornekler(), .. SeoSayfalari.Liste()];
+        _liste = okunan ?? [.. Ornekler(), .. SeoSayfalari.Liste(), .. YasalSayfalar.Liste()];
         var surumDosyasi = Path.Combine(yollar.Kok, "sayfa-surumu.txt");
         var mevcut = File.Exists(surumDosyasi) && int.TryParse(File.ReadAllText(surumDosyasi).Trim(), out var v) ? v : 1;
         if (okunan is not null && mevcut < 2)
@@ -32,11 +32,18 @@ public sealed class SayfaDeposu
             _liste = [.. _liste, .. SeoSayfalari.Liste().Where(s => !kodlar.Contains(s.Kod))];
             okunan = null;
         }
+        if (File.Exists(_dosya) && mevcut < 3)
+        {
+            // Sürüm 3: KVKK aydınlatma metni ve gizlilik/çerez politikası
+            var kodlar = _liste.Select(s => s.Kod).ToHashSet();
+            _liste = [.. _liste, .. YasalSayfalar.Liste().Where(s => !kodlar.Contains(s.Kod))];
+            okunan = null;
+        }
         if (okunan is null) Yaz();
         if (mevcut < Surum) File.WriteAllText(surumDosyasi, Surum.ToString());
     }
 
-    public const int Surum = 2;
+    public const int Surum = 3;
 
     public IReadOnlyList<SiteSayfa> Hepsi() => Volatile.Read(ref _liste).OrderBy(s => s.Sira).ThenBy(s => s.Baslik).ToList();
     public IReadOnlyList<SiteSayfa> Yayinda() => Hepsi().Where(s => s.Yayinda).ToList();

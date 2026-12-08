@@ -2,7 +2,8 @@
 @{
     var c = Model.Cerceve; var s = c.S; var p = Model.Sayfa;
     var kok = $"{Context.Request.Scheme}://{Context.Request.Host.ToUriComponent()}";
-    var aciklama = string.IsNullOrWhiteSpace(p.Ozet) ? s.SayfaAciklamasi : p.Ozet;
+    var ozet = Vitrin.YerTutucular(s, p.Ozet, p.Guncelleme);
+    var aciklama = string.IsNullOrWhiteSpace(ozet) ? s.SayfaAciklamasi : ozet;
     var gorsel = p.GorselYolu ?? s.PaylasimGorseli ?? "/img/paylasim-altin.png";
     var duz = p.Baslik.Replace("*", "");
     var baslik = string.IsNullOrWhiteSpace(s.SiteAdi) ? duz : $"{duz} · {s.SiteAdi}";
@@ -35,7 +36,7 @@
         <div class="v-sayfa-hero-metin">
             @if (!string.IsNullOrWhiteSpace(p.UstBaslik)) {<p class="v-etiket" data-v>@p.UstBaslik</p>}
             <h1 data-v>@SiteDeposu.Vurgula(p.Baslik)</h1>
-            @if (!string.IsNullOrWhiteSpace(p.Ozet)) {<p class="v-hero-alt" data-v>@p.Ozet</p>}
+            @if (!string.IsNullOrWhiteSpace(ozet)) {<p class="v-hero-alt" data-v>@ozet</p>}
         </div>
         @if (p.GorselYolu is not null)
         {
@@ -46,7 +47,7 @@
     @if (!string.IsNullOrWhiteSpace(p.Icerik))
     {
         <section class="v-bolum v-sayfa-govde">
-            <div class="v-metin" data-v>@Vitrin.Bicimle(p.Icerik)</div>
+            <div class="v-metin" data-v>@Vitrin.Bicimle(Vitrin.YerTutucular(s, p.Icerik, p.Guncelleme))</div>
         </section>
     }
 

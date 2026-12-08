@@ -24,6 +24,20 @@ public static partial class Vitrin
     public static string DugmeYazisi(SiteIcerik s, string? yazi) =>
         !WhatsAppla(s) && (yazi ?? "").Contains("whatsapp", StringComparison.OrdinalIgnoreCase) ? "Bize ulaşın" : yazi ?? "";
 
+    /// <summary>Ek sayfa metnindeki yasal yer tutucuları ({veri-sorumlusu}, {adres}, {eposta}, {site}, {tarih}) doldurur.</summary>
+    public static string YerTutucular(SiteIcerik s, string? metin, DateTime guncelleme)
+    {
+        if (string.IsNullOrEmpty(metin) || !metin.Contains('{')) return metin ?? "";
+        string Ilk(params string?[] d) => d.FirstOrDefault(x => !string.IsNullOrWhiteSpace(x))?.Trim() ?? "";
+        var site = Ilk(string.Join(" ", new[] { s.SiteAdi, s.SiteAltAdi }.Where(x => !string.IsNullOrWhiteSpace(x))), "Online Davetiye");
+        return metin
+            .Replace("{veri-sorumlusu}", Ilk(s.VeriSorumlusu, site))
+            .Replace("{adres}", Ilk(s.VeriSorumlusuAdres, s.Adres, "yazılı başvuru adresi için lütfen e-posta ile iletişime geçin"))
+            .Replace("{eposta}", Ilk(s.KvkkEposta, s.Eposta, "sitedeki Bilgi al formu"))
+            .Replace("{site}", site)
+            .Replace("{tarih}", guncelleme.AddHours(3).ToString("d MMMM yyyy", Gorunum.Tr));
+    }
+
     public static string WhatsAppLinki(SiteIcerik s, string mesaj) => $"https://wa.me/{s.WhatsApp}?text={Uri.EscapeDataString(mesaj)}";
 
     /// <summary>Alt sayfada "#sss" gibi bölüm linkleri ana sayfaya ("/#sss") gider.</summary>
