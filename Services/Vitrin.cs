@@ -20,6 +20,10 @@ public static partial class Vitrin
         ? WhatsAppLinki(s, mesaj)
         : "/bilgi-al" + (string.IsNullOrWhiteSpace(mesaj) || mesaj == s.WhatsAppMesaji ? "" : "?konu=" + Uri.EscapeDataString(mesaj));
 
+    /// <summary>WhatsApp kapalıyken "WhatsApp'tan yazın" gibi yanıltıcı düğme yazılarını "Bize ulaşın" yapar.</summary>
+    public static string DugmeYazisi(SiteIcerik s, string? yazi) =>
+        !WhatsAppla(s) && (yazi ?? "").Contains("whatsapp", StringComparison.OrdinalIgnoreCase) ? "Bize ulaşın" : yazi ?? "";
+
     public static string WhatsAppLinki(SiteIcerik s, string mesaj) => $"https://wa.me/{s.WhatsApp}?text={Uri.EscapeDataString(mesaj)}";
 
     /// <summary>Alt sayfada "#sss" gibi bölüm linkleri ana sayfaya ("/#sss") gider.</summary>

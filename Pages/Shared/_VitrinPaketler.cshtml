@@ -27,7 +27,7 @@
                             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>@m</li>
                         }
                     </ul>
-                    <a class="v-dugme@(p.Onerilen ? " v-dugme-altin" : " v-dugme-cizgi")" href="@link" target="@(dis ? "_blank" : null)" rel="@(dis ? "noopener" : null)">@(string.IsNullOrWhiteSpace(p.Dugme) ? "Bilgi al" : p.Dugme)</a>
+                    <a class="v-dugme@(p.Onerilen ? " v-dugme-altin" : " v-dugme-cizgi")" href="@link" target="@(dis ? "_blank" : null)" rel="@(dis ? "noopener" : null)">@(string.IsNullOrWhiteSpace(p.Dugme) ? "Bilgi al" : Vitrin.DugmeYazisi(s, p.Dugme))</a>
                 </article>
             }
         </div>

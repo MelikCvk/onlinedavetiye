@@ -40,7 +40,7 @@
             @if (!string.IsNullOrWhiteSpace(s.HeroMetin)) {<p class="v-hero-alt" data-v>@s.HeroMetin</p>}
             <div class="v-dugmeler" data-v>
                 @if (!string.IsNullOrWhiteSpace(s.HeroDugme1)) {<a class="v-dugme" href="#tasarimlar">@s.HeroDugme1</a>}
-                @if (!string.IsNullOrWhiteSpace(s.HeroDugme2)) {<a class="v-dugme v-dugme-cizgi" href="@bilgiLinki" target="@hedef" rel="@rel">@if (Model.WhatsAppVar) {@Html.Raw(waSimge)}@s.HeroDugme2</a>}
+                @if (!string.IsNullOrWhiteSpace(s.HeroDugme2)) {<a class="v-dugme v-dugme-cizgi" href="@bilgiLinki" target="@hedef" rel="@rel">@if (Model.WhatsAppVar) {@Html.Raw(waSimge)}@Vitrin.DugmeYazisi(s, s.HeroDugme2)</a>}
             </div>
             @if (s.HeroMaddeler.Any(m => !string.IsNullOrWhiteSpace(m)))
             {
@@ -228,7 +228,7 @@
                         @if (!string.IsNullOrWhiteSpace(s.CagriUst)) {<p class="v-el">@s.CagriUst</p>}
                         <h2>@SiteDeposu.Vurgula(s.CagriBaslik)</h2>
                         @if (!string.IsNullOrWhiteSpace(s.CagriMetin)) {<p>@s.CagriMetin</p>}
-                        @if (!string.IsNullOrWhiteSpace(s.CagriDugme)) {<a class="v-dugme v-dugme-altin" href="@bilgiLinki" target="@hedef" rel="@rel">@if (Model.WhatsAppVar) {@Html.Raw(waSimge)}@s.CagriDugme</a>}
+                        @if (!string.IsNullOrWhiteSpace(s.CagriDugme)) {<a class="v-dugme v-dugme-altin" href="@bilgiLinki" target="@hedef" rel="@rel">@if (Model.WhatsAppVar) {@Html.Raw(waSimge)}@Vitrin.DugmeYazisi(s, s.CagriDugme)</a>}
                     </div>
                 </section>
             }
