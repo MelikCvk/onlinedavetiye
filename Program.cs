@@ -100,6 +100,8 @@ var app = builder.Build();
 app.Services.GetRequiredService<DavetiyeDeposu>();
 app.Services.GetRequiredService<YoneticiDeposu>();
 app.Services.GetRequiredService<SablonDeposu>();
+// Güncelleme sayfası her açılışta paneldeki marka ayarlarıyla yenilenir
+app.Services.GetRequiredService<AyarDeposu>().BakimSayfasiniYaz();
 
 if (!app.Environment.IsDevelopment())
 {
@@ -168,6 +170,13 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapRazorPages();
+
+// Sekme ikonu: panelde logo yüklüyse o, değilse varsayılan işaret
+app.MapGet("/site-ikonu", (AyarDeposu ayarlar) =>
+{
+    var logo = ayarlar.Oku().LogoYolu;
+    return Results.Redirect(logo.StartsWith(DosyaYukleyici.WebYolu, StringComparison.Ordinal) ? logo : "/favicon.svg");
+});
 
 static string SayfaAdresi(HttpRequest r, Davetiye d) => $"{r.Scheme}://{r.Host.ToUriComponent()}/{d.Kod}";
 

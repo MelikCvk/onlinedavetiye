@@ -1,0 +1,50 @@
+@page
+@model DavetiyeWeb.Pages.Yonetim.MarkaModel
+@{
+    ViewData["Title"] = "Logo ve marka";
+    ViewData["Aciklama"] = "Sekme ikonu, panel logosu ve site güncellenirken görünen bekleme sayfası buradan yönetilir.";
+}
+
+@if (Model.Hata is not null)
+{
+    <div class="uyari uyari-hata" role="alert">@Model.Hata</div>
+}
+
+<form method="post" enctype="multipart/form-data" class="form form-dar">
+    <section class="panel">
+        <h2>Logo</h2>
+        <div class="alan">
+            <div style="display:flex;align-items:center;gap:14px;margin-bottom:10px">
+                <img src="@(Model.LogoVar ? Model.LogoYolu : "/favicon.svg")" alt="" style="height:56px;max-width:220px;object-fit:contain">
+                <small>@(Model.LogoVar ? "Yüklediğiniz logo" : "Varsayılan işaret")</small>
+            </div>
+            <label for="Logo">Yeni logo (PNG, JPG veya WebP)</label>
+            <input asp-for="Logo" type="file" accept="image/png,image/jpeg,image/webp">
+            <p class="ipucu">Şeffaf arka planlı, kare ya da yatay PNG önerilir. Güncelleme sayfasına gömülebilmesi için en fazla 1 MB olmalı.</p>
+            @if (Model.LogoVar)
+            {
+                <label class="secim"><input asp-for="LogoKaldir" type="checkbox"> Logoyu kaldır, varsayılan işarete dön</label>
+            }
+        </div>
+        <div class="alan">
+            <label for="MarkaAdi">Marka adı</label>
+            <input asp-for="MarkaAdi" maxlength="40" required>
+        </div>
+        <label class="secim"><input asp-for="MarkaAdiGoster" type="checkbox"> Logo yüklüyken marka adını logonun yanında da göster</label>
+    </section>
+
+    <section class="panel">
+        <h2>Güncelleme sayfası</h2>
+        <p class="panel-alt">Yeni sürüm yüklenirken ziyaretçilerin birkaç saniye gördüğü sayfa. Değişiklik bir sonraki yayında görünür.</p>
+        <div class="alan">
+            <label for="BakimBaslik">Başlık</label>
+            <input asp-for="BakimBaslik" maxlength="80" required>
+        </div>
+        <div class="alan">
+            <label for="BakimMetin">Açıklama</label>
+            <textarea asp-for="BakimMetin" rows="3" maxlength="240" required></textarea>
+        </div>
+        <p><a href="/yonetim/marka?handler=Onizle" target="_blank" rel="noopener" class="d d-kucuk d-ikincil">Kayıtlı hâlini önizle</a></p>
+    </section>
+    <div class="kaydet-cubugu"><button type="submit" class="d d-ana">Kaydet</button></div>
+</form>

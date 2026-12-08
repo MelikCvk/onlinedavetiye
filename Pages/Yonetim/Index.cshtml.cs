@@ -31,10 +31,27 @@ public class IndexModel(DavetiyeDeposu depo, AyarDeposu ayarlar) : PageModel
 
     public Microsoft.AspNetCore.Mvc.IActionResult OnPostAyar(string? sureDolunca)
     {
-        ayarlar.Kaydet(new Ayarlar { SureDolunca = sureDolunca == "sil" ? "sil" : "pasif", WhatsApp = ayarlar.Oku().WhatsApp });
+        var a = ayarlar.Oku().Kopya();
+        a.SureDolunca = sureDolunca == "sil" ? "sil" : "pasif";
+        ayarlar.Kaydet(a);
         TempData["Bilgi"] = sureDolunca == "sil"
             ? "Süresi dolan davetiyeler artık tamamen silinecek."
             : "Süresi dolan davetiyeler pasife alınacak; linki yeniden kullanabilirsiniz.";
         return RedirectToPage();
     }
+<<<<<<< Updated upstream
+=======
+
+    public Microsoft.AspNetCore.Mvc.IActionResult OnPostWhatsApp(string? whatsapp)
+    {
+        var no = new string((whatsapp ?? "").Where(char.IsAsciiDigit).ToArray());
+        if (no.StartsWith('0')) no = "9" + no;               // 05xx → 905xx
+        else if (no.Length == 10 && no.StartsWith('5')) no = "90" + no; // 5xx → 905xx
+        var a = ayarlar.Oku().Kopya();
+        a.WhatsApp = no;
+        ayarlar.Kaydet(a);
+        TempData["Bilgi"] = no.Length == 0 ? "WhatsApp numarası kaldırıldı; butonlar iletişim sayfasına gider." : $"Tanıtım sayfasındaki WhatsApp butonları +{no} numarasına yönlenecek.";
+        return RedirectToPage();
+    }
+>>>>>>> Stashed changes
 }

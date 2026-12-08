@@ -1,3 +1,4 @@
+@inject AyarDeposu MarkaAyarlari
 @{
     var sayfa = ViewContext.RouteData.Values["page"] as string ?? "";
     var yeni = sayfa == "/Yonetim/Duzenle" && string.IsNullOrEmpty(Context.Request.Query["id"]);
@@ -8,7 +9,11 @@
         ("/Yonetim/BilgiIste", "Bilgi iste", "sohbet", sayfa == "/Yonetim/BilgiIste"),
         ("/Yonetim/Sablonlar", "Şablonlar", "liste", sayfa is "/Yonetim/Sablonlar" or "/Yonetim/Sablon"),
         ("/Yonetim/Muzikler", "Müzikler", "muzik", sayfa == "/Yonetim/Muzikler"),
+<<<<<<< Updated upstream
         ("/Yonetim/Site", "Site içeriği", "magaza", sayfa == "/Yonetim/Site"),
+=======
+        ("/Yonetim/Marka", "Logo ve marka", "yildiz", sayfa == "/Yonetim/Marka"),
+>>>>>>> Stashed changes
         ("/Yonetim/Sifre", "Hesap ve şifre", "kalkan", sayfa == "/Yonetim/Sifre")
     };
     var bilgi = TempData["Bilgi"] as string;
@@ -20,15 +25,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="robots" content="noindex, nofollow">
     <title>@ViewData["Title"] · Davetiye Yönetim</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/site-ikonu">
     <link rel="stylesheet" href="~/assets/yonetim.css" asp-append-version="true">
 </head>
 <body class="yonetim">
 <div class="duzen">
     <aside class="yan">
         <a class="yan-marka" href="/yonetim">
-            <img src="/favicon.svg" alt="" width="36" height="36">
-            <span><b>ÇevikPos Davetiye</b><small>Yönetim paneli</small></span>
+            <img src="/site-ikonu" alt="" style="object-fit:contain" width="36" height="36">
+            <span><b>@MarkaAyarlari.Oku().MarkaAdi</b><small>Yönetim paneli</small></span>
         </a>
         <nav class="yan-menu" aria-label="Yönetim menüsü">
             @foreach (var m in menu)

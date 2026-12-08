@@ -93,21 +93,13 @@ jobs:
           fi
 
           # 1) Bakım sayfası: IIS uygulamayı durdurur, DLL kilitleri kalkar.
-          #    cevikpos.com panelinde yüklü logo varsa sayfaya gömülür; yoksa varsayılan işaret kalır.
+          #    Sitenin panelden ürettiği sürüm (logo, marka adı, metin) varsa o kullanılır.
           BAKIM=deploy/app_offline.htm
-          if tur=$(curl -fsSL --max-time 20 --max-filesize 1048576 -o marka-logo -w '%{content_type}' https://cevikpos.com/marka-logosu 2>/dev/null) \
-             && [[ "${tur%%;*}" =~ ^image/(png|jpeg|webp|svg\+xml)$ ]] && [ -s marka-logo ]; then
-            python3 - "${tur%%;*}" <<'PY'
-          import base64, re, sys
-          veri = base64.b64encode(open("marka-logo", "rb").read()).decode()
-          html = open("deploy/app_offline.htm", encoding="utf-8").read()
-          img = f'<img src="data:{sys.argv[1]};base64,{veri}" alt="ÇevikPos">'
-          html = re.sub(r'(<div class="marka">)<svg.*?</svg>', lambda m: m.group(1) + img, html, count=1, flags=re.S)
-          open("bakim.htm", "w", encoding="utf-8").write(html)
-          PY
-            BAKIM=bakim.htm; echo "Bakım sayfası: cevikpos.com logosu ile"
+          if ftp -o bakim.htm "ftp://$FTP_SERVER${SITE_DIR}App_Data/bakim.htm" 2>/dev/null \
+             && [ -s bakim.htm ] && grep -q '</html>' bakim.htm; then
+            BAKIM=bakim.htm; echo "Bakım sayfası: panel ayarlarıyla"
           else
-            echo "Bakım sayfası: varsayılan işaret (cevikpos.com'da yüklü logo bulunamadı)"
+            echo "Bakım sayfası: varsayılan"
           fi
           yukle "$BAKIM" "${SITE_DIR}app_offline.htm"
           sleep 10
