@@ -60,6 +60,19 @@ jobs:
           retention-days: 30
           if-no-files-found: error
 
+      - name: Google Drive kopyası
+        continue-on-error: true
+        env:
+          GDRIVE_TOKEN: ${{ secrets.GDRIVE_TOKEN }}
+        run: |
+          if [ -z "$GDRIVE_TOKEN" ]; then echo "GDRIVE_TOKEN tanımlı değil; Drive kopyası atlandı."; exit 0; fi
+          sudo apt-get install -y -qq rclone >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq rclone >/dev/null)
+          export RCLONE_CONFIG_DRIVE_TYPE=drive RCLONE_CONFIG_DRIVE_SCOPE=drive RCLONE_CONFIG_DRIVE_TOKEN="$GDRIVE_TOKEN"
+          hedef="drive:CevikPOS Yedekler/davetiye"
+          rclone copy --no-traverse davetiye-*.enc "$hedef"
+          rclone delete --min-age 30d "$hedef"
+          echo "Drive: $(rclone lsf "$hedef" | wc -l) yedek ($hedef)" | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Özet
         run: |
           echo "Yedek alındı: davetiye-yedek-$ZAMAN ($(find yedek/App_Data -type f | wc -l) dosya, 30 gün saklanır)." >> "$GITHUB_STEP_SUMMARY"
