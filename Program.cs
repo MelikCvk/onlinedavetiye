@@ -46,6 +46,7 @@ builder.Services.AddSingleton<LcvSiniri>();
 builder.Services.AddSingleton<AlbumSiniri>();
 builder.Services.AddSingleton<SablonDeposu>();
 builder.Services.AddHostedService<Temizlik>();
+builder.Services.AddHostedService<SicakTutma>(); // siteler uykuya düşmesin (ilk açılış gecikmesi)
 
 // Oturum çerezleri uygulama yeniden başlasa da geçerli kalsın
 builder.Services.AddDataProtection()
