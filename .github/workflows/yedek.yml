@@ -64,10 +64,18 @@ jobs:
         continue-on-error: true
         env:
           GDRIVE_TOKEN: ${{ secrets.GDRIVE_TOKEN }}
+          GDRIVE_CONFIG: ${{ secrets.GDRIVE_CONFIG }}
         run: |
-          if [ -z "$GDRIVE_TOKEN" ]; then echo "GDRIVE_TOKEN tanımlı değil; Drive kopyası atlandı."; exit 0; fi
+          # İki yol: GDRIVE_TOKEN (rclone authorize "drive" çıktısı) ya da GDRIVE_CONFIG
+          # (kendi Google bağlantısıyla "rclone config show drive" çıktısının tamamı).
+          if [ -z "$GDRIVE_TOKEN" ] && [ -z "$GDRIVE_CONFIG" ]; then echo "Drive anahtarı tanımlı değil; Drive kopyası atlandı."; exit 0; fi
           sudo apt-get install -y -qq rclone >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq rclone >/dev/null)
-          export RCLONE_CONFIG_DRIVE_TYPE=drive RCLONE_CONFIG_DRIVE_SCOPE=drive RCLONE_CONFIG_DRIVE_TOKEN="$GDRIVE_TOKEN"
+          if [ -n "$GDRIVE_CONFIG" ]; then
+            mkdir -p ~/.config/rclone && printf '%s\n' "$GDRIVE_CONFIG" > ~/.config/rclone/rclone.conf
+            grep -q '^\[drive\]' ~/.config/rclone/rclone.conf || { echo "::warning::GDRIVE_CONFIG içinde [drive] bölümü yok."; exit 0; }
+          else
+            export RCLONE_CONFIG_DRIVE_TYPE=drive RCLONE_CONFIG_DRIVE_SCOPE=drive RCLONE_CONFIG_DRIVE_TOKEN="$GDRIVE_TOKEN"
+          fi
           hedef="drive:CevikPOS Yedekler/davetiye"
           rclone copy --no-traverse davetiye-*.enc "$hedef"
           rclone delete --min-age 30d "$hedef"
