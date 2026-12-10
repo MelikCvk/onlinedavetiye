@@ -33,13 +33,21 @@
     var gunAdi = d.Tarih.ToString("dddd", Gorunum.Tr);
     var harita2 = harita;
     var stil = Stiller.Imza(d.Stil) ? d.Stil : "sinematik";
-    var parcacik = stil switch { "yuzuk" or "sehzade" => "parilti", "parti" => "konfeti", "balon" or "bogaz" => "", "gece" => "yildiz", "botanik" => "yesil", "lale" => "kivilcim", "masal" => "konfeti", "mektup" => "toz", "editoryal" => "", _ => "yaprak" };
-    var cerceveli = stil is "botanik" or "lale" or "mektup" or "masal" or "yuzuk" or "parti" or "sehzade";
+    var parcacik = stil switch { "yuzuk" or "sehzade" => "parilti", "parti" => "konfeti", "balon" or "bogaz" => "", "gece" => "yildiz", "botanik" => "yesil", "lale" => "kivilcim", "masal" => "konfeti", "mektup" => "toz", "editoryal" => "",
+        "deco" => "parilti", "ege" => "begonvil", "kis" => "kar", "sampanya" => "kabarcik", "kagit" => "kalp", "kurdele" => "toz", "duvak" => "pul", "uzay" => "yildiz", "karinca" => "konfeti", "okyanus" => "kabarcik", "cini" or "kinadesen" or "neon" => "", _ => "yaprak" };
+    var cerceveli = stil is "botanik" or "lale" or "mektup" or "masal" or "yuzuk" or "parti" or "sehzade" || (Stiller.Ek(stil) && stil != "duvak");
+    var ek = Stiller.Ek(stil);
     // Fotoğraf yoksa yerine illüstrasyon gösteren düzenler
-    var fotosuzOlur = stil is "masal" or "parti" or "sehzade";
-    var dikeyPerde = stil is "masal" or "yuzuk" or "parti" or "sehzade";
+    var fotosuzOlur = stil is "masal" or "parti" or "sehzade" or "uzay" or "karinca" or "okyanus";
+    var dikeyPerde = stil is "masal" or "yuzuk" or "parti" or "sehzade" or "kis" or "sampanya" or "cini" or "kinadesen" or "uzay" or "karinca" or "okyanus" or "ege";
+    // Ek koleksiyonda açılışta monogram gösterenler (diğerlerinde sahne nesnesi öne çıkar)
+    var ekMonogram = stil is "deco" or "duvak" or "kagit";
     // Şehzade tacı (açılış ve kahraman)
     const string tac = "<svg class=\"tac\" viewBox=\"0 0 120 104\" aria-hidden=\"true\"><defs><linearGradient id=\"tacA\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#a8741f\"/><stop offset=\".35\" stop-color=\"#ffe9a3\"/><stop offset=\".6\" stop-color=\"#d4a03c\"/><stop offset=\"1\" stop-color=\"#fff1c4\"/></linearGradient></defs><path d=\"M14 74 9 32l25 20 12-34 14 26 14-26 12 34 25-20-5 42z\" fill=\"url(#tacA)\" stroke=\"#8a5a14\" stroke-width=\".8\"/><rect x=\"13\" y=\"72\" width=\"94\" height=\"18\" rx=\"3\" fill=\"url(#tacA)\" stroke=\"#8a5a14\" stroke-width=\".8\"/><circle cx=\"9\" cy=\"30\" r=\"4.5\" fill=\"#fff8e6\"/><circle cx=\"46\" cy=\"16\" r=\"4.5\" fill=\"#fff8e6\"/><circle cx=\"74\" cy=\"16\" r=\"4.5\" fill=\"#fff8e6\"/><circle cx=\"111\" cy=\"30\" r=\"4.5\" fill=\"#fff8e6\"/><circle cx=\"60\" cy=\"10\" r=\"6\" fill=\"url(#tacA)\" stroke=\"#8a5a14\" stroke-width=\".8\"/><path d=\"M60 0v8M56 4h8\" stroke=\"#d4a03c\" stroke-width=\"2.4\"/><circle cx=\"36\" cy=\"81\" r=\"4\" fill=\"#c1121f\"/><circle cx=\"60\" cy=\"81\" r=\"5\" fill=\"#1d4ed8\"/><circle cx=\"84\" cy=\"81\" r=\"4\" fill=\"#0f9d58\"/><path d=\"M60 46l5 9-5 9-5-9z\" fill=\"#c1121f\"/><circle cx=\"30\" cy=\"60\" r=\"2.6\" fill=\"#1d4ed8\"/><circle cx=\"90\" cy=\"60\" r=\"2.6\" fill=\"#1d4ed8\"/></svg>";
+    // Ek koleksiyon çizimleri (satır içi: içlerindeki parçalar CSS ile canlandırılır)
+    const string mandala = "<svg class='mandala-svg' viewBox='0 0 200 200'><g class='cizgiler'><path pathLength='1' class='m0' d='M100 88a12 12 0 1 0 .01 0z'/><path pathLength='1' class='m0' d='M100 94a6 6 0 1 0 .01 0z'/><path pathLength='1' class='m1' d='M96.6 86.4Q88.8 72.2 100 60Q111.2 72.2 103.4 86.4M107.2 88Q111.7 72.4 128.3 71.7Q127.6 88.3 112 92.8M113.6 96.6Q127.8 88.8 140 100Q127.8 111.2 113.6 103.4M112 107.2Q127.6 111.7 128.3 128.3Q111.7 127.6 107.2 112M103.4 113.6Q111.2 127.8 100 140Q88.8 127.8 96.6 113.6M92.8 112Q88.3 127.6 71.7 128.3Q72.4 111.7 88 107.2M86.4 103.4Q72.2 111.2 60 100Q72.2 88.8 86.4 96.6M88 92.8Q72.4 88.3 71.7 71.7Q88.3 72.4 92.8 88'/><path pathLength='1' class='m1' d='M100 82L100 68M112.7 87.3L122.6 77.4M118 100L132 100M112.7 112.7L122.6 122.6M100 118L100 132M87.3 112.7L77.4 122.6M82 100L68 100M87.3 87.3L77.4 77.4'/><path pathLength='1' class='m2' d='M100 54a46 46 0 1 0 .01 0z'/><path pathLength='1' class='m3' d='M93.3 52.5Q85.6 37.6 100 26Q112.2 37.2 106.7 52.5M112 53.5Q110.6 36.9 128.3 31.6Q135.3 46.6 124.4 58.6M128.9 61.7Q133.9 45.7 152.3 47.7Q153.1 64.2 138.3 71.1M141.4 75.6Q152.1 62.8 168.4 71.7Q162.7 87.2 146.5 88M147.5 93.3Q162.4 85.6 174 100Q162.8 112.2 147.5 106.7M146.5 112Q163.1 110.6 168.4 128.3Q153.4 135.3 141.4 124.4M138.3 128.9Q154.3 133.9 152.3 152.3Q135.8 153.1 128.9 138.3M124.4 141.4Q137.2 152.1 128.3 168.4Q112.8 162.7 112 146.5M106.7 147.5Q114.4 162.4 100 174Q87.8 162.8 93.3 147.5M88 146.5Q89.4 163.1 71.7 168.4Q64.7 153.4 75.6 141.4M71.1 138.3Q66.1 154.3 47.7 152.3Q46.9 135.8 61.7 128.9M58.6 124.4Q47.9 137.2 31.6 128.3Q37.3 112.8 53.5 112M52.5 106.7Q37.6 114.4 26 100Q37.2 87.8 52.5 93.3M53.5 88Q36.9 89.4 31.6 71.7Q46.6 64.7 58.6 75.6M61.7 71.1Q45.7 66.1 47.7 47.7Q64.2 46.9 71.1 61.7M75.6 58.6Q62.8 47.9 71.7 31.6Q87.2 37.3 88 53.5'/><path pathLength='1' class='m3' d='M97.3 48.1L100 34L102.7 48.1M117.4 51L125.3 39L122.4 53.1M134.8 61.4L146.7 53.3L138.6 65.2M146.9 77.6L161 74.7L149 82.6M151.9 97.3L166 100L151.9 102.7M149 117.4L161 125.3L146.9 122.4M138.6 134.8L146.7 146.7L134.8 138.6M122.4 146.9L125.3 161L117.4 149M102.7 151.9L100 166L97.3 151.9M82.6 149L74.7 161L77.6 146.9M65.2 138.6L53.3 146.7L61.4 134.8M53.1 122.4L39 125.3L51 117.4M48.1 102.7L34 100L48.1 97.3M51 82.6L39 74.7L53.1 77.6M61.4 65.2L53.3 53.3L65.2 61.4M77.6 53.1L74.7 39L82.6 51'/><path pathLength='1' class='m4' d='M100 20Q111.7 10.8 120.7 22.7Q134.4 16.9 140 30.7Q154.8 28.6 156.6 43.4Q171.4 45.2 169.3 60Q183.1 65.6 177.3 79.3Q189.2 88.3 180 100Q189.2 111.7 177.3 120.7Q183.1 134.4 169.3 140Q171.4 154.8 156.6 156.6Q154.8 171.4 140 169.3Q134.4 183.1 120.7 177.3Q111.7 189.2 100 180Q88.3 189.2 79.3 177.3Q65.6 183.1 60 169.3Q45.2 171.4 43.4 156.6Q28.6 154.8 30.7 140Q16.9 134.4 22.7 120.7Q10.8 111.7 20 100Q10.8 88.3 22.7 79.3Q16.9 65.6 30.7 60Q28.6 45.2 43.4 43.4Q45.2 28.6 60 30.7Q65.6 16.9 79.3 22.7Q88.3 10.8 100 20'/><path pathLength='1' class='m4' d='M100 22a78 78 0 1 0 .01 0z'/></g><g class='noktalar'><circle class='nokta' cx='112.3' cy='6.8' r='1.6'/><circle class='nokta' cx='136' cy='13.2' r='1.6'/><circle class='nokta' cx='157.2' cy='25.4' r='1.6'/><circle class='nokta' cx='174.6' cy='42.8' r='1.6'/><circle class='nokta' cx='186.8' cy='64' r='1.6'/><circle class='nokta' cx='193.2' cy='87.7' r='1.6'/><circle class='nokta' cx='193.2' cy='112.3' r='1.6'/><circle class='nokta' cx='186.8' cy='136' r='1.6'/><circle class='nokta' cx='174.6' cy='157.2' r='1.6'/><circle class='nokta' cx='157.2' cy='174.6' r='1.6'/><circle class='nokta' cx='136' cy='186.8' r='1.6'/><circle class='nokta' cx='112.3' cy='193.2' r='1.6'/><circle class='nokta' cx='87.7' cy='193.2' r='1.6'/><circle class='nokta' cx='64' cy='186.8' r='1.6'/><circle class='nokta' cx='42.8' cy='174.6' r='1.6'/><circle class='nokta' cx='25.4' cy='157.2' r='1.6'/><circle class='nokta' cx='13.2' cy='136' r='1.6'/><circle class='nokta' cx='6.8' cy='112.3' r='1.6'/><circle class='nokta' cx='6.8' cy='87.7' r='1.6'/><circle class='nokta' cx='13.2' cy='64' r='1.6'/><circle class='nokta' cx='25.4' cy='42.8' r='1.6'/><circle class='nokta' cx='42.8' cy='25.4' r='1.6'/><circle class='nokta' cx='64' cy='13.2' r='1.6'/><circle class='nokta' cx='87.7' cy='6.8' r='1.6'/><circle class='nokta' cx='108.6' cy='56.8' r='1.3'/><circle class='nokta' cx='124.4' cy='63.4' r='1.3'/><circle class='nokta' cx='136.6' cy='75.6' r='1.3'/><circle class='nokta' cx='143.2' cy='91.4' r='1.3'/><circle class='nokta' cx='143.2' cy='108.6' r='1.3'/><circle class='nokta' cx='136.6' cy='124.4' r='1.3'/><circle class='nokta' cx='124.4' cy='136.6' r='1.3'/><circle class='nokta' cx='108.6' cy='143.2' r='1.3'/><circle class='nokta' cx='91.4' cy='143.2' r='1.3'/><circle class='nokta' cx='75.6' cy='136.6' r='1.3'/><circle class='nokta' cx='63.4' cy='124.4' r='1.3'/><circle class='nokta' cx='56.8' cy='108.6' r='1.3'/><circle class='nokta' cx='56.8' cy='91.4' r='1.3'/><circle class='nokta' cx='63.4' cy='75.6' r='1.3'/><circle class='nokta' cx='75.6' cy='63.4' r='1.3'/><circle class='nokta' cx='91.4' cy='56.8' r='1.3'/></g></svg>";
+    const string roket = "<svg class='roket-svg' viewBox='0 0 60 120'><defs><linearGradient id='rkGovde' x1='0' x2='1'><stop offset='0' stop-color='#c9d3e3'/><stop offset='.45' stop-color='#ffffff'/><stop offset='1' stop-color='#9aa8bf'/></linearGradient><linearGradient id='rkKirmizi' x1='0' x2='1'><stop offset='0' stop-color='#c2261c'/><stop offset='.5' stop-color='#ff5a3c'/><stop offset='1' stop-color='#a51d14'/></linearGradient></defs><path d='M14 78 2 100l14-6zM46 78l12 22-14-6z' fill='url(#rkKirmizi)'/><path d='M30 4C16 18 12 40 14 92h32c2-52-2-74-16-88z' fill='url(#rkGovde)'/><path d='M30 4c-6 6-10 13-12 22h24c-2-9-6-16-12-22z' fill='url(#rkKirmizi)'/><circle cx='30' cy='46' r='9' fill='#1b3a6b' stroke='#9aa8bf' stroke-width='3'/><circle cx='27' cy='43' r='3' fill='#7fc3ff' opacity='.8'/><path d='M26 92v12M34 92v12' stroke='#7c879a' stroke-width='3'/><rect x='20' y='90' width='20' height='6' rx='2' fill='#7c879a'/><path d='M30 74v18' stroke='url(#rkKirmizi)' stroke-width='5'/></svg>";
+    const string karinca = "<svg class='karinca-svg' viewBox='0 0 240 214'><defs><linearGradient id='krAltin' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#a8742f'/><stop offset='.4' stop-color='#f7e2a4'/><stop offset='.7' stop-color='#c8963f'/><stop offset='1' stop-color='#fff0c2'/></linearGradient><clipPath id='krTente'><path d='M120 14 16 74h208z'/></clipPath></defs><g clip-path='url(#krTente)'><path d='M120 14 16 74h20.8z' fill='#d62839'/><path d='M120 14 36.8 74h20.8z' fill='#fff4e0'/><path d='M120 14 57.6 74h20.8z' fill='#d62839'/><path d='M120 14 78.4 74h20.8z' fill='#fff4e0'/><path d='M120 14 99.2 74h20.8z' fill='#d62839'/><path d='M120 14 120 74h20.8z' fill='#fff4e0'/><path d='M120 14 140.8 74h20.8z' fill='#d62839'/><path d='M120 14 161.6 74h20.8z' fill='#fff4e0'/><path d='M120 14 182.4 74h20.8z' fill='#d62839'/><path d='M120 14 203.2 74h20.8z' fill='#fff4e0'/></g><path d='M120 14 16 74h208z' fill='none' stroke='url(#krAltin)' stroke-width='2'/><path d='M120 2v14' stroke='url(#krAltin)' stroke-width='3'/><path d='M120 2l14 5-14 5z' fill='#d62839'/><circle cx='120' cy='15' r='4' fill='url(#krAltin)'/><path d='M16 74q10.4 14 20.8 0z' fill='#d62839' stroke='url(#krAltin)' stroke-width='1'/><path d='M36.8 74q10.4 14 20.8 0z' fill='#fff4e0' stroke='url(#krAltin)' stroke-width='1'/><path d='M57.6 74q10.4 14 20.8 0z' fill='#d62839' stroke='url(#krAltin)' stroke-width='1'/><path d='M78.4 74q10.4 14 20.8 0z' fill='#fff4e0' stroke='url(#krAltin)' stroke-width='1'/><path d='M99.2 74q10.4 14 20.8 0z' fill='#d62839' stroke='url(#krAltin)' stroke-width='1'/><path d='M120 74q10.4 14 20.8 0z' fill='#fff4e0' stroke='url(#krAltin)' stroke-width='1'/><path d='M140.8 74q10.4 14 20.8 0z' fill='#d62839' stroke='url(#krAltin)' stroke-width='1'/><path d='M161.6 74q10.4 14 20.8 0z' fill='#fff4e0' stroke='url(#krAltin)' stroke-width='1'/><path d='M182.4 74q10.4 14 20.8 0z' fill='#d62839' stroke='url(#krAltin)' stroke-width='1'/><path d='M203.2 74q10.4 14 20.8 0z' fill='#fff4e0' stroke='url(#krAltin)' stroke-width='1'/><rect x='12' y='72' width='216' height='5' rx='2' fill='url(#krAltin)'/><circle class='kr-ampul' cx='16' cy='77' r='2.6'/><circle class='kr-ampul' cx='36.8' cy='77' r='2.6'/><circle class='kr-ampul' cx='57.6' cy='77' r='2.6'/><circle class='kr-ampul' cx='78.4' cy='77' r='2.6'/><circle class='kr-ampul' cx='99.2' cy='77' r='2.6'/><circle class='kr-ampul' cx='120' cy='77' r='2.6'/><circle class='kr-ampul' cx='140.8' cy='77' r='2.6'/><circle class='kr-ampul' cx='161.6' cy='77' r='2.6'/><circle class='kr-ampul' cx='182.4' cy='77' r='2.6'/><circle class='kr-ampul' cx='203.2' cy='77' r='2.6'/><circle class='kr-ampul' cx='224' cy='77' r='2.6'/><rect x='114' y='77' width='12' height='120' fill='url(#krAltin)'/><rect x='108' y='77' width='24' height='10' fill='#d62839'/><g class='kr-at a1'><path d='M52 77v118' stroke='url(#krAltin)' stroke-width='3'/><g transform='translate(34 120)'><path d='M0 14c3-7 10-10 17-10h9l5-7c2-2 5-2 7 0l3 5c1 2 0 4-2 4h-4l-2 5c0 6-3 9-8 10l1 9h-4l-2-8h-9l-4 8h-4l1-9c-3-1-5-3-5-6z' fill='#ffffff' stroke='#7a4b12' stroke-width='1.4'/><path d='M12 6h14v4H12z' fill='#d62839'/><circle cx='34' cy='-1' r='1.3' fill='#3a2a1a'/></g></g><g class='kr-at a2'><path d='M120 77v118' stroke='url(#krAltin)' stroke-width='3'/><g transform='translate(102 120)'><path d='M0 14c3-7 10-10 17-10h9l5-7c2-2 5-2 7 0l3 5c1 2 0 4-2 4h-4l-2 5c0 6-3 9-8 10l1 9h-4l-2-8h-9l-4 8h-4l1-9c-3-1-5-3-5-6z' fill='#f6c453' stroke='#7a4b12' stroke-width='1.4'/><path d='M12 6h14v4H12z' fill='#d62839'/><circle cx='34' cy='-1' r='1.3' fill='#3a2a1a'/></g></g><g class='kr-at a3'><path d='M188 77v118' stroke='url(#krAltin)' stroke-width='3'/><g transform='translate(170 120)'><path d='M0 14c3-7 10-10 17-10h9l5-7c2-2 5-2 7 0l3 5c1 2 0 4-2 4h-4l-2 5c0 6-3 9-8 10l1 9h-4l-2-8h-9l-4 8h-4l1-9c-3-1-5-3-5-6z' fill='#9fd6e8' stroke='#7a4b12' stroke-width='1.4'/><path d='M12 6h14v4H12z' fill='#d62839'/><circle cx='34' cy='-1' r='1.3' fill='#3a2a1a'/></g></g><path d='M20 196h200l-10 14H30z' fill='#d62839'/><rect x='14' y='192' width='212' height='6' rx='3' fill='url(#krAltin)'/><circle class='kr-ampul' cx='34' cy='204' r='2.4'/><circle class='kr-ampul' cx='55.5' cy='204' r='2.4'/><circle class='kr-ampul' cx='77' cy='204' r='2.4'/><circle class='kr-ampul' cx='98.5' cy='204' r='2.4'/><circle class='kr-ampul' cx='120' cy='204' r='2.4'/><circle class='kr-ampul' cx='141.5' cy='204' r='2.4'/><circle class='kr-ampul' cx='163' cy='204' r='2.4'/><circle class='kr-ampul' cx='184.5' cy='204' r='2.4'/><circle class='kr-ampul' cx='206' cy='204' r='2.4'/></svg>";
     // Sahneli düzenler: açılışta canlı illüstrasyon oynar, kamera gökyüzüne kayar, isimler sonra belirir
     var sahne = stil is "araba" or "balon" or "bogaz";
     var gg = stil switch { "araba" => 1.2, "balon" => 1.0, "bogaz" => 1.2, _ => 0.0 };
@@ -57,6 +65,19 @@
         "sehzade" => "M4 15h84M152 15h84M100 25h40M100 25l-4-15 11 8 9-13 4 9 4-9 9 13 11-8-4 15",
         "masal" => "M4 15c10-8 20 8 30 0s20 8 30 0 20 8 30 0M146 15c10-8 20 8 30 0s20 8 30 0 20 8 30 0M120 5l2.8 6 6.6.8-4.9 4.5 1.3 6.5-5.8-3.3-5.8 3.3 1.3-6.5-4.9-4.5 6.6-.8z",
         "mektup" => "M4 15h236M4 19h236",
+        "deco" => "M4 15h80M160 15h80M120 3l12 12-12 12-12-12zM120 9l6 6-6 6-6-6zM96 15h8M136 15h8M88 11v8M152 11v8",
+        "ege" => "M4 17c10-6 20 6 30 0s20 6 30 0 20 6 30 0M146 17c10-6 20 6 30 0s20 6 30 0 20 6 30 0M120 6c-4 4-9 4-12 1 1 5 6 8 12 6 6 2 11-1 12-6-3 3-8 3-12-1zM120 13v12",
+        "kis" => "M4 15h88M148 15h88M120 3v24M109.6 9l20.8 12M109.6 21l20.8-12M116 5l4 4 4-4M116 25l4-4 4 4",
+        "sampanya" => "M4 15h84M156 15h84M106 4l6 12h-8zM134 4l-6 12h8zM108 16v8M132 16v8M103 24h10M127 24h10M120 2v4M116 8l-2-2M124 8l2-2",
+        "kagit" => "M4 15h82M154 15h82M120 25c-9-6-14-10-14-15a6 6 0 0 1 14-3 6 6 0 0 1 14 3c0 5-5 9-14 15z",
+        "kurdele" => "M4 15h84M156 15h84M120 15c-8-9-20-9-20 0s12 9 20 0zM120 15c8-9 20-9 20 0s-12 9-20 0zM116 15l-8 12M124 15l8 12",
+        "cini" => "M4 15h86M150 15h86M120 2l4 9 9 4-9 4-4 9-4-9-9-4 9-4zM120 9a6 6 0 1 0 .01 0M98 15a3 3 0 1 0 .01 0M142 15a3 3 0 1 0 .01 0",
+        "duvak" => "M4 9h232M14 9v5M34 9v5M54 9v5M74 9v5M94 9v5M146 9v5M166 9v5M186 9v5M206 9v5M226 9v5M120 9v10M114 19a6 6 0 1 0 12 0 6 6 0 1 0-12 0",
+        "kinadesen" => "M4 15h80M156 15h80M120 4c6 4 6 18 0 22-6-4-6-18 0-22zM100 15c4-6 12-6 16 0-4 6-12 6-16 0zM140 15c-4-6-12-6-16 0 4 6 12 6 16 0zM92 15h0M148 15h0M88 15a2 2 0 1 0 .01 0M152 15a2 2 0 1 0 .01 0",
+        "uzay" => "M4 15h84M156 15h84M120 3c5 4 7 10 6 17h-12c-1-7 1-13 6-17zM114 20l-4 6h20l-4-6M117 26l3 3 3-3M120 11a2 2 0 1 0 .01 0",
+        "karinca" => "M4 15h80M160 15h80M100 12l20-9 20 9zM104 12v14M120 12v14M136 12v14M100 26h40",
+        "neon" => "M4 15h236",
+        "okyanus" => "M4 17c10-6 20 6 30 0s20 6 30 0 20 6 30 0M146 17c10-6 20 6 30 0s20 6 30 0 20 6 30 0M108 15c4-6 14-7 22 0-8 7-18 6-22 0zM130 15l8-5v10zM114 14a1 1 0 1 0 .01 0",
         "editoryal" => "M4 15h232",
         _ => "M4 15h86M150 15h86M120 4c-6 6-6 16 0 22 6-6 6-16 0-22zM104 15c4-5 10-5 14 0-4 5-10 5-14 0zM136 15c-4-5-10-5-14 0 4 5 10 5 14 0zM90 15c3-3 6-3 9 0-3 3-6 3-9 0zM150 15c-3-3-6-3-9 0 3 3 6 3 9 0z"
     };
@@ -79,7 +100,7 @@
 
 @* ---------- Açılış: her imza düzeninin kendi sahnesi; dokununca .acildi ---------- *@
 @{
-    var perdeSure = stil switch { "araba" or "balon" or "bogaz" => 700, "yuzuk" => 2200, "parti" => 1900, "sehzade" => 1800, "mektup" => 2300, "lale" => 1900, "botanik" => 1700, "masal" => 1700, "editoryal" => 1300, _ => 1400 };
+    var perdeSure = stil switch { "araba" or "balon" or "bogaz" => 700, "deco" => 1700, "ege" => 1900, "kis" => 2100, "sampanya" => 1900, "kagit" => 1600, "kurdele" => 1900, "cini" => 1800, "duvak" => 1800, "kinadesen" => 1700, "uzay" => 2300, "karinca" => 2000, "neon" => 1500, "okyanus" => 2000, "yuzuk" => 2200, "parti" => 1900, "sehzade" => 1800, "mektup" => 2300, "lale" => 1900, "botanik" => 1700, "masal" => 1700, "editoryal" => 1300, _ => 1400 };
 }
 <div class="perde perde-@stil@(sahne ? " perde-sahne" : "")@(dikeyPerde ? " perde-dikey" : "")" data-zarf="@perdeSure" @(acilisGizli ? "hidden" : null)>
     @switch (stil)
@@ -144,6 +165,90 @@
             <div class="kadife kadife-sol" aria-hidden="true"></div>
             <div class="kadife kadife-sag" aria-hidden="true"></div>
             break;
+        case "deco":
+            <div class="deco-isin" aria-hidden="true"></div>
+            <div class="deco-kapi deco-sol" aria-hidden="true"><i></i></div>
+            <div class="deco-kapi deco-sag" aria-hidden="true"><i></i></div>
+            break;
+        case "ege":
+            <div class="ege-deniz" aria-hidden="true"><i></i></div>
+            <div class="ege-kapi" aria-hidden="true">
+                <div class="ege-begonvil"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="ege-kanat ege-ks"><i></i><i></i></div>
+                <div class="ege-kanat ege-kd"><i></i><i></i></div>
+                <span class="ege-esik"></span>
+            </div>
+            break;
+        case "kis":
+            <div class="kis-gok" aria-hidden="true"></div>
+            <div class="kure" aria-hidden="true">
+                <div class="kure-cam">
+                    <span class="kure-agac a1"></span><span class="kure-agac a2"></span><span class="kure-ev"></span>
+                    <span class="kure-kar"></span>
+                    <i class="kure-tane"></i><i class="kure-tane"></i><i class="kure-tane"></i><i class="kure-tane"></i><i class="kure-tane"></i><i class="kure-tane"></i><i class="kure-tane"></i><i class="kure-tane"></i><i class="kure-tane"></i><i class="kure-tane"></i><i class="kure-tane"></i><i class="kure-tane"></i>
+                </div>
+                <div class="kure-taban"><b>@monogram</b></div>
+            </div>
+            break;
+        case "sampanya":
+            <div class="kadehler" aria-hidden="true">
+                <div class="kadeh k-sol"><i class="kadeh-sivi"><b></b><b></b><b></b><b></b></i></div>
+                <div class="kadeh k-sag"><i class="kadeh-sivi"><b></b><b></b><b></b><b></b></i></div>
+                <span class="tokus"></span>
+            </div>
+            break;
+        case "kagit":
+            <div class="kagit-katman kk-ust" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="kagit-katman kk-alt" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="kagit-kalpler" aria-hidden="true"><i></i><i></i><i></i></div>
+            break;
+        case "kurdele":
+            <div class="kurdele-bant kb-sol" aria-hidden="true"></div>
+            <div class="kurdele-bant kb-sag" aria-hidden="true"></div>
+            <div class="kurdele-fiyonk" aria-hidden="true">
+                <i class="kf-kanat kf-sol"></i><i class="kf-kanat kf-sag"></i><i class="kf-kuyruk kf-ksol"></i><i class="kf-kuyruk kf-ksag"></i><i class="kf-dugum"></i>
+                <svg class="kf-yuzukler" viewBox="0 0 80 60"><defs><linearGradient id="kfAltin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8742f"/><stop offset=".4" stop-color="#f7e2a4"/><stop offset=".7" stop-color="#c8963f"/><stop offset="1" stop-color="#fff0c2"/></linearGradient></defs><path d="M40 0v14" stroke="#b3122a" stroke-width="2.4"/><circle cx="31" cy="34" r="14" fill="none" stroke="url(#kfAltin)" stroke-width="4.5"/><circle cx="49" cy="34" r="14" fill="none" stroke="url(#kfAltin)" stroke-width="4.5"/></svg>
+            </div>
+            <div class="makas" aria-hidden="true"><svg viewBox="0 0 64 64"><g fill="none" stroke="#3b3b3b" stroke-width="4"><circle cx="16" cy="48" r="9"/><circle cx="48" cy="48" r="9"/></g><path class="m-a" d="M22 41 46 6" stroke="#9aa3ad" stroke-width="5" stroke-linecap="round"/><path class="m-b" d="M42 41 18 6" stroke="#c3cad2" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="27" r="2.6" fill="#555"/></svg></div>
+            break;
+        case "cini":
+            <div class="cini-zemin" aria-hidden="true"></div>
+            <div class="cini-madalyon" aria-hidden="true">
+                @for (var c = 0; c < 4; c++)
+                {
+                    <svg class="cm-ceyrek cq@(c)" viewBox="0 0 200 200"><use href="#ciniMadalyon"/></svg>
+                }
+            </div>
+            break;
+        case "duvak":
+            <div class="mum-isigi" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="duvak" aria-hidden="true"><i class="duvak-pul"></i></div>
+            break;
+        case "kinadesen":
+            <div class="mandala" aria-hidden="true">@Html.Raw(mandala)</div>
+            break;
+        case "uzay":
+            <div class="gok" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span class="gezegen g-halka" aria-hidden="true"></span><span class="gezegen g-kucuk" aria-hidden="true"></span>
+            <div class="rampa" aria-hidden="true">
+                <div class="roket">@Html.Raw(roket)<i class="alev"></i></div>
+                <span class="duman"><i></i><i></i><i></i><i></i></span>
+                <span class="rampa-zemin"></span>
+            </div>
+            break;
+        case "karinca":
+            <div class="ampuller" aria-hidden="true">@for (var b = 0; b < 14; b++) {<i></i>}</div>
+            <div class="karinca" aria-hidden="true">@Html.Raw(karinca)</div>
+            break;
+        case "neon":
+            <div class="tugla" aria-hidden="true"></div>
+            break;
+        case "okyanus":
+            <div class="su-isik" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="baliklar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="yosun ys-sol" aria-hidden="true"></div><div class="yosun ys-sag" aria-hidden="true"></div>
+            <div class="sandik" aria-hidden="true"><div class="sandik-kapak"></div><div class="sandik-isik"></div><div class="sandik-govde"></div><span class="kum"></span></div>
+            break;
         case "araba" or "balon" or "bogaz":
             break;
         default:
@@ -167,11 +272,11 @@
         }
         else
         {
-            <p class="perde-ust">@(stil == "parti" ? (Model.Misafir is not null ? $"Sevgili {Model.Misafir}, bir dilek tut…" : "Bir dilek tut…") : davetliMetni)</p>
+            <p class="perde-ust">@(stil == "parti" ? (Model.Misafir is not null ? $"Sevgili {Model.Misafir}, bir dilek tut…" : "Bir dilek tut…") : stil == "neon" ? (Model.Misafir is not null ? $"Sevgili {Model.Misafir}" : "Parti zamanı") : davetliMetni)</p>
             @if (sahne)
             {
             }
-            else if (stil is "yuzuk" or "parti" or "sehzade")
+            else if (stil is "yuzuk" or "parti" or "sehzade" || (ek && !ekMonogram))
             {
                 @if (stil == "sehzade")
                 {
@@ -197,7 +302,8 @@
             }
             else
             {
-                <span>@(stil switch { "masal" => "Hediyeyi Aç", "lale" => "Kapıyı Arala", "botanik" => "Davetiyeyi Aç", "yuzuk" => "Kutuyu Aç", "parti" => "Mumları Üfle", "sehzade" => "Perdeyi Arala", _ => "Davetiyeyi Aç" })</span>
+                <span>@(stil switch { "masal" => "Hediyeyi Aç", "lale" => "Kapıyı Arala", "botanik" => "Davetiyeyi Aç", "yuzuk" => "Kutuyu Aç", "parti" => "Mumları Üfle", "sehzade" => "Perdeyi Arala",
+                    "deco" => "Kapıları Aç", "ege" => "Kapıyı Aç", "kis" => "Küreyi Salla", "sampanya" => "Kadeh Kaldır", "kurdele" => "Kurdeleyi Kes", "duvak" => "Duvağı Kaldır", "kinadesen" => "Kınayı Yak", "uzay" => "Roketi Fırlat", "karinca" => "Atlıkarıncayı Çevir", "neon" => "Işıkları Yak", "okyanus" => "Sandığı Aç", _ => "Davetiyeyi Aç" })</span>
             }
         </button>
         @if (muzik is not null)
@@ -234,6 +340,11 @@
             </g>
         </defs>
     </svg>
+}
+
+@if (stil == "cini")
+{
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>@Html.Raw("<g id='ciniMadalyon'><circle cx='100' cy='100' r='97' fill='#fdfcf8'/><circle cx='100' cy='100' r='94' fill='none' stroke='#173a8a' stroke-width='6'/><circle cx='100' cy='100' r='88' fill='none' stroke='#2a9bb8' stroke-width='2'/><circle cx='100' cy='100' r='84' fill='none' stroke='#173a8a' stroke-width='1.2' stroke-dasharray='1.5 4.5'/><g transform='rotate(0 100 100)'><path d='M100 24c-9 7-12 15-10 23 2 6 6 9 10 11 4-2 8-5 10-11 2-8-1-16-10-23z' fill='#173a8a'/><path d='M100 30c-4 4-5 9-4 14 1 3 2 5 4 6 2-1 3-3 4-6 1-5 0-10-4-14z' fill='#2a9bb8'/><path d='M100 58c-3-6-10-9-17-8 2 7 9 11 17 8zM100 58c3-6 10-9 17-8-2 7-9 11-17 8z' fill='#1f8a6e'/><path d='M100 58v8' stroke='#173a8a' stroke-width='1.6'/></g><g transform='rotate(22.5 100 100)'><circle cx='100' cy='26' r='5' fill='#c8202f'/><circle cx='100' cy='26' r='2' fill='#fdfcf8'/><path d='M100 34v14' stroke='#2a9bb8' stroke-width='1.4'/></g><g transform='rotate(45 100 100)'><path d='M100 24c-9 7-12 15-10 23 2 6 6 9 10 11 4-2 8-5 10-11 2-8-1-16-10-23z' fill='#173a8a'/><path d='M100 30c-4 4-5 9-4 14 1 3 2 5 4 6 2-1 3-3 4-6 1-5 0-10-4-14z' fill='#2a9bb8'/><path d='M100 58c-3-6-10-9-17-8 2 7 9 11 17 8zM100 58c3-6 10-9 17-8-2 7-9 11-17 8z' fill='#1f8a6e'/><path d='M100 58v8' stroke='#173a8a' stroke-width='1.6'/></g><g transform='rotate(67.5 100 100)'><circle cx='100' cy='26' r='5' fill='#c8202f'/><circle cx='100' cy='26' r='2' fill='#fdfcf8'/><path d='M100 34v14' stroke='#2a9bb8' stroke-width='1.4'/></g><g transform='rotate(90 100 100)'><path d='M100 24c-9 7-12 15-10 23 2 6 6 9 10 11 4-2 8-5 10-11 2-8-1-16-10-23z' fill='#173a8a'/><path d='M100 30c-4 4-5 9-4 14 1 3 2 5 4 6 2-1 3-3 4-6 1-5 0-10-4-14z' fill='#2a9bb8'/><path d='M100 58c-3-6-10-9-17-8 2 7 9 11 17 8zM100 58c3-6 10-9 17-8-2 7-9 11-17 8z' fill='#1f8a6e'/><path d='M100 58v8' stroke='#173a8a' stroke-width='1.6'/></g><g transform='rotate(112.5 100 100)'><circle cx='100' cy='26' r='5' fill='#c8202f'/><circle cx='100' cy='26' r='2' fill='#fdfcf8'/><path d='M100 34v14' stroke='#2a9bb8' stroke-width='1.4'/></g><g transform='rotate(135 100 100)'><path d='M100 24c-9 7-12 15-10 23 2 6 6 9 10 11 4-2 8-5 10-11 2-8-1-16-10-23z' fill='#173a8a'/><path d='M100 30c-4 4-5 9-4 14 1 3 2 5 4 6 2-1 3-3 4-6 1-5 0-10-4-14z' fill='#2a9bb8'/><path d='M100 58c-3-6-10-9-17-8 2 7 9 11 17 8zM100 58c3-6 10-9 17-8-2 7-9 11-17 8z' fill='#1f8a6e'/><path d='M100 58v8' stroke='#173a8a' stroke-width='1.6'/></g><g transform='rotate(157.5 100 100)'><circle cx='100' cy='26' r='5' fill='#c8202f'/><circle cx='100' cy='26' r='2' fill='#fdfcf8'/><path d='M100 34v14' stroke='#2a9bb8' stroke-width='1.4'/></g><g transform='rotate(180 100 100)'><path d='M100 24c-9 7-12 15-10 23 2 6 6 9 10 11 4-2 8-5 10-11 2-8-1-16-10-23z' fill='#173a8a'/><path d='M100 30c-4 4-5 9-4 14 1 3 2 5 4 6 2-1 3-3 4-6 1-5 0-10-4-14z' fill='#2a9bb8'/><path d='M100 58c-3-6-10-9-17-8 2 7 9 11 17 8zM100 58c3-6 10-9 17-8-2 7-9 11-17 8z' fill='#1f8a6e'/><path d='M100 58v8' stroke='#173a8a' stroke-width='1.6'/></g><g transform='rotate(202.5 100 100)'><circle cx='100' cy='26' r='5' fill='#c8202f'/><circle cx='100' cy='26' r='2' fill='#fdfcf8'/><path d='M100 34v14' stroke='#2a9bb8' stroke-width='1.4'/></g><g transform='rotate(225 100 100)'><path d='M100 24c-9 7-12 15-10 23 2 6 6 9 10 11 4-2 8-5 10-11 2-8-1-16-10-23z' fill='#173a8a'/><path d='M100 30c-4 4-5 9-4 14 1 3 2 5 4 6 2-1 3-3 4-6 1-5 0-10-4-14z' fill='#2a9bb8'/><path d='M100 58c-3-6-10-9-17-8 2 7 9 11 17 8zM100 58c3-6 10-9 17-8-2 7-9 11-17 8z' fill='#1f8a6e'/><path d='M100 58v8' stroke='#173a8a' stroke-width='1.6'/></g><g transform='rotate(247.5 100 100)'><circle cx='100' cy='26' r='5' fill='#c8202f'/><circle cx='100' cy='26' r='2' fill='#fdfcf8'/><path d='M100 34v14' stroke='#2a9bb8' stroke-width='1.4'/></g><g transform='rotate(270 100 100)'><path d='M100 24c-9 7-12 15-10 23 2 6 6 9 10 11 4-2 8-5 10-11 2-8-1-16-10-23z' fill='#173a8a'/><path d='M100 30c-4 4-5 9-4 14 1 3 2 5 4 6 2-1 3-3 4-6 1-5 0-10-4-14z' fill='#2a9bb8'/><path d='M100 58c-3-6-10-9-17-8 2 7 9 11 17 8zM100 58c3-6 10-9 17-8-2 7-9 11-17 8z' fill='#1f8a6e'/><path d='M100 58v8' stroke='#173a8a' stroke-width='1.6'/></g><g transform='rotate(292.5 100 100)'><circle cx='100' cy='26' r='5' fill='#c8202f'/><circle cx='100' cy='26' r='2' fill='#fdfcf8'/><path d='M100 34v14' stroke='#2a9bb8' stroke-width='1.4'/></g><g transform='rotate(315 100 100)'><path d='M100 24c-9 7-12 15-10 23 2 6 6 9 10 11 4-2 8-5 10-11 2-8-1-16-10-23z' fill='#173a8a'/><path d='M100 30c-4 4-5 9-4 14 1 3 2 5 4 6 2-1 3-3 4-6 1-5 0-10-4-14z' fill='#2a9bb8'/><path d='M100 58c-3-6-10-9-17-8 2 7 9 11 17 8zM100 58c3-6 10-9 17-8-2 7-9 11-17 8z' fill='#1f8a6e'/><path d='M100 58v8' stroke='#173a8a' stroke-width='1.6'/></g><g transform='rotate(337.5 100 100)'><circle cx='100' cy='26' r='5' fill='#c8202f'/><circle cx='100' cy='26' r='2' fill='#fdfcf8'/><path d='M100 34v14' stroke='#2a9bb8' stroke-width='1.4'/></g><path d='M100 66l10 24 24 10-24 10-10 24-10-24-24-10 24-10z' fill='#173a8a'/><path d='M100 66l10 24 24 10-24 10-10 24-10-24-24-10 24-10z' fill='none' stroke='#fdfcf8' stroke-width='1.2' transform='rotate(45 100 100)'/><path d='M100 78l6 16 16 6-16 6-6 16-6-16-16-6 16-6z' fill='#2a9bb8'/><circle cx='100' cy='100' r='9' fill='#fdfcf8'/><circle cx='100' cy='100' r='4.5' fill='#c8202f'/></g>")</defs></svg>
 }
 
 @if (parcacik.Length > 0)
@@ -280,6 +391,59 @@
             case "sehzade":
                 <div class="tac-kahraman giris" style="--g:.15s">@Html.Raw(tac.Replace("tacA", "tacB"))</div>
                 break;
+            case "deco":
+                <div class="deco-isin" aria-hidden="true"></div>
+                <div class="deco-kose" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                break;
+            case "ege":
+                <div class="ege-begonvil kahraman-begonvil" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="ege-dalga" aria-hidden="true"><i></i><i></i></div>
+                break;
+            case "kis":
+                <div class="kis-tepe" aria-hidden="true"></div>
+                break;
+            case "sampanya":
+                <div class="sampanya-isik" aria-hidden="true"></div>
+                break;
+            case "kagit":
+                <div class="kagit-katman kk-ust kk-kahraman" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="kagit-katman kk-alt kk-kahraman" aria-hidden="true"><i></i><i></i><i></i></div>
+                break;
+            case "cini":
+                <div class="cini-kenar" aria-hidden="true"></div>
+                break;
+            case "duvak":
+                <div class="pul-sacak" aria-hidden="true">@for (var b = 0; b < 18; b++) {<i style="--i:@b"></i>}</div>
+                <div class="mum-isigi" aria-hidden="true"><i></i><i></i><i></i></div>
+                break;
+            case "uzay":
+                <div class="gok" aria-hidden="true"><i></i><i></i><i></i></div>
+                <span class="gezegen g-halka" aria-hidden="true"></span><span class="gezegen g-kucuk" aria-hidden="true"></span>
+                @if (kapak is null)
+                {
+                    <div class="roket roket-kahraman" aria-hidden="true">@Html.Raw(roket.Replace("rkGovde", "rkGovde2").Replace("rkKirmizi", "rkKirmizi2"))<i class="alev"></i></div>
+                }
+                break;
+            case "karinca":
+                <div class="ampuller" aria-hidden="true">@for (var b = 0; b < 14; b++) {<i></i>}</div>
+                @if (kapak is null)
+                {
+                    <div class="karinca karinca-kahraman" aria-hidden="true">@Html.Raw(karinca.Replace("krAltin", "krAltin2").Replace("krTente", "krTente2"))</div>
+                }
+                break;
+            case "neon":
+                <div class="tugla" aria-hidden="true"></div>
+                <span class="neon-kalp" aria-hidden="true"></span>
+                break;
+            case "okyanus":
+                <div class="su-isik" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="baliklar" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="yosun ys-sol" aria-hidden="true"></div><div class="yosun ys-sag" aria-hidden="true"></div>
+                @if (kapak is null)
+                {
+                    <div class="sandik sandik-kahraman acik" aria-hidden="true"><div class="sandik-kapak"></div><div class="sandik-isik"></div><div class="sandik-govde"></div><span class="kum"></span></div>
+                }
+                break;
             case "masal":
                 <div class="masal-gok" aria-hidden="true">
                     <span class="gunes"></span><span class="bulut b1"></span><span class="bulut b2"></span>
@@ -296,6 +460,10 @@
                 @if (kapak is not null)
                 {
                     <img src="@kapak" alt="@d.Isimler" fetchpriority="high">
+                }
+                @if (stil == "kinadesen")
+                {
+                    <span class="kd-halka" aria-hidden="true">@Html.Raw(mandala)</span>
                 }
                 @if (stil == "mektup")
                 {

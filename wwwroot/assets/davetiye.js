@@ -154,9 +154,11 @@
         var renkler = {
             yaprak: [['#fde2e4', '#f7b9c4'], ['#fff6f0', '#f3d1c8'], ['#fbe4d8', '#eab8a6'], ['#ffffff', '#f6dfe3']],
             yesil: [['#a9c49a', '#5f8a5c'], ['#c8d9b4', '#7fa070'], ['#8fb08a', '#4d744f'], ['#d9e4c6', '#9bb68a']],
-            konfeti: ['#ff6b8b', '#ffc34d', '#5cc8ff', '#8be28b', '#b38cff', '#ff9f5a']
+            konfeti: ['#ff6b8b', '#ffc34d', '#5cc8ff', '#8be28b', '#b38cff', '#ff9f5a'],
+            begonvil: [['#f46bb0', '#b8166e'], ['#ff9fcf', '#d6338c'], ['#e4479a', '#9e1360'], ['#ffc6e3', '#e061a6']],
+            kalp: ['#f4a7a3', '#f7c6b8', '#b9d3b0', '#f9dccf', '#e98d8f']
         };
-        var sayi = { yaprak: mobil ? 16 : 28, yesil: mobil ? 14 : 24, yildiz: mobil ? 70 : 120, kivilcim: mobil ? 26 : 44, konfeti: mobil ? 60 : 100, toz: mobil ? 26 : 40, parilti: mobil ? 34 : 56 }[tur] || 20;
+        var sayi = { yaprak: mobil ? 16 : 28, yesil: mobil ? 14 : 24, yildiz: mobil ? 70 : 120, kivilcim: mobil ? 26 : 44, konfeti: mobil ? 60 : 100, toz: mobil ? 26 : 40, parilti: mobil ? 34 : 56, begonvil: mobil ? 14 : 24, kar: mobil ? 70 : 120, kabarcik: mobil ? 26 : 42, pul: mobil ? 22 : 36, kalp: mobil ? 12 : 20 }[tur] || 20;
         var parcalar = [];
         var yeni = function (ilk) {
             var p = { x: R() * en, y: ilk ? R() * boy - (tur === 'kivilcim' ? 0 : boy) : -30 - R() * 120, a: R() * 6.28, ev: R() * 6.28 };
@@ -169,9 +171,17 @@
                 if (ilk === 'patla') { p.x = en / 2 + (-.5 + R()) * 60; p.y = boy * .55; var aci = -Math.PI / 2 + (-.5 + R()) * 2.2, h = 6 + R() * 10; p.vx = Math.cos(aci) * h; p.vy = Math.sin(aci) * h; }
                 else if (ilk) { p.y = -R() * boy; }
             } else if (tur === 'parilti') {
-                var altin = document.body.classList.contains('stil-sehzade');
+                var altin = document.body.classList.contains('stil-sehzade') || document.body.classList.contains('stil-deco');
                 var pr = altin ? ['#ffe7a3', '#f3c969', '#fff6dc'] : ['#ffffff', '#f6c9cf', '#f3d9a8'];
                 p.r = pr[Math.floor(R() * 3)]; p.y = ilk ? R() * boy : -10; p.b = 2 + R() * 5; p.hy = .08 + R() * .25; p.hx = -.1 + R() * .2; p.dev = .02 + R() * .05; p.op = .5 + R() * .5;
+            } else if (tur === 'kar') {
+                p.y = ilk ? R() * boy : -10; p.b = .8 + R() * 2.6; p.hy = .35 + p.b * .28; p.hx = -.2 + R() * .4; p.dev = .01 + R() * .02; p.op = .45 + R() * .5;
+            } else if (tur === 'kabarcik') {
+                p.y = ilk ? R() * boy : boy + 10 + R() * 40; p.b = 2 + R() * 7; p.hy = -(.4 + R() * .9); p.hx = 0; p.dev = .02 + R() * .04; p.op = .35 + R() * .45;
+            } else if (tur === 'pul') {
+                p.y = ilk ? R() * boy - boy : -20; p.b = 3 + R() * 4; p.hy = .5 + R() * .8; p.hx = -.2 + R() * .4; p.dev = .05 + R() * .07; p.op = .7 + R() * .3;
+            } else if (tur === 'kalp') {
+                p.r = renkler.kalp[Math.floor(R() * renkler.kalp.length)]; p.y = ilk ? R() * boy - boy : -20; p.b = 6 + R() * 7; p.hy = .4 + R() * .6; p.hx = -.2 + R() * .4; p.da = (-.5 + R()) * .02; p.dev = .02 + R() * .03; p.op = .7 + R() * .3;
             } else if (tur === 'toz') {
                 p.y = R() * boy; p.b = .8 + R() * 2.2; p.hy = -.05 - R() * .15; p.hx = -.15 + R() * .3; p.dev = .01 + R() * .02; p.op = .15 + R() * .35;
             } else {
@@ -233,6 +243,38 @@
                     ctx.moveTo(p.x, p.y - r * 2); ctx.quadraticCurveTo(p.x, p.y, p.x + r * 2, p.y); ctx.quadraticCurveTo(p.x, p.y, p.x, p.y + r * 2);
                     ctx.quadraticCurveTo(p.x, p.y, p.x - r * 2, p.y); ctx.quadraticCurveTo(p.x, p.y, p.x, p.y - r * 2); ctx.fill();
                     if (p.y > boy + 10) parcalar[i] = yeni(false);
+                    continue;
+                }
+                if (tur === 'kar') {
+                    p.y += p.hy * dt; p.x += (p.hx + Math.sin(p.ev) * .5) * dt;
+                    ctx.globalAlpha = p.op; ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(p.x, p.y, p.b, 0, 6.28); ctx.fill();
+                    if (p.y > boy + 10) parcalar[i] = yeni(false);
+                    continue;
+                }
+                if (tur === 'kabarcik') {
+                    p.y += p.hy * dt; p.x += Math.sin(p.ev) * .45 * dt;
+                    ctx.globalAlpha = p.op; ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(p.x, p.y, p.b, 0, 6.28); ctx.stroke();
+                    ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fill();
+                    ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.beginPath(); ctx.arc(p.x - p.b * .35, p.y - p.b * .35, p.b * .22, 0, 6.28); ctx.fill();
+                    if (p.y < -20) parcalar[i] = yeni(false);
+                    continue;
+                }
+                if (tur === 'pul') {
+                    p.y += p.hy * dt; p.x += (p.hx + Math.sin(p.ev * .5) * .3) * dt;
+                    var yuz = Math.cos(p.ev);
+                    ctx.save(); ctx.translate(p.x, p.y); ctx.scale(Math.max(.12, Math.abs(yuz)), 1); ctx.globalAlpha = p.op;
+                    var gp = ctx.createRadialGradient(-p.b * .3, -p.b * .3, 0, 0, 0, p.b); gp.addColorStop(0, '#fff6d0'); gp.addColorStop(.5, '#f0c35a'); gp.addColorStop(1, '#a8741f');
+                    ctx.fillStyle = gp; ctx.beginPath(); ctx.arc(0, 0, p.b, 0, 6.28); ctx.fill(); ctx.restore();
+                    if (yuz > .92) parlakNokta(p.x, p.y, p.b * .4, 'rgba(255,240,200,.9)', p.op * .8);
+                    if (p.y > boy + 20) parcalar[i] = yeni(false);
+                    continue;
+                }
+                if (tur === 'kalp') {
+                    p.y += p.hy * dt; p.x += (p.hx + Math.sin(p.ev) * .6) * dt; p.a += p.da * dt;
+                    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a + Math.sin(p.ev) * .3); ctx.globalAlpha = p.op; ctx.fillStyle = p.r;
+                    ctx.shadowColor = 'rgba(120,70,60,.25)'; ctx.shadowBlur = 4; ctx.shadowOffsetY = 2;
+                    var s2 = p.b; ctx.beginPath(); ctx.moveTo(0, s2 * .35); ctx.bezierCurveTo(-s2 * 1.1, -s2 * .35, -s2 * .45, -s2 * 1.05, 0, -s2 * .45); ctx.bezierCurveTo(s2 * .45, -s2 * 1.05, s2 * 1.1, -s2 * .35, 0, s2 * .35); ctx.fill(); ctx.restore();
+                    if (p.y > boy + 20) parcalar[i] = yeni(false);
                     continue;
                 }
                 if (tur === 'toz') {

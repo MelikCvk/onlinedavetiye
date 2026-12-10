@@ -185,8 +185,25 @@ public static class Stiller
         ("parti", "İmza · Parti (Doğum günü)", "Mumlu pasta: mumları üfleyince konfeti patlar; bayraklar, parlak balonlar"),
         ("araba", "Sahne · Gelin Arabası", "Çiçekli gelin arabası gün batımında sahil yolunda uzaklaşır, kamera gökyüzüne kayar, isimler belirir"),
         ("balon", "Sahne · Kapadokya", "Gün doğumunda peribacalarının üzerinden sıcak hava balonları yükselir"),
-        ("bogaz", "Sahne · Boğaz Gecesi", "Işıklı köprünün altından vapur geçer, gökyüzünde havai fişekler patlar")
+        ("bogaz", "Sahne · Boğaz Gecesi", "Işıklı köprünün altından vapur geçer, gökyüzünde havai fişekler patlar"),
+        // Ek koleksiyon (davetiye-ek.css)
+        ("deco", "İmza · Art Deco", "Siyah-şampanya altını: güneş ışınlı kapılar açılır, geometrik altın çerçeve, büyük harfli zarif başlıklar"),
+        ("ege", "İmza · Ege", "Badanalı duvarda mavi ahşap kapı açılır, denize bakan kemerli pencere, uçuşan begonvil yaprakları"),
+        ("kis", "İmza · Kış Masalı", "Kar küresi sallanır, kar taneleri savrulur; buz mavisi ve gümüş, buğulu oval fotoğraf"),
+        ("sampanya", "İmza · Şampanya (Nişan)", "İki kadeh tokuşur, köpükler yükselir; şampanya ve pudra tonları, ışıltılı yazılar"),
+        ("kagit", "İmza · Kâğıt Kesik (Nişan)", "Kat kat kesilmiş pastel kâğıt bulutlar ve kalpler aralanır; derinlikli, el yapımı görünüm"),
+        ("kurdele", "İmza · Kurdele (Söz)", "Kırmızı söz kurdelesi kesilir, iki yüzük belirir; fildişi zemin, kırmızı ve altın"),
+        ("cini", "İmza · Çini (Söz)", "İznik çinisi madalyon açılır; kobalt mavisi, turkuaz ve nazar boncuğu motifleri"),
+        ("duvak", "İmza · Al Duvak (Kına)", "Pullu kırmızı duvak kalkar, mum ışığı parlar; altın pullar süzülür"),
+        ("kinadesen", "İmza · Kına Deseni (Kına)", "Kına deseni çizgi çizgi kendiliğinden çizilir; krem zemin, kına kızılı ve bakır"),
+        ("uzay", "İmza · Uzay (Sünnet)", "Geri sayımla roket fırlatılır, gezegenler döner; lacivert uzay ve neon turuncu"),
+        ("karinca", "İmza · Atlıkarınca (Sünnet)", "Işıklı atlıkarınca dönmeye başlar, atlar iner kalkar; kırmızı-krem çizgiler ve altın"),
+        ("neon", "İmza · Neon (Doğum günü)", "Tuğla duvarda neon tabela titreyerek yanar; gece kulübü havası, yetişkinler için"),
+        ("okyanus", "İmza · Okyanus (Doğum günü)", "Deniz dibinde hazine sandığı açılır, balıklar yüzer, kabarcıklar yükselir; çocuklar için")
     ];
+
+    /// <summary>Ek koleksiyondaki düzenler: stilleri ayrı dosyadan (davetiye-ek.css) gelir.</summary>
+    public static bool Ek(string? kod) => kod is "deco" or "ege" or "kis" or "sampanya" or "kagit" or "kurdele" or "cini" or "duvak" or "kinadesen" or "uzay" or "karinca" or "neon" or "okyanus";
 
     public static bool Var(string? kod) => Liste.Any(t => t.Kod == kod);
 
@@ -196,7 +213,8 @@ public static class Stiller
     /// <summary>İmza düzenleri kendi renk paletiyle gelir; tarayıcı çubuğu rengi.</summary>
     public static string? Renk(string? kod) => kod switch
     {
-        "gece" => "#0b1430", "botanik" => "#f4f1e8", "editoryal" => "#f2efe9", "lale" => "#3b0d18", "mektup" => "#e9dcc3", "masal" => "#fff4e8", "yuzuk" => "#fbf3ee", "sehzade" => "#0f2259", "parti" => "#1f1236", "araba" => "#1d2754", "balon" => "#2a3a78", "bogaz" => "#040922", _ => null
+        "gece" => "#0b1430", "botanik" => "#f4f1e8", "editoryal" => "#f2efe9", "lale" => "#3b0d18", "mektup" => "#e9dcc3", "masal" => "#fff4e8", "yuzuk" => "#fbf3ee", "sehzade" => "#0f2259", "parti" => "#1f1236", "araba" => "#1d2754", "balon" => "#2a3a78", "bogaz" => "#040922",
+        "deco" => "#0d0c0a", "ege" => "#f6f3ec", "kis" => "#e9f0f7", "sampanya" => "#f7ede4", "kagit" => "#fbeee6", "kurdele" => "#fbf6ee", "cini" => "#f5f8fc", "duvak" => "#3a0710", "kinadesen" => "#f6eadb", "uzay" => "#0b0a2a", "karinca" => "#fdf4e3", "neon" => "#120d14", "okyanus" => "#0b4f6c", _ => null
     };
 }
 

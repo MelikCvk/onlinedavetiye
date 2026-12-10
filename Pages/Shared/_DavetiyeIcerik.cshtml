@@ -54,6 +54,13 @@
             "mektup" => new[] { "special-elite-latin-400-normal", "caveat-latin-700-normal" },
             "masal" => new[] { "fredoka-latin-700-normal" },
             "gece" or "lale" or "balon" or "bogaz" or "yuzuk" or "sehzade" => new[] { "great-vibes-normal-latin", "cinzel-latin" },
+            "deco" or "cini" => new[] { "cinzel-latin", "montserrat-latin" },
+            "ege" => new[] { "cormorant-garamond-italic-latin", "cormorant-garamond-normal-latin" },
+            "kis" or "duvak" or "neon" => new[] { "great-vibes-normal-latin", "montserrat-latin" },
+            "sampanya" or "karinca" => new[] { "playfair-display-latin-400-italic", "playfair-display-latin-900-normal" },
+            "kagit" => new[] { "caveat-latin-700-normal", "montserrat-latin" },
+            "kurdele" or "kinadesen" => new[] { "pinyon-script-latin", "cinzel-latin" },
+            "uzay" or "okyanus" => new[] { "fredoka-latin-700-normal" },
             _ => new[] { "pinyon-script-latin", "cinzel-latin" }
         };
         foreach (var fnt in onFontlar)
@@ -71,6 +78,10 @@
     }
     <link rel="stylesheet" href="/fonts/fontlar.css">
     <link rel="stylesheet" href="~/assets/davetiye.css" asp-append-version="true">
+    @if (Stiller.Ek(stil))
+    {
+        <link rel="stylesheet" href="~/assets/davetiye-ek.css" asp-append-version="true">
+    }
     <script>document.documentElement.className = 'js';</script>
 </head>
 <body class="tema-@d.Tema stil-@stil@(Stiller.Imza(stil) ? " imzastil" : "")@(Model.Onizleme ? " onizleme" : "")">

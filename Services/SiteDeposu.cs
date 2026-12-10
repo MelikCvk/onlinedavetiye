@@ -39,7 +39,32 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
         if (s.SayfaBasligi == SiteVarsayilan.EskiBaslik) s.SayfaBasligi = SiteVarsayilan.Baslik;
         if (s.HeroRozet == SiteVarsayilan.EskiRozet) s.HeroRozet = SiteVarsayilan.Rozet;
         if (s.IletisimYontemi is not ("whatsapp" or "form")) s.IletisimYontemi = "whatsapp";
+        YeniDemolariEkle(s);
         VeriSorumlusunuDoldur(s);
+    }
+
+    /// <summary>Yeni tasarım demoları, kayıtlı vitrin kategorilerine (ada göre) bir kez eklenir; sonradan panelden çıkarılan kod geri gelmez.</summary>
+    private static void YeniDemolariEkle(SiteIcerik s)
+    {
+        if (s.KategoriSurumu >= 1) return;
+        (string Ad, string Kodlar)[] eklenecek =
+        [
+            ("Düğün", "ornek-deco, ornek-ege, ornek-kis"),
+            ("Nişan & Söz", "ornek-nisan-sampanya, ornek-nisan-kagit, ornek-soz-kurdele, ornek-soz-cini"),
+            ("Kına", "ornek-kina-duvak, ornek-kina-desen"),
+            ("Sünnet", "ornek-sunnet-uzay, ornek-sunnet-karinca"),
+            ("Doğum Günü", "ornek-dogumgunu-neon, ornek-dogumgunu-okyanus")
+        ];
+        foreach (var (ad, kodlar) in eklenecek)
+        {
+            var k = s.Kategoriler.FirstOrDefault(x => string.Equals(x.Ad.Trim(), ad, StringComparison.OrdinalIgnoreCase));
+            if (k is null) continue;
+            var mevcut = k.Kodlar.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList();
+            foreach (var kod in kodlar.Split(", "))
+                if (!mevcut.Contains(kod, StringComparer.OrdinalIgnoreCase)) mevcut.Add(kod);
+            k.Kodlar = string.Join(", ", mevcut);
+        }
+        s.KategoriSurumu = 1;
     }
 
     /// <summary>KVKK metni sahipsiz kalmasın: boşsa varsayılan veri sorumlusu.</summary>

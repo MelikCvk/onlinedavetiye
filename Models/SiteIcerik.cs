@@ -88,13 +88,15 @@ public sealed class SiteIcerik
     public string TasarimBaslik { get; set; } = "Her davet için *imza* bir tasarım";
     public string TasarimMetin { get; set; } = "Bir karta dokunun, davetiye telefonunuzda açılsın. Sesi açmayı unutmayın.";
     public string TasarimDugme { get; set; } = "Bunu istiyorum";
+    /// <summary>Vitrine eklenen yeni demoların bir kez kayıtlı kategorilere işlenmesi için (bkz. SiteDeposu.Gecir).</summary>
+    public int KategoriSurumu { get; set; }
     public List<SiteKategori> Kategoriler { get; set; } =
     [
-        new() { Ad = "Düğün", Kodlar = "ornek-araba, ornek, ornek-kapadokya, ornek-bogaz, ornek-gece, ornek-editoryal, ornek-botanik, ornek-mektup, ornek-kemer, ornek-klasik" },
-        new() { Ad = "Nişan & Söz", Kodlar = "ornek-nisan, ornek-nisan-botanik, ornek-soz" },
-        new() { Ad = "Kına", Kodlar = "ornek-kina, ornek-kina-sinematik" },
-        new() { Ad = "Sünnet", Kodlar = "ornek-sunnet, ornek-masal" },
-        new() { Ad = "Doğum Günü", Kodlar = "ornek-dogumgunu, ornek-dogumgunu-masal, ornek-30-yas" }
+        new() { Ad = "Düğün", Kodlar = "ornek-araba, ornek, ornek-kapadokya, ornek-bogaz, ornek-gece, ornek-editoryal, ornek-botanik, ornek-mektup, ornek-kemer, ornek-klasik, ornek-deco, ornek-ege, ornek-kis" },
+        new() { Ad = "Nişan & Söz", Kodlar = "ornek-nisan, ornek-nisan-botanik, ornek-soz, ornek-nisan-sampanya, ornek-nisan-kagit, ornek-soz-kurdele, ornek-soz-cini" },
+        new() { Ad = "Kına", Kodlar = "ornek-kina, ornek-kina-sinematik, ornek-kina-duvak, ornek-kina-desen" },
+        new() { Ad = "Sünnet", Kodlar = "ornek-sunnet, ornek-masal, ornek-sunnet-uzay, ornek-sunnet-karinca" },
+        new() { Ad = "Doğum Günü", Kodlar = "ornek-dogumgunu, ornek-dogumgunu-masal, ornek-30-yas, ornek-dogumgunu-neon, ornek-dogumgunu-okyanus" }
     ];
 
     // ---------- Özellikler ----------
