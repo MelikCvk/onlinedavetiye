@@ -75,7 +75,7 @@
 .stil-deco .sin-foto {
     width: min(70%, 290px); aspect-ratio: 3 / 4.3; padding: 5px; overflow: visible; background: var(--altin); background-size: 200% 100%;
     clip-path: polygon(0 16%, 9% 16%, 9% 8%, 20% 8%, 20% 2.6%, 34% 2.6%, 34% 0, 66% 0, 66% 2.6%, 80% 2.6%, 80% 8%, 91% 8%, 91% 16%, 100% 16%, 100% 100%, 0 100%);
-    filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .7)); animation: belir 1.2s ease both;
+    filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .7)); animation: ekGir 1.2s ease both;
 }
 .stil-deco .sin-foto img { clip-path: inherit; filter: saturate(.85) contrast(1.05); animation: none; }
 .stil-deco .sin-ust { font: 500 11px var(--sans); letter-spacing: .55em; color: #e9cd8f; }
@@ -211,7 +211,7 @@
 .perde-kis::before { content: ""; position: absolute; inset: 0; z-index: 5; background: #f4f8fc; opacity: 0; pointer-events: none; transition: opacity .7s ease 1.05s; }
 .kis-gok { position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(2px 2px at 10% 20%, #fff 50%, transparent 55%), radial-gradient(1.5px 1.5px at 30% 70%, #fff 50%, transparent 55%), radial-gradient(2.4px 2.4px at 60% 40%, #fff 50%, transparent 55%), radial-gradient(1.6px 1.6px at 85% 15%, #fff 50%, transparent 55%), radial-gradient(1.2px 1.2px at 75% 85%, #fff 50%, transparent 55%); background-size: 220px 260px; animation: karYag 14s linear infinite; opacity: .75; }
 @keyframes karYag { to { background-position: 40px 260px, -30px 260px, 20px 260px, -20px 260px, 30px 260px; } }
-.kure { position: relative; z-index: 2; width: min(60vw, 240px); animation: belir 1.2s .2s ease both; transform-origin: 50% 85%; }
+.kure { position: relative; z-index: 2; width: min(60vw, 240px); animation: ekGir 1.2s .2s ease both; transform-origin: 50% 85%; }
 .kure-cam {
     position: relative; aspect-ratio: 1; border-radius: 50%; overflow: hidden; isolation: isolate;
     background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, .55) 0 7%, transparent 22%), radial-gradient(circle at 50% 50%, rgba(160, 196, 236, .22), rgba(70, 110, 170, .4) 72%, rgba(200, 225, 255, .5) 100%);
@@ -290,7 +290,7 @@
 }
 .perde-sampanya { background: radial-gradient(85% 60% at 50% 40%, #4b3122 0%, #2a1a10 60%, #140c07 100%) !important; }
 .perde-sampanya::after { background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, .5)); }
-.kadehler { position: relative; z-index: 2; width: 220px; height: 250px; animation: belir 1.2s .2s ease both; }
+.kadehler { position: relative; z-index: 2; width: 220px; height: 250px; animation: ekGir 1.2s .2s ease both; }
 .kadeh { position: absolute; bottom: 0; width: 66px; height: 240px; transform-origin: 50% 100%; transition: transform 1s cubic-bezier(.5, -.3, .3, 1.3); }
 .k-sol { left: 30px; transform: rotate(-12deg); }
 .k-sag { right: 30px; transform: rotate(12deg); }
@@ -491,7 +491,7 @@
 }
 .perde-cini { background: radial-gradient(90% 70% at 50% 40%, #1e4aa6 0%, #12306f 60%, #0a1d47 100%) !important; }
 .cini-zemin { position: absolute; inset: 0; background: var(--cini) 0 0 / 54px 54px; opacity: .12; }
-.cini-madalyon { position: relative; z-index: 2; width: min(66vw, 260px); aspect-ratio: 1; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .45)); animation: belir 1.2s .2s ease both; }
+.cini-madalyon { position: relative; z-index: 2; width: min(66vw, 260px); aspect-ratio: 1; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .45)); animation: ekGir 1.2s .2s ease both; }
 .cm-ceyrek { position: absolute; inset: 0; width: 100%; height: 100%; animation: don 60s linear infinite; transition: translate 1.2s cubic-bezier(.6, 0, .3, 1), opacity .8s ease .5s; }
 .cq0 { clip-path: polygon(0 0, 50% 0, 50% 50%, 0 50%); }
 .cq1 { clip-path: polygon(50% 0, 100% 0, 100% 50%, 50% 50%); }
@@ -912,3 +912,6 @@
     .stil-neon { background: #0a070b; }
     .stil-okyanus { background: #052f4a; }
 }
+
+/* Sahne girişi: opacity/transform yerine filter+translate — açılış geçişleriyle çakışmasın */
+@keyframes ekGir { from { filter: opacity(0); translate: 0 14px; } }

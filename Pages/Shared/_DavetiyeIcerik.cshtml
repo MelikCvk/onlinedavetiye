@@ -60,7 +60,13 @@
             "sampanya" or "karinca" => new[] { "playfair-display-latin-400-italic", "playfair-display-latin-900-normal" },
             "kagit" => new[] { "caveat-latin-700-normal", "montserrat-latin" },
             "kurdele" or "kinadesen" => new[] { "pinyon-script-latin", "cinzel-latin" },
-            "uzay" or "okyanus" => new[] { "fredoka-latin-700-normal" },
+            "uzay" or "okyanus" or "kale" or "dino" or "hediye" => new[] { "fredoka-latin-700-normal" },
+            "plak" or "kahve" => new[] { "playfair-display-latin-400-italic", "montserrat-latin" },
+            "kitap" or "ferman" or "tepsi" => new[] { "pinyon-script-latin", "cormorant-garamond-normal-latin" },
+            "polaroid" => new[] { "caveat-latin-700-normal", "montserrat-latin" },
+            "vitray" => new[] { "cinzel-latin", "cormorant-garamond-italic-latin" },
+            "bohca" => new[] { "great-vibes-normal-latin", "cinzel-latin" },
+            "piksel" => new[] { "silkscreen-latin-400-normal" },
             _ => new[] { "pinyon-script-latin", "cinzel-latin" }
         };
         foreach (var fnt in onFontlar)
@@ -81,6 +87,10 @@
     @if (Stiller.Ek(stil))
     {
         <link rel="stylesheet" href="~/assets/davetiye-ek.css" asp-append-version="true">
+    }
+    @if (Stiller.Ek2(stil))
+    {
+        <link rel="stylesheet" href="~/assets/davetiye-ek2.css" asp-append-version="true">
     }
     <script>document.documentElement.className = 'js';</script>
 </head>

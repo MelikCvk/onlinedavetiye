@@ -1,0 +1,24 @@
+@model DavetiyeWeb.Pages.DavetiyeGorunumu
+@* İkinci ek koleksiyon: kapak fotoğrafının çerçeve parçaları *@
+@switch (Model.D.Stil)
+{
+    case "plak":
+        <span class="plak-mini" aria-hidden="true"></span>
+        break;
+    case "kitap":
+        <i class="kt-kose k1" aria-hidden="true"></i><i class="kt-kose k2" aria-hidden="true"></i><i class="kt-kose k3" aria-hidden="true"></i><i class="kt-kose k4" aria-hidden="true"></i>
+        break;
+    case "polaroid":
+        <span class="pl-bant" aria-hidden="true"></span>
+        <span class="pl-yazi" aria-hidden="true">@Model.D.Isimler ♡</span>
+        break;
+    case "ferman":
+        <span class="fr-rulo fr-ust" aria-hidden="true"></span><span class="fr-rulo fr-alt" aria-hidden="true"></span>
+        break;
+    case "tepsi":
+        <span class="tp-halka" aria-hidden="true">@for (var m = 0; m < 10; m++) {<i style="--a:@(m * 36)deg;--i:@m"></i>}</span>
+        break;
+    case "hediye":
+        <span class="hd-serit-d" aria-hidden="true"></span><span class="hd-serit-y" aria-hidden="true"></span><b class="hd-fiyonk hd-fiyonk-foto" aria-hidden="true"><i></i><i></i></b>
+        break;
+}

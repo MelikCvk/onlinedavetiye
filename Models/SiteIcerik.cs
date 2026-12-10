@@ -92,11 +92,11 @@ public sealed class SiteIcerik
     public int KategoriSurumu { get; set; }
     public List<SiteKategori> Kategoriler { get; set; } =
     [
-        new() { Ad = "Düğün", Kodlar = "ornek-araba, ornek, ornek-kapadokya, ornek-bogaz, ornek-gece, ornek-editoryal, ornek-botanik, ornek-mektup, ornek-kemer, ornek-klasik, ornek-deco, ornek-ege, ornek-kis" },
-        new() { Ad = "Nişan & Söz", Kodlar = "ornek-nisan, ornek-nisan-botanik, ornek-soz, ornek-nisan-sampanya, ornek-nisan-kagit, ornek-soz-kurdele, ornek-soz-cini" },
-        new() { Ad = "Kına", Kodlar = "ornek-kina, ornek-kina-sinematik, ornek-kina-duvak, ornek-kina-desen" },
-        new() { Ad = "Sünnet", Kodlar = "ornek-sunnet, ornek-masal, ornek-sunnet-uzay, ornek-sunnet-karinca" },
-        new() { Ad = "Doğum Günü", Kodlar = "ornek-dogumgunu, ornek-dogumgunu-masal, ornek-30-yas, ornek-dogumgunu-neon, ornek-dogumgunu-okyanus" }
+        new() { Ad = "Düğün", Kodlar = "ornek-araba, ornek, ornek-kapadokya, ornek-bogaz, ornek-gece, ornek-editoryal, ornek-botanik, ornek-mektup, ornek-kemer, ornek-klasik, ornek-deco, ornek-ege, ornek-kis, ornek-plak, ornek-kitap" },
+        new() { Ad = "Nişan & Söz", Kodlar = "ornek-nisan, ornek-nisan-botanik, ornek-soz, ornek-nisan-sampanya, ornek-nisan-kagit, ornek-soz-kurdele, ornek-soz-cini, ornek-nisan-polaroid, ornek-nisan-vitray, ornek-soz-kahve, ornek-soz-ferman" },
+        new() { Ad = "Kına", Kodlar = "ornek-kina, ornek-kina-sinematik, ornek-kina-duvak, ornek-kina-desen, ornek-kina-bohca, ornek-kina-tepsi" },
+        new() { Ad = "Sünnet", Kodlar = "ornek-sunnet, ornek-masal, ornek-sunnet-uzay, ornek-sunnet-karinca, ornek-sunnet-kale, ornek-sunnet-dino" },
+        new() { Ad = "Doğum Günü", Kodlar = "ornek-dogumgunu, ornek-dogumgunu-masal, ornek-30-yas, ornek-dogumgunu-neon, ornek-dogumgunu-okyanus, ornek-dogumgunu-piksel, ornek-dogumgunu-hediye" }
     ];
 
     // ---------- Özellikler ----------

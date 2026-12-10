@@ -1,0 +1,164 @@
+@model DavetiyeWeb.Pages.DavetiyeGorunumu
+@* İkinci ek koleksiyon: açılış sahneleri (yalnızca Stiller.Ek2 düzenlerinde çağrılır) *@
+@{
+    var d = Model.D;
+    var stil = d.Stil;
+    var kapak = Gorunum.GuvenliYol(d.KapakYolu) ? d.KapakYolu : null;
+    var cift = !string.IsNullOrWhiteSpace(d.Isim2);
+    var monogram = cift ? $"{d.Isim1.Trim().FirstOrDefault()}{d.Isim2.Trim().FirstOrDefault()}" : $"{d.Isim1.Trim().FirstOrDefault()}";
+    var tarihKisa = d.Tarih.ToString("dd · MM · yyyy", Gorunum.Tr);
+    var inv = System.Globalization.CultureInfo.InvariantCulture;
+}
+@switch (stil)
+{
+    case "plak":
+        <div class="plak-isik" aria-hidden="true"></div>
+        <div class="plak-set" aria-hidden="true">
+            <div class="plak"><span class="plak-etiket"><b>@monogram</b><small>@d.Tarih.ToString("yyyy", Gorunum.Tr)</small></span></div>
+            <div class="plak-kab"><span class="pk-gunes"></span><b>@monogram</b><small>Side A · Aşk Şarkımız</small></div>
+            <svg class="pikap-kol" viewBox="0 0 80 200"><circle cx="60" cy="20" r="15" fill="#d9d9de" stroke="#8b8b93" stroke-width="2"/><circle cx="60" cy="20" r="5" fill="#6b6b73"/><path d="M60 22 52 120 38 168" fill="none" stroke="#e3e3e8" stroke-width="5" stroke-linecap="round"/><rect x="28" y="160" width="18" height="26" rx="3" transform="rotate(18 37 173)" fill="#2b2b30"/></svg>
+        </div>
+        break;
+    case "kitap":
+        <div class="kitap" aria-hidden="true">
+            <div class="kitap-sayfa"><p><b>B</b>ir varmış,<br>bir yokmuş…</p><span>@d.Isimler</span></div>
+            <div class="kitap-kapak">
+                <div class="kk-on"><span class="kk-cerceve"></span><small>Bir Aşk Hikâyesi</small><b>@monogram</b><i>@d.Tarih.ToString("yyyy", Gorunum.Tr)</i></div>
+                <div class="kk-arka"></div>
+            </div>
+        </div>
+        break;
+    case "polaroid":
+        <div class="kamera-set" aria-hidden="true">
+            <div class="kamera">
+                <span class="km-flas"></span><span class="km-vizor"></span><span class="km-dugme"></span>
+                <span class="km-serit"></span>
+                <span class="km-lens"><i></i></span>
+                <span class="km-yazi">instant</span>
+            </div>
+            <div class="pol-cikis">
+                <div class="pol-foto"><div class="pol-resim"@if (kapak is not null) {<text> style="background-image:url('@kapak')"</text>}></div><p>@d.Isimler</p></div>
+            </div>
+        </div>
+        <div class="flas-patlama" aria-hidden="true"></div>
+        break;
+    case "vitray":
+        <div class="vt-duvar" aria-hidden="true"></div>
+        <div class="vt-isinlar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="vitray" aria-hidden="true">@Html.Raw(Ek2Cizim.Vitray)</div>
+        break;
+    case "kahve":
+        <div class="kahve-sahne" aria-hidden="true">
+            <svg class="fincan-svg" viewBox="0 -40 220 240">
+                <defs>
+                    <radialGradient id="khKopuk" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#c8935f"/><stop offset=".7" stop-color="#8a5532"/><stop offset="1" stop-color="#4a2a17"/></radialGradient>
+                    <linearGradient id="khPorselen" x1="0" x2="1"><stop offset="0" stop-color="#e9e4dc"/><stop offset=".4" stop-color="#ffffff"/><stop offset="1" stop-color="#d9d2c6"/></linearGradient>
+                </defs>
+                <path class="buhar b1" d="M96 66c-8-10 8-18 0-28s8-18 0-28"/><path class="buhar b2" d="M110 62c-8-10 8-18 0-28s8-18 0-28s8-14 0-22"/><path class="buhar b3" d="M124 66c-8-10 8-18 0-28s8-18 0-28"/>
+                <path class="buhar-kalp" pathLength="1" d="M110 58C84 40 70 22 76 6c5-14 26-14 34 2 8-16 29-16 34-2 6 16-8 34-34 52z"/>
+                <ellipse cx="110" cy="166" rx="92" ry="22" fill="url(#khPorselen)" stroke="#c9a24a" stroke-width="2"/>
+                <ellipse cx="110" cy="163" rx="58" ry="12" fill="none" stroke="#e0d6c6" stroke-width="2"/>
+                <path d="M152 98c22-2 24 30 0 30" fill="none" stroke="#f4f0ea" stroke-width="8" stroke-linecap="round"/><path d="M152 98c22-2 24 30 0 30" fill="none" stroke="#c9a24a" stroke-width="1.5"/>
+                <path d="M66 80h88v58c0 18-20 24-44 24s-44-6-44-24z" fill="url(#khPorselen)"/>
+                <path d="M66 92h88M66 146c10 8 24 10 44 10s34-2 44-10" fill="none" stroke="#1f3f8f" stroke-width="4"/>
+                <path d="M66 96h88" stroke="#c9a24a" stroke-width="1.5"/>
+                <path d="M110 108c-6 4-8 10-5 15 2 3 3 4 5 6 2-2 3-3 5-6 3-5 1-11-5-15zM110 129v10M110 135c-4-4-9-4-12-2 2 4 7 5 12 2zM110 135c4-4 9-4 12-2-2 4-7 5-12 2z" fill="#c8202f" stroke="#c8202f" stroke-width="1"/>
+                <ellipse cx="110" cy="80" rx="44" ry="9" fill="#f7f3ec" stroke="#c9a24a" stroke-width="2.5"/>
+                <ellipse cx="110" cy="81" rx="39" ry="6.5" fill="url(#khKopuk)"/>
+                <g class="lokum"><rect x="20" y="140" width="22" height="20" rx="4" fill="#f7b6c8"/><rect x="20" y="140" width="22" height="6" rx="3" fill="#fff" opacity=".85"/><rect x="34" y="150" width="20" height="18" rx="4" fill="#fff6e8"/><rect x="34" y="150" width="20" height="5" rx="2.5" fill="#fff" opacity=".9"/></g>
+            </svg>
+        </div>
+        break;
+    case "ferman":
+        <div class="ferman-alan" aria-hidden="true">
+            <div class="ferman">
+                <span class="fr-rulo fr-ust"></span>
+                <div class="fr-kagit"><div class="fr-ic"><svg class="fr-tugra" viewBox="0 0 120 60"><path d="M10 50c20-4 30-30 40-44M30 50c14-6 20-26 24-40M50 50C70 30 96 30 110 44c-14 8-40 10-60 6M58 30c10 4 22 4 30-2" fill="none" stroke="#7a1a1a" stroke-width="2.4" stroke-linecap="round"/><circle cx="96" cy="20" r="6" fill="none" stroke="#b88a2e" stroke-width="2"/></svg><b>@monogram</b><span class="fr-satir"></span><span class="fr-satir kisa"></span><span class="fr-satir"></span></div></div>
+                <span class="fr-rulo fr-alt"></span>
+                <span class="fr-kurdele"><i></i></span>
+            </div>
+        </div>
+        break;
+    case "bohca":
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+            <defs>
+                <linearGradient id="bhKadife" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d2378"/><stop offset=".6" stop-color="#3f1455"/><stop offset="1" stop-color="#2a0b3a"/></linearGradient>
+                <linearGradient id="bhSirma" x1="0" x2="1"><stop offset="0" stop-color="#b8862f"/><stop offset=".5" stop-color="#f6dc8c"/><stop offset="1" stop-color="#b8862f"/></linearGradient>
+                <g id="bhKanat">
+                    <path d="M0 0H200L100 100Z" fill="url(#bhKadife)"/>
+                    <path d="M14 7H186L100 93Z" fill="none" stroke="url(#bhSirma)" stroke-width="2.2"/>
+                    <path d="M24 12H176L100 88Z" fill="none" stroke="url(#bhSirma)" stroke-width="1" stroke-dasharray="2 3"/>
+                    <path d="M100 62c-10-6-14-16-8-24 3-4 6-6 8-10 2 4 5 6 8 10 6 8 2 18-8 24zM100 36v26M100 50c-8-6-18-6-22-2 6 4 14 6 22 2zM100 50c8-6 18-6 22 2-6 4-14 6-22-2z" fill="none" stroke="url(#bhSirma)" stroke-width="1.8" stroke-linejoin="round"/>
+                    <circle cx="60" cy="22" r="3" fill="#f6dc8c"/><circle cx="140" cy="22" r="3" fill="#f6dc8c"/><circle cx="100" cy="24" r="3.5" fill="#f6dc8c"/>
+                </g>
+            </defs>
+        </svg>
+        <div class="bohca" aria-hidden="true">
+            <div class="bh-ic"><span class="bh-ic-sus"></span><b>@monogram</b></div>
+            @for (var k = 0; k < 4; k++)
+            {
+                <div class="bh-k k@(k)"><svg class="bh-kanat" viewBox="0 0 200 200"><use href="#bhKanat"/></svg></div>
+            }
+            <span class="bh-dugum"></span>
+        </div>
+        break;
+    case "tepsi":
+        <div class="tepsi-isik" aria-hidden="true"></div>
+        <div class="tepsi" aria-hidden="true">
+            <span class="tp-tepsi"></span>
+            <span class="tp-kase"><i></i></span>
+            @for (var m = 0; m < 9; m++)
+            {
+                var aci = m * 40 + 20;
+                var x = 50 + 41 * Math.Cos(aci * Math.PI / 180);
+                var y = 50 + 34 * Math.Sin(aci * Math.PI / 180);
+                <span class="tp-mum" style="--x:@(x.ToString("0.#", inv))%;--y:@(y.ToString("0.#", inv))%;--i:@m;z-index:@((int)y)"><i class="tp-alev"></i></span>
+            }
+        </div>
+        break;
+    case "kale":
+        <div class="kale-gok" aria-hidden="true"><i class="bulut b1"></i><i class="bulut b2"></i><i class="bulut b3"></i></div>
+        <div class="kale" aria-hidden="true">
+            <svg class="kale-svg" viewBox="0 0 300 230">
+                <defs><linearGradient id="klTas" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#cdd3dd"/><stop offset="1" stop-color="#a7afbd"/></linearGradient><pattern id="klDoku" width="24" height="14" patternUnits="userSpaceOnUse"><path d="M0 0h24M0 7h24M12 0v7M0 7v7M24 7v7" stroke="#8e97a7" stroke-width="1" fill="none" opacity=".5"/></pattern></defs>
+                <path d="M0 230V196c40-14 80-12 110-4 30 8 50 8 80 0s70-10 110 4v34z" fill="#5fae5a"/>
+                <rect x="62" y="96" width="176" height="110" fill="url(#klTas)"/><rect x="62" y="96" width="176" height="110" fill="url(#klDoku)"/>
+                <path d="M62 96v-14h14v14h14v-14h14v14h14v-14h14v14h14v-14h14v14h14v-14h14v14h14v-14h14v14h14v-14h14v14" fill="url(#klTas)"/>
+                <g class="kl-kule"><rect x="24" y="60" width="56" height="146" fill="url(#klTas)"/><rect x="24" y="60" width="56" height="146" fill="url(#klDoku)"/><path d="M18 62 52 4l34 58z" fill="#c8323c"/><path d="M52 4v-0" /><path d="M44 96h16v-8a8 8 0 0 0-16 0z" fill="#3a3050"/><path d="M52 4V-18" stroke="#6b5a3e" stroke-width="2"/></g>
+                <g class="kl-kule"><rect x="220" y="60" width="56" height="146" fill="url(#klTas)"/><rect x="220" y="60" width="56" height="146" fill="url(#klDoku)"/><path d="M214 62 248 4l34 58z" fill="#2747a8"/><path d="M240 96h16v-8a8 8 0 0 0-16 0z" fill="#3a3050"/><path d="M248 4V-18" stroke="#6b5a3e" stroke-width="2"/></g>
+                <path class="kl-bayrak" d="M52 -18h26l-6 7 6 7H52z" fill="#ffcf4a"/>
+                <path class="kl-bayrak bk2" d="M248 -18h26l-6 7 6 7h-26z" fill="#ffcf4a"/>
+                <path d="M120 206v-52a30 30 0 0 1 60 0v52z" fill="#3a2a20"/>
+                <path class="kl-kapi-isik" d="M120 206v-52a30 30 0 0 1 60 0v52z" fill="#ffe7a0"/>
+                <path d="M114 206v-52a36 36 0 0 1 72 0v52" fill="none" stroke="#8e97a7" stroke-width="5"/>
+                <path d="M100 130h12v-6a6 6 0 0 0-12 0zM188 130h12v-6a6 6 0 0 0-12 0z" fill="#3a3050"/>
+                <rect x="0" y="206" width="300" height="24" fill="#4aa3df"/><path d="M0 214c20-4 40 4 60 0s40-4 60 0 40 4 60 0 40-4 60 0 40 4 60 0" stroke="#bfe6ff" stroke-width="2" fill="none" opacity=".7"/>
+            </svg>
+            <span class="kopru"></span>
+        </div>
+        break;
+    case "dino":
+        <div class="dino-orman" aria-hidden="true"><span class="yanardag"><i></i><i></i></span><i class="yaprak-y y1"></i><i class="yaprak-y y2"></i><i class="yaprak-y y3"></i><i class="yaprak-y y4"></i></div>
+        <div class="yumurta" aria-hidden="true">
+            @Html.Raw(Ek2Cizim.Dino)
+        </div>
+        break;
+    case "piksel":
+        <div class="px-ekran" aria-hidden="true">
+            <div class="px-ust"><span class="px-can"><i></i><i></i><i></i></span><span>SKOR 000000</span></div>
+            <span class="px-yildiz s1"></span><span class="px-yildiz s2"></span><span class="px-yildiz s3"></span><span class="px-yildiz s4"></span>
+            <div class="px-pasta"><i></i></div>
+            <p class="px-level">LEVEL UP!</p>
+        </div>
+        <div class="px-tarama" aria-hidden="true"></div>
+        break;
+    case "hediye":
+        <div class="hd-zemin" aria-hidden="true"></div>
+        <div class="hediye" aria-hidden="true">
+            <span class="hd-isin"></span>
+            <span class="hd-govde"><i></i></span>
+            <span class="hd-kapak"><i></i><b class="hd-fiyonk"><i></i><i></i></b></span>
+            <span class="hd-konfeti">@for (var c = 0; c < 18; c++) {<i style="--a:@(c * 20)deg;--d:@((c % 3) * 0.06 + 0.02)s;--r:@(c % 4)"></i>}</span>
+        </div>
+        break;
+}
