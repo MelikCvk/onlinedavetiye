@@ -47,6 +47,16 @@ builder.Services.AddSingleton<AlbumSiniri>();
 builder.Services.AddSingleton<SablonDeposu>();
 builder.Services.AddHostedService<Temizlik>();
 builder.Services.AddHostedService<SicakTutma>(); // siteler uykuya düşmesin (ilk açılış gecikmesi)
+// Hız: yalnızca statik CSS/JS/SVG sıkıştırılır (HTML sayfaları değil: form jetonları sıkıştırma saldırılarına açık kalmasın)
+builder.Services.AddResponseCompression(o =>
+{
+    o.EnableForHttps = true;
+    o.MimeTypes = ["text/css", "text/javascript", "application/javascript", "image/svg+xml"];
+    o.Providers.Add<Microsoft.AspNetCore.ResponseCompression.BrotliCompressionProvider>();
+    o.Providers.Add<Microsoft.AspNetCore.ResponseCompression.GzipCompressionProvider>();
+});
+builder.Services.Configure<Microsoft.AspNetCore.ResponseCompression.BrotliCompressionProviderOptions>(o => o.Level = System.IO.Compression.CompressionLevel.Optimal);
+builder.Services.Configure<Microsoft.AspNetCore.ResponseCompression.GzipCompressionProviderOptions>(o => o.Level = System.IO.Compression.CompressionLevel.Optimal);
 
 // Oturum çerezleri uygulama yeniden başlasa da geçerli kalsın
 builder.Services.AddDataProtection()
@@ -140,6 +150,7 @@ app.Use(async (ctx, next) =>
     await next();
 });
 
+app.UseResponseCompression();
 var turler = new FileExtensionContentTypeProvider();
 turler.Mappings[".m4a"] = "audio/mp4";
 app.UseStaticFiles(new StaticFileOptions

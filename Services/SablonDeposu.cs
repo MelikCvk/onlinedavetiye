@@ -27,7 +27,7 @@ public sealed class SablonDeposu
     }
 
     /// <summary>Hazır şablon seti büyüdükçe artırılır; eksik hazır şablonlar (ada göre) bir kez eklenir.</summary>
-    public const int Surum = 5;
+    public const int Surum = 6;
     private string _surumDosyasi => Path.Combine(Path.GetDirectoryName(_dosya)!, "sablon-surumu.txt");
 
     private void EksikleriEkle()
@@ -246,6 +246,29 @@ public sealed class SablonDeposu
             {
                 s.Stil = "dondurma"; s.AileMetni = false; s.AzamiKisi = 4; s.KapanisMetni = "Seni de aramızda görmek isteriz!";
             }),
+            S(69, "Doğum günü · Gece Kahramanı", "dogumgunu", "gece", "Doğum günü sahibinin", "", s =>
+            {
+                s.Stil = "maske"; s.UstBaslik = "Kahraman partime davetlisin!"; s.AileMetni = false; s.Galeri = false; s.Kapak = false; s.AzamiKisi = 4;
+                s.KapanisMetni = "Seni de aramızda görmek isteriz!";
+            }),
+            S(70, "Doğum günü · Uçan Kahraman", "dogumgunu", "gece", "Doğum günü sahibinin", "", s =>
+            {
+                s.Stil = "pelerin"; s.UstBaslik = "Uçan kahraman partisine davetlisin!"; s.AileMetni = false; s.Galeri = false; s.Kapak = false; s.AzamiKisi = 4;
+                s.KapanisMetni = "Seni de aramızda görmek isteriz!";
+            }),
+            S(71, "Doğum günü · Yıldız Kızı", "dogumgunu", "gul", "Doğum günü sahibinin", "", s =>
+            {
+                s.Stil = "yildizkiz"; s.UstBaslik = "Yıldız Kızı partisine davetlisin!"; s.AileMetni = false; s.Galeri = false; s.Kapak = false; s.AzamiKisi = 4;
+                s.KapanisMetni = "Seni de aramızda görmek isteriz!";
+            }),
+            S(72, "Doğum günü · Robot Kahraman", "dogumgunu", "zeytin", "Doğum günü sahibinin", "", s =>
+            {
+                s.Stil = "robot"; s.UstBaslik = "Robo-partime davetlisin!"; s.AileMetni = false; s.Galeri = false; s.Kapak = false; s.AzamiKisi = 4;
+                s.KapanisMetni = "Seni de aramızda görmek isteriz!";
+            }),
+            S(58, "Sünnet · Gece Kahramanı", "sunnet", "gece", "Sünnet olacak çocuğun", "", s => { s.Stil = "maske"; s.UstBaslik = "Kahramanımızın sünnet düğünü"; s.Galeri = false; s.Kapak = false; }),
+            S(59, "Sünnet · Uçan Kahraman", "sunnet", "gece", "Sünnet olacak çocuğun", "", s => { s.Stil = "pelerin"; s.UstBaslik = "Uçan kahramanımızın sünnet düğünü"; s.Galeri = false; s.Kapak = false; }),
+            S(49, "Sünnet · Robot Kahraman", "sunnet", "zeytin", "Sünnet olacak çocuğun", "", s => { s.Stil = "robot"; s.UstBaslik = "Robot kahramanımızın sünnet düğünü"; s.Galeri = false; s.Kapak = false; }),
             S(1, "Düğün · Klasik", "dugun", "altin", "Gelin", "Damat", s => s.Album = true),
             S(7, "Düğün · Kemer", "dugun", "gul", "Gelin", "Damat", s => { s.Stil = "kemer"; s.Hediye = true; s.Album = true; }),
             S(2, "Nişan", "nisan", "gul", "Gelin adayı", "Damat adayı", s => s.Galeri = false),

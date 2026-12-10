@@ -1,0 +1,21 @@
+@model DavetiyeWeb.Pages.DavetiyeGorunumu
+@* Dördüncü ek koleksiyon (süper kahramanlar): fotoğraf yüklenirse çerçeve rozeti *@
+@{
+    var d = Model.D;
+    var ad = d.Isim1.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault()?.ToUpper(Gorunum.Tr) ?? "";
+}
+@switch (d.Stil)
+{
+    case "maske":
+        <span class="ek4-rozet gk-rozet" aria-hidden="true">KAPTAN @ad</span>
+        break;
+    case "pelerin":
+        <span class="ek4-rozet uk-foto-rozet" aria-hidden="true">KAPTAN @ad</span>
+        break;
+    case "yildizkiz":
+        <span class="ek4-rozet ykz-rozet" aria-hidden="true">YILDIZ @ad</span>
+        break;
+    case "robot":
+        <span class="ek4-rozet rb-rozet" aria-hidden="true">ROBO @ad</span>
+        break;
+}

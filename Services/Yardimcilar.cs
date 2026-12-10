@@ -190,7 +190,7 @@ public static class Takvim
 /// </summary>
 public static class OrnekDavetiye
 {
-    public const int Surum = 8;
+    public const int Surum = 9;
 
     public static IReadOnlyList<Davetiye> Liste()
     {
@@ -588,10 +588,41 @@ public static class OrnekDavetiye
         dondurma.Tarih = tarih.AddDays(-3).AddHours(16); dondurma.HediyeMetni = ""; dondurma.Iban = ""; dondurma.IbanSahibi = ""; dondurma.AzamiKisi = 3;
         dondurma.KapanisMetni = "Seni de aramızda görmek isteriz!"; dondurma.LcvNotu = otuz.LcvNotu;
 
+        var maske = Temel("ornek-dogumgunu-maske", "maske", "gece", "Emir", "");
+        maske.Tur = "dogumgunu"; maske.UstBaslik = "Gece kahramanı 6 yaşında!"; maske.KapakYolu = null; maske.Galeri = []; maske.MuzikYolu = "/muzik/neseli-kutlama.mp3";
+        maske.DavetMetni = "Şehrin ışıkları yandı, kahraman sinyali gökyüzünde!\n\nKahramanlar Partime gel, maskeni tak, birlikte görev yapalım.";
+        maske.AileMetni = ""; maske.MekanAdi = "Kahramanlar Oyun Merkezi"; maske.Adres = "Bağdat Caddesi, Kadıköy / İstanbul";
+        maske.Program = [new() { Saat = "14:00", Baslik = "Kahraman karşılaması" }, new() { Saat = "14:30", Baslik = "Gizli görev oyunları" }, new() { Saat = "16:00", Baslik = "Pasta ve kutlama" }];
+        maske.Tarih = tarih.AddDays(-6).AddHours(14); maske.HediyeMetni = ""; maske.Iban = ""; maske.IbanSahibi = ""; maske.AzamiKisi = 4;
+        maske.KapanisMetni = "Kahraman ekibimizde seni de görmek istiyoruz!"; maske.LcvNotu = parti.LcvNotu;
+
+        var pelerin = Temel("ornek-sunnet-pelerin", "pelerin", "gece", "Yusuf", "");
+        pelerin.Tur = "sunnet"; pelerin.UstBaslik = "Uçan kahramanımızın sünnet düğünü"; pelerin.KapakYolu = null; pelerin.Galeri = []; pelerin.MuzikYolu = "/muzik/neseli-kutlama.mp3";
+        pelerin.DavetMetni = "Pelerin takıldı, uçuşa hazırız!\n\nKahramanımızın en önemli gününde sizleri de aramızda görmek istiyoruz.";
+        pelerin.AileMetni = "Annesi & Babası\nSeda & Burak Aydın"; pelerin.MekanAdi = "Gökyüzü Davet Bahçesi"; pelerin.Adres = "Zekeriyaköy, Sarıyer / İstanbul";
+        pelerin.Program = uzay.Program; pelerin.Tarih = tarih.AddDays(2).AddHours(13); pelerin.HediyeMetni = sunnet.HediyeMetni; pelerin.LcvNotu = sunnet.LcvNotu;
+
+        var yildizkiz = Temel("ornek-dogumgunu-yildizkiz", "yildizkiz", "gul", "Zeynep", "");
+        yildizkiz.Tur = "dogumgunu"; yildizkiz.UstBaslik = "Yıldız Kızı 5 yaşında!"; yildizkiz.KapakYolu = null; yildizkiz.Galeri = []; yildizkiz.MuzikYolu = "/muzik/neseli-kutlama.mp3";
+        yildizkiz.DavetMetni = "Maskem hazır, yıldız gücüm parlıyor!\n\nDoğum günü partime gel, yıldız tozu ve kahkahayla kutlayalım.";
+        yildizkiz.AileMetni = ""; yildizkiz.MekanAdi = "Yıldız Tozu Parti Evi"; yildizkiz.Adres = "Nispetiye Caddesi, Beşiktaş / İstanbul";
+        yildizkiz.Program = [new() { Saat = "15:00", Baslik = "Karşılama ve maske atölyesi" }, new() { Saat = "15:45", Baslik = "Yıldız avı oyunu" }, new() { Saat = "17:00", Baslik = "Pasta ve dans" }];
+        yildizkiz.Tarih = tarih.AddDays(-4).AddHours(15); yildizkiz.HediyeMetni = ""; yildizkiz.Iban = ""; yildizkiz.IbanSahibi = ""; yildizkiz.AzamiKisi = 4;
+        yildizkiz.KapanisMetni = "Seni de aramızda görmek isterim!"; yildizkiz.LcvNotu = parti.LcvNotu;
+
+        var robot = Temel("ornek-dogumgunu-robot", "robot", "zeytin", "Aras", "");
+        robot.Tur = "dogumgunu"; robot.UstBaslik = "Robo-parti başlıyor: 8 yaşındayım!"; robot.KapakYolu = null; robot.Galeri = []; robot.MuzikYolu = "/muzik/neseli-kutlama.mp3";
+        robot.DavetMetni = "Sistemler hazır, enerji yüzde yüz!\n\nRobot kahraman doğum günü partime gel; oyunlar, deneyler ve pasta seni bekliyor.";
+        robot.AileMetni = ""; robot.MekanAdi = "Bilim ve Oyun Atölyesi"; robot.Adres = "Maslak Mahallesi, Sarıyer / İstanbul";
+        robot.Program = [new() { Saat = "13:00", Baslik = "Karşılama" }, new() { Saat = "13:30", Baslik = "Robot yapım atölyesi" }, new() { Saat = "15:00", Baslik = "Pasta ve kutlama" }];
+        robot.Tarih = tarih.AddDays(-12).AddHours(13); robot.HediyeMetni = ""; robot.Iban = ""; robot.IbanSahibi = ""; robot.AzamiKisi = 4;
+        robot.KapanisMetni = "Görev başlıyor, seni de bekliyoruz!"; robot.LcvNotu = parti.LcvNotu;
+
         return [Temel("ornek", "sinematik", "altin", "Elif", "Can"), kemer, klasik, gece, botanik, editoryal, kina, mektup, masal, araba, kapadokya, bogaz,
             nisan, nisanBotanik, soz, kinaSin, sunnet, parti, dogumMasal, otuz,
             deco, ege, kis, sampanya, kagit, kurdele, cini, duvak, kinadesen, uzay, karinca, neon, okyanus,
             plak, kitap, polaroid, vitray, kahve, ferman, bohca, tepsi, kale, dino, piksel, hediye,
-            saat, fener, bilet, origami, kafes, yildiz, kilit, oya, ayna, nar, kandil, cizgi, tren, sihir, dondurma];
+            saat, fener, bilet, origami, kafes, yildiz, kilit, oya, ayna, nar, kandil, cizgi, tren, sihir, dondurma,
+            maske, pelerin, yildizkiz, robot];
     }
 }

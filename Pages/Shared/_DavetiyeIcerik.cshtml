@@ -77,6 +77,7 @@
             "ayna" or "nar" => new[] { "pinyon-script-latin", "cinzel-latin" },
             "kandil" => new[] { "cinzel-latin", "cormorant-garamond-italic-latin" },
             "cizgi" or "tren" or "dondurma" => new[] { "fredoka-latin-700-normal" },
+            "maske" or "pelerin" or "yildizkiz" or "robot" => new[] { "fredoka-latin-700-normal" },
             "sihir" => new[] { "playfair-display-latin-900-normal", "montserrat-latin" },
             _ => new[] { "pinyon-script-latin", "cinzel-latin" }
         };
@@ -106,6 +107,10 @@
     @if (Stiller.Ek3(stil))
     {
         <link rel="stylesheet" href="~/assets/davetiye-ek3.css" asp-append-version="true">
+    }
+    @if (Stiller.Ek4(stil))
+    {
+        <link rel="stylesheet" href="~/assets/davetiye-ek4.css" asp-append-version="true">
     }
     <script>document.documentElement.className = 'js';</script>
 </head>

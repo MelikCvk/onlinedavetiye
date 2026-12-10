@@ -1,0 +1,34 @@
+@model DavetiyeWeb.Pages.DavetiyeGorunumu
+@* Dördüncü ek koleksiyon (süper kahramanlar): kapak (kahraman) bölümü — fotoğraf yoksa amblem *@
+@{
+    var d = Model.D;
+    var kapak = Gorunum.GuvenliYol(d.KapakYolu) ? d.KapakYolu : null;
+    var ilk = $"{d.Isim1.Trim().FirstOrDefault()}".ToUpper(Gorunum.Tr);
+}
+@if (kapak is null)
+{
+    switch (d.Stil)
+    {
+        case "maske":
+            <div class="gk-kahraman-amblem" aria-hidden="true">
+                <svg viewBox="0 0 200 120"><path d="M8 44C30 14 70 10 100 30 130 10 170 14 192 44 186 82 154 104 124 96 112 92 106 80 100 80S88 92 76 96C46 104 14 82 8 44z" fill="#0d1424"/><path d="M40 52c10-10 28-12 40-2-8 12-28 16-40 2zM160 52c-10-10-28-12-40-2 8 12 28 16 40 2z" fill="#ffd23f"/></svg>
+                <b>@ilk</b>
+            </div>
+            break;
+        case "pelerin":
+            <div class="uk-kahraman-rozet" aria-hidden="true"><b>@ilk</b><i></i></div>
+            break;
+        case "yildizkiz":
+            <div class="ykz-kahraman-yildiz" aria-hidden="true">
+                <svg viewBox="0 0 200 200"><defs><linearGradient id="ykzY2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4b8"/><stop offset=".5" stop-color="#ffc94a"/><stop offset="1" stop-color="#ff8fc8"/></linearGradient></defs><path d="M100 6l27 58 63 8-46 44 12 62-56-30-56 30 12-62-46-44 63-8z" fill="url(#ykzY2)" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>
+                <b>@ilk</b>
+            </div>
+            break;
+        case "robot":
+            <div class="rb-kahraman" aria-hidden="true">
+                <svg viewBox="0 0 120 100"><path d="M60 4v14" stroke="#1d2b3a" stroke-width="4"/><circle class="rb-anten" cx="60" cy="6" r="6" fill="#ff3b5c" stroke="#1d2b3a" stroke-width="3"/><rect x="10" y="18" width="100" height="76" rx="20" fill="#c9d6e3" stroke="#1d2b3a" stroke-width="4"/><rect x="22" y="34" width="76" height="34" rx="14" fill="#1d2b3a"/><circle class="rb-goz" cx="44" cy="51" r="8" fill="#29e3ff"/><circle class="rb-goz" cx="76" cy="51" r="8" fill="#29e3ff"/><path d="M44 80h32" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round"/><rect x="2" y="44" width="10" height="22" rx="4" fill="#ff8a1e" stroke="#1d2b3a" stroke-width="3"/><rect x="108" y="44" width="10" height="22" rx="4" fill="#ff8a1e" stroke="#1d2b3a" stroke-width="3"/></svg>
+                <span class="rb-cekirdek"><b>@ilk</b></span>
+            </div>
+            break;
+    }
+}
