@@ -27,7 +27,7 @@ public sealed class SablonDeposu
     }
 
     /// <summary>Hazır şablon seti büyüdükçe artırılır; eksik hazır şablonlar (ada göre) bir kez eklenir.</summary>
-    public const int Surum = 4;
+    public const int Surum = 5;
     private string _surumDosyasi => Path.Combine(Path.GetDirectoryName(_dosya)!, "sablon-surumu.txt");
 
     private void EksikleriEkle()
@@ -224,6 +224,27 @@ public sealed class SablonDeposu
             S(66, "Doğum günü · Hediye Kutusu", "dogumgunu", "gul", "Doğum günü sahibinin", "", s =>
             {
                 s.Stil = "hediye"; s.AileMetni = false; s.AzamiKisi = 2; s.KapanisMetni = "Seni de aramızda görmek isteriz!";
+            }),
+            S(27, "Düğün · Antika Saat", "dugun", "altin", "Gelin", "Damat", s => { s.Stil = "saat"; s.UstBaslik = "Zaman bizim için duracak"; s.Hediye = true; s.Album = true; }),
+            S(28, "Düğün · Dilek Feneri", "dugun", "gece", "Gelin", "Damat", s => { s.Stil = "fener"; s.UstBaslik = "Dileğimiz gerçek oluyor"; s.Hediye = true; s.Album = true; }),
+            S(29, "Düğün · Tren Bileti", "dugun", "bordo", "Gelin", "Damat", s => { s.Stil = "bilet"; s.UstBaslik = "Aşk Ekspresi kalkışa hazır"; s.Hediye = true; s.Album = true; }),
+            S(35, "Nişan · Origami", "nisan", "gul", "Gelin adayı", "Damat adayı", s => { s.Stil = "origami"; s.UstBaslik = "Bin turna katladık, dileğimiz kabul oldu"; s.Galeri = false; }),
+            S(36, "Nişan · Kuş Kafesi", "nisan", "zeytin", "Gelin adayı", "Damat adayı", s => { s.Stil = "kafes"; s.UstBaslik = "İki muhabbet kuşu yuva kuruyor"; s.Galeri = false; }),
+            S(37, "Nişan · Yıldız Haritası", "nisan", "gece", "Gelin adayı", "Damat adayı", s => { s.Stil = "yildiz"; s.UstBaslik = "Yıldızlar o gece bizim için dizildi"; s.Galeri = false; }),
+            S(38, "Söz · Aşk Kilidi", "soz", "altin", "Gelin adayı", "Damat adayı", s => { s.Stil = "kilit"; s.UstBaslik = "Kalplerimizi kilitledik, anahtarı attık"; s.Galeri = false; s.Album = false; }),
+            S(39, "Söz · İğne Oyası", "soz", "lavanta", "Gelin adayı", "Damat adayı", s => { s.Stil = "oya"; s.UstBaslik = "Annelerimizin oyasıyla, ilk adımımız"; s.Galeri = false; s.Album = false; }),
+            S(46, "Kına · Gelin Aynası", "kina", "bordo", "Gelin", "Damat", s => { s.Stil = "ayna"; s.UstBaslik = "Aynada en güzel gelin"; }),
+            S(47, "Kına · Nar", "kina", "bordo", "Gelin", "Damat", s => { s.Stil = "nar"; s.UstBaslik = "Bereketli, bol taneli bir ömre"; }),
+            S(48, "Kına · Kandil", "kina", "bordo", "Gelin", "Damat", s => { s.Stil = "kandil"; s.UstBaslik = "Kandiller yandı, kına gecemiz başlıyor"; }),
+            S(56, "Sünnet · Çizgi Roman", "sunnet", "gece", "Sünnet olacak çocuğun", "", s => { s.Stil = "cizgi"; s.UstBaslik = "Süper kahramanımızın büyük günü"; s.Galeri = false; s.Kapak = false; }),
+            S(57, "Sünnet · Neşe Treni", "sunnet", "altin", "Sünnet olacak çocuğun", "", s => { s.Stil = "tren"; s.UstBaslik = "Neşe treni kalkıyor, sen de gel!"; s.Galeri = false; s.Kapak = false; }),
+            S(67, "Doğum günü · Sihirbaz", "dogumgunu", "gece", "Doğum günü sahibinin", "", s =>
+            {
+                s.Stil = "sihir"; s.AileMetni = false; s.Galeri = false; s.Kapak = false; s.AzamiKisi = 4;
+            }),
+            S(68, "Doğum günü · Dondurma", "dogumgunu", "gul", "Doğum günü sahibinin", "", s =>
+            {
+                s.Stil = "dondurma"; s.AileMetni = false; s.AzamiKisi = 4; s.KapanisMetni = "Seni de aramızda görmek isteriz!";
             }),
             S(1, "Düğün · Klasik", "dugun", "altin", "Gelin", "Damat", s => s.Album = true),
             S(7, "Düğün · Kemer", "dugun", "gul", "Gelin", "Damat", s => { s.Stil = "kemer"; s.Hediye = true; s.Album = true; }),

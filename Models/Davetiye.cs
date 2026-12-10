@@ -211,7 +211,22 @@ public static class Stiller
         ("kale", "İmza · Şövalye Kalesi (Sünnet)", "Kalenin asma köprüsü iner, bayraklar dalgalanır; fotoğrafsız da olur"),
         ("dino", "İmza · Dino Macerası (Sünnet)", "Dinozor yumurtası çatlar, yavru dino merhaba der; fotoğrafsız da olur"),
         ("piksel", "İmza · Retro Oyun (Doğum günü)", "8-bit oyun ekranı: PRESS START; piksel yazılar ve kalpler"),
-        ("hediye", "İmza · Sürpriz Kutusu (Doğum günü)", "Hediye kutusu sallanır, kapak fırlar, konfeti patlar")
+        ("hediye", "İmza · Sürpriz Kutusu (Doğum günü)", "Hediye kutusu sallanır, kapak fırlar, konfeti patlar"),
+        ("saat", "İmza · Cep Saati (Düğün)", "Antika cep saatinin kapağı açılır, akrep ve yelkovan düğün saatine döner."),
+        ("fener", "İmza · Dilek Fenerleri (Düğün)", "Gece gökyüzüne yüzlerce dilek feneri yükselir; sıcak, romantik bir ışık."),
+        ("bilet", "İmza · Aşk Ekspresi (Düğün)", "Vintage tren biletine kondüktör zımbası vurulur, koçan kopar, yolculuk başlar."),
+        ("origami", "İmza · Origami Turna (Nişan)", "Pastel kâğıttan turna kanat çırpar, sürüsüyle birlikte gökyüzüne uçar."),
+        ("kafes", "İmza · Muhabbet Kuşları (Nişan)", "Altın kafesin kapısı açılır, iki muhabbet kuşu birlikte özgürce uçar."),
+        ("yildiz", "İmza · Yıldız Haritası (Nişan)", "Tanıştığınız gecenin gökyüzü; yıldızlar birleşip bir kalp çizer."),
+        ("kilit", "İmza · Aşk Kilidi (Söz)", "Köprüdeki kalp kilide anahtar girer, döner ve kilit açılır."),
+        ("oya", "İmza · İğne Oyası (Söz)", "Yazmanın kenarındaki renkli oyalar ilmek ilmek kendini işler."),
+        ("ayna", "İmza · Gelin Aynası (Kına)", "Varaklı aynanın buğusu silinir, camda ışık parlar."),
+        ("nar", "İmza · Bereket Narı (Kına)", "Nar ikiye açılır, yakut taneleri parıldayarak saçılır."),
+        ("kandil", "İmza · Osmanlı Kandili (Kına)", "Pirinç kandil yanar, desenli ışık duvarlara yayılır."),
+        ("cizgi", "İmza · Süper Kahraman (Sünnet)", "Çizgi roman kapağı, kahraman amblemi ve dev bir POW! patlaması."),
+        ("tren", "İmza · Neşe Treni (Sünnet)", "Oyuncak tren düdüğünü çalar, isim vagonlarıyla yola çıkar."),
+        ("sihir", "İmza · Sihirbaz (Doğum günü)", "Sihirli değnek dokunur, şapkadan yıldızlar ve tavşan çıkar."),
+        ("dondurma", "İmza · Dondurma (Doğum günü)", "Rengârenk toplar külaha tek tek düşer, en üste kiraz konur."),
     ];
 
     /// <summary>Ek koleksiyondaki düzenler: stilleri ayrı dosyadan (davetiye-ek.css) gelir.</summary>
@@ -219,6 +234,9 @@ public static class Stiller
 
     /// <summary>İkinci ek koleksiyon (davetiye-ek2.css).</summary>
     public static bool Ek2(string? kod) => kod is "plak" or "kitap" or "polaroid" or "vitray" or "kahve" or "ferman" or "bohca" or "tepsi" or "kale" or "dino" or "piksel" or "hediye";
+
+    /// <summary>Üçüncü ek koleksiyon (davetiye-ek3.css).</summary>
+    public static bool Ek3(string? kod) => kod is "saat" or "fener" or "bilet" or "origami" or "kafes" or "yildiz" or "kilit" or "oya" or "ayna" or "nar" or "kandil" or "cizgi" or "tren" or "sihir" or "dondurma";
 
     public static bool Var(string? kod) => Liste.Any(t => t.Kod == kod);
 
@@ -230,7 +248,7 @@ public static class Stiller
     {
         "gece" => "#0b1430", "botanik" => "#f4f1e8", "editoryal" => "#f2efe9", "lale" => "#3b0d18", "mektup" => "#e9dcc3", "masal" => "#fff4e8", "yuzuk" => "#fbf3ee", "sehzade" => "#0f2259", "parti" => "#1f1236", "araba" => "#1d2754", "balon" => "#2a3a78", "bogaz" => "#040922",
         "deco" => "#0d0c0a", "ege" => "#f6f3ec", "kis" => "#e9f0f7", "sampanya" => "#f7ede4", "kagit" => "#fbeee6", "kurdele" => "#fbf6ee", "cini" => "#f5f8fc", "duvak" => "#3a0710", "kinadesen" => "#f6eadb", "uzay" => "#0b0a2a", "karinca" => "#fdf4e3", "neon" => "#120d14", "okyanus" => "#0b4f6c",
-        "plak" => "#f3ece1", "kitap" => "#f5efe1", "polaroid" => "#f4f1ea", "vitray" => "#f7f4ee", "kahve" => "#f6efe6", "ferman" => "#efe3c8", "bohca" => "#2c0f3d", "tepsi" => "#f8f1e4", "kale" => "#eaf3fb", "dino" => "#f4f8e8", "piksel" => "#1a1033", "hediye" => "#fff6f8", _ => null
+        "plak" => "#f3ece1", "kitap" => "#f5efe1", "polaroid" => "#f4f1ea", "vitray" => "#f7f4ee", "kahve" => "#f6efe6", "ferman" => "#efe3c8", "bohca" => "#2c0f3d", "tepsi" => "#f8f1e4", "kale" => "#eaf3fb", "dino" => "#f4f8e8", "piksel" => "#1a1033", "hediye" => "#fff6f8", "saat" => "#f4efe6", "fener" => "#fbf3ea", "bilet" => "#f1ece0", "origami" => "#faf1ef", "kafes" => "#f1f3ea", "yildiz" => "#f2f0ea", "kilit" => "#f7eeec", "oya" => "#f6f1e7", "ayna" => "#f7efe8", "nar" => "#f8efe6", "kandil" => "#f2efe6", "cizgi" => "#fff8e6", "tren" => "#eef6ff", "sihir" => "#f4f0fa", "dondurma" => "#fff5f7", _ => null
     };
 }
 

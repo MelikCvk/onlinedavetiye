@@ -190,7 +190,7 @@ public static class Takvim
 /// </summary>
 public static class OrnekDavetiye
 {
-    public const int Surum = 7;
+    public const int Surum = 8;
 
     public static IReadOnlyList<Davetiye> Liste()
     {
@@ -232,7 +232,7 @@ public static class OrnekDavetiye
         kemer.MuzikYolu = "/muzik/romantik-piyano.mp3";
         kemer.Galeri = galeri.Take(6).ToList();
         var klasik = Temel("ornek-klasik", "klasik", "altin", "Zeynep", "Emre");
-        klasik.KapakYolu = "/demo/g8.jpg";
+        klasik.KapakYolu = "/demo/s-klasik.jpg";
         klasik.Galeri = galeri.Skip(4).Take(6).ToList();
 
         List<string> G(params int[] n) => n.Select(i => $"/demo/g{i}.jpg").ToList();
@@ -379,7 +379,7 @@ public static class OrnekDavetiye
         deco.UstBaslik = "The Wedding Of"; deco.MekanAdi = "Pera Palace Balo Salonu"; deco.Adres = "Meşrutiyet Caddesi No:52, Beyoğlu / İstanbul";
 
         var ege = Temel("ornek-ege", "ege", "altin", "Derin", "Umut");
-        ege.KapakYolu = "/demo/kemer-kapak.jpg"; ege.Galeri = G(3, 6, 12, 9, 5); ege.MuzikYolu = "/muzik/muzik-kutusu.mp3";
+        ege.KapakYolu = "/demo/s-ege.jpg"; ege.Galeri = G(3, 6, 12, 9, 5); ege.MuzikYolu = "/muzik/muzik-kutusu.mp3";
         ege.UstBaslik = "Denize karşı evleniyoruz"; ege.MekanAdi = "Alaçatı Taş Ev Bahçesi"; ege.Adres = "Hacımemiş Mahallesi, Alaçatı, Çeşme / İzmir";
 
         var kis = Temel("ornek-kis", "kis", "altin", "Ada", "Emir");
@@ -387,12 +387,12 @@ public static class OrnekDavetiye
         kis.UstBaslik = "Bir kış masalı"; kis.MekanAdi = "Uludağ Dağ Evi"; kis.Adres = "Oteller Bölgesi, Uludağ, Bursa";
 
         var sampanya = Temel("ornek-nisan-sampanya", "sampanya", "gul", "Melis", "Arda");
-        sampanya.Tur = "nisan"; sampanya.UstBaslik = "Nişanlanıyoruz"; sampanya.KapakYolu = "/demo/g16.jpg"; sampanya.Galeri = G(10, 17, 15, 4);
+        sampanya.Tur = "nisan"; sampanya.UstBaslik = "Nişanlanıyoruz"; sampanya.KapakYolu = "/demo/s-sampanya.jpg"; sampanya.Galeri = G(10, 17, 15, 4);
         sampanya.MuzikYolu = "/muzik/romantik-piyano.mp3"; sampanya.MekanAdi = "The Terrace Nişantaşı"; sampanya.Adres = "Abdi İpekçi Caddesi, Şişli / İstanbul";
         sampanya.DavetMetni = nisan.DavetMetni; sampanya.Program = nisan.Program; sampanya.HediyeMetni = ""; sampanya.Iban = ""; sampanya.IbanSahibi = ""; sampanya.LcvNotu = nisan.LcvNotu;
 
         var kagit = Temel("ornek-nisan-kagit", "kagit", "gul", "Su", "Kaan");
-        kagit.Tur = "nisan"; kagit.UstBaslik = "Biz nişanlanıyoruz!"; kagit.KapakYolu = "/demo/g19.jpg"; kagit.Galeri = G(11, 13, 16, 9);
+        kagit.Tur = "nisan"; kagit.UstBaslik = "Biz nişanlanıyoruz!"; kagit.KapakYolu = "/demo/s-kagit.jpg"; kagit.Galeri = G(11, 13, 16, 9);
         kagit.MuzikYolu = "/muzik/muzik-kutusu.mp3"; kagit.MekanAdi = "Bahçe Kafe Moda"; kagit.Adres = "Moda Caddesi No:112, Kadıköy / İstanbul";
         kagit.DavetMetni = nisan.DavetMetni; kagit.Program = nisan.Program; kagit.HediyeMetni = ""; kagit.Iban = ""; kagit.IbanSahibi = ""; kagit.LcvNotu = nisan.LcvNotu;
 
@@ -407,11 +407,11 @@ public static class OrnekDavetiye
         cini.HediyeMetni = ""; cini.Iban = ""; cini.IbanSahibi = ""; cini.AlbumAcik = false;
 
         var duvak = Temel("ornek-kina-duvak", "duvak", "bordo", "Merve", "Can");
-        duvak.Tur = "kina"; duvak.UstBaslik = "Kına Gecemize Davetlisiniz"; duvak.KapakYolu = "/demo/g14.jpg"; duvak.Galeri = G(15, 13, 16, 8);
+        duvak.Tur = "kina"; duvak.UstBaslik = "Kına Gecemize Davetlisiniz"; duvak.KapakYolu = "/demo/s-duvak.jpg"; duvak.Galeri = G(15, 13, 16, 8);
         duvak.MuzikYolu = "/muzik/kina-gecesi.mp3"; duvak.MekanAdi = "Köşk Bahçesi"; duvak.Adres = "Çengelköy Mahallesi, Üsküdar / İstanbul"; duvak.DavetMetni = kina.DavetMetni; duvak.Program = kina.Program;
 
         var kinadesen = Temel("ornek-kina-desen", "kinadesen", "bordo", "Gamze", "Oğuz");
-        kinadesen.Tur = "kina"; kinadesen.UstBaslik = "Kınamıza Davetlisiniz"; kinadesen.KapakYolu = "/demo/kina-kapak.jpg"; kinadesen.Galeri = G(14, 13, 15, 16);
+        kinadesen.Tur = "kina"; kinadesen.UstBaslik = "Kınamıza Davetlisiniz"; kinadesen.KapakYolu = "/demo/s-kinadesen.jpg"; kinadesen.Galeri = G(14, 13, 15, 16);
         kinadesen.MuzikYolu = "/muzik/kina-gecesi.mp3"; kinadesen.MekanAdi = "Han Avlusu"; kinadesen.Adres = "Tahtakale Mahallesi, Eminönü / İstanbul"; kinadesen.DavetMetni = kina.DavetMetni; kinadesen.Program = kina.Program;
 
         var uzay = Temel("ornek-sunnet-uzay", "uzay", "gece", "Kerem Ali", "");
@@ -445,39 +445,39 @@ public static class OrnekDavetiye
 
         // ---------- Ek koleksiyon 2 ----------
         var plak = Temel("ornek-plak", "plak", "altin", "Nehir", "Kerem");
-        plak.KapakYolu = "/demo/g2.jpg"; plak.Galeri = G(6, 7, 3, 18); plak.MuzikYolu = "/muzik/romantik-piyano.mp3";
+        plak.KapakYolu = "/demo/s-plak.jpg"; plak.Galeri = G(6, 7, 3, 18); plak.MuzikYolu = "/muzik/romantik-piyano.mp3";
         plak.UstBaslik = "Hayatımızın şarkısı başlıyor"; plak.MekanAdi = "Jazz Bahçe Moda"; plak.Adres = "Moda Caddesi No:41, Kadıköy / İstanbul";
 
         var kitap = Temel("ornek-kitap", "kitap", "zeytin", "Defne", "Alp");
-        kitap.KapakYolu = "/demo/g7.jpg"; kitap.Galeri = G(8, 12, 9, 6); kitap.MuzikYolu = "/muzik/muzik-kutusu.mp3";
+        kitap.KapakYolu = "/demo/s-kitap.jpg"; kitap.Galeri = G(8, 12, 9, 6); kitap.MuzikYolu = "/muzik/muzik-kutusu.mp3";
         kitap.UstBaslik = "Ve sonsuza dek mutlu yaşadılar"; kitap.MekanAdi = "Polonezköy Orman Evi"; kitap.Adres = "Polonezköy Mahallesi, Beykoz / İstanbul";
 
         var polaroid = Temel("ornek-nisan-polaroid", "polaroid", "gul", "İpek", "Deniz");
-        polaroid.Tur = "nisan"; polaroid.UstBaslik = "Bu kareye sen de gir!"; polaroid.KapakYolu = "/demo/g3.jpg"; polaroid.Galeri = G(19, 16, 11, 5);
+        polaroid.Tur = "nisan"; polaroid.UstBaslik = "Bu kareye sen de gir!"; polaroid.KapakYolu = "/demo/s-polaroid.jpg"; polaroid.Galeri = G(19, 16, 11, 5);
         polaroid.MuzikYolu = "/muzik/neseli-kutlama.mp3"; polaroid.MekanAdi = "Kuzguncuk Bostan"; polaroid.Adres = "İcadiye Caddesi, Kuzguncuk, Üsküdar / İstanbul";
         polaroid.DavetMetni = nisan.DavetMetni; polaroid.Program = nisan.Program; polaroid.HediyeMetni = ""; polaroid.Iban = ""; polaroid.IbanSahibi = ""; polaroid.LcvNotu = nisan.LcvNotu;
 
         var vitray = Temel("ornek-nisan-vitray", "vitray", "altin", "Lara", "Efe");
-        vitray.Tur = "nisan"; vitray.UstBaslik = "Nişanlanıyoruz"; vitray.KapakYolu = "/demo/g13.jpg"; vitray.Galeri = G(10, 15, 17, 4);
+        vitray.Tur = "nisan"; vitray.UstBaslik = "Nişanlanıyoruz"; vitray.KapakYolu = "/demo/s-vitray.jpg"; vitray.Galeri = G(10, 15, 17, 4);
         vitray.MuzikYolu = "/muzik/romantik-piyano.mp3"; vitray.MekanAdi = "Galata Köşkü"; vitray.Adres = "Galata Kulesi Sokak, Beyoğlu / İstanbul";
         vitray.DavetMetni = nisan.DavetMetni; vitray.Program = nisan.Program; vitray.HediyeMetni = ""; vitray.Iban = ""; vitray.IbanSahibi = ""; vitray.LcvNotu = nisan.LcvNotu;
 
         var kahve = Temel("ornek-soz-kahve", "kahve", "altin", "Aslı", "Tolga");
-        kahve.Tur = "soz"; kahve.UstBaslik = "Söz kesiyoruz"; kahve.KapakYolu = "/demo/g15.jpg"; kahve.Galeri = G(16, 4, 10);
+        kahve.Tur = "soz"; kahve.UstBaslik = "Söz kesiyoruz"; kahve.KapakYolu = "/demo/s-kahve.jpg"; kahve.Galeri = G(16, 4, 10);
         kahve.MuzikYolu = "/muzik/muzik-kutusu.mp3"; kahve.MekanAdi = soz.MekanAdi; kahve.Adres = soz.Adres; kahve.DavetMetni = soz.DavetMetni; kahve.Program = soz.Program;
         kahve.HediyeMetni = ""; kahve.Iban = ""; kahve.IbanSahibi = ""; kahve.AlbumAcik = false;
 
         var ferman = Temel("ornek-soz-ferman", "ferman", "bordo", "Hande", "Selim");
-        ferman.Tur = "soz"; ferman.UstBaslik = "Söz merasimimize davetlisiniz"; ferman.KapakYolu = "/demo/g4.jpg"; ferman.Galeri = G(17, 16, 15);
+        ferman.Tur = "soz"; ferman.UstBaslik = "Söz merasimimize davetlisiniz"; ferman.KapakYolu = "/demo/s-ferman.jpg"; ferman.Galeri = G(17, 16, 15);
         ferman.MuzikYolu = "/muzik/romantik-piyano.mp3"; ferman.MekanAdi = "Kız evi"; ferman.Adres = "Kanlıca Mahallesi, Beykoz / İstanbul"; ferman.DavetMetni = soz.DavetMetni; ferman.Program = soz.Program;
         ferman.HediyeMetni = ""; ferman.Iban = ""; ferman.IbanSahibi = ""; ferman.AlbumAcik = false;
 
         var bohca = Temel("ornek-kina-bohca", "bohca", "bordo", "Beren", "Yiğit");
-        bohca.Tur = "kina"; bohca.UstBaslik = "Kına Gecemize Davetlisiniz"; bohca.KapakYolu = "/demo/g9.jpg"; bohca.Galeri = G(14, 13, 15, 16);
+        bohca.Tur = "kina"; bohca.UstBaslik = "Kına Gecemize Davetlisiniz"; bohca.KapakYolu = "/demo/s-bohca.jpg"; bohca.Galeri = G(14, 13, 15, 16);
         bohca.MuzikYolu = "/muzik/kina-gecesi.mp3"; bohca.MekanAdi = "Konak Bahçesi"; bohca.Adres = "Kuleli Caddesi, Çengelköy, Üsküdar / İstanbul"; bohca.DavetMetni = kina.DavetMetni; bohca.Program = kina.Program;
 
         var tepsi = Temel("ornek-kina-tepsi", "tepsi", "bordo", "Sena", "Onur");
-        tepsi.Tur = "kina"; tepsi.UstBaslik = "Kınamıza Davetlisiniz"; tepsi.KapakYolu = "/demo/kina-kapak.jpg"; tepsi.Galeri = G(14, 13, 15, 8);
+        tepsi.Tur = "kina"; tepsi.UstBaslik = "Kınamıza Davetlisiniz"; tepsi.KapakYolu = "/demo/s-tepsi.jpg"; tepsi.Galeri = G(14, 13, 15, 8);
         tepsi.MuzikYolu = "/muzik/kina-gecesi.mp3"; tepsi.MekanAdi = "Avlu Davet"; tepsi.Adres = "Sultanahmet Mahallesi, Fatih / İstanbul"; tepsi.DavetMetni = kina.DavetMetni; tepsi.Program = kina.Program;
 
         var kale = Temel("ornek-sunnet-kale", "kale", "gece", "Mert Efe", "");
@@ -501,7 +501,7 @@ public static class OrnekDavetiye
         piksel.KapanisMetni = "Game over değil, daha yeni başlıyoruz!"; piksel.LcvNotu = parti.LcvNotu;
 
         var hediye = Temel("ornek-dogumgunu-hediye", "hediye", "gul", "Zeynep", "");
-        hediye.Tur = "dogumgunu"; hediye.UstBaslik = "Sürpriz! 30 yaşıma giriyorum"; hediye.KapakYolu = "/demo/dogum-g4.jpg"; hediye.Galeri = ["/demo/dogum-g2.jpg", "/demo/dogum-g3.jpg", "/demo/dogum-kapak.jpg"];
+        hediye.Tur = "dogumgunu"; hediye.UstBaslik = "Sürpriz! 30 yaşıma giriyorum"; hediye.KapakYolu = "/demo/s-hediye.jpg"; hediye.Galeri = ["/demo/dogum-g2.jpg", "/demo/dogum-g3.jpg", "/demo/dogum-kapak.jpg"];
         hediye.MuzikYolu = "/muzik/neseli-kutlama.mp3";
         hediye.DavetMetni = "Bu yıl en güzel hediye, sevdiklerimle bir arada olmak.\n\nYeni yaşımı kutlarken seni de yanımda görmek istiyorum!";
         hediye.AileMetni = ""; hediye.MekanAdi = "Pembe Kapı Bistro"; hediye.Adres = "Akarsu Caddesi, Cihangir, Beyoğlu / İstanbul";
@@ -509,9 +509,89 @@ public static class OrnekDavetiye
         hediye.Tarih = tarih.AddDays(-6).AddHours(19).AddMinutes(30); hediye.HediyeMetni = ""; hediye.Iban = ""; hediye.IbanSahibi = ""; hediye.AzamiKisi = 2;
         hediye.KapanisMetni = "Seni de aramızda görmek isteriz!"; hediye.LcvNotu = otuz.LcvNotu;
 
+        // ---------- Ek koleksiyon 3 ----------
+        var saat = Temel("ornek-saat", "saat", "altin", "Ada", "Emir");
+        saat.KapakYolu = "/demo/s-saat.jpg"; saat.Galeri = G(5, 9, 12, 18); saat.MuzikYolu = "/muzik/kanon.mp3";
+        saat.UstBaslik = "Zaman bizim için duracak"; saat.MekanAdi = "Tarihi Saat Kulesi Bahçesi"; saat.Adres = "Dolmabahçe Caddesi, Beşiktaş / İstanbul";
+
+        var fener = Temel("ornek-fener", "fener", "altin", "Melis", "Kaan");
+        fener.KapakYolu = "/demo/s-fener.jpg"; fener.Galeri = G(3, 7, 11, 19); fener.MuzikYolu = "/muzik/romantik-piyano.mp3";
+        fener.UstBaslik = "Dileğimiz gerçek oluyor"; fener.MekanAdi = "Sapanca Göl Evi"; fener.Adres = "Kırkpınar Mahallesi, Sapanca / Sakarya";
+
+        var bilet = Temel("ornek-bilet", "bilet", "zeytin", "Selin", "Arda");
+        bilet.KapakYolu = "/demo/s-bilet.jpg"; bilet.Galeri = G(2, 8, 13, 16); bilet.MuzikYolu = "/muzik/muzik-kutusu.mp3";
+        bilet.UstBaslik = "Aşk Ekspresi kalkışa hazır"; bilet.MekanAdi = "Haydarpaşa Garı Bahçesi"; bilet.Adres = "Rasimpaşa Mahallesi, Kadıköy / İstanbul";
+
+        var origami = Temel("ornek-nisan-origami", "origami", "gul", "Ece", "Barış");
+        origami.Tur = "nisan"; origami.UstBaslik = "Bin turna katladık, dileğimiz kabul oldu"; origami.KapakYolu = "/demo/s-origami.jpg"; origami.Galeri = G(3, 5, 19, 16);
+        origami.MuzikYolu = "/muzik/neseli-kutlama.mp3"; origami.MekanAdi = "Bebek Bahçe"; origami.Adres = "Cevdet Paşa Caddesi, Bebek, Beşiktaş / İstanbul";
+        origami.DavetMetni = nisan.DavetMetni; origami.Program = nisan.Program; origami.HediyeMetni = ""; origami.Iban = ""; origami.IbanSahibi = ""; origami.LcvNotu = nisan.LcvNotu;
+
+        var kafes = Temel("ornek-nisan-kafes", "kafes", "zeytin", "Duru", "Efe");
+        kafes.Tur = "nisan"; kafes.UstBaslik = "İki muhabbet kuşu yuva kuruyor"; kafes.KapakYolu = "/demo/s-kafes.jpg"; kafes.Galeri = G(7, 9, 14, 3);
+        kafes.MuzikYolu = "/muzik/muzik-kutusu.mp3"; kafes.MekanAdi = "Limonlu Bahçe"; kafes.Adres = "Yeniçarşı Caddesi, Beyoğlu / İstanbul";
+        kafes.DavetMetni = nisan.DavetMetni; kafes.Program = nisan.Program; kafes.HediyeMetni = ""; kafes.Iban = ""; kafes.IbanSahibi = ""; kafes.LcvNotu = nisan.LcvNotu;
+
+        var yildiz = Temel("ornek-nisan-yildiz", "yildiz", "gece", "Lara", "Deniz");
+        yildiz.Tur = "nisan"; yildiz.UstBaslik = "Yıldızlar o gece bizim için dizildi"; yildiz.KapakYolu = "/demo/s-yildiz.jpg"; yildiz.Galeri = G(1, 10, 6, 17);
+        yildiz.MuzikYolu = "/muzik/romantik-piyano.mp3"; yildiz.MekanAdi = "Teras Gökyüzü"; yildiz.Adres = "Galata Kulesi Sokak, Beyoğlu / İstanbul";
+        yildiz.DavetMetni = nisan.DavetMetni; yildiz.Program = nisan.Program; yildiz.HediyeMetni = ""; yildiz.Iban = ""; yildiz.IbanSahibi = ""; yildiz.LcvNotu = nisan.LcvNotu;
+
+        var kilit = Temel("ornek-soz-kilit", "kilit", "gul", "Nil", "Mert");
+        kilit.Tur = "soz"; kilit.UstBaslik = "Kalplerimizi kilitledik, anahtarı attık"; kilit.KapakYolu = "/demo/s-kilit.jpg"; kilit.Galeri = G(16, 17, 15);
+        kilit.MuzikYolu = "/muzik/romantik-piyano.mp3"; kilit.MekanAdi = "Kız evi"; kilit.Adres = "Moda Mahallesi, Kadıköy / İstanbul"; kilit.DavetMetni = soz.DavetMetni; kilit.Program = soz.Program;
+        kilit.HediyeMetni = ""; kilit.Iban = ""; kilit.IbanSahibi = ""; kilit.AlbumAcik = false;
+
+        var oya = Temel("ornek-soz-oya", "oya", "bordo", "Gül", "Tolga");
+        oya.Tur = "soz"; oya.UstBaslik = "Annelerimizin oyasıyla, ilk adımımız"; oya.KapakYolu = "/demo/s-oya.jpg"; oya.Galeri = G(17, 16, 15);
+        oya.MuzikYolu = "/muzik/kanon.mp3"; oya.MekanAdi = "Kız evi"; oya.Adres = "Kuzguncuk Mahallesi, Üsküdar / İstanbul"; oya.DavetMetni = soz.DavetMetni; oya.Program = soz.Program;
+        oya.HediyeMetni = ""; oya.Iban = ""; oya.IbanSahibi = ""; oya.AlbumAcik = false;
+
+        var ayna = Temel("ornek-kina-ayna", "ayna", "bordo", "Elif", "Burak");
+        ayna.Tur = "kina"; ayna.UstBaslik = "Aynada en güzel gelin"; ayna.KapakYolu = "/demo/s-ayna.jpg"; ayna.Galeri = G(14, 13, 15, 9);
+        ayna.MuzikYolu = "/muzik/kina-gecesi.mp3"; ayna.MekanAdi = "Yalı Davet Salonu"; ayna.Adres = "Kandilli Mahallesi, Üsküdar / İstanbul"; ayna.DavetMetni = kina.DavetMetni; ayna.Program = kina.Program;
+
+        var nar = Temel("ornek-kina-nar", "nar", "bordo", "Aslı", "Kerem");
+        nar.Tur = "kina"; nar.UstBaslik = "Bereketli, bol taneli bir ömre"; nar.KapakYolu = "/demo/s-nar.jpg"; nar.Galeri = G(13, 15, 16, 8);
+        nar.MuzikYolu = "/muzik/kina-gecesi.mp3"; nar.MekanAdi = "Bağ Evi"; nar.Adres = "Urla Bağ Yolu, Urla / İzmir"; nar.DavetMetni = kina.DavetMetni; nar.Program = kina.Program;
+
+        var kandil = Temel("ornek-kina-kandil", "kandil", "zeytin", "Nazlı", "Ömer");
+        kandil.Tur = "kina"; kandil.UstBaslik = "Kandiller yandı, kına gecemiz başlıyor"; kandil.KapakYolu = "/demo/s-kandil.jpg"; kandil.Galeri = G(14, 13, 9, 16);
+        kandil.MuzikYolu = "/muzik/kina-gecesi.mp3"; kandil.MekanAdi = "Tarihi Han Avlusu"; kandil.Adres = "Mahmutpaşa, Fatih / İstanbul"; kandil.DavetMetni = kina.DavetMetni; kandil.Program = kina.Program;
+
+        var cizgi = Temel("ornek-sunnet-cizgi", "cizgi", "gece", "Kerem", "");
+        cizgi.Tur = "sunnet"; cizgi.UstBaslik = "Süper kahramanımızın büyük günü"; cizgi.KapakYolu = null; cizgi.Galeri = []; cizgi.MuzikYolu = "/muzik/neseli-kutlama.mp3";
+        cizgi.DavetMetni = "Pelerinler hazır, maskeler takıldı!\n\nSüper kahramanımızın sünnet düğününde sizleri de aramızda görmek istiyoruz.";
+        cizgi.AileMetni = "Annesi & Babası\nPınar & Murat Demir"; cizgi.MekanAdi = "Kahramanlar Davet Bahçesi"; cizgi.Adres = "Kemerburgaz Mahallesi, Eyüpsultan / İstanbul";
+        cizgi.Program = uzay.Program; cizgi.Tarih = tarih.AddDays(1).AddHours(13); cizgi.HediyeMetni = sunnet.HediyeMetni; cizgi.LcvNotu = sunnet.LcvNotu;
+
+        var tren = Temel("ornek-sunnet-tren", "tren", "gece", "Ali Can", "");
+        tren.Tur = "sunnet"; tren.UstBaslik = "Neşe treni kalkıyor, sen de gel!"; tren.KapakYolu = null; tren.Galeri = []; tren.MuzikYolu = "/muzik/neseli-kutlama.mp3";
+        tren.DavetMetni = "Çuf çuf! Sünnet düğünümüzün treni yola çıkıyor.\n\nBiletini aldın, koltuğun hazır: seni de aramızda görmek istiyoruz.";
+        tren.AileMetni = "Annesi & Babası\nDerya & Hakan Yıldız"; tren.MekanAdi = "Mini Tren Parkı"; tren.Adres = "Göktürk Mahallesi, Eyüpsultan / İstanbul";
+        tren.Program = uzay.Program; tren.Tarih = tarih.AddDays(1).AddHours(13); tren.HediyeMetni = sunnet.HediyeMetni; tren.LcvNotu = sunnet.LcvNotu;
+
+        var sihir = Temel("ornek-dogumgunu-sihir", "sihir", "lavanta", "Defne", "");
+        sihir.Tur = "dogumgunu"; sihir.UstBaslik = "Abrakadabra, 7 yaşındayım!"; sihir.KapakYolu = null; sihir.Galeri = []; sihir.MuzikYolu = "/muzik/neseli-kutlama.mp3";
+        sihir.DavetMetni = "Sihirli değnek hazır, şapkadan sürprizler çıkacak!\n\nDoğum günü partime gel, sihirbaz gösterisini birlikte izleyelim.";
+        sihir.AileMetni = ""; sihir.MekanAdi = "Sihirli Fener Çocuk Kulübü"; sihir.Adres = "Ataşehir Bulvarı, Ataşehir / İstanbul";
+        sihir.Program = [new() { Saat = "14:00", Baslik = "Karşılama" }, new() { Saat = "14:30", Baslik = "Sihirbaz gösterisi" }, new() { Saat = "16:00", Baslik = "Pasta ve kutlama" }];
+        sihir.Tarih = tarih.AddDays(-9).AddHours(14); sihir.HediyeMetni = ""; sihir.Iban = ""; sihir.IbanSahibi = ""; sihir.AzamiKisi = 4;
+        sihir.KapanisMetni = "Sihirli bir gün olacak!"; sihir.LcvNotu = parti.LcvNotu;
+
+        var dondurma = Temel("ornek-dogumgunu-dondurma", "dondurma", "gul", "İpek", "");
+        dondurma.Tur = "dogumgunu"; dondurma.UstBaslik = "Hayat bir külah, bu yıl üç top!"; dondurma.KapakYolu = "/demo/s-dondurma.jpg"; dondurma.Galeri = ["/demo/dogum-g1.jpg", "/demo/dogum-g3.jpg", "/demo/dogum-kapak.jpg"];
+        dondurma.MuzikYolu = "/muzik/neseli-kutlama.mp3";
+        dondurma.DavetMetni = "Yazın en tatlı günü geliyor!\n\nDoğum günümü dondurma, müzik ve bol kahkahayla kutluyorum. Sen de gel!";
+        dondurma.AileMetni = ""; dondurma.MekanAdi = "Sahil Dondurmacısı Bahçe"; dondurma.Adres = "Caddebostan Sahili, Kadıköy / İstanbul";
+        dondurma.Program = [new() { Saat = "16:00", Baslik = "Karşılama" }, new() { Saat = "16:30", Baslik = "Dondurma barı" }, new() { Saat = "18:00", Baslik = "Pasta ve müzik" }];
+        dondurma.Tarih = tarih.AddDays(-3).AddHours(16); dondurma.HediyeMetni = ""; dondurma.Iban = ""; dondurma.IbanSahibi = ""; dondurma.AzamiKisi = 3;
+        dondurma.KapanisMetni = "Seni de aramızda görmek isteriz!"; dondurma.LcvNotu = otuz.LcvNotu;
+
         return [Temel("ornek", "sinematik", "altin", "Elif", "Can"), kemer, klasik, gece, botanik, editoryal, kina, mektup, masal, araba, kapadokya, bogaz,
             nisan, nisanBotanik, soz, kinaSin, sunnet, parti, dogumMasal, otuz,
             deco, ege, kis, sampanya, kagit, kurdele, cini, duvak, kinadesen, uzay, karinca, neon, okyanus,
-            plak, kitap, polaroid, vitray, kahve, ferman, bohca, tepsi, kale, dino, piksel, hediye];
+            plak, kitap, polaroid, vitray, kahve, ferman, bohca, tepsi, kale, dino, piksel, hediye,
+            saat, fener, bilet, origami, kafes, yildiz, kilit, oya, ayna, nar, kandil, cizgi, tren, sihir, dondurma];
     }
 }

@@ -59,6 +59,13 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
             ("Kına", "ornek-kina-bohca, ornek-kina-tepsi"),
             ("Sünnet", "ornek-sunnet-kale, ornek-sunnet-dino"),
             ("Doğum Günü", "ornek-dogumgunu-piksel, ornek-dogumgunu-hediye")
+        ],
+        [
+            ("Düğün", "ornek-saat, ornek-fener, ornek-bilet"),
+            ("Nişan & Söz", "ornek-nisan-origami, ornek-nisan-kafes, ornek-nisan-yildiz, ornek-soz-kilit, ornek-soz-oya"),
+            ("Kına", "ornek-kina-ayna, ornek-kina-nar, ornek-kina-kandil"),
+            ("Sünnet", "ornek-sunnet-cizgi, ornek-sunnet-tren"),
+            ("Doğum Günü", "ornek-dogumgunu-sihir, ornek-dogumgunu-dondurma")
         ]
     ];
 

@@ -1,0 +1,71 @@
+@model DavetiyeWeb.Pages.DavetiyeGorunumu
+@* Üçüncü ek koleksiyon: kapak fotoğrafının çerçeve parçaları *@
+@{
+    var d = Model.D;
+    var cift = !string.IsNullOrWhiteSpace(d.Isim2);
+    var monogram = cift ? $"{d.Isim1.Trim().FirstOrDefault()}{d.Isim2.Trim().FirstOrDefault()}" : $"{d.Isim1.Trim().FirstOrDefault()}";
+}
+@switch (d.Stil)
+{
+    case "saat":
+        <span class="st-kurma-foto" aria-hidden="true"></span>
+        break;
+    case "bilet":
+        <span class="bl-foto-alt" aria-hidden="true"><span>Vagon 1</span><b>@monogram</b><span>@d.Tarih.ToString("dd.MM.yy", Gorunum.Tr)</span></span>
+        break;
+    case "origami":
+        <i class="og-kat k1" aria-hidden="true"></i><i class="og-kat k2" aria-hidden="true"></i>
+        break;
+    case "kafes":
+        <span class="kf-tepe" aria-hidden="true"></span>
+        <svg class="kf-tunek t1" viewBox="0 0 60 50" aria-hidden="true"><path d="M14 30c0-12 10-20 22-18 8 1 12 6 12 12l8 4-8 2c-2 10-12 16-22 14-8-1-12-6-12-14z" fill="#7fc36b"/><path d="M36 12c4-6 12-6 14 0-4 0-8 2-10 4z" fill="#ffd84a"/><path d="M48 24l8 4-8 2z" fill="#f08a2c"/><circle cx="42" cy="20" r="2.4" fill="#1c1c1c"/><path d="M20 26c6-4 16-2 18 6-6 6-16 6-18-6z" fill="#4e9e45"/><path d="M14 32 2 40l14-2z" fill="#3d7d36"/></svg>
+        <svg class="kf-tunek t2" viewBox="0 0 60 50" aria-hidden="true"><path d="M14 30c0-12 10-20 22-18 8 1 12 6 12 12l8 4-8 2c-2 10-12 16-22 14-8-1-12-6-12-14z" fill="#6aa9e8"/><path d="M36 12c4-6 12-6 14 0-4 0-8 2-10 4z" fill="#fff"/><path d="M48 24l8 4-8 2z" fill="#f08a2c"/><circle cx="42" cy="20" r="2.4" fill="#1c1c1c"/><path d="M20 26c6-4 16-2 18 6-6 6-16 6-18-6z" fill="#3e7fc4"/><path d="M14 32 2 40l14-2z" fill="#2e62a0"/></svg>
+        break;
+    case "yildiz":
+        <span class="yz-halka" aria-hidden="true">
+            @for (var i = 0; i < 12; i++)
+            {
+                <i style="--a:@(i * 30)deg;--s:@(i % 3 == 0 ? "1.4" : ".8")"></i>
+            }
+        </span>
+        break;
+    case "kilit":
+        <span class="kl2-mini" aria-hidden="true"></span>
+        break;
+    case "oya":
+        <span class="oy-kenar ust" aria-hidden="true"></span><span class="oy-kenar alt" aria-hidden="true"></span>
+        break;
+    case "ayna":
+        <svg class="ay-tepe" viewBox="0 0 140 50" aria-hidden="true"><defs><linearGradient id="ayTepe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a14"/><stop offset=".35" stop-color="#ffe9a3"/><stop offset=".65" stop-color="#c8963f"/><stop offset="1" stop-color="#fff1c4"/></linearGradient></defs><path d="M70 2c-14 0-20 14-30 16-10 2-18-6-26 2 10 4 8 14 22 16 16 2 22-10 34-10s18 12 34 10c14-2 12-12 22-16-8-8-16 0-26-2-10-2-16-16-30-16z" fill="url(#ayTepe)" stroke="#7a4a14"/><circle cx="70" cy="22" r="7" fill="#b3283a" stroke="#ffe9a3" stroke-width="2"/></svg>
+        break;
+    case "nar":
+        <svg class="nr-tac" viewBox="0 0 76 50" aria-hidden="true"><path d="M4 48 10 10l12 18L38 2l16 26 12-18 6 38z" fill="#9b1d2a" stroke="#5e0a14" stroke-width="2" stroke-linejoin="round"/><path d="M8 40h60" stroke="#e8505e" stroke-width="3"/></svg>
+        <span class="nr-taneler" aria-hidden="true">
+            @for (var i = 0; i < 14; i++)
+            {
+                <i style="--a:@((i * 360 / 14))deg;--i:@i"></i>
+            }
+        </span>
+        break;
+    case "kandil":
+        <svg class="kn-mini" viewBox="0 0 34 70" aria-hidden="true"><path d="M17 0v12" stroke="#c8963f" stroke-width="2"/><path d="M17 12c-3 4-9 7-13 11h26c-4-4-10-7-13-11z" fill="#c8963f"/><rect x="7" y="23" width="20" height="30" rx="2" fill="#ffc35a"/><path d="M5 23h24v30H5z" fill="none" stroke="#a8742f" stroke-width="3"/><path d="M11 30l2 4-2 4 4-2 4 2-2-4 2-4-4 2zM17 42l2 3-2 3 3-2 3 2-2-3 2-3-3 2z" fill="#a8742f"/><path d="M7 53h20l-10 14z" fill="#c8963f"/></svg>
+        break;
+    case "cizgi":
+        <span class="cz-balon" aria-hidden="true">@(d.Tur == "sunnet" ? "Sünnet oluyorum!" : "Süper parti!")</span>
+        break;
+    case "tren":
+        <span class="tn-mini" aria-hidden="true"><svg viewBox="0 0 150 110"><rect x="84" y="14" width="56" height="62" rx="6" fill="#e5383b" stroke="#1f2a44" stroke-width="5"/><rect x="20" y="40" width="70" height="36" rx="12" fill="#2f6fde" stroke="#1f2a44" stroke-width="5"/><rect x="30" y="18" width="16" height="24" fill="#1f2a44"/><circle cx="40" cy="88" r="14" fill="#ffc83a" stroke="#1f2a44" stroke-width="5"/><circle cx="76" cy="90" r="12" fill="#ffc83a" stroke="#1f2a44" stroke-width="5"/><circle cx="118" cy="88" r="14" fill="#ffc83a" stroke="#1f2a44" stroke-width="5"/></svg></span>
+        break;
+    case "sihir":
+        <svg class="sh-mini-sapka" viewBox="0 0 200 170" aria-hidden="true"><ellipse cx="100" cy="150" rx="94" ry="16" fill="#1a1622"/><path d="M40 146 50 30h100l10 116z" fill="#24202e"/><path d="M47 112h106l3 22H44z" fill="#8e2bd8"/><ellipse cx="100" cy="30" rx="50" ry="10" fill="#3a3348"/></svg>
+        <span class="sh-isilti" aria-hidden="true">
+            @for (var i = 0; i < 8; i++)
+            {
+                <i style="--a:@(i * 45 + 20)deg;--i:@i"></i>
+            }
+        </span>
+        break;
+    case "dondurma":
+        <span class="dn2-damla" aria-hidden="true"></span><span class="dn2-kiraz-foto" aria-hidden="true"></span>
+        break;
+}

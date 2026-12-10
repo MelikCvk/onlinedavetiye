@@ -35,13 +35,15 @@
     var stil = Stiller.Imza(d.Stil) ? d.Stil : "sinematik";
     var parcacik = stil switch { "yuzuk" or "sehzade" => "parilti", "parti" => "konfeti", "balon" or "bogaz" => "", "gece" => "yildiz", "botanik" => "yesil", "lale" => "kivilcim", "masal" => "konfeti", "mektup" => "toz", "editoryal" => "",
         "deco" => "parilti", "ege" => "begonvil", "kis" => "kar", "sampanya" => "kabarcik", "kagit" => "kalp", "kurdele" => "toz", "duvak" => "pul", "uzay" => "yildiz", "karinca" => "konfeti", "okyanus" => "kabarcik", "cini" or "kinadesen" or "neon" => "",
-        "kitap" or "ferman" => "toz", "bohca" => "pul", "tepsi" => "kivilcim", "kale" or "hediye" => "konfeti", "dino" => "yesil", "plak" or "polaroid" or "vitray" or "kahve" or "piksel" => "", _ => "yaprak" };
-    var cerceveli = stil is "botanik" or "lale" or "mektup" or "masal" or "yuzuk" or "parti" or "sehzade" || (Stiller.Ek(stil) && stil != "duvak") || Stiller.Ek2(stil);
+        "kitap" or "ferman" => "toz", "bohca" => "pul", "tepsi" => "kivilcim", "kale" or "hediye" => "konfeti", "dino" => "yesil", "plak" or "polaroid" or "vitray" or "kahve" or "piksel" => "",
+        "saat" or "ayna" => "parilti", "fener" or "kandil" => "kivilcim", "bilet" or "oya" => "toz", "origami" or "kilit" => "kalp", "kafes" => "yaprak", "yildiz" or "sihir" => "yildiz", "nar" => "pul", "cizgi" or "tren" or "dondurma" => "konfeti", _ => "yaprak" };
+    var cerceveli = stil is "botanik" or "lale" or "mektup" or "masal" or "yuzuk" or "parti" or "sehzade" || (Stiller.Ek(stil) && stil != "duvak") || Stiller.Ek2(stil) || Stiller.Ek3(stil);
     var ek = Stiller.Ek(stil);
     var ek2 = Stiller.Ek2(stil);
+    var ek3 = Stiller.Ek3(stil);
     // Fotoğraf yoksa yerine illüstrasyon gösteren düzenler
-    var fotosuzOlur = stil is "masal" or "parti" or "sehzade" or "uzay" or "karinca" or "okyanus" or "kale" or "dino" or "piksel";
-    var dikeyPerde = stil is "masal" or "yuzuk" or "parti" or "sehzade" or "kis" or "sampanya" or "cini" or "kinadesen" or "uzay" or "karinca" or "okyanus" or "ege" || (ek2 && stil != "piksel");
+    var fotosuzOlur = stil is "masal" or "parti" or "sehzade" or "uzay" or "karinca" or "okyanus" or "kale" or "dino" or "piksel" or "cizgi" or "tren" or "sihir";
+    var dikeyPerde = stil is "masal" or "yuzuk" or "parti" or "sehzade" or "kis" or "sampanya" or "cini" or "kinadesen" or "uzay" or "karinca" or "okyanus" or "ege" || (ek2 && stil != "piksel") || ek3;
     // Ek koleksiyonda açılışta monogram gösterenler (diğerlerinde sahne nesnesi öne çıkar)
     var ekMonogram = stil is "deco" or "duvak" or "kagit";
     // Şehzade tacı (açılış ve kahraman)
@@ -81,6 +83,21 @@
         "neon" => "M4 15h236",
         "okyanus" => "M4 17c10-6 20 6 30 0s20 6 30 0 20 6 30 0M146 17c10-6 20 6 30 0s20 6 30 0 20 6 30 0M108 15c4-6 14-7 22 0-8 7-18 6-22 0zM130 15l8-5v10zM114 14a1 1 0 1 0 .01 0",
         "editoryal" => "M4 15h232",
+        "saat" => "M4 15h96M140 15h96M120 3a12 12 0 1 0 .01 0M120 15V8M120 15l5 3",
+        "fener" => "M4 15h90M146 15h90M120 4c-8 0-12 6-12 12 0 5 4 9 12 9s12-4 12-9c0-6-4-12-12-12zM114 25l2 4h8l2-4",
+        "bilet" => "M4 15h86M150 15h86M98 8h44v14H98zM128 8v14M106 15h14",
+        "origami" => "M4 15h92M144 15h92M104 22l16-16 16 16zM120 6v16",
+        "kafes" => "M4 15h92M144 15h92M108 26V16a12 12 0 0 1 24 0v10zM114 26V14M120 26V8M126 26V14",
+        "yildiz" => "M4 15h88M152 15h88M120 4l3 8 8 .5-6 5 2 8-7-4.5-7 4.5 2-8-6-5 8-.5z",
+        "kilit" => "M4 15h92M144 15h92M120 27c-8-5-12-9-12-14a5 5 0 0 1 12-2 5 5 0 0 1 12 2c0 5-4 9-12 14zM114 11V7a6 6 0 0 1 12 0v4",
+        "oya" => "M4 15h86M150 15h86M120 6c-3 4-3 8 0 9 3-1 3-5 0-9zM120 15c-5-1-8-4-6-6 3-1 5 2 6 6zM120 15c5-1 8-4 6-6-3-1-5 2-6 6zM110 22q10-4 20 0",
+        "ayna" => "M4 15h92M144 15h92M120 3c-8 0-12 6-12 12s4 12 12 12 12-6 12-12-4-12-12-12zM120 7c-5 0-8 4-8 8",
+        "nar" => "M4 15h90M150 15h90M120 7c-8 0-14 6-14 12s6 10 14 10 14-4 14-10-6-12-14-12zM114 7l2-4 4 3 4-3 2 4",
+        "kandil" => "M4 15h90M150 15h90M120 2v4M112 10h16l-2 14h-12zM116 24l4 4 4-4M116 15h8",
+        "cizgi" => "M4 15h86M154 15h86M120 2l4 8 9-3-3 9 9 4-9 3 3 9-9-3-4 8-4-8-9 3 3-9-9-3 9-4-3-9 9 3z",
+        "tren" => "M4 15h86M154 15h86M98 22V10h16v12M114 22V6h18v16M96 22h40M104 26a2 2 0 1 0 .01 0M126 26a2 2 0 1 0 .01 0",
+        "sihir" => "M4 15h86M154 15h86M106 24h28M110 24l3-16h14l3 16M110 18h20M140 4l2 4 4 1-4 2-2 4-2-4-4-2 4-1z",
+        "dondurma" => "M4 15h90M150 15h90M110 12h20l-10 16zM120 2a8 8 0 0 1 8 8h-16a8 8 0 0 1 8-8z",
         "plak" => "M4 15h88M152 15h88M120 3a12 12 0 1 0 .01 0M120 9a6 6 0 1 0 .01 0M120 14a1 1 0 1 0 .01 0",
         "kitap" => "M4 15h86M154 15h86M120 8c-8-4-16-4-22 0v16c6-4 14-4 22 0 8-4 16-4 22 0V8c-6-4-14-4-22 0zM120 8v16",
         "polaroid" => "M4 15h92M144 15h92M106 3h28v24h-28zM110 7h20v14h-20z",
@@ -114,7 +131,7 @@
 
 @* ---------- Açılış: her imza düzeninin kendi sahnesi; dokununca .acildi ---------- *@
 @{
-    var perdeSure = stil switch { "araba" or "balon" or "bogaz" => 700, "deco" => 1700, "ege" => 1900, "kis" => 2100, "sampanya" => 1900, "kagit" => 1600, "kurdele" => 1900, "cini" => 1800, "duvak" => 1800, "kinadesen" => 1700, "uzay" => 2300, "karinca" => 2000, "neon" => 1500, "okyanus" => 2000, "plak" => 2200, "kitap" => 2000, "polaroid" => 2600, "vitray" => 1900, "kahve" => 1900, "ferman" => 2100, "bohca" => 1900, "tepsi" => 2300, "kale" => 2200, "dino" => 2300, "piksel" => 1700, "hediye" => 1900, "yuzuk" => 2200, "parti" => 1900, "sehzade" => 1800, "mektup" => 2300, "lale" => 1900, "botanik" => 1700, "masal" => 1700, "editoryal" => 1300, _ => 1400 };
+    var perdeSure = stil switch { "araba" or "balon" or "bogaz" => 700, "deco" => 1700, "ege" => 1900, "kis" => 2100, "sampanya" => 1900, "kagit" => 1600, "kurdele" => 1900, "cini" => 1800, "duvak" => 1800, "kinadesen" => 1700, "uzay" => 2300, "karinca" => 2000, "neon" => 1500, "okyanus" => 2000, "plak" => 2200, "kitap" => 2000, "polaroid" => 2600, "vitray" => 1900, "kahve" => 1900, "ferman" => 2100, "bohca" => 1900, "tepsi" => 2300, "kale" => 2200, "dino" => 2300, "piksel" => 1700, "hediye" => 1900, "saat" => 2400, "fener" => 2400, "bilet" => 2300, "origami" => 2200, "kafes" => 2400, "yildiz" => 2500, "kilit" => 2400, "oya" => 2500, "ayna" => 2400, "nar" => 2500, "kandil" => 2500, "cizgi" => 1900, "tren" => 2400, "sihir" => 2400, "dondurma" => 2600, "yuzuk" => 2200, "parti" => 1900, "sehzade" => 1800, "mektup" => 2300, "lale" => 1900, "botanik" => 1700, "masal" => 1700, "editoryal" => 1300, _ => 1400 };
 }
 <div class="perde perde-@stil@(sahne ? " perde-sahne" : "")@(dikeyPerde ? " perde-dikey" : "")" data-zarf="@perdeSure" @(acilisGizli ? "hidden" : null)>
     @switch (stil)
@@ -268,6 +285,9 @@
         case "plak" or "kitap" or "polaroid" or "vitray" or "kahve" or "ferman" or "bohca" or "tepsi" or "kale" or "dino" or "piksel" or "hediye":
             <partial name="_Ek2Perde" />
             break;
+        case "saat" or "fener" or "bilet" or "origami" or "kafes" or "yildiz" or "kilit" or "oya" or "ayna" or "nar" or "kandil" or "cizgi" or "tren" or "sihir" or "dondurma":
+            <partial name="_Ek3Perde" />
+            break;
         default:
             @if (kapak is not null)
             {
@@ -293,7 +313,7 @@
             @if (sahne)
             {
             }
-            else if (stil is "yuzuk" or "parti" or "sehzade" || (ek && !ekMonogram) || ek2)
+            else if (stil is "yuzuk" or "parti" or "sehzade" || (ek && !ekMonogram) || ek2 || ek3)
             {
                 @if (stil == "sehzade")
                 {
@@ -321,7 +341,8 @@
             {
                 <span>@(stil switch { "masal" => "Hediyeyi Aç", "lale" => "Kapıyı Arala", "botanik" => "Davetiyeyi Aç", "yuzuk" => "Kutuyu Aç", "parti" => "Mumları Üfle", "sehzade" => "Perdeyi Arala",
                     "deco" => "Kapıları Aç", "ege" => "Kapıyı Aç", "kis" => "Küreyi Salla", "sampanya" => "Kadeh Kaldır", "kurdele" => "Kurdeleyi Kes", "duvak" => "Duvağı Kaldır", "kinadesen" => "Kınayı Yak", "uzay" => "Roketi Fırlat", "karinca" => "Atlıkarıncayı Çevir", "neon" => "Işıkları Yak", "okyanus" => "Sandığı Aç",
-                    "plak" => "Plağı Çal", "kitap" => "Kitabı Aç", "polaroid" => "Fotoğrafı Çek", "vitray" => "Işığı Yak", "kahve" => "Kahveyi İç", "ferman" => "Fermanı Aç", "bohca" => "Bohçayı Aç", "tepsi" => "Mumları Yak", "kale" => "Köprüyü İndir", "dino" => "Yumurtayı Çatlat", "piksel" => "Press Start", "hediye" => "Kutuyu Aç", _ => "Davetiyeyi Aç" })</span>
+                    "plak" => "Plağı Çal", "kitap" => "Kitabı Aç", "polaroid" => "Fotoğrafı Çek", "vitray" => "Işığı Yak", "kahve" => "Kahveyi İç", "ferman" => "Fermanı Aç", "bohca" => "Bohçayı Aç", "tepsi" => "Mumları Yak", "kale" => "Köprüyü İndir", "dino" => "Yumurtayı Çatlat", "piksel" => "Press Start", "hediye" => "Kutuyu Aç",
+                    "saat" => "Saati Aç", "fener" => "Feneri Uçur", "bilet" => "Bileti Zımbala", "origami" => "Turnayı Uçur", "kafes" => "Kafesi Aç", "yildiz" => "Yıldızları Birleştir", "kilit" => "Kilidi Aç", "oya" => "Oyayı İşle", "ayna" => "Aynaya Bak", "nar" => "Narı Aç", "kandil" => "Kandili Yak", "cizgi" => "Güç Kalkanı!", "tren" => "Düdüğü Çal", "sihir" => "Abrakadabra!", "dondurma" => "Topları Koy", _ => "Davetiyeyi Aç" })</span>
             }
         </button>
         @if (muzik is not null)
@@ -465,6 +486,9 @@
             case "plak" or "kitap" or "polaroid" or "vitray" or "kahve" or "ferman" or "bohca" or "tepsi" or "kale" or "dino" or "piksel" or "hediye":
                 <partial name="_Ek2Kahraman" />
                 break;
+            case "saat" or "fener" or "bilet" or "origami" or "kafes" or "yildiz" or "kilit" or "oya" or "ayna" or "nar" or "kandil" or "cizgi" or "tren" or "sihir" or "dondurma":
+                <partial name="_Ek3Kahraman" />
+                break;
             case "masal":
                 <div class="masal-gok" aria-hidden="true">
                     <span class="gunes"></span><span class="bulut b1"></span><span class="bulut b2"></span>
@@ -489,6 +513,10 @@
                 @if (ek2)
                 {
                     <partial name="_Ek2Foto" />
+                }
+                @if (ek3)
+                {
+                    <partial name="_Ek3Foto" />
                 }
                 @if (stil == "mektup")
                 {

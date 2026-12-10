@@ -92,11 +92,11 @@ public sealed class SiteIcerik
     public int KategoriSurumu { get; set; }
     public List<SiteKategori> Kategoriler { get; set; } =
     [
-        new() { Ad = "Düğün", Kodlar = "ornek-araba, ornek, ornek-kapadokya, ornek-bogaz, ornek-gece, ornek-editoryal, ornek-botanik, ornek-mektup, ornek-kemer, ornek-klasik, ornek-deco, ornek-ege, ornek-kis, ornek-plak, ornek-kitap" },
-        new() { Ad = "Nişan & Söz", Kodlar = "ornek-nisan, ornek-nisan-botanik, ornek-soz, ornek-nisan-sampanya, ornek-nisan-kagit, ornek-soz-kurdele, ornek-soz-cini, ornek-nisan-polaroid, ornek-nisan-vitray, ornek-soz-kahve, ornek-soz-ferman" },
-        new() { Ad = "Kına", Kodlar = "ornek-kina, ornek-kina-sinematik, ornek-kina-duvak, ornek-kina-desen, ornek-kina-bohca, ornek-kina-tepsi" },
-        new() { Ad = "Sünnet", Kodlar = "ornek-sunnet, ornek-masal, ornek-sunnet-uzay, ornek-sunnet-karinca, ornek-sunnet-kale, ornek-sunnet-dino" },
-        new() { Ad = "Doğum Günü", Kodlar = "ornek-dogumgunu, ornek-dogumgunu-masal, ornek-30-yas, ornek-dogumgunu-neon, ornek-dogumgunu-okyanus, ornek-dogumgunu-piksel, ornek-dogumgunu-hediye" }
+        new() { Ad = "Düğün", Kodlar = "ornek-araba, ornek, ornek-kapadokya, ornek-bogaz, ornek-gece, ornek-editoryal, ornek-botanik, ornek-mektup, ornek-kemer, ornek-klasik, ornek-deco, ornek-ege, ornek-kis, ornek-plak, ornek-kitap, ornek-saat, ornek-fener, ornek-bilet" },
+        new() { Ad = "Nişan & Söz", Kodlar = "ornek-nisan, ornek-nisan-botanik, ornek-soz, ornek-nisan-sampanya, ornek-nisan-kagit, ornek-soz-kurdele, ornek-soz-cini, ornek-nisan-polaroid, ornek-nisan-vitray, ornek-soz-kahve, ornek-soz-ferman, ornek-nisan-origami, ornek-nisan-kafes, ornek-nisan-yildiz, ornek-soz-kilit, ornek-soz-oya" },
+        new() { Ad = "Kına", Kodlar = "ornek-kina, ornek-kina-sinematik, ornek-kina-duvak, ornek-kina-desen, ornek-kina-bohca, ornek-kina-tepsi, ornek-kina-ayna, ornek-kina-nar, ornek-kina-kandil" },
+        new() { Ad = "Sünnet", Kodlar = "ornek-sunnet, ornek-masal, ornek-sunnet-uzay, ornek-sunnet-karinca, ornek-sunnet-kale, ornek-sunnet-dino, ornek-sunnet-cizgi, ornek-sunnet-tren" },
+        new() { Ad = "Doğum Günü", Kodlar = "ornek-dogumgunu, ornek-dogumgunu-masal, ornek-30-yas, ornek-dogumgunu-neon, ornek-dogumgunu-okyanus, ornek-dogumgunu-piksel, ornek-dogumgunu-hediye, ornek-dogumgunu-sihir, ornek-dogumgunu-dondurma" }
     ];
 
     // ---------- Özellikler ----------

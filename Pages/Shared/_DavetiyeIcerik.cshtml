@@ -67,6 +67,17 @@
             "vitray" => new[] { "cinzel-latin", "cormorant-garamond-italic-latin" },
             "bohca" => new[] { "great-vibes-normal-latin", "cinzel-latin" },
             "piksel" => new[] { "silkscreen-latin-400-normal" },
+            "saat" => new[] { "playfair-display-latin-400-italic", "cinzel-latin" },
+            "fener" or "kilit" => new[] { "great-vibes-normal-latin", "montserrat-latin" },
+            "bilet" => new[] { "playfair-display-latin-400-italic", "special-elite-latin-400-normal" },
+            "origami" => new[] { "playfair-display-latin-400-italic", "montserrat-latin" },
+            "kafes" => new[] { "pinyon-script-latin", "cormorant-garamond-italic-latin" },
+            "yildiz" => new[] { "great-vibes-normal-latin", "cinzel-latin" },
+            "oya" => new[] { "great-vibes-normal-latin", "cormorant-garamond-italic-latin" },
+            "ayna" or "nar" => new[] { "pinyon-script-latin", "cinzel-latin" },
+            "kandil" => new[] { "cinzel-latin", "cormorant-garamond-italic-latin" },
+            "cizgi" or "tren" or "dondurma" => new[] { "fredoka-latin-700-normal" },
+            "sihir" => new[] { "playfair-display-latin-900-normal", "montserrat-latin" },
             _ => new[] { "pinyon-script-latin", "cinzel-latin" }
         };
         foreach (var fnt in onFontlar)
@@ -91,6 +102,10 @@
     @if (Stiller.Ek2(stil))
     {
         <link rel="stylesheet" href="~/assets/davetiye-ek2.css" asp-append-version="true">
+    }
+    @if (Stiller.Ek3(stil))
+    {
+        <link rel="stylesheet" href="~/assets/davetiye-ek3.css" asp-append-version="true">
     }
     <script>document.documentElement.className = 'js';</script>
 </head>
