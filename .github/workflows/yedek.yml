@@ -1,0 +1,65 @@
+# Her gece sitenin verisini (App_Data: ayarlar, içerik, yüklenen görseller) sunucu dışına, şifreli olarak yedekler.
+# Yedekler 30 gün saklanır. Şifre anahtarı FTP_PASSWORD'den türetilir. Geri yükleme: Actions → "Geri yükle".
+name: Yedek (her gece)
+
+on:
+  schedule:
+    - cron: '23 0 * * *'   # 03:23 (İstanbul)
+  workflow_dispatch:
+
+concurrency:
+  group: davetiye-yedek
+  cancel-in-progress: false
+
+env:
+  SITE_URL: https://onlinedavetiye.cevikpos.com
+  FTP_SERVER: 104.247.162.18
+  FTP_USERNAME: ${{ secrets.FTP_USERNAME || 'cevikpos' }}
+  VERI_DIR: /onlinedavetiye.cevikpos.com/App_Data
+
+jobs:
+  yedek:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hazırlık
+        env:
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          [ -n "$FTP_PASSWORD" ] || { echo "::error::FTP_PASSWORD secret'ı gerekli."; exit 1; }
+          anahtar="$(printf %s 'cevikpos-yedek' | openssl dgst -sha256 -hmac "$FTP_PASSWORD" | awk '{print $NF}')"
+          echo "::add-mask::$anahtar"
+          { echo "YEDEK_ANAHTARI=$anahtar"; echo "ZAMAN=$(TZ=Europe/Istanbul date +%F-%H%M)"; } >> "$GITHUB_ENV"
+          sudo apt-get install -y -qq lftp >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null)
+
+      - name: Veriyi indir
+        env:
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          mkdir -p yedek/App_Data
+          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" -e "set ftp:ssl-force true; set ssl:verify-certificate no; set net:timeout 30; set net:max-retries 5; set net:reconnect-interval-base 10; mirror --parallel=4 $VERI_DIR yedek/App_Data; bye" "$FTP_SERVER"
+          adet=$(find yedek/App_Data -type f | wc -l)
+          echo "Dosya: $adet, boyut: $(du -sh yedek/App_Data | cut -f1)"
+          [ "$adet" -gt 0 ] || { echo "::error::App_Data boş geldi; yedek alınmadı."; exit 1; }
+
+      - name: Doğrula (JSON dosyaları okunabiliyor mu)
+        run: |
+          bozuk=0
+          while IFS= read -r -d '' f; do jq empty "$f" 2>/dev/null || { echo "::warning::Okunamayan JSON: $f"; bozuk=$((bozuk+1)); }; done < <(find yedek/App_Data -name '*.json' -print0)
+          echo "JSON dosyası: $(find yedek/App_Data -name '*.json' | wc -l), okunamayan: $bozuk"
+
+      - name: Şifrele ve doğrula
+        run: |
+          tar -czf - -C yedek . | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:YEDEK_ANAHTARI -out "davetiye-$ZAMAN.tar.gz.enc"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:YEDEK_ANAHTARI -in "davetiye-$ZAMAN.tar.gz.enc" | tar -tzf - > /dev/null
+          ls -lh davetiye-*.enc
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: davetiye-yedek-${{ env.ZAMAN }}
+          path: davetiye-*.enc
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Özet
+        run: |
+          echo "Yedek alındı: davetiye-yedek-$ZAMAN ($(find yedek/App_Data -type f | wc -l) dosya, 30 gün saklanır)." >> "$GITHUB_STEP_SUMMARY"
