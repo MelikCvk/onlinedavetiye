@@ -86,6 +86,15 @@ em { font-style: italic; background: var(--yaldiz); background-size: 220% 100%; 
 .v-ekran { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 36px; background: var(--murekkep); }
 .v-ekran iframe { position: absolute; left: 0; top: 0; width: 390px; height: 800px; border: 0; transform-origin: 0 0; transform: scale(var(--olcek, .71)); transition: opacity .4s ease; }
 .v-ekran iframe.yukleniyor { opacity: 0; }
+.v-ekran-baslat { position: absolute; inset: 0; z-index: 1; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; border: 0; background: var(--murekkep); color: #fff; font: 600 13px var(--sans); letter-spacing: .02em; cursor: pointer; }
+.v-ekran-baslat img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+.v-ekran-baslat::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0, 0, 0, .05) 30%, rgba(0, 0, 0, .55)); }
+.v-baslat-simge { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: rgba(255, 255, 255, .94); color: var(--murekkep); box-shadow: 0 12px 30px -8px rgba(0, 0, 0, .5); transition: transform .25s ease; }
+.v-baslat-simge svg { width: 26px; height: 26px; margin-left: 3px; fill: currentColor; }
+.v-baslat-yazi { padding: 7px 14px; border-radius: 999px; background: rgba(0, 0, 0, .35); backdrop-filter: blur(6px); }
+.v-ekran-baslat:hover .v-baslat-simge { transform: scale(1.07); }
+.v-ekran-baslat:focus-visible { outline: 3px solid #fff; outline-offset: -8px; border-radius: 36px; }
+.v-ekran.basladi .v-ekran-baslat { display: none; }
 .v-telefon-sec { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 360px; }
 .v-telefon-sec button { padding: 8px 14px; border: 0; border-radius: 999px; background: var(--kart); color: var(--yazi); font: 600 12.5px var(--sans); cursor: pointer; box-shadow: inset 0 0 0 1px var(--cizgi); transition: background .2s ease, color .2s ease; }
 .v-telefon-sec button[aria-selected="true"] { background: var(--murekkep); color: #fff; box-shadow: none; }

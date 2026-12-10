@@ -50,13 +50,23 @@
     };
     olcekle();
     window.addEventListener('resize', olcekle);
+    // Canlı önizleme dokununca başlar (müzik, animasyon ve fotoğraflar sayfanın açılışını yavaşlatmasın)
+    var onizlemeyiBaslat = function (adres) {
+        if (!cerceve || !adres) return;
+        if (ekran) ekran.classList.add('basladi');
+        cerceve.classList.add('yukleniyor');
+        cerceve.onload = function () { cerceve.classList.remove('yukleniyor'); };
+        cerceve.src = adres;
+    };
+    var baslat = d.querySelector('[data-baslat]');
+    if (baslat && cerceve) baslat.addEventListener('click', function () { onizlemeyiBaslat(cerceve.getAttribute('data-src')); });
     d.querySelectorAll('[data-onizle]').forEach(function (b) {
         b.addEventListener('click', function () {
-            if (!cerceve || b.getAttribute('aria-selected') === 'true') return;
+            if (!cerceve) return;
+            var basladi = !!cerceve.getAttribute('src');
+            if (basladi && b.getAttribute('aria-selected') === 'true') return;
             d.querySelectorAll('[data-onizle]').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
-            cerceve.classList.add('yukleniyor');
-            cerceve.onload = function () { cerceve.classList.remove('yukleniyor'); };
-            cerceve.src = b.getAttribute('data-onizle');
+            onizlemeyiBaslat(b.getAttribute('data-onizle'));
         });
     });
 

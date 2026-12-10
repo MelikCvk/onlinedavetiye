@@ -19,6 +19,12 @@
         var kucuk = "/demo/k/" + yol["/demo/".Length..];
         return Ortam.WebRootFileProvider.GetFileInfo(kucuk).Exists ? kucuk : yol;
     }
+    // Telefon maketinde, canlı önizleme başlatılmadan önce gösterilen kapak
+    string? OnizlemeKapagi(string kod)
+    {
+        var demo = Model.Kategoriler.SelectMany(k => k.Demolar).FirstOrDefault(x => x.Kod.Trim('/') == kod.Trim('/'));
+        return demo?.Kapak is { } yol ? KartGorseli(yol) : null;
+    }
     var rel = disLink ? "noopener" : null;
 }
 <!DOCTYPE html>
@@ -66,7 +72,15 @@
             <div class="v-hero-telefon" data-v>
                 <div class="v-telefon">
                     <span class="v-centik" aria-hidden="true"></span>
-                    <div class="v-ekran"><iframe data-telefon src="/@onizlemeler[0].Kod.Trim('/')" title="Canlı davetiye önizlemesi"></iframe></div>
+                    <div class="v-ekran">
+                        @* Canlı önizleme ağır (müzik, animasyon, fotoğraflar): dokununca başlar, sayfa hızlı açılır *@
+                        <iframe data-telefon data-src="/@onizlemeler[0].Kod.Trim('/')" title="Canlı davetiye önizlemesi"></iframe>
+                        <button type="button" class="v-ekran-baslat" data-baslat>
+                            @if (OnizlemeKapagi(onizlemeler[0].Kod) is { } kapak) {<img src="@kapak" alt="" decoding="async">}
+                            <span class="v-baslat-simge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                            <span class="v-baslat-yazi">Canlı önizlemeyi başlat</span>
+                        </button>
+                    </div>
                 </div>
                 @if (onizlemeler.Count > 1)
                 {
