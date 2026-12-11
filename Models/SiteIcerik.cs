@@ -70,8 +70,11 @@ public sealed class SiteIcerik
     public List<SiteOnizleme> HeroOnizlemeler { get; set; } =
     [
         new() { Ad = "Düğün", Kod = "ornek-araba" }, new() { Ad = "Nişan", Kod = "ornek-nisan" }, new() { Ad = "Kına", Kod = "ornek-kina" },
-        new() { Ad = "Sünnet", Kod = "ornek-sunnet" }, new() { Ad = "Doğum günü", Kod = "ornek-dogumgunu" }
+        new() { Ad = "Sünnet", Kod = "ornek-sunnet" }, new() { Ad = "Doğum günü", Kod = "ornek-dogumgunu" },
+        new() { Ad = "Bebek", Kod = "ornek-bebek-leylek" }, new() { Ad = "Mezuniyet", Kod = "ornek-mezuniyet-kep" },
+        new() { Ad = "Asker", Kod = "ornek-asker-bayrak" }, new() { Ad = "Açılış", Kod = "ornek-acilis-makas" }
     ];
+    public int OnizlemeSurumu { get; set; }
 
     // ---------- Rakam şeridi ----------
     public bool SeritGoster { get; set; } = true;

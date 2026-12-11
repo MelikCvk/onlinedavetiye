@@ -41,6 +41,7 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
         if (s.SayfaAciklamasi == SiteVarsayilan.EskiAciklama) s.SayfaAciklamasi = SiteVarsayilan.Aciklama;
         if (s.IletisimYontemi is not ("whatsapp" or "form")) s.IletisimYontemi = "whatsapp";
         YeniDemolariEkle(s);
+        YeniOnizlemeleriEkle(s);
         VeriSorumlusunuDoldur(s);
     }
 
@@ -101,6 +102,16 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
                 k.Kodlar = string.Join(", ", mevcut);
             }
         s.KategoriSurumu = Math.Max(s.KategoriSurumu, _demoPaketleri.Length);
+    }
+
+    /// <summary>Hero telefonundaki tür düğmelerine yeni davet türleri bir kez eklenir (aynı link varsa atlanır).</summary>
+    private static void YeniOnizlemeleriEkle(SiteIcerik s)
+    {
+        if (s.OnizlemeSurumu >= 1) return;
+        foreach (var (ad, kod) in new[] { ("Bebek", "ornek-bebek-leylek"), ("Mezuniyet", "ornek-mezuniyet-kep"), ("Asker", "ornek-asker-bayrak"), ("Açılış", "ornek-acilis-makas") })
+            if (!s.HeroOnizlemeler.Any(o => string.Equals(o.Kod.Trim('/'), kod, StringComparison.OrdinalIgnoreCase)))
+                s.HeroOnizlemeler.Add(new SiteOnizleme { Ad = ad, Kod = kod });
+        s.OnizlemeSurumu = 1;
     }
 
     /// <summary>KVKK metni sahipsiz kalmasın: boşsa varsayılan veri sorumlusu.</summary>
