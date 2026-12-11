@@ -19,6 +19,22 @@
         var kucuk = "/demo/k/" + yol["/demo/".Length..];
         return Ortam.WebRootFileProvider.GetFileInfo(kucuk).Exists ? kucuk : yol;
     }
+    // Küçük kopyanın WebP sürümleri (360 ve 560 px) varsa <picture> ile verilir; desteklemeyen tarayıcı JPG'yi alır
+    string? WebpKaynak(string yol)
+    {
+        if (!yol.StartsWith("/demo/k/", StringComparison.Ordinal) || !yol.EndsWith(".jpg", StringComparison.Ordinal)) return null;
+        var kok = yol[..^4];
+        var dosyalar = Ortam.WebRootFileProvider;
+        if (!dosyalar.GetFileInfo(kok + ".webp").Exists || !dosyalar.GetFileInfo(kok + "-360.webp").Exists) return null;
+        return $"{kok}-360.webp 360w, {kok}.webp 560w";
+    }
+    Microsoft.AspNetCore.Html.IHtmlContent Gorsel(string yol, string boyutlar, string ekler)
+    {
+        var src = System.Net.WebUtility.HtmlEncode(yol);
+        var img = $"<img src=\"{src}\" alt=\"\" {ekler}>";
+        if (WebpKaynak(yol) is not { } set) return new Microsoft.AspNetCore.Html.HtmlString(img);
+        return new Microsoft.AspNetCore.Html.HtmlString($"<picture><source type=\"image/webp\" srcset=\"{System.Net.WebUtility.HtmlEncode(set)}\" sizes=\"{boyutlar}\">{img}</picture>");
+    }
     // Telefon maketinde, canlı önizleme başlatılmadan önce gösterilen kapak
     string? OnizlemeKapagi(string kod)
     {
@@ -76,7 +92,7 @@
                         @* Canlı önizleme ağır (müzik, animasyon, fotoğraflar): dokununca başlar, sayfa hızlı açılır *@
                         <iframe data-telefon data-src="/@onizlemeler[0].Kod.Trim('/')" title="Canlı davetiye önizlemesi"></iframe>
                         <button type="button" class="v-ekran-baslat" data-baslat>
-                            @if (OnizlemeKapagi(onizlemeler[0].Kod) is { } kapak) {<img src="@kapak" alt="" decoding="async">}
+                            @if (OnizlemeKapagi(onizlemeler[0].Kod) is { } kapak) {@Gorsel(kapak, "(min-width:1024px) 310px, 280px", "decoding=\"async\" fetchpriority=\"high\"")}
                             <span class="v-baslat-simge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
                             <span class="v-baslat-yazi">Canlı önizlemeyi başlat</span>
                         </button>
@@ -139,7 +155,7 @@
                                 var istek = Model.Iletisim(s.TasarimMesaji.Replace("{tur}", k.Ad.ToLower(Gorunum.Tr)).Replace("{tasarim}", demo.Duzen).Replace("{link}", $"{kok}/{demo.Kod}"));
                                 <article class="v-kart" data-kategori="@k.Id" data-v>
                                     <a class="v-kart-gorsel" href="/@demo.Kod" target="_blank" rel="noopener" aria-label="@demo.Isimler · @demo.Duzen tasarımını aç">
-                                        <span class="v-kart-foto" data-stil="@demo.Stil">@if (demo.Kapak is not null) {<img src="@KartGorseli(demo.Kapak)" alt="" loading="lazy" decoding="async">}</span>
+                                        <span class="v-kart-foto" data-stil="@demo.Stil">@if (demo.Kapak is not null) {@Gorsel(KartGorseli(demo.Kapak), "(min-width:1024px) 280px, (min-width:768px) 30vw, 46vw", "loading=\"lazy\" decoding=\"async\"")}</span>
                                         <span class="v-kart-tur">@k.Ad</span>
                                         <span class="v-kart-isim">@demo.Isimler</span>
                                         <span class="v-kart-oynat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
@@ -244,7 +260,14 @@
                 <section class="v-cagri">
                     @if (cagriGorseli is not null)
                     {
-                        <div class="v-cagri-foto" style="background-image:url('@cagriGorseli')" aria-hidden="true"></div>
+                        var cagriKucuk = KartGorseli(cagriGorseli);
+                        var cagriWebp = WebpKaynak(cagriKucuk) is not null ? cagriKucuk[..^4] + ".webp" : null;
+                        <div class="v-cagri-foto" style="background-image:url('@cagriKucuk')@(cagriWebp is null ? "" : $";background-image:image-set(url('{cagriWebp}') type('image/webp'),url('{cagriKucuk}') type('image/jpeg'))")" aria-hidden="true"></div>
+                        if (cagriKucuk != cagriGorseli)
+                        {
+                            @* Geniş ekranda tam boy görsel: arka plan 1300 px'e kadar büyüyor *@
+                            <style>@@media (min-width:768px){.v-cagri-foto{background-image:url('@cagriGorseli')!important}}</style>
+                        }
                     }
                     <div class="v-cagri-ic" data-v>
                         @if (!string.IsNullOrWhiteSpace(s.CagriUst)) {<p class="v-el">@s.CagriUst</p>}
