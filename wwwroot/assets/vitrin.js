@@ -3,6 +3,28 @@
     var d = document;
     d.documentElement.classList.add('js-hazir');
 
+    // Sürekli animasyonlar (altın parıltı, nabız, hero topları): ekran dışındayken durur.
+    // Açılışı yormamak için ilk dokunuş/kaydırma/tuşta, en geç sayfa yüklendikten 3 sn sonra başlar.
+    var surekli = d.querySelectorAll('em, .v-serit b, .v-dugme-altin, .v-rozet span, .v-hero-zemin i');
+    var animasyonBasladi = false;
+    var animasyonGuncelle = function (e) { e.classList.toggle('oynat', animasyonBasladi && e._gorunur !== false); };
+    var animasyonBaslat = function () {
+        if (animasyonBasladi) return;
+        animasyonBasladi = true;
+        surekli.forEach(animasyonGuncelle);
+    };
+    if ('IntersectionObserver' in window) {
+        var animasyonGozcu = new IntersectionObserver(function (girdiler) {
+            girdiler.forEach(function (g) { g.target._gorunur = g.isIntersecting; animasyonGuncelle(g.target); });
+        }, { rootMargin: '100px 0px' });
+        surekli.forEach(function (e) { animasyonGozcu.observe(e); });
+    }
+    ['pointerdown', 'touchstart', 'scroll', 'wheel', 'keydown'].forEach(function (o) {
+        window.addEventListener(o, animasyonBaslat, { passive: true, once: true });
+    });
+    var yuklenince = function () { setTimeout(animasyonBaslat, 3000); };
+    if (d.readyState === 'complete') yuklenince(); else window.addEventListener('load', yuklenince);
+
     // Üst bar gölgesi ve yüzen WhatsApp butonu
     var ust = d.querySelector('.v-ust'), yuzen = d.querySelector('.v-yuzen'), hero = d.querySelector('.v-hero, .v-sayfa-hero');
     var kaydir = function () {

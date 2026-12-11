@@ -215,6 +215,11 @@ em { font-style: italic; background: var(--yaldiz); background-size: 220% 100%; 
 /* ---------- Belirme animasyonu ---------- */
 .js-hazir [data-v] { opacity: 0; transform: translateY(26px); transition: opacity .9s ease var(--g, 0s), transform .9s cubic-bezier(.2, .7, .2, 1) var(--g, 0s); }
 .js-hazir [data-v].gorundu { opacity: 1; transform: none; }
+/* Sürekli animasyonlar yalnızca ekrandayken oynar (vitrin.js); açılışta ilk dokunuş/kaydırmaya ya da 3 sn'ye kadar bekler */
+.js-hazir :is(em, .v-serit b, .v-dugme-altin, .v-rozet span, .v-hero-zemin i) { animation-play-state: paused; }
+.js-hazir .oynat { animation-play-state: running !important; }
+/* Ekran dışındaki bölümler kaydırıldıkça çizilir: açılış hızlanır */
+main > section:not(:first-child) { content-visibility: auto; contain-intrinsic-size: auto 700px; }
 
 /* ---------- Geniş ekran ---------- */
 @media (min-width: 640px) {
