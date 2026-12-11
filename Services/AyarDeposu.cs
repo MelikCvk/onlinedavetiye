@@ -21,7 +21,9 @@ public sealed class Ayarlar
     public string BakimBaslik { get; set; } = VarsayilanBakimBaslik;
     public string BakimMetin { get; set; } = VarsayilanBakimMetin;
 
-    public const string VarsayilanMarka = "ÇevikPos Davetiye";
+    public const string VarsayilanMarka = "Online Davetiye";
+    /// <summary>Eski varsayılan; kayıtlı ayarlarda görülürse yenisiyle değiştirilir.</summary>
+    public const string EskiMarka = "ÇevikPos Davetiye";
     public const string VarsayilanBakimBaslik = "Kısa bir güncelleme yapıyoruz";
     public const string VarsayilanBakimMetin = "Site birkaç saniye içinde yeni haliyle geri dönecek. Sayfa kendiliğinden yenilenir.";
 
@@ -41,7 +43,9 @@ public sealed class AyarDeposu(VeriYollari yollar)
             if (_ayarlar is not null) return _ayarlar;
             try { _ayarlar = File.Exists(Dosya) ? JsonSerializer.Deserialize<Ayarlar>(File.ReadAllText(Dosya), DavetiyeDeposu.JsonSecenekleri) : null; }
             catch (JsonException) { _ayarlar = null; }
-            return _ayarlar ??= new Ayarlar();
+            _ayarlar ??= new Ayarlar();
+            if (_ayarlar.MarkaAdi == Ayarlar.EskiMarka) _ayarlar.MarkaAdi = Ayarlar.VarsayilanMarka;
+            return _ayarlar;
         }
     }
 

@@ -2,11 +2,11 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#060818">
 <meta http-equiv="refresh" content="30">
-<title>Kısa bir güncelleme yapıyoruz · &#199;evikPos Davetiye</title>
+<title>Kısa bir güncelleme yapıyoruz · Online Davetiye</title>
 <style>
 html,body{height:100%;margin:0}
 *{box-sizing:border-box}
@@ -17,7 +17,6 @@ main{position:relative;max-width:32rem;width:100%}
 .marka{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:30px}
 .marka img{max-height:44px;max-width:200px;width:auto;height:auto;object-fit:contain}
 .marka svg{width:38px;height:38px;flex:none}
-.r{background:linear-gradient(100deg,#818cf8,#e879f9,#fb923c);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ad{font-weight:800;font-size:20px;letter-spacing:-.03em}
 .sahne{position:relative;width:190px;height:150px;margin:44px auto 30px;perspective:600px}
 .sahne:before{content:"";position:absolute;left:50%;top:58%;width:260px;height:180px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(217,70,239,.32),transparent);filter:blur(6px);animation:nefes 3.6s ease-in-out infinite}
@@ -44,6 +43,9 @@ background:linear-gradient(135deg,#6366f1,#d946ef 55%,#f97316);box-shadow:0 4px 
 @keyframes kalp{0%,44%{transform:scale(.3)}52%{transform:scale(1.15)}58%,100%{transform:scale(1)}}
 @keyframes k{0%,40%{opacity:0;transform:translate(0,0) rotate(0)}48%{opacity:1}70%{opacity:0;transform:translate(var(--x),var(--y)) rotate(200deg)}100%{opacity:0}}
 @keyframes nefes{0%,100%{opacity:.6}50%{opacity:1}}
+.imza{position:fixed;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));font-size:.82rem;letter-spacing:.02em;color:rgba(214,220,255,.55)}
+.imza b{color:#eef0ff;font-weight:800;letter-spacing:-.01em}
+.r{background:linear-gradient(100deg,#818cf8,#e879f9,#fb923c);-webkit-background-clip:text;background-clip:text;color:transparent}
 h1{margin:0;font-size:clamp(1.6rem,1.1rem + 2.4vw,2.5rem);line-height:1.15;letter-spacing:-.035em}
 p{margin:12px 0 0;color:rgba(214,220,255,.76);font-size:1.04rem;line-height:1.6}
 .guven{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:8px 14px;border-radius:999px;font-size:.88rem;color:#d6dcff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
@@ -56,7 +58,7 @@ p{margin:12px 0 0;color:rgba(214,220,255,.76);font-size:1.04rem;line-height:1.6}
 </head>
 <body>
 <main>
-<div class="marka"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset=".55" stop-color="#d946ef"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#g)"/><path d="M15 14.5 24.5 24 15 33.5M25 14.5 34.5 24 25 33.5" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ad">&#199;evik<span class="r">Pos</span> Davetiye</span></div>
+<div class="marka"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset=".55" stop-color="#d946ef"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#g)"/><path d="M15 14.5 24.5 24 15 33.5M25 14.5 34.5 24 25 33.5" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ad">Online Davetiye</span></div>
 <div class="sahne" aria-hidden="true">
 <div class="zarf"><div class="arka"></div><div class="kart"><b></b><i></i><i></i><u></u></div><div class="on"></div><div class="kapak"></div></div>
 <div class="muhur"><svg viewBox="0 0 24 24"><path d="M6 6l6 6-6 6M13 6l6 6-6 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -67,6 +69,7 @@ p{margin:12px 0 0;color:rgba(214,220,255,.76);font-size:1.04rem;line-height:1.6}
 <div class="guven"><svg viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Davetiyeler ve LCV yanıtları güvende</div>
 <div class="cubuk" aria-hidden="true"><i></i></div>
 </main>
+<div class="imza">Geliştiren <b>&#199;evik<span class="r">Pos</span></b></div>
 <script>
 (function(){var n=0;function d(){fetch(location.pathname+(location.search?location.search+"&":"?")+"_b="+Date.now(),{method:"HEAD",cache:"no-store"}).then(function(r){if(r.status!==503){location.reload()}else{t()}}).catch(t)}function t(){n++;setTimeout(d,n<10?3000:6000)}t()})();
 </script>

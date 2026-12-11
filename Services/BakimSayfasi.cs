@@ -77,7 +77,7 @@ public static class BakimSayfasi
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#060818">
 <meta http-equiv="refresh" content="30">
@@ -118,6 +118,9 @@ background:linear-gradient(135deg,#6366f1,#d946ef 55%,#f97316);box-shadow:0 4px 
 @keyframes kalp{0%,44%{transform:scale(.3)}52%{transform:scale(1.15)}58%,100%{transform:scale(1)}}
 @keyframes k{0%,40%{opacity:0;transform:translate(0,0) rotate(0)}48%{opacity:1}70%{opacity:0;transform:translate(var(--x),var(--y)) rotate(200deg)}100%{opacity:0}}
 @keyframes nefes{0%,100%{opacity:.6}50%{opacity:1}}
+.imza{position:fixed;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));font-size:.82rem;letter-spacing:.02em;color:rgba(214,220,255,.55)}
+.imza b{color:#eef0ff;font-weight:800;letter-spacing:-.01em}
+.r{background:linear-gradient(100deg,#818cf8,#e879f9,#fb923c);-webkit-background-clip:text;background-clip:text;color:transparent}
 h1{margin:0;font-size:clamp(1.6rem,1.1rem + 2.4vw,2.5rem);line-height:1.15;letter-spacing:-.035em}
 p{margin:12px 0 0;color:rgba(214,220,255,.76);font-size:1.04rem;line-height:1.6}
 .guven{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:8px 14px;border-radius:999px;font-size:.88rem;color:#d6dcff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
@@ -141,6 +144,7 @@ p{margin:12px 0 0;color:rgba(214,220,255,.76);font-size:1.04rem;line-height:1.6}
 <div class="guven"><svg viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Davetiyeler ve LCV yanıtları güvende</div>
 <div class="cubuk" aria-hidden="true"><i></i></div>
 </main>
+<div class="imza">Geliştiren <b>&#199;evik<span class="r">Pos</span></b></div>
 <script>
 (function(){var n=0;function d(){fetch(location.pathname+(location.search?location.search+"&":"?")+"_b="+Date.now(),{method:"HEAD",cache:"no-store"}).then(function(r){if(r.status!==503){location.reload()}else{t()}}).catch(t)}function t(){n++;setTimeout(d,n<10?3000:6000)}t()})();
 </script>
