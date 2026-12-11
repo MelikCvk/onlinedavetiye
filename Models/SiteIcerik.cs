@@ -11,7 +11,7 @@ public sealed class SiteIcerik
     public string SiteAltAdi { get; set; } = "ÇevikPos";
     public string? LogoYolu { get; set; }
     public string SayfaBasligi { get; set; } = SiteVarsayilan.Baslik;
-    public string SayfaAciklamasi { get; set; } = "Düğün, nişan, kına, sünnet ve doğum günü için müzikli, animasyonlu online davetiye. Linki WhatsApp'tan paylaşın; katılım yanıtları ve misafir fotoğrafları tek ekranda.";
+    public string SayfaAciklamasi { get; set; } = SiteVarsayilan.Aciklama;
     public string? PaylasimGorseli { get; set; }
     public string UstMenuDugmesi { get; set; } = "Bilgi al";
     public List<SiteLink> Menu { get; set; } =
@@ -96,7 +96,11 @@ public sealed class SiteIcerik
         new() { Ad = "Nişan & Söz", Kodlar = "ornek-nisan, ornek-nisan-botanik, ornek-soz, ornek-nisan-sampanya, ornek-nisan-kagit, ornek-soz-kurdele, ornek-soz-cini, ornek-nisan-polaroid, ornek-nisan-vitray, ornek-soz-kahve, ornek-soz-ferman, ornek-nisan-origami, ornek-nisan-kafes, ornek-nisan-yildiz, ornek-soz-kilit, ornek-soz-oya" },
         new() { Ad = "Kına", Kodlar = "ornek-kina, ornek-kina-sinematik, ornek-kina-duvak, ornek-kina-desen, ornek-kina-bohca, ornek-kina-tepsi, ornek-kina-ayna, ornek-kina-nar, ornek-kina-kandil" },
         new() { Ad = "Sünnet", Kodlar = "ornek-sunnet, ornek-masal, ornek-sunnet-uzay, ornek-sunnet-karinca, ornek-sunnet-kale, ornek-sunnet-dino, ornek-sunnet-cizgi, ornek-sunnet-tren, ornek-sunnet-pelerin" },
-        new() { Ad = "Doğum Günü", Kodlar = "ornek-dogumgunu, ornek-dogumgunu-masal, ornek-30-yas, ornek-dogumgunu-neon, ornek-dogumgunu-okyanus, ornek-dogumgunu-piksel, ornek-dogumgunu-hediye, ornek-dogumgunu-sihir, ornek-dogumgunu-dondurma, ornek-dogumgunu-maske, ornek-dogumgunu-yildizkiz, ornek-dogumgunu-robot" }
+        new() { Ad = "Doğum Günü", Kodlar = "ornek-dogumgunu, ornek-dogumgunu-masal, ornek-30-yas, ornek-dogumgunu-neon, ornek-dogumgunu-okyanus, ornek-dogumgunu-piksel, ornek-dogumgunu-hediye, ornek-dogumgunu-sihir, ornek-dogumgunu-dondurma, ornek-dogumgunu-maske, ornek-dogumgunu-yildizkiz, ornek-dogumgunu-robot" },
+        new() { Ad = "Bebek", Kodlar = "ornek-bebek-cinsiyet, ornek-bebek-leylek, ornek-bebek-dis, ornek-bebek-mevlit, ornek-bebek-besik" },
+        new() { Ad = "Mezuniyet", Kodlar = "ornek-mezuniyet-kep, ornek-mezuniyet-diploma, ornek-mezuniyet-tahta, ornek-mezuniyet-yillik, ornek-mezuniyet-madalya" },
+        new() { Ad = "Asker Uğurlama", Kodlar = "ornek-asker-bayrak, ornek-asker-kunye, ornek-asker-mektup, ornek-asker-kamuflaj, ornek-asker-davul" },
+        new() { Ad = "Açılış & Kurumsal", Kodlar = "ornek-acilis-makas, ornek-acilis-tabela, ornek-acilis-kepenk, ornek-kurumsal-gala, ornek-kurumsal-lansman" }
     ];
 
     // ---------- Özellikler ----------
@@ -154,7 +158,7 @@ public sealed class SiteIcerik
         new() { Ad = "Klasik", Aciklama = "Şık ve sade bir davetiye", Fiyat = "", FiyatNotu = "", Dugme = "Bilgi al",
             Ozellikler = "Klasik ve Kemer tasarımları\nMüzikli açılış\nGeri sayım ve konum\nKatılım takibi (LCV)" },
         new() { Ad = "İmza", Aciklama = "En çok tercih edilen", Fiyat = "", FiyatNotu = "", Dugme = "Bunu istiyorum", Onerilen = true,
-            Ozellikler = "Tüm imza tasarımlar (Nişan, Kına, Sünnet, Doğum günü…)\nAnimasyonlu açılış sahnesi\nKendi şarkınız\nKatılım takibi ve anı albümü\nHediye / IBAN" },
+            Ozellikler = "Tüm imza tasarımlar (Nişan, Kına, Sünnet, Doğum günü, Bebek, Mezuniyet…)\nAnimasyonlu açılış sahnesi\nKendi şarkınız\nKatılım takibi ve anı albümü\nHediye / IBAN" },
         new() { Ad = "Sahne", Aciklama = "Sinematik illüstrasyonlu", Fiyat = "", FiyatNotu = "", Dugme = "Bilgi al",
             Ozellikler = "Gelin Arabası, Kapadokya, Boğaz sahneleri\nİmza paketindeki her şey\nKişiye özel karşılama\nÖncelikli teslim" }
     ];
@@ -251,5 +255,7 @@ public static class SiteVarsayilan
     public const string EskiBaslik = "Online Davetiye · Müzikli, animasyonlu davetiyeler · ÇevikPos";
     public const string Rozet = "Online davetiye · Düğün · Nişan · Kına · Sünnet";
     public const string EskiRozet = "Düğün · Nişan · Kına · Sünnet · Doğum günü";
-    public static readonly string[] DavetTurleri = ["Düğün", "Nişan", "Kına", "Söz", "Sünnet", "Doğum günü", "Mevlit", "Diğer"];
+    public static readonly string[] DavetTurleri = ["Düğün", "Nişan", "Kına", "Söz", "Sünnet", "Doğum günü", "Bebek", "Mezuniyet", "Asker Uğurlama", "Açılış & Kurumsal", "Mevlit", "Diğer"];
+    public const string EskiAciklama = "Düğün, nişan, kına, sünnet ve doğum günü için müzikli, animasyonlu online davetiye. Linki WhatsApp'tan paylaşın; katılım yanıtları ve misafir fotoğrafları tek ekranda.";
+    public const string Aciklama = "Düğün, nişan, sünnet, doğum günü, bebek, mezuniyet, asker uğurlama ve açılış için müzikli, animasyonlu online davetiye. Linki WhatsApp'tan paylaşın, katılımı tek ekrandan takip edin.";
 }

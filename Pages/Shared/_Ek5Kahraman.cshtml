@@ -1,0 +1,18 @@
+@model DavetiyeWeb.Pages.DavetiyeGorunumu
+@* Beşinci ek koleksiyon: kapak (kahraman) bölümü — fotoğraf yoksa düzenin çizimi amblem olarak *@
+@{
+    var d = Model.D;
+    var kapak = Gorunum.GuvenliYol(d.KapakYolu) ? d.KapakYolu : null;
+}
+@if (kapak is null)
+{
+    <div class="e5-amblem e5-amblem-@d.Stil" aria-hidden="true">
+        <div class="e5-amblem-ic">
+            @Html.Raw(Ek5Cizim.Svg(d.Stil, true))
+            @if (d.Stil == "kepenk")
+            {
+                <span class="kpk-ad">@d.Isim1</span>
+            }
+        </div>
+    </div>
+}

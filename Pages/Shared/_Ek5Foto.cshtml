@@ -1,0 +1,9 @@
+@model DavetiyeWeb.Pages.DavetiyeGorunumu
+@* Beşinci ek koleksiyon: fotoğraf yüklenirse çerçeve rozeti *@
+@{
+    var rozet = Ek5Cizim.Rozet(Model.D.Stil, Model.D.Tarih);
+}
+@if (rozet.Length > 0)
+{
+    <span class="e5-rozet e5-foto-rozet" aria-hidden="true">@rozet</span>
+}

@@ -1,0 +1,610 @@
+/* =====================================================================
+   İMZA KOLEKSİYON 5 — BEBEK · MEZUNİYET · ASKER UĞURLAMA · AÇILIŞ & KURUMSAL
+   (yalnızca Stiller.Ek5 düzenlerinde yüklenir)
+   Tüm sınıflar e5- / tasarım önekli (cs-, lk-, ds-, mv-, bs-, kp-, dp-, th-, yl-, md-, by-, ku-, am-, km-, dv-, mk-, tb-, kpk-, gl-, ln-)
+   ya da .stil-* / .perde-* altında: başka tasarımı etkilemez.
+   ===================================================================== */
+/* ---------- Ortak sahne altyapısı (yalnızca e5- önekli sınıflar) ---------- */
+.e5-cizim { display: block; width: 100%; height: 100%; fill: #000; stroke: none; stroke-width: 1; overflow: visible; }
+@keyframes e5Gir { from { filter: opacity(0); translate: 0 16px; } }
+@keyframes e5Suz { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+@keyframes e5Parla { 0%, 100% { opacity: .25; scale: .7; } 50% { opacity: 1; scale: 1.1; } }
+@keyframes e5Nabiz { 0%, 100% { opacity: .6; scale: .92; } 50% { opacity: 1; scale: 1.05; } }
+@keyframes e5Sac { 0% { opacity: 1; translate: 0 0; rotate: 0deg; } 100% { opacity: 0; translate: var(--x) var(--y); rotate: var(--r); } }
+@keyframes e5Don { to { rotate: 360deg; } }
+@keyframes e5Bulut { from { translate: -6vw 0; } to { translate: 6vw 0; } }
+.e5-zemin { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.e5-sahne { position: relative; z-index: 1; flex: none; width: var(--w); height: var(--h); animation: e5Gir 1s .1s ease both; }
+.e5-sahne .e5-cizim { position: absolute; inset: 0 0 var(--rb, 0); height: auto; }
+.e5-patla { position: absolute; left: var(--px, 50%); top: var(--py, 40%); z-index: 5; width: 0; height: 0; }
+.e5-patla i { position: absolute; left: -4px; top: -6px; width: 8px; height: 12px; border-radius: 2px; background: var(--c); opacity: 0; }
+.e5-patla i:nth-child(3n) { width: 9px; height: 9px; border-radius: 50%; }
+.acildi .e5-patla i { animation: e5Sac 1.1s cubic-bezier(.2, .7, .3, 1) var(--pg, .2s) forwards; }
+.e5-rozet { position: absolute; left: 50%; bottom: -8px; z-index: 6; translate: -50% 0; padding: 7px 15px; border-radius: 999px; white-space: nowrap; font: 700 13px/1 var(--e5-baslik); letter-spacing: .05em; background: var(--e5-dbg); color: var(--e5-drenk); box-shadow: 0 8px 20px -6px rgba(0, 0, 0, .4); }
+.e5-yildizlar i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; animation: e5Parla 3s ease-in-out infinite; }
+.e5-yildizlar i:nth-child(1) { left: 10%; top: 9%; } .e5-yildizlar i:nth-child(2) { left: 28%; top: 18%; animation-delay: -1s; }
+.e5-yildizlar i:nth-child(3) { left: 63%; top: 7%; animation-delay: -2s; } .e5-yildizlar i:nth-child(4) { left: 86%; top: 15%; animation-delay: -.5s; }
+.e5-yildizlar i:nth-child(5) { left: 76%; top: 31%; animation-delay: -1.6s; } .e5-yildizlar i:nth-child(6) { left: 7%; top: 36%; animation-delay: -2.4s; }
+.e5-yildizlar i:nth-child(7) { left: 45%; top: 4%; animation-delay: -.8s; } .e5-yildizlar i:nth-child(8) { left: 92%; top: 44%; animation-delay: -2.8s; }
+.e5-bulut i { position: absolute; width: 120px; height: 38px; border-radius: 40px; background: #fff; opacity: .85; animation: e5Bulut 18s ease-in-out infinite alternate; }
+.e5-bulut i::before { content: ""; position: absolute; left: 20px; top: -24px; width: 56px; height: 56px; border-radius: 50%; background: inherit; }
+.e5-bulut i::after { content: ""; position: absolute; left: 60px; top: -14px; width: 40px; height: 40px; border-radius: 50%; background: inherit; }
+.e5-bulut i:nth-child(1) { left: -4%; top: 10%; scale: .9; } .e5-bulut i:nth-child(2) { left: 62%; top: 22%; scale: .65; animation-duration: 24s; animation-delay: -9s; }
+.e5-bulut i:nth-child(3) { left: 8%; top: 78%; scale: 1.1; animation-duration: 21s; animation-delay: -5s; } .e5-bulut i:nth-child(4) { left: 70%; top: 88%; scale: .8; animation-duration: 26s; animation-delay: -14s; }
+.e5-isin { position: absolute; left: 50%; top: 38%; width: 130vmax; height: 130vmax; translate: -50% -50%; background: repeating-conic-gradient(from 0deg, var(--e5-isin, rgba(255, 255, 255, .3)) 0deg 5deg, transparent 5deg 15deg); -webkit-mask: radial-gradient(closest-side, #000 8%, transparent 62%); mask: radial-gradient(closest-side, #000 8%, transparent 62%); animation: e5Don 70s linear infinite; }
+.acildi .e5-sahne { opacity: 0; transition: opacity .5s ease var(--cikis, 1s); }
+@media (max-height: 720px) { .e5-sahne { zoom: .8; } }
+@media (max-height: 600px) { .e5-sahne { zoom: .66; } }
+
+/* ---------- Cinsiyet partisi: balon patlar ---------- */
+.e5-cinsiyet { --px: 50%; --py: 36%; }
+:is(.e5-sahne, .e5-amblem) .cs-balon { transform-box: fill-box; transform-origin: 50% 92%; animation: csSalla 3s ease-in-out infinite; }
+@keyframes csSalla { 0%, 100% { rotate: -3deg; } 50% { rotate: 3deg; } }
+.perde-cinsiyet.acildi .cs-balon { animation: csPat .38s ease-in .08s forwards; }
+@keyframes csPat { 0% { scale: 1; } 55% { scale: 1.16; opacity: 1; } 100% { scale: 1.7; opacity: 0; } }
+
+/* ---------- Leylek: bulutların arasından gelir, uçup gider ---------- */
+.e5-leylek { animation: lkGel 1.7s .1s cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes lkGel { from { filter: opacity(0); translate: -70vw 40px; } }
+.lk-govde { position: absolute; inset: 0; animation: e5Suz 3s ease-in-out 1.8s infinite; }
+:is(.e5-sahne, .e5-amblem) .lk-kanat { transform-box: fill-box; transform-origin: 8% 96%; animation: lkKanat .55s ease-in-out infinite alternate; }
+@keyframes lkKanat { from { rotate: 8deg; } to { rotate: -16deg; scale: 1 .78; } }
+:is(.e5-sahne, .e5-amblem) .lk-bohca { transform-box: fill-box; transform-origin: 50% 0; animation: lkBohca 1.6s ease-in-out infinite alternate; }
+@keyframes lkBohca { from { rotate: -7deg; } to { rotate: 7deg; } }
+.perde-leylek.acildi .lk-govde { transform: translate(75vw, -55vh) scale(.55); transition: transform 1.3s cubic-bezier(.5, 0, .8, .4) .1s; }
+.perde-leylek.acildi .lk-kanat { animation-duration: .2s; }
+
+/* ---------- Diş buğdayı: diş zıplar ---------- */
+.e5-dis { --px: 50%; --py: 22%; }
+:is(.e5-sahne, .e5-amblem) .ds-dis { transform-box: fill-box; transform-origin: 50% 100%; animation: dsZipla 1.5s cubic-bezier(.3, 0, .4, 1) infinite; }
+@keyframes dsZipla { 0%, 100% { translate: 0 0; scale: 1.06 .94; } 40%, 60% { translate: 0 -14px; scale: .97 1.03; } }
+.perde-dis.acildi .ds-dis { animation: dsUc .9s cubic-bezier(.2, .7, .3, 1) .05s forwards; }
+@keyframes dsUc { to { translate: 0 -70px; rotate: 360deg; scale: 1.35; } }
+
+/* ---------- Mevlit: ışık yayılır ---------- */
+.e5-mevlit { --px: 50%; --py: 40%; }
+.mv-isik { position: absolute; left: 50%; top: 42%; width: 280px; height: 280px; margin: -140px 0 0 -140px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 236, 170, .55), rgba(255, 236, 170, 0)); animation: e5Nabiz 4s ease-in-out infinite; }
+.perde-mevlit.acildi .mv-isik { animation: none; scale: 6; opacity: 1; transition: scale 1.4s ease .05s; }
+
+/* ---------- Beşik: sallanır, dönence döner ---------- */
+.e5-besik { --px: 50%; --py: 30%; }
+:is(.e5-sahne, .e5-amblem) .bs-donence { transform-box: view-box; transform-origin: 100px 0; animation: bsDon 3.2s ease-in-out infinite alternate; }
+@keyframes bsDon { from { rotate: -5deg; } to { rotate: 5deg; } }
+:is(.e5-sahne, .e5-amblem) .bs-besik { transform-box: view-box; transform-origin: 100px 205px; animation: bsSalla 2.4s ease-in-out infinite alternate; }
+@keyframes bsSalla { from { rotate: -4deg; } to { rotate: 4deg; } }
+.perde-besik.acildi .bs-donence { animation: bsHizli .5s ease-in-out infinite alternate; }
+@keyframes bsHizli { from { rotate: -12deg; } to { rotate: 12deg; } }
+
+/* ---------- Kep atma: üç kep havaya ---------- */
+.e5-kep { --px: 50%; --py: 42%; }
+.kp-kep { position: absolute; aspect-ratio: 4 / 3; }
+.kp-kep.k1 { left: 55px; top: 28px; z-index: 2; width: 190px; animation: e5Suz 3s ease-in-out infinite; }
+.kp-kep.k2 { left: -8px; top: 98px; width: 122px; rotate: -14deg; animation: e5Suz 3.4s ease-in-out -1s infinite; }
+.kp-kep.k3 { left: 186px; top: 84px; width: 122px; rotate: 12deg; animation: e5Suz 2.8s ease-in-out -2s infinite; }
+.perde-kep.acildi .kp-kep { transition: transform 1.1s cubic-bezier(.3, .6, .4, 1) var(--g); }
+.perde-kep.acildi .k1 { --g: .05s; transform: translateY(-110vh) rotate(540deg); }
+.perde-kep.acildi .k2 { --g: .15s; transform: translate(-40px, -110vh) rotate(-480deg); }
+.perde-kep.acildi .k3 { --g: .1s; transform: translate(40px, -110vh) rotate(420deg); }
+
+/* ---------- Diploma: kurdele çözülür, diploma açılır ---------- */
+.e5-diploma .e5-cizim { inset: 24px 0 auto; height: 153px; }
+:is(.e5-sahne, .e5-amblem) .dp-kurdele { transform-box: fill-box; transform-origin: 50% 0; }
+.dp-kagit { position: absolute; left: 26px; top: -6px; z-index: 2; width: 228px; height: 212px; display: grid; place-content: center; justify-items: center; gap: 6px; padding: 18px; text-align: center; border-radius: 6px; background: radial-gradient(90% 70% at 50% 40%, #fffdf5, #f6ecd2); box-shadow: inset 0 0 0 2px #c9a24f, inset 0 0 0 7px #fffaf0, inset 0 0 0 8px #e6d6ab, 0 18px 36px -12px rgba(0, 0, 0, .55); clip-path: inset(0 50% 0 50%); opacity: 0; }
+.dp-kagit small { font: 700 11px/1 "Cinzel", Georgia, serif; letter-spacing: .32em; color: #9b1d2a; }
+.dp-kagit b { font: 400 34px/1.05 "Pinyon Script", cursive; color: #3a2a18; }
+.dp-kagit em { font: italic 400 12px/1.3 "Playfair Display", Georgia, serif; color: #7d6a50; }
+.dp-kagit i { width: 42px; height: 42px; margin-top: 4px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #e0485a, #9b1d2a 60%, #6e1420); box-shadow: 0 0 0 3px rgba(155, 29, 42, .22); }
+.perde-diploma.acildi .dp-kurdele { transform: translateY(70px) rotate(25deg); opacity: 0; transition: transform .5s ease-in .05s, opacity .35s ease .2s; }
+.perde-diploma.acildi .e5-diploma .e5-cizim { opacity: 0; transform: scaleX(.2); transition: opacity .3s ease .45s, transform .4s ease .4s; }
+.perde-diploma.acildi .dp-kagit { opacity: 1; clip-path: inset(0); transition: clip-path .7s cubic-bezier(.3, .7, .3, 1) .5s, opacity .1s linear .5s; }
+
+/* ---------- Kara tahta: tebeşir çizer ve yazar ---------- */
+.e5-tahta { --px: 50%; --py: 45%; --c-toz: #f4f1e6; }
+:is(.e5-sahne, .e5-amblem) .th-ciz { stroke-dasharray: 1; stroke-dashoffset: 1; animation: thCiz 1.8s ease .5s forwards; }
+@keyframes thCiz { to { stroke-dashoffset: 0; } }
+:is(.e5-sahne, .e5-amblem) .th-yildiz { transform-box: fill-box; transform-origin: center; animation: e5Parla 2.4s ease-in-out infinite; }
+.th-yazi { position: absolute; left: 10%; right: 10%; top: 58%; z-index: 2; text-align: center; font: 700 30px/1 "Caveat", cursive; color: #f4f1e6; opacity: .94; clip-path: inset(0 100% 0 0); animation: thYaz 1.3s steps(13) 2.1s forwards; }
+@keyframes thYaz { to { clip-path: inset(0); } }
+.perde-tahta.acildi .th-yazi { clip-path: inset(0); animation: none; }
+
+/* ---------- Okul yıllığı: kapak açılır ---------- */
+.e5-yillik { perspective: 900px; }
+.e5-yillik > .e5-cizim { z-index: 2; transform-origin: 6% 50%; backface-visibility: hidden; }
+.yl-sayfa { position: absolute; inset: 4.5% 5.5%; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 14px; border-radius: 4px 8px 8px 4px; background: #fffdf6 repeating-linear-gradient(transparent 0 21px, #e8e2d2 21px 22px); box-shadow: inset 8px 0 12px -8px rgba(0, 0, 0, .3); overflow: hidden; }
+.yl-foto { width: 66px; height: 78px; padding: 5px 5px 16px; background: #fff; box-shadow: 0 4px 10px rgba(0, 0, 0, .2); rotate: -5deg; }
+.yl-foto b { display: grid; place-items: center; height: 100%; background: linear-gradient(160deg, #cfe0f5, #1d3557); color: #fff; font: italic 400 30px/1 "Playfair Display", Georgia, serif; }
+.yl-sayfa span { font: 700 15px/1.05 "Caveat", cursive; color: #1d3557; }
+.yl-sayfa span:nth-of-type(2) { color: #e63946; rotate: -4deg; } .yl-sayfa span:nth-of-type(3) { color: #2a7a4b; rotate: 3deg; }
+.perde-yillik.acildi .e5-yillik > .e5-cizim { transform: rotateY(-165deg); transition: transform 1s cubic-bezier(.4, .1, .3, 1) .05s; }
+
+/* ---------- Altın madalya: sallanır ve döner ---------- */
+.e5-madalya { --px: 50%; --py: 72%; }
+.md-isik { position: absolute; left: 50%; top: 73%; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 216, 74, .6), rgba(255, 216, 74, 0)); animation: e5Nabiz 3s ease-in-out infinite; }
+.e5-madalya .e5-cizim, .e5-amblem-madalya .e5-cizim { transform-origin: 50% 0; animation: mdSalla 2.6s ease-in-out infinite alternate; }
+@keyframes mdSalla { from { rotate: -5deg; } to { rotate: 5deg; } }
+.perde-madalya.acildi .e5-madalya .e5-cizim { animation: mdDon 1.1s ease-in-out .05s forwards; }
+@keyframes mdDon { to { transform: rotateY(720deg) scale(1.12); } }
+
+/* ---------- Ay yıldızlı bayrak: göndere çekilir, dalgalanır ---------- */
+.e5-bayrak { --px: 52%; --py: 34%; }
+:is(.e5-sahne, .e5-amblem) .by-bez { transform-box: view-box; transform-origin: 20px 70px; animation: byCek 1.6s cubic-bezier(.3, .7, .3, 1) .3s both, byDalga 2.4s ease-in-out 1.9s infinite; }
+.e5-amblem .by-bez { animation: byDalga 2.4s ease-in-out infinite; }
+@keyframes byCek { from { translate: 0 64px; scale: 1 .55; } }
+@keyframes byDalga { 0%, 100% { transform: skewY(0deg) scale(1, 1); } 50% { transform: skewY(-2.5deg) scale(.97, 1.03); } }
+
+/* ---------- Künye: harf harf basılır ---------- */
+.ku-govde { position: absolute; inset: 0; transform-origin: 15% 3%; animation: kuSalla 3s ease-in-out infinite alternate; }
+@keyframes kuSalla { from { rotate: -3deg; } to { rotate: 3deg; } }
+.e5-kunye .ku-ad { display: none; }
+.ku-yazi { position: absolute; left: 38%; top: 32%; width: 49%; z-index: 2; display: flex; font: 400 var(--fs, 22px)/1 "Special Elite", "Courier New", monospace; color: #2b3440; text-shadow: 0 1px 0 rgba(255, 255, 255, .7), 0 -1px 0 rgba(0, 0, 0, .3); white-space: nowrap; overflow: hidden; }
+.ku-yazi i { font-style: normal; animation: kuBas .28s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(.6s + var(--i) * .12s); }
+@keyframes kuBas { from { filter: opacity(0); scale: 1.9; } }
+.perde-kunye.acildi .ku-govde { transform: translateY(-16px) scale(1.08); filter: brightness(1.25); transition: transform .6s ease .05s, filter .4s ease .05s; }
+
+/* ---------- Asker mektubu: kapak açılır, mektup çıkar ---------- */
+.am-zarf { position: absolute; inset: 0; z-index: 2; }
+:is(.e5-sahne, .e5-amblem) .am-kapak { transform-box: view-box; transform-origin: 110px 28px; }
+.am-mektup { position: absolute; left: 14%; right: 14%; top: 20%; height: 64%; z-index: 1; padding: 12px 14px; border-radius: 3px; background: #fffcf3 repeating-linear-gradient(transparent 0 17px, #e6dcc2 17px 18px); box-shadow: 0 6px 16px rgba(0, 0, 0, .25); font: 700 18px/1 "Caveat", cursive; color: #3a2e1a; text-align: left; }
+.am-mektup b { color: #c1121f; }
+.perde-askermektup.acildi .am-kapak { transform: scaleY(-1); opacity: .25; transition: transform .4s ease-in .05s, opacity .3s ease .45s; }
+.perde-askermektup.acildi .am-mektup { transform: translateY(-74%); transition: transform .7s cubic-bezier(.3, .7, .3, 1) .4s; }
+
+/* ---------- Kamuflaj: kapılar iki yana açılır ---------- */
+.perde-kamuflaj { background: transparent !important; }
+.perde-kamuflaj::after { display: none; }
+.km-kapi { position: absolute; top: 0; bottom: 0; width: 50.5%; background: linear-gradient(rgba(14, 18, 8, .5), rgba(14, 18, 8, .72)), radial-gradient(40% 28% at 20% 30%, #2f3a17 98%, transparent), radial-gradient(30% 22% at 72% 18%, #8a8f4a 98%, transparent), radial-gradient(36% 26% at 62% 70%, #2f3a17 98%, transparent), radial-gradient(24% 20% at 24% 82%, #6b7438 98%, transparent), radial-gradient(18% 14% at 86% 54%, #1f2610 98%, transparent), #4b5a26; background-size: auto, 180px 200px, 180px 200px, 180px 200px, 180px 200px, 180px 200px, auto; }
+.km-kapi:first-child { left: 0; box-shadow: inset -10px 0 18px -6px rgba(0, 0, 0, .55); border-right: 2px solid #d4af37; }
+.km-kapi:last-child { right: 0; box-shadow: inset 10px 0 18px -6px rgba(0, 0, 0, .55); border-left: 2px solid #d4af37; }
+.e5-kamuflaj .e5-cizim, .e5-amblem-kamuflaj .e5-cizim { animation: kmParla 3s ease-in-out infinite; }
+@keyframes kmParla { 0%, 100% { filter: drop-shadow(0 0 6px rgba(212, 175, 55, .35)); } 50% { filter: drop-shadow(0 0 18px rgba(212, 175, 55, .75)); } }
+.perde-kamuflaj.acildi .km-kapi:first-child { transform: translateX(-102%); transition: transform 1s cubic-bezier(.6, 0, .3, 1) .25s; }
+.perde-kamuflaj.acildi .km-kapi:last-child { transform: translateX(102%); transition: transform 1s cubic-bezier(.6, 0, .3, 1) .25s; }
+
+/* ---------- Davul zurna: tokmak vurur, notalar uçar ---------- */
+:is(.e5-sahne, .e5-amblem) .dv-tokmak { transform-box: view-box; transform-origin: 182px 8px; animation: dvVur 1.1s cubic-bezier(.5, 0, .6, 1) infinite; }
+@keyframes dvVur { 0%, 45%, 100% { rotate: -16deg; } 60% { rotate: 2deg; } 70% { rotate: -2deg; } }
+.e5-davul .e5-cizim { transform-origin: 50% 75%; animation: dvSars 1.1s ease infinite; }
+@keyframes dvSars { 0%, 55%, 100% { scale: 1; } 62% { scale: 1.035 .97; } }
+.dv-notalar i { position: absolute; left: var(--l); bottom: 62%; z-index: 3; font: 700 26px/1 Georgia, serif; font-style: normal; color: var(--e5-p1); opacity: 0; animation: dvNota 2.4s ease-out var(--d) infinite; }
+@keyframes dvNota { 0% { opacity: 0; translate: 0 0; } 15% { opacity: 1; } 100% { opacity: 0; translate: var(--x) -120px; rotate: var(--r); } }
+.perde-davul.acildi .dv-tokmak, .perde-davul.acildi .e5-davul .e5-cizim { animation-duration: .3s; }
+.perde-davul.acildi .dv-notalar i { animation-duration: .9s; }
+
+/* ---------- Kurdele kesimi: makas keser, kurdele düşer ---------- */
+.e5-makas { --px: 50%; --py: 35%; }
+.e5-makas .e5-cizim { inset: 0 auto auto -60px; z-index: 3; width: 240px; height: 180px; }
+.e5-makas .mk-serit { display: none; }
+:is(.e5-sahne, .e5-amblem) .mk-ust { transform-box: view-box; transform-origin: 100px 52px; animation: mkUst 1.8s ease-in-out infinite; }
+:is(.e5-sahne, .e5-amblem) .mk-alt { transform-box: view-box; transform-origin: 100px 52px; animation: mkAlt 1.8s ease-in-out infinite; }
+@keyframes mkUst { 0%, 100% { rotate: -5deg; } 50% { rotate: 0deg; } }
+@keyframes mkAlt { 0%, 100% { rotate: 5deg; } 50% { rotate: 0deg; } }
+.mk-kurdele { position: absolute; left: 0; right: 0; top: 51px; z-index: 2; height: 22px; }
+.mk-kurdele i { position: absolute; top: 0; width: 100vw; height: 100%; background: linear-gradient(180deg, #ef4a5c, #c81d30 55%, #a5162a); box-shadow: 0 5px 12px rgba(0, 0, 0, .22); }
+.mk-kurdele i:first-child { right: 50%; transform-origin: 0 50%; }
+.mk-kurdele i:last-child { left: 50%; transform-origin: 100% 50%; }
+.perde-makas.acildi .mk-ust { animation: none; rotate: 3deg; transition: rotate .16s ease-in .05s; }
+.perde-makas.acildi .mk-alt { animation: none; rotate: -3deg; transition: rotate .16s ease-in .05s; }
+.perde-makas.acildi .mk-kurdele i:first-child { transform: rotate(14deg) translateY(40px); opacity: 0; transition: transform .8s cubic-bezier(.5, 0, .8, .6) .25s, opacity .4s ease .75s; }
+.perde-makas.acildi .mk-kurdele i:last-child { transform: rotate(-14deg) translateY(40px); opacity: 0; transition: transform .8s cubic-bezier(.5, 0, .8, .6) .25s, opacity .4s ease .75s; }
+.perde-makas.acildi .e5-makas .e5-cizim { transform: translate(30px, -40px); opacity: 0; transition: transform .6s ease .35s, opacity .4s ease .45s; }
+
+/* ---------- Neon tabela: cızırdayarak yanar ---------- */
+.perde-tabela::after { background: radial-gradient(ellipse at center, transparent 35%, rgba(0, 0, 0, .6)); }
+.e5-tabela .tb-duvar, .e5-tabela .tb-yazi { display: none; }
+.tb-neon { position: absolute; left: 11%; right: 11%; top: 25%; bottom: 25%; z-index: 2; display: grid; place-content: center; gap: 2px; text-align: center; }
+.tb-neon b { font: 400 50px/1 "Great Vibes", cursive; color: #ffe6f3; text-shadow: 0 0 4px #fff, 0 0 10px #ff4fa3, 0 0 22px #ff4fa3, 0 0 42px #ff2d8f; animation: tbYan 2.4s linear .3s both; }
+.tb-neon small { font: 600 10px/1 "Montserrat", system-ui, sans-serif; letter-spacing: .4em; color: #d9fdff; text-shadow: 0 0 6px #5ff2ff, 0 0 14px #20d8ff; animation: tbYan 2.4s linear .9s both; }
+@keyframes tbYan { 0% { opacity: .08; } 8% { opacity: 1; } 11% { opacity: .15; } 15% { opacity: 1; } 34% { opacity: 1; } 36% { opacity: .3; } 39%, 100% { opacity: 1; } }
+.perde-tabela.acildi .tb-neon b { text-shadow: 0 0 6px #fff, 0 0 16px #ff4fa3, 0 0 36px #ff4fa3, 0 0 70px #ff2d8f; scale: 1.08; transition: scale .5s ease, text-shadow .3s ease; }
+.e5-amblem-tabela .e5-cizim { filter: drop-shadow(0 0 10px rgba(255, 79, 163, .45)); }
+
+/* ---------- Kepenk: kepenk kalkar, vitrin parlar ---------- */
+.e5-kepenk { --px: 50%; --py: 62%; }
+:is(.e5-sahne, .e5-amblem) .kpk-kepenk { transform-box: fill-box; transform-origin: 50% 0; }
+.e5-kepenk .kpk-kepenk { animation: kpkTit 3s ease-in-out infinite; }
+@keyframes kpkTit { 0%, 90%, 100% { translate: 0 0; } 94% { translate: 0 -2px; } }
+.e5-amblem .kpk-kepenk { transform: scaleY(.04); }
+.kpk-ad { position: absolute; left: 18.2%; width: 63.6%; top: 4%; height: 16%; z-index: 2; display: grid; place-items: center; padding: 0 10px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 700 17px/1 "Fredoka", system-ui, sans-serif; color: #ffe08a; letter-spacing: .03em; }
+.kpk-isik { position: absolute; left: 15%; top: 43%; width: 70%; height: 48%; z-index: 1; background: radial-gradient(closest-side, rgba(255, 240, 180, .9), rgba(255, 240, 180, 0)); opacity: 0; mix-blend-mode: screen; pointer-events: none; }
+.perde-kepenk.acildi .kpk-kepenk { animation: none; transform: scaleY(.04); transition: transform 1s cubic-bezier(.5, 0, .3, 1) .1s; }
+.perde-kepenk.acildi .kpk-isik { opacity: 1; transition: opacity .5s ease 1s; }
+
+/* ---------- Gala: spot ışıkları ve flaşlar ---------- */
+.e5-gala { --px: 50%; --py: 30%; }
+.gl-isik { position: absolute; bottom: -6%; width: 46vmax; height: 120vh; background: linear-gradient(0deg, rgba(255, 240, 190, .55), rgba(255, 240, 190, 0) 85%); clip-path: polygon(47% 100%, 53% 100%, 100% 0, 0 0); transform-origin: 50% 100%; opacity: .5; mix-blend-mode: screen; }
+.gl-isik:nth-child(1) { left: -12vmax; animation: glSol 6s ease-in-out infinite alternate; }
+.gl-isik:nth-child(2) { right: -12vmax; animation: glSag 6s ease-in-out infinite alternate; }
+@keyframes glSol { from { rotate: 32deg; } to { rotate: 10deg; } }
+@keyframes glSag { from { rotate: -32deg; } to { rotate: -10deg; } }
+.gl-flas i { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 16px 8px rgba(255, 255, 255, .9); opacity: 0; animation: glFlas 3.4s linear infinite; }
+.gl-flas i:nth-child(1) { left: 8%; top: 78%; } .gl-flas i:nth-child(2) { left: 88%; top: 70%; animation-delay: -1.1s; } .gl-flas i:nth-child(3) { left: 20%; top: 90%; animation-delay: -2.3s; }
+.gl-flas i:nth-child(4) { left: 76%; top: 92%; animation-delay: -.6s; } .gl-flas i:nth-child(5) { left: 4%; top: 60%; animation-delay: -2.9s; } .gl-flas i:nth-child(6) { left: 95%; top: 84%; animation-delay: -1.7s; }
+@keyframes glFlas { 0%, 90%, 100% { opacity: 0; } 92% { opacity: 1; } 95% { opacity: 0; } }
+.gl-patlama { position: absolute; inset: 0; background: #fff8e0; opacity: 0; }
+.perde-gala.acildi .gl-isik { animation: none; rotate: 0deg; opacity: .9; transition: rotate .7s ease, opacity .4s ease; }
+.perde-gala.acildi .gl-patlama { animation: glPat .7s ease .55s; }
+@keyframes glPat { 30% { opacity: .55; } 100% { opacity: 0; } }
+
+/* ---------- Ürün lansmanı: 3-2-1, örtü kalkar ---------- */
+.e5-lansman { --px: 50%; --py: 52%; --pg: 1.45s; }
+:is(.e5-sahne, .e5-amblem) .ln-ortu { transform-box: fill-box; transform-origin: 50% 100%; animation: lnDalga 3s ease-in-out infinite alternate; }
+@keyframes lnDalga { from { transform: skewX(-1.5deg); } to { transform: skewX(1.5deg); } }
+:is(.e5-sahne, .e5-amblem) .ln-isik { transform-box: fill-box; transform-origin: center; animation: e5Nabiz 3s ease-in-out infinite; }
+.e5-amblem .ln-ortu { display: none; }
+.ln-sayac { position: absolute; left: 0; right: 0; top: 28%; height: 36%; z-index: 3; display: grid; place-items: center; }
+.ln-sayac b { grid-area: 1 / 1; font: 700 64px/1 "Montserrat", system-ui, sans-serif; color: #fff; text-shadow: 0 0 20px rgba(189, 224, 255, .9); opacity: 0; }
+.perde-lansman.acildi .ln-sayac b { animation: lnSay .42s ease-out both; }
+.perde-lansman.acildi .ln-sayac b:nth-child(1) { animation-delay: .05s; } .perde-lansman.acildi .ln-sayac b:nth-child(2) { animation-delay: .47s; } .perde-lansman.acildi .ln-sayac b:nth-child(3) { animation-delay: .89s; }
+@keyframes lnSay { 0% { opacity: 0; scale: 1.8; } 25% { opacity: 1; scale: 1; } 80% { opacity: 1; } 100% { opacity: 0; scale: .7; } }
+.perde-lansman.acildi .ln-ortu { animation: lnUc .8s cubic-bezier(.5, 0, .8, .4) 1.3s forwards; }
+@keyframes lnUc { to { transform: translate(40px, -190px) rotate(25deg); opacity: 0; } }
+.perde-lansman.acildi .ln-isik { animation: none; scale: 1.7; opacity: 1; transition: scale .6s ease 1.5s, opacity .3s ease 1.5s; }
+
+/* ---------- Kahraman bölümü (fotoğraf yoksa): çizim amblemi ---------- */
+.e5-amblem { position: relative; width: var(--aw); max-width: 78vw; margin: 34px 0 20px; animation: e5Gir 1s .1s ease both; }
+.e5-amblem .e5-cizim { height: auto; }
+.e5-amblem-ic { position: relative; animation: e5Suz 3.6s ease-in-out infinite; }
+.e5-amblem .kpk-ad { font-size: 15px; }
+
+
+/* ---------- Ortak perde ve sayfa kuralları ---------- */
+:is(.perde-cinsiyet, .perde-leylek, .perde-dis, .perde-mevlit, .perde-besik, .perde-kep, .perde-diploma, .perde-tahta, .perde-yillik, .perde-madalya, .perde-bayrak, .perde-kunye, .perde-askermektup, .perde-kamuflaj, .perde-davul, .perde-makas, .perde-tabela, .perde-kepenk, .perde-gala, .perde-lansman) .perde-ic { gap: 10px; }
+:is(.perde-cinsiyet, .perde-leylek, .perde-dis, .perde-mevlit, .perde-besik, .perde-kep, .perde-diploma, .perde-tahta, .perde-yillik, .perde-madalya, .perde-bayrak, .perde-kunye, .perde-askermektup, .perde-kamuflaj, .perde-davul, .perde-makas, .perde-tabela, .perde-kepenk, .perde-gala, .perde-lansman) .perde-dugme::before, :is(.perde-cinsiyet, .perde-leylek, .perde-dis, .perde-mevlit, .perde-besik, .perde-kep, .perde-diploma, .perde-tahta, .perde-yillik, .perde-madalya, .perde-bayrak, .perde-kunye, .perde-askermektup, .perde-kamuflaj, .perde-davul, .perde-makas, .perde-tabela, .perde-kepenk, .perde-gala, .perde-lansman) .perde-dugme::after { display: none; }
+:is(.perde-cinsiyet, .perde-leylek, .perde-dis, .perde-mevlit, .perde-besik, .perde-kep, .perde-diploma, .perde-tahta, .perde-yillik, .perde-madalya, .perde-bayrak, .perde-kunye, .perde-askermektup, .perde-kamuflaj, .perde-davul, .perde-makas, .perde-tabela, .perde-kepenk, .perde-gala, .perde-lansman).acildi .perde-ic { transition: opacity .5s ease, transform .8s ease; }
+:is(.stil-cinsiyet, .stil-leylek, .stil-dis, .stil-mevlit, .stil-besik, .stil-kep, .stil-diploma, .stil-tahta, .stil-yillik, .stil-madalya, .stil-bayrak, .stil-kunye, .stil-askermektup, .stil-kamuflaj, .stil-davul, .stil-makas, .stil-tabela, .stil-kepenk, .stil-gala, .stil-lansman) .sin-foto { width: min(64%, 260px); aspect-ratio: 4 / 5; min-height: 0; margin: 40px 0 34px; padding: 6px; border-radius: 22px; overflow: visible; animation: belir 1.2s ease both; }
+:is(.stil-cinsiyet, .stil-leylek, .stil-dis, .stil-mevlit, .stil-besik, .stil-kep, .stil-diploma, .stil-tahta, .stil-yillik, .stil-madalya, .stil-bayrak, .stil-kunye, .stil-askermektup, .stil-kamuflaj, .stil-davul, .stil-makas, .stil-tabela, .stil-kepenk, .stil-gala, .stil-lansman) .sin-foto img { width: 100%; height: 100%; object-fit: cover; border-radius: 17px; }
+.e5-foto-rozet { bottom: -16px; padding: 8px 16px; font-size: 14px; }
+.gl-flas { position: absolute; inset: 0; }
+:is(.perde-cinsiyet, .perde-leylek, .perde-dis, .perde-mevlit, .perde-besik, .perde-kep, .perde-diploma, .perde-tahta, .perde-yillik, .perde-madalya, .perde-bayrak, .perde-kunye, .perde-askermektup, .perde-kamuflaj, .perde-davul, .perde-makas, .perde-tabela, .perde-kepenk, .perde-gala, .perde-lansman) { background: var(--e5-perde) !important; overflow: hidden; }
+:is(.perde-cinsiyet, .perde-leylek, .perde-dis, .perde-mevlit, .perde-besik, .perde-kep, .perde-diploma, .perde-tahta, .perde-yillik, .perde-madalya, .perde-bayrak, .perde-kunye, .perde-askermektup, .perde-kamuflaj, .perde-davul, .perde-makas, .perde-tabela, .perde-kepenk, .perde-gala, .perde-lansman) .perde-ust { color: var(--e5-pyazi); font: 600 14px/1.35 var(--e5-baslik); letter-spacing: .06em; }
+:is(.perde-cinsiyet, .perde-leylek, .perde-dis, .perde-mevlit, .perde-besik, .perde-kep, .perde-diploma, .perde-tahta, .perde-yillik, .perde-madalya, .perde-bayrak, .perde-kunye, .perde-askermektup, .perde-kamuflaj, .perde-davul, .perde-makas, .perde-tabela, .perde-kepenk, .perde-gala, .perde-lansman) .perde-isimler { --altin: var(--e5-pisim); font: var(--e5-fst) var(--e5-fw) var(--e5-s2)/1.08 var(--el); }
+:is(.perde-cinsiyet, .perde-leylek, .perde-dis, .perde-mevlit, .perde-besik, .perde-kep, .perde-diploma, .perde-tahta, .perde-yillik, .perde-madalya, .perde-bayrak, .perde-kunye, .perde-askermektup, .perde-kamuflaj, .perde-davul, .perde-makas, .perde-tabela, .perde-kepenk, .perde-gala, .perde-lansman) .perde-tarih { color: var(--e5-pyazi); opacity: .85; font-family: var(--e5-baslik); }
+:is(.perde-cinsiyet, .perde-leylek, .perde-dis, .perde-mevlit, .perde-besik, .perde-kep, .perde-diploma, .perde-tahta, .perde-yillik, .perde-madalya, .perde-bayrak, .perde-kunye, .perde-askermektup, .perde-kamuflaj, .perde-davul, .perde-makas, .perde-tabela, .perde-kepenk, .perde-gala, .perde-lansman) .perde-dugme { border: 0; border-radius: 999px; background: var(--e5-dbg); color: var(--e5-drenk); font: 700 15px var(--e5-baslik); letter-spacing: .05em; box-shadow: 0 10px 26px -8px rgba(0, 0, 0, .45); }
+:is(.perde-cinsiyet, .perde-leylek, .perde-dis, .perde-mevlit, .perde-besik, .perde-kep, .perde-diploma, .perde-tahta, .perde-yillik, .perde-madalya, .perde-bayrak, .perde-kunye, .perde-askermektup, .perde-kamuflaj, .perde-davul, .perde-makas, .perde-tabela, .perde-kepenk, .perde-gala, .perde-lansman) .perde-not { color: var(--e5-pyazi); opacity: .8; }
+:is(.stil-cinsiyet, .stil-leylek, .stil-dis, .stil-mevlit, .stil-besik, .stil-kep, .stil-diploma, .stil-tahta, .stil-yillik, .stil-madalya, .stil-bayrak, .stil-kunye, .stil-askermektup, .stil-kamuflaj, .stil-davul, .stil-makas, .stil-tabela, .stil-kepenk, .stil-gala, .stil-lansman) .sin-kahraman.cerceveli { background: var(--kagit), var(--e5-hero); }
+:is(.stil-cinsiyet, .stil-leylek, .stil-dis, .stil-mevlit, .stil-besik, .stil-kep, .stil-diploma, .stil-tahta, .stil-yillik, .stil-madalya, .stil-bayrak, .stil-kunye, .stil-askermektup, .stil-kamuflaj, .stil-davul, .stil-makas, .stil-tabela, .stil-kepenk, .stil-gala, .stil-lansman) .sin-ust { font: 600 14px/1.4 var(--baslik); letter-spacing: .08em; color: var(--vurgu); }
+:is(.stil-cinsiyet, .stil-leylek, .stil-dis, .stil-mevlit, .stil-besik, .stil-kep, .stil-diploma, .stil-tahta, .stil-yillik, .stil-madalya, .stil-bayrak, .stil-kunye, .stil-askermektup, .stil-kamuflaj, .stil-davul, .stil-makas, .stil-tabela, .stil-kepenk, .stil-gala, .stil-lansman) .sin-isimler { font: var(--e5-fst) var(--e5-fw) var(--e5-s1)/1.05 var(--el); }
+:is(.stil-cinsiyet, .stil-leylek, .stil-dis, .stil-mevlit, .stil-besik, .stil-kep, .stil-diploma, .stil-tahta, .stil-yillik, .stil-madalya, .stil-bayrak, .stil-kunye, .stil-askermektup, .stil-kamuflaj, .stil-davul, .stil-makas, .stil-tabela, .stil-kepenk, .stil-gala, .stil-lansman) .sin-tarih b { font-family: var(--baslik); color: var(--yazi); border-color: var(--e5-cerceve); }
+:is(.stil-cinsiyet, .stil-leylek, .stil-dis, .stil-mevlit, .stil-besik, .stil-kep, .stil-diploma, .stil-tahta, .stil-yillik, .stil-madalya, .stil-bayrak, .stil-kunye, .stil-askermektup, .stil-kamuflaj, .stil-davul, .stil-makas, .stil-tabela, .stil-kepenk, .stil-gala, .stil-lansman) :is(.sin-baslik, .bolum-baslik) { font: var(--e5-fst) var(--e5-fw) var(--e5-s3)/1.1 var(--el); color: var(--vurgu-koyu); }
+:is(.stil-cinsiyet, .stil-leylek, .stil-dis, .stil-mevlit, .stil-besik, .stil-kep, .stil-diploma, .stil-tahta, .stil-yillik, .stil-madalya, .stil-bayrak, .stil-kunye, .stil-askermektup, .stil-kamuflaj, .stil-davul, .stil-makas, .stil-tabela, .stil-kepenk, .stil-gala, .stil-lansman) .sin-etiket { color: var(--vurgu); font-weight: 700; }
+:is(.stil-cinsiyet, .stil-leylek, .stil-dis, .stil-mevlit, .stil-besik, .stil-kep, .stil-diploma, .stil-tahta, .stil-yillik, .stil-madalya, .stil-bayrak, .stil-kunye, .stil-askermektup, .stil-kamuflaj, .stil-davul, .stil-makas, .stil-tabela, .stil-kepenk, .stil-gala, .stil-lansman) :is(.aile-kart, .akis-oge > div, .mekan-kart2, .lcv-form, .album-bekle, .iban-kart) { border-radius: 18px; background: var(--kart); box-shadow: 0 18px 36px -26px var(--e5-golge), inset 0 0 0 1.5px var(--cizgi); }
+:is(.stil-cinsiyet, .stil-leylek, .stil-dis, .stil-mevlit, .stil-besik, .stil-kep, .stil-diploma, .stil-tahta, .stil-yillik, .stil-madalya, .stil-bayrak, .stil-kunye, .stil-askermektup, .stil-kamuflaj, .stil-davul, .stil-makas, .stil-tabela, .stil-kepenk, .stil-gala, .stil-lansman) .akis-simge { border-radius: 12px; background: var(--vurgu); color: #fff; }
+:is(.stil-cinsiyet, .stil-leylek, .stil-dis, .stil-mevlit, .stil-besik, .stil-kep, .stil-diploma, .stil-tahta, .stil-yillik, .stil-madalya, .stil-bayrak, .stil-kunye, .stil-askermektup, .stil-kamuflaj, .stil-davul, .stil-makas, .stil-tabela, .stil-kepenk, .stil-gala, .stil-lansman) .halka circle + circle { stroke: var(--vurgu); }
+:is(.stil-cinsiyet, .stil-leylek, .stil-dis, .stil-mevlit, .stil-besik, .stil-kep, .stil-diploma, .stil-tahta, .stil-yillik, .stil-madalya, .stil-bayrak, .stil-kunye, .stil-askermektup, .stil-kamuflaj, .stil-davul, .stil-makas, .stil-tabela, .stil-kepenk, .stil-gala, .stil-lansman) :is(.altin-dugme, .dugme-ana) { background: var(--e5-hdbg); color: var(--e5-hdrenk); font-family: var(--baslik); font-weight: 700; }
+:is(.stil-cinsiyet, .stil-leylek, .stil-dis, .stil-mevlit, .stil-besik, .stil-kep, .stil-diploma, .stil-tahta, .stil-yillik, .stil-madalya, .stil-bayrak, .stil-kunye, .stil-askermektup, .stil-kamuflaj, .stil-davul, .stil-makas, .stil-tabela, .stil-kepenk, .stil-gala, .stil-lansman) .mekan-rozet { background: var(--vurgu); color: #fff; }
+:is(.stil-cinsiyet, .stil-leylek, .stil-dis, .stil-mevlit, .stil-besik, .stil-kep, .stil-diploma, .stil-tahta, .stil-yillik, .stil-madalya, .stil-bayrak, .stil-kunye, .stil-askermektup, .stil-kamuflaj, .stil-davul, .stil-makas, .stil-tabela, .stil-kepenk, .stil-gala, .stil-lansman) .susleme-ciz { stroke: var(--vurgu); }
+:is(.stil-cinsiyet, .stil-leylek, .stil-dis, .stil-mevlit, .stil-besik, .stil-kep, .stil-diploma, .stil-tahta, .stil-yillik, .stil-madalya, .stil-bayrak, .stil-kunye, .stil-askermektup, .stil-kamuflaj, .stil-davul, .stil-makas, .stil-tabela, .stil-kepenk, .stil-gala, .stil-lansman) .sin-kapanis { background: var(--e5-kapanis); }
+:is(.stil-cinsiyet, .stil-leylek, .stil-dis, .stil-mevlit, .stil-besik, .stil-kep, .stil-diploma, .stil-tahta, .stil-yillik, .stil-madalya, .stil-bayrak, .stil-kunye, .stil-askermektup, .stil-kamuflaj, .stil-davul, .stil-makas, .stil-tabela, .stil-kepenk, .stil-gala, .stil-lansman) .sin-kapanis-isimler { --altin: var(--e5-kisim); font: var(--e5-fst) var(--e5-fw) var(--e5-s2)/1.2 var(--el); }
+:is(.stil-cinsiyet, .stil-leylek, .stil-dis, .stil-mevlit, .stil-besik, .stil-kep, .stil-diploma, .stil-tahta, .stil-yillik, .stil-madalya, .stil-bayrak, .stil-kunye, .stil-askermektup, .stil-kamuflaj, .stil-davul, .stil-makas, .stil-tabela, .stil-kepenk, .stil-gala, .stil-lansman) .muzik-dugme { background: var(--e5-hdbg); color: var(--e5-hdrenk); }
+:is(.stil-cinsiyet, .stil-leylek, .stil-dis, .stil-mevlit, .stil-besik, .stil-kep, .stil-diploma, .stil-tahta, .stil-yillik, .stil-madalya, .stil-bayrak, .stil-kunye, .stil-askermektup, .stil-kamuflaj, .stil-davul, .stil-makas, .stil-tabela, .stil-kepenk, .stil-gala, .stil-lansman) .sin-foto { background: linear-gradient(160deg, var(--e5-p1), var(--vurgu)); }
+
+/* ---------- İmza · Cinsiyet Partisi (Bebek) — Dev soru işaretli balon patlar, pembe ve mavi konfetiler saçılır: kız mı, erkek mi? ---------- */
+.stil-cinsiyet {
+    --zemin: #fff7f4; --kart: #ffffff; --yazi: #3d2c3e; --soluk: #86727f; --vurgu: #e0607e; --vurgu-koyu: #b8435f; --cizgi: #f3dfe4; --ust: #fbe9ee;
+    --el: "Fredoka", system-ui, sans-serif; --baslik: "Fredoka", system-ui, sans-serif; --altin: linear-gradient(90deg, #ff7aa2 0%, #ff7aa2 45%, #5aa9f0 55%, #5aa9f0 100%);
+    --kagit: radial-gradient(circle 1.5px at 50% 50%, rgba(224, 96, 126, 0.12) 98%, transparent) 0 0 / 22px 22px;
+    --e5-dbg: linear-gradient(90deg, #ff8fb1, #7cc4ff); --e5-drenk: #fff; --e5-baslik: "Fredoka", system-ui, sans-serif; --e5-p1: #ff8fb1; --e5-p2: #7cc4ff;
+    --e5-perde: radial-gradient(70% 55% at 50% 38%, #fffaf6 0%, #fde6ee 55%, #dcecff 100%); --e5-hdbg: linear-gradient(90deg, #ff8fb1, #7cc4ff); --e5-hdrenk: #fff;
+    --e5-pyazi: #5a4658; --e5-pisim: linear-gradient(90deg, #ff7aa2 0%, #ff7aa2 45%, #5aa9f0 55%, #5aa9f0 100%); --e5-kisim: linear-gradient(180deg, #ffffff 0%, #ff8fb1 100%);
+    --e5-hero: linear-gradient(180deg, #fde6ee, #e3f1ff 70%); --e5-kapanis: linear-gradient(135deg, #ff9ebb, #8fcbff);
+    --e5-fw: 700; --e5-fst: normal; --e5-s1: clamp(50px, 14.5vw, 78px); --e5-s2: clamp(44px, 12.5vw, 64px); --e5-s3: clamp(34px, 9.5vw, 46px);
+    --e5-golge: rgba(61, 44, 62, 0.55); --e5-cerceve: rgba(224, 96, 126, 0.3);
+}
+.e5-cinsiyet { --w: 190px; --h: 247px; --cikis: 1.0s; } .e5-amblem-cinsiyet { --aw: 170px; }
+.js .perde.perde-cinsiyet.acildi { transition: opacity .6s ease 1.3s, visibility 0s linear 2.0s; }
+.perde-cinsiyet::after { display: none; }
+
+/* ---------- İmza · Leylek (Bebek) — Bulutların arasından gelen leylek, gagasındaki bohçayla minik misafiri getirir. ---------- */
+.stil-leylek {
+    --zemin: #f3f8fd; --kart: #ffffff; --yazi: #2c3a4e; --soluk: #6f7f95; --vurgu: #5b8fd6; --vurgu-koyu: #3c6db3; --cizgi: #dde8f5; --ust: #e7f0fb;
+    --el: "Great Vibes", cursive; --baslik: "Montserrat", system-ui, sans-serif; --altin: linear-gradient(180deg, #3c6db3 0%, #5b8fd6 60%, #e586a6 100%);
+    --kagit: radial-gradient(circle 1.5px at 50% 50%, rgba(91, 143, 214, 0.12) 98%, transparent) 0 0 / 22px 22px;
+    --e5-dbg: #ffffff; --e5-drenk: #3c6db3; --e5-baslik: "Montserrat", system-ui, sans-serif; --e5-p1: #ff8fb1; --e5-p2: #ffffff;
+    --e5-perde: linear-gradient(180deg, #a9d4fb 0%, #dcefff 55%, #ffe8f0 100%); --e5-hdbg: #5b8fd6; --e5-hdrenk: #fff;
+    --e5-pyazi: #35506f; --e5-pisim: linear-gradient(180deg, #3c6db3 0%, #5b8fd6 60%, #e586a6 100%); --e5-kisim: linear-gradient(180deg, #ffffff 0%, #ff8fb1 100%);
+    --e5-hero: linear-gradient(180deg, #dcefff, #fff1f6 70%); --e5-kapanis: linear-gradient(180deg, #a9d4fb, #ffd1df);
+    --e5-fw: 400; --e5-fst: normal; --e5-s1: clamp(60px, 17vw, 92px); --e5-s2: clamp(52px, 14vw, 74px); --e5-s3: clamp(44px, 12vw, 58px);
+    --e5-golge: rgba(44, 58, 78, 0.55); --e5-cerceve: rgba(91, 143, 214, 0.3);
+}
+.e5-leylek { --w: 280px; --h: 175px; --cikis: 1.3s; } .e5-amblem-leylek { --aw: 260px; }
+.js .perde.perde-leylek.acildi { transition: opacity .6s ease 1.6s, visibility 0s linear 2.3s; }
+.perde-leylek::after { display: none; }
+
+/* ---------- İmza · Diş Buğdayı (Bebek) — Buğday kâsesinden minik diş zıplar; ilk dişin sevinci parıltılarla kutlanır. ---------- */
+.stil-dis {
+    --zemin: #fffaf0; --kart: #ffffff; --yazi: #4a3622; --soluk: #8a7258; --vurgu: #d4943a; --vurgu-koyu: #a86e1e; --cizgi: #f3e3c6; --ust: #fbefd9;
+    --el: "Fredoka", system-ui, sans-serif; --baslik: "Fredoka", system-ui, sans-serif; --altin: linear-gradient(180deg, #e0a24a 0%, #b8741f 100%);
+    --kagit: radial-gradient(circle 1.5px at 50% 50%, rgba(212, 148, 58, 0.12) 98%, transparent) 0 0 / 22px 22px;
+    --e5-dbg: #d4943a; --e5-drenk: #fff; --e5-baslik: "Fredoka", system-ui, sans-serif; --e5-p1: #ffd166; --e5-p2: #ffffff;
+    --e5-perde: radial-gradient(70% 55% at 50% 40%, #fffdf6 0%, #fff0d4 60%, #f7d9a6 100%); --e5-hdbg: #d4943a; --e5-hdrenk: #fff;
+    --e5-pyazi: #7a5a32; --e5-pisim: linear-gradient(180deg, #e0a24a 0%, #b8741f 100%); --e5-kisim: linear-gradient(180deg, #ffffff 0%, #ffd166 100%);
+    --e5-hero: linear-gradient(180deg, #fff0d4, #fffaf0 70%); --e5-kapanis: linear-gradient(135deg, #f1cf7a, #d4943a);
+    --e5-fw: 700; --e5-fst: normal; --e5-s1: clamp(50px, 14.5vw, 78px); --e5-s2: clamp(44px, 12.5vw, 64px); --e5-s3: clamp(34px, 9.5vw, 46px);
+    --e5-golge: rgba(74, 54, 34, 0.55); --e5-cerceve: rgba(212, 148, 58, 0.3); --e5-isin: rgba(255, 209, 102, 0.28);
+}
+.e5-dis { --w: 210px; --h: 210px; --cikis: 1.2s; } .e5-amblem-dis { --aw: 200px; }
+.js .perde.perde-dis.acildi { transition: opacity .6s ease 1.5s, visibility 0s linear 2.2s; }
+.perde-dis::after { display: none; }
+
+/* ---------- İmza · Bebek Mevlidi (Bebek) — Altın kemerli pencerede hilal ve yıldız; ışık yayılır, gül yaprakları süzülür. ---------- */
+.stil-mevlit {
+    --zemin: #f3f1e8; --kart: #fffdf6; --yazi: #13302a; --soluk: #5f716c; --vurgu: #1f6b55; --vurgu-koyu: #134a39; --cizgi: #dcdccd; --ust: #e8e6da;
+    --el: "Pinyon Script", cursive; --baslik: "Cinzel", Georgia, serif; --altin: linear-gradient(105deg, #9a7322 0%, #d4a537 35%, #8a6a1c 60%, #c99a3c 85%);
+    --kagit: radial-gradient(circle 1.5px at 50% 50%, rgba(31, 107, 85, 0.12) 98%, transparent) 0 0 / 22px 22px;
+    --e5-dbg: rgba(243, 217, 138, .16); --e5-drenk: #f6e3a1; --e5-baslik: "Cinzel", Georgia, serif; --e5-p1: #f3d98a; --e5-p2: #ffffff;
+    --e5-perde: radial-gradient(70% 55% at 50% 38%, #1d5a47 0%, #0d3226 55%, #04140e 100%); --e5-hdbg: #1f6b55; --e5-hdrenk: #fff;
+    --e5-pyazi: #e8dcb0; --e5-pisim: linear-gradient(105deg, #c99a3c 0%, #f6e3a1 30%, #d4ad55 55%, #fff1c4 80%); --e5-kisim: linear-gradient(105deg, #c99a3c 0%, #f6e3a1 30%, #d4ad55 55%, #fff1c4 80%);
+    --e5-hero: radial-gradient(60% 40% at 50% 28%, rgba(243, 217, 138, .35), transparent 70%), linear-gradient(180deg, #e8e6da, #f3f1e8 70%); --e5-kapanis: radial-gradient(70% 55% at 50% 40%, #1d5a47, #04140e);
+    --e5-fw: 400; --e5-fst: normal; --e5-s1: clamp(58px, 16vw, 88px); --e5-s2: clamp(50px, 14vw, 72px); --e5-s3: clamp(42px, 11.5vw, 56px);
+    --e5-golge: rgba(19, 48, 42, 0.55); --e5-cerceve: rgba(31, 107, 85, 0.3);
+}
+.e5-mevlit { --w: 180px; --h: 216px; --cikis: 1.4s; --rb: 22px; } .e5-amblem-mevlit { --aw: 180px; }
+.js .perde.perde-mevlit.acildi { transition: opacity .6s ease 1.7s, visibility 0s linear 2.4s; }
+
+/* ---------- İmza · Beşik ve Dönence (Bebek) — Gece gökyüzünde beşik sallanır, ay ve yıldızlı dönence döner. ---------- */
+.stil-besik {
+    --zemin: #f6f2fb; --kart: #ffffff; --yazi: #2f2346; --soluk: #76698c; --vurgu: #8b6fd1; --vurgu-koyu: #6447a8; --cizgi: #e4dcf2; --ust: #ece6f7;
+    --el: "Great Vibes", cursive; --baslik: "Montserrat", system-ui, sans-serif; --altin: linear-gradient(180deg, #8b6fd1 0%, #6447a8 100%);
+    --kagit: radial-gradient(circle 1.5px at 50% 50%, rgba(139, 111, 209, 0.12) 98%, transparent) 0 0 / 22px 22px;
+    --e5-dbg: rgba(255, 224, 138, .18); --e5-drenk: #fff6d8; --e5-baslik: "Montserrat", system-ui, sans-serif; --e5-p1: #ffe08a; --e5-p2: #ffd1df;
+    --e5-perde: radial-gradient(70% 55% at 50% 38%, #4b3a80 0%, #2a1f52 55%, #120c26 100%); --e5-hdbg: #8b6fd1; --e5-hdrenk: #fff;
+    --e5-pyazi: #e6dcff; --e5-pisim: linear-gradient(105deg, #ffe08a 0%, #fff6d8 35%, #ffd1df 70%, #fff6d8 100%); --e5-kisim: linear-gradient(105deg, #ffe08a 0%, #fff6d8 35%, #ffd1df 70%, #fff6d8 100%);
+    --e5-hero: radial-gradient(60% 40% at 50% 28%, rgba(201, 167, 232, .45), transparent 70%), linear-gradient(180deg, #ece6f7, #f6f2fb 70%); --e5-kapanis: radial-gradient(70% 55% at 50% 40%, #4b3a80, #120c26);
+    --e5-fw: 400; --e5-fst: normal; --e5-s1: clamp(60px, 17vw, 92px); --e5-s2: clamp(52px, 14vw, 74px); --e5-s3: clamp(44px, 12vw, 58px);
+    --e5-golge: rgba(47, 35, 70, 0.55); --e5-cerceve: rgba(139, 111, 209, 0.3);
+}
+.e5-besik { --w: 200px; --h: 220px; --cikis: 1.3s; } .e5-amblem-besik { --aw: 190px; }
+.js .perde.perde-besik.acildi { transition: opacity .6s ease 1.6s, visibility 0s linear 2.3s; }
+
+/* ---------- İmza · Kep Atma (Mezuniyet) — Lacivert gecede üç kep birden havaya fırlar, altın konfetiler yağar. ---------- */
+.stil-kep {
+    --zemin: #f1f2f8; --kart: #ffffff; --yazi: #151a36; --soluk: #5d6383; --vurgu: #2b3270; --vurgu-koyu: #1b2050; --cizgi: #dadcea; --ust: #e5e7f2;
+    --el: "Playfair Display", Georgia, serif; --baslik: "Cinzel", Georgia, serif; --altin: linear-gradient(105deg, #9a7322 0%, #d4a537 35%, #8a6a1c 60%, #c99a3c 85%);
+    --kagit: radial-gradient(circle 1.5px at 50% 50%, rgba(43, 50, 112, 0.12) 98%, transparent) 0 0 / 22px 22px;
+    --e5-dbg: #e9c46a; --e5-drenk: #151a36; --e5-baslik: "Cinzel", Georgia, serif; --e5-p1: #e9c46a; --e5-p2: #ffffff;
+    --e5-perde: radial-gradient(70% 55% at 50% 38%, #26306a 0%, #151b42 55%, #080b1f 100%); --e5-hdbg: #2b3270; --e5-hdrenk: #fff;
+    --e5-pyazi: #dfe2f5; --e5-pisim: linear-gradient(105deg, #c9a24f 0%, #f6e1a6 35%, #d9b45e 60%, #fff1c4 85%); --e5-kisim: linear-gradient(105deg, #c9a24f 0%, #f6e1a6 35%, #d9b45e 60%, #fff1c4 85%);
+    --e5-hero: radial-gradient(60% 40% at 50% 28%, rgba(233, 196, 106, .35), transparent 70%), linear-gradient(180deg, #e5e7f2, #f1f2f8 70%); --e5-kapanis: radial-gradient(70% 55% at 50% 40%, #26306a, #080b1f);
+    --e5-fw: 400; --e5-fst: italic; --e5-s1: clamp(48px, 13.5vw, 74px); --e5-s2: clamp(42px, 12vw, 62px); --e5-s3: clamp(34px, 9.5vw, 44px);
+    --e5-golge: rgba(21, 26, 54, 0.55); --e5-cerceve: rgba(43, 50, 112, 0.3);
+}
+.e5-kep { --w: 300px; --h: 210px; --cikis: 1.0s; } .e5-amblem-kep { --aw: 220px; }
+.js .perde.perde-kep.acildi { transition: opacity .6s ease 1.3s, visibility 0s linear 2.0s; }
+
+/* ---------- İmza · Diploma (Mezuniyet) — Kırmızı kurdele çözülür, rulo diploma açılır ve mezunun adı belirir. ---------- */
+.stil-diploma {
+    --zemin: #f7f1e3; --kart: #fffcf4; --yazi: #3a2a18; --soluk: #7d6a50; --vurgu: #9b1d2a; --vurgu-koyu: #6e1420; --cizgi: #e9dcc2; --ust: #f1e7d2;
+    --el: "Pinyon Script", cursive; --baslik: "Cinzel", Georgia, serif; --altin: linear-gradient(105deg, #9a7322 0%, #d4a537 35%, #8a6a1c 60%, #c99a3c 85%);
+    --kagit: radial-gradient(circle 1.5px at 50% 50%, rgba(155, 29, 42, 0.12) 98%, transparent) 0 0 / 22px 22px;
+    --e5-dbg: #9b1d2a; --e5-drenk: #fff4dc; --e5-baslik: "Cinzel", Georgia, serif; --e5-p1: #f6e1a6; --e5-p2: #d62839;
+    --e5-perde: radial-gradient(70% 55% at 50% 40%, #6e4a2c 0%, #3e2716 60%, #1c1009 100%); --e5-hdbg: #9b1d2a; --e5-hdrenk: #fff4dc;
+    --e5-pyazi: #f1e4c8; --e5-pisim: linear-gradient(105deg, #c9a24f 0%, #f6e1a6 35%, #d9b45e 60%, #fff1c4 85%); --e5-kisim: linear-gradient(105deg, #c9a24f 0%, #f6e1a6 35%, #d9b45e 60%, #fff1c4 85%);
+    --e5-hero: radial-gradient(60% 40% at 50% 28%, rgba(246, 225, 166, .5), transparent 70%), linear-gradient(180deg, #f1e7d2, #f7f1e3 70%); --e5-kapanis: radial-gradient(70% 55% at 50% 40%, #6e4a2c, #1c1009);
+    --e5-fw: 400; --e5-fst: normal; --e5-s1: clamp(58px, 16vw, 88px); --e5-s2: clamp(50px, 14vw, 72px); --e5-s3: clamp(42px, 11.5vw, 56px);
+    --e5-golge: rgba(58, 42, 24, 0.55); --e5-cerceve: rgba(155, 29, 42, 0.3);
+}
+.e5-diploma { --w: 280px; --h: 200px; --cikis: 1.4s; } .e5-amblem-diploma { --aw: 240px; }
+.js .perde.perde-diploma.acildi { transition: opacity .6s ease 1.7s, visibility 0s linear 2.4s; }
+
+/* ---------- İmza · Kara Tahta (Mezuniyet) — Tebeşir kara tahtaya "Mezun oldum!" yazar, kep çizimi kendiliğinden belirir. ---------- */
+.stil-tahta {
+    --zemin: #eef3ef; --kart: #ffffff; --yazi: #1f3a30; --soluk: #5c7268; --vurgu: #2f6b52; --vurgu-koyu: #1f4a38; --cizgi: #d6e2da; --ust: #e2ebe5;
+    --el: "Caveat", cursive; --baslik: "Montserrat", system-ui, sans-serif; --altin: linear-gradient(180deg, #2f6b52 0%, #1f4a38 100%);
+    --kagit: radial-gradient(circle 1.5px at 50% 50%, rgba(47, 107, 82, 0.12) 98%, transparent) 0 0 / 22px 22px;
+    --e5-dbg: #f4f1e6; --e5-drenk: #1f3a30; --e5-baslik: "Montserrat", system-ui, sans-serif; --e5-p1: #f4f1e6; --e5-p2: #ffe08a;
+    --e5-perde: radial-gradient(70% 55% at 50% 40%, #2c5244 0%, #183229 60%, #0a1712 100%); --e5-hdbg: #2f6b52; --e5-hdrenk: #fff;
+    --e5-pyazi: #e6efe8; --e5-pisim: linear-gradient(180deg, #ffffff 0%, #f4f1e6 60%, #ffe08a 100%); --e5-kisim: linear-gradient(180deg, #ffffff 0%, #f4f1e6 60%, #ffe08a 100%);
+    --e5-hero: radial-gradient(60% 40% at 50% 28%, rgba(255, 224, 138, .3), transparent 70%), linear-gradient(180deg, #e2ebe5, #eef3ef 70%); --e5-kapanis: radial-gradient(70% 55% at 50% 40%, #2c5244, #0a1712);
+    --e5-fw: 700; --e5-fst: normal; --e5-s1: clamp(58px, 16vw, 86px); --e5-s2: clamp(50px, 14vw, 72px); --e5-s3: clamp(40px, 11vw, 52px);
+    --e5-golge: rgba(31, 58, 48, 0.55); --e5-cerceve: rgba(47, 107, 82, 0.3);
+}
+.e5-tahta { --w: 280px; --h: 204px; --cikis: 1.3s; } .e5-amblem-tahta { --aw: 260px; }
+.js .perde.perde-tahta.acildi { transition: opacity .6s ease 1.6s, visibility 0s linear 2.3s; }
+
+/* ---------- İmza · Okul Yıllığı (Mezuniyet) — Lacivert yıllık açılır; içinde polaroid ve arkadaş imzaları. ---------- */
+.stil-yillik {
+    --zemin: #f5f2ea; --kart: #fffdf8; --yazi: #1d2a44; --soluk: #66708a; --vurgu: #1d3557; --vurgu-koyu: #14263f; --cizgi: #e4dfd2; --ust: #ece7db;
+    --el: "Caveat", cursive; --baslik: "Playfair Display", Georgia, serif; --altin: linear-gradient(180deg, #1d3557 0%, #2f5585 100%);
+    --kagit: radial-gradient(circle 1.5px at 50% 50%, rgba(29, 53, 87, 0.12) 98%, transparent) 0 0 / 22px 22px;
+    --e5-dbg: #1d3557; --e5-drenk: #f6e1a6; --e5-baslik: "Playfair Display", Georgia, serif; --e5-p1: #e9c46a; --e5-p2: #e63946;
+    --e5-perde: radial-gradient(70% 55% at 50% 40%, #fffaf0 0%, #f1e7d3 60%, #ddcfb2 100%); --e5-hdbg: #1d3557; --e5-hdrenk: #f6e1a6;
+    --e5-pyazi: #4a3f2c; --e5-pisim: linear-gradient(180deg, #1d3557 0%, #2f5585 100%); --e5-kisim: linear-gradient(180deg, #ffffff 0%, #e9c46a 100%);
+    --e5-hero: linear-gradient(180deg, #f1e7d3, #f5f2ea 70%); --e5-kapanis: linear-gradient(180deg, #1d3557, #14263f);
+    --e5-fw: 700; --e5-fst: normal; --e5-s1: clamp(58px, 16vw, 86px); --e5-s2: clamp(50px, 14vw, 72px); --e5-s3: clamp(40px, 11vw, 52px);
+    --e5-golge: rgba(29, 42, 68, 0.55); --e5-cerceve: rgba(29, 53, 87, 0.3);
+}
+.e5-yillik { --w: 170px; --h: 208px; --cikis: 1.4s; } .e5-amblem-yillik { --aw: 160px; }
+.js .perde.perde-yillik.acildi { transition: opacity .6s ease 1.7s, visibility 0s linear 2.4s; }
+.perde-yillik::after { display: none; }
+
+/* ---------- İmza · Altın Madalya (Mezuniyet) — Kurdeleye asılı altın madalya sallanır, döner ve ışıl ışıl parlar. ---------- */
+.stil-madalya {
+    --zemin: #f8f2ec; --kart: #fffdf9; --yazi: #3a1418; --soluk: #7d6265; --vurgu: #9b1d2a; --vurgu-koyu: #6e1420; --cizgi: #ecdcd6; --ust: #f3e6e1;
+    --el: "Cinzel", Georgia, serif; --baslik: "Cinzel", Georgia, serif; --altin: linear-gradient(105deg, #9a7322 0%, #d4a537 35%, #8a6a1c 60%, #c99a3c 85%);
+    --kagit: radial-gradient(circle 1.5px at 50% 50%, rgba(155, 29, 42, 0.12) 98%, transparent) 0 0 / 22px 22px;
+    --e5-dbg: linear-gradient(105deg, #b8872c, #f6d57a, #b8872c); --e5-drenk: #3a1418; --e5-baslik: "Cinzel", Georgia, serif; --e5-p1: #ffd84a; --e5-p2: #ffffff;
+    --e5-perde: radial-gradient(70% 55% at 50% 38%, #7a1626 0%, #44090f 55%, #1a0306 100%); --e5-hdbg: linear-gradient(105deg, #b8872c, #f6d57a, #b8872c); --e5-hdrenk: #3a1418;
+    --e5-pyazi: #f3dcd0; --e5-pisim: linear-gradient(105deg, #b8872c 0%, #fff1b8 32%, #e9b949 55%, #fff4c4 80%); --e5-kisim: linear-gradient(105deg, #b8872c 0%, #fff1b8 32%, #e9b949 55%, #fff4c4 80%);
+    --e5-hero: radial-gradient(60% 40% at 50% 28%, rgba(233, 185, 73, .4), transparent 70%), linear-gradient(180deg, #f3e6e1, #f8f2ec 70%); --e5-kapanis: radial-gradient(70% 55% at 50% 40%, #7a1626, #1a0306);
+    --e5-fw: 700; --e5-fst: normal; --e5-s1: clamp(34px, 9.6vw, 54px); --e5-s2: clamp(30px, 8.6vw, 46px); --e5-s3: clamp(26px, 7.6vw, 36px);
+    --e5-golge: rgba(58, 20, 24, 0.55); --e5-cerceve: rgba(155, 29, 42, 0.3); --e5-isin: rgba(255, 216, 74, 0.16);
+}
+.e5-madalya { --w: 150px; --h: 225px; --cikis: 1.2s; --rb: 22px; } .e5-amblem-madalya { --aw: 150px; }
+.js .perde.perde-madalya.acildi { transition: opacity .6s ease 1.5s, visibility 0s linear 2.2s; }
+
+/* ---------- İmza · Ay Yıldızlı Bayrak (Asker) — Mavi gökyüzünde ay yıldızlı bayrak dalgalanır: "Vatan sana emanet". ---------- */
+.stil-bayrak {
+    --zemin: #f6f3f2; --kart: #ffffff; --yazi: #2a1214; --soluk: #6f5d5f; --vurgu: #c8102e; --vurgu-koyu: #9b0c22; --cizgi: #ecdcdc; --ust: #f4e6e6;
+    --el: "Cinzel", Georgia, serif; --baslik: "Montserrat", system-ui, sans-serif; --altin: linear-gradient(180deg, #e30a17 0%, #b0081a 100%);
+    --kagit: radial-gradient(circle 1.5px at 50% 50%, rgba(200, 16, 46, 0.12) 98%, transparent) 0 0 / 22px 22px;
+    --e5-dbg: #e30a17; --e5-drenk: #fff; --e5-baslik: "Montserrat", system-ui, sans-serif; --e5-p1: #e30a17; --e5-p2: #ffffff;
+    --e5-perde: linear-gradient(180deg, #4f9be0 0%, #a8d2f5 55%, #eaf5ff 100%); --e5-hdbg: #e30a17; --e5-hdrenk: #fff;
+    --e5-pyazi: #16365a; --e5-pisim: linear-gradient(180deg, #e30a17 0%, #b0081a 100%); --e5-kisim: linear-gradient(180deg, #ffffff 0%, #e30a17 100%);
+    --e5-hero: linear-gradient(180deg, #dcefff, #f6f3f2 70%); --e5-kapanis: linear-gradient(180deg, #c8102e, #7a0814);
+    --e5-fw: 700; --e5-fst: normal; --e5-s1: clamp(34px, 9.6vw, 54px); --e5-s2: clamp(30px, 8.6vw, 46px); --e5-s3: clamp(26px, 7.6vw, 36px);
+    --e5-golge: rgba(42, 18, 20, 0.55); --e5-cerceve: rgba(200, 16, 46, 0.3);
+}
+.e5-bayrak { --w: 260px; --h: 217px; --cikis: 1.2s; } .e5-amblem-bayrak { --aw: 240px; }
+.js .perde.perde-bayrak.acildi { transition: opacity .6s ease 1.5s, visibility 0s linear 2.2s; }
+.perde-bayrak::after { display: none; }
+
+/* ---------- İmza · Künye (Asker) — Çelik künyenin üzerine askerin adı harf harf basılır. ---------- */
+.stil-kunye {
+    --zemin: #eef0f2; --kart: #ffffff; --yazi: #1d252e; --soluk: #5f6b77; --vurgu: #4a5b2e; --vurgu-koyu: #33401e; --cizgi: #d8dde2; --ust: #e4e8ec;
+    --el: "Special Elite", "Courier New", monospace; --baslik: "Montserrat", system-ui, sans-serif; --altin: linear-gradient(180deg, #4a5b2e 0%, #33401e 100%);
+    --kagit: radial-gradient(circle 1.5px at 50% 50%, rgba(74, 91, 46, 0.12) 98%, transparent) 0 0 / 22px 22px;
+    --e5-dbg: #4a5b2e; --e5-drenk: #eef0e2; --e5-baslik: "Montserrat", system-ui, sans-serif; --e5-p1: #ffd166; --e5-p2: #d7dde3;
+    --e5-perde: radial-gradient(70% 55% at 50% 38%, #3b4654 0%, #222a33 55%, #0e1216 100%); --e5-hdbg: #4a5b2e; --e5-hdrenk: #eef0e2;
+    --e5-pyazi: #d7dde3; --e5-pisim: linear-gradient(180deg, #f4f6f8 0%, #b9c3cd 55%, #e8ecef 100%); --e5-kisim: linear-gradient(180deg, #f4f6f8 0%, #b9c3cd 55%, #e8ecef 100%);
+    --e5-hero: radial-gradient(60% 40% at 50% 28%, rgba(170, 180, 190, .45), transparent 70%), linear-gradient(180deg, #e4e8ec, #eef0f2 70%); --e5-kapanis: radial-gradient(70% 55% at 50% 40%, #3b4654, #0e1216);
+    --e5-fw: 400; --e5-fst: normal; --e5-s1: clamp(34px, 9.6vw, 52px); --e5-s2: clamp(30px, 8.6vw, 44px); --e5-s3: clamp(27px, 7.6vw, 35px);
+    --e5-golge: rgba(29, 37, 46, 0.55); --e5-cerceve: rgba(74, 91, 46, 0.3);
+}
+.e5-kunye { --w: 270px; --h: 203px; --cikis: 1.3s; } .e5-amblem-kunye { --aw: 240px; }
+.js .perde.perde-kunye.acildi { transition: opacity .6s ease 1.6s, visibility 0s linear 2.3s; }
+
+/* ---------- İmza · Asker Mektubu (Asker) — Kırmızı beyaz kenarlı asker mektubu açılır, içinden sevgi dolu satırlar çıkar. ---------- */
+.stil-askermektup {
+    --zemin: #f6f1e3; --kart: #fffcf3; --yazi: #3a2e1a; --soluk: #7a6c52; --vurgu: #c1121f; --vurgu-koyu: #8f0d17; --cizgi: #e8dcc0; --ust: #efe6d0;
+    --el: "Caveat", cursive; --baslik: "Special Elite", "Courier New", monospace; --altin: linear-gradient(180deg, #c1121f 0%, #8f0d17 100%);
+    --kagit: radial-gradient(circle 1.5px at 50% 50%, rgba(193, 18, 31, 0.12) 98%, transparent) 0 0 / 22px 22px;
+    --e5-dbg: #c1121f; --e5-drenk: #fff; --e5-baslik: "Special Elite", "Courier New", monospace; --e5-p1: #c1121f; --e5-p2: #fffcf3;
+    --e5-perde: radial-gradient(70% 55% at 50% 40%, #6d6a3e 0%, #403e22 60%, #1d1c0e 100%); --e5-hdbg: #c1121f; --e5-hdrenk: #fff;
+    --e5-pyazi: #f0e8cc; --e5-pisim: linear-gradient(180deg, #fffcf3 0%, #f3ead2 60%, #ffd6d6 100%); --e5-kisim: linear-gradient(180deg, #fffcf3 0%, #f3ead2 60%, #ffd6d6 100%);
+    --e5-hero: radial-gradient(60% 40% at 50% 28%, rgba(193, 18, 31, .18), transparent 70%), linear-gradient(180deg, #efe6d0, #f6f1e3 70%); --e5-kapanis: radial-gradient(70% 55% at 50% 40%, #6d6a3e, #1d1c0e);
+    --e5-fw: 700; --e5-fst: normal; --e5-s1: clamp(58px, 16vw, 86px); --e5-s2: clamp(50px, 14vw, 72px); --e5-s3: clamp(40px, 11vw, 52px);
+    --e5-golge: rgba(58, 46, 26, 0.55); --e5-cerceve: rgba(193, 18, 31, 0.3);
+}
+.e5-askermektup { --w: 270px; --h: 184px; --cikis: 1.3s; } .e5-amblem-askermektup { --aw: 240px; }
+.js .perde.perde-askermektup.acildi { transition: opacity .6s ease 1.6s, visibility 0s linear 2.3s; }
+
+/* ---------- İmza · Kamuflaj (Asker) — Kamuflaj desenli kapılar iki yana açılır, altın yıldızlı arma parlar. ---------- */
+.stil-kamuflaj {
+    --zemin: #f1f2ea; --kart: #ffffff; --yazi: #23281a; --soluk: #626a52; --vurgu: #4b5a26; --vurgu-koyu: #323d18; --cizgi: #dde0d0; --ust: #e7e9dc;
+    --el: "Cinzel", Georgia, serif; --baslik: "Montserrat", system-ui, sans-serif; --altin: linear-gradient(105deg, #9a7322 0%, #d4a537 35%, #8a6a1c 60%, #c99a3c 85%);
+    --kagit: radial-gradient(circle 1.5px at 50% 50%, rgba(75, 90, 38, 0.12) 98%, transparent) 0 0 / 22px 22px;
+    --e5-dbg: #d4af37; --e5-drenk: #23281a; --e5-baslik: "Montserrat", system-ui, sans-serif; --e5-p1: #d4af37; --e5-p2: #8a8f4a;
+    --e5-perde: transparent; --e5-hdbg: #d4af37; --e5-hdrenk: #23281a;
+    --e5-pyazi: #e8ecd6; --e5-pisim: linear-gradient(105deg, #b8872c 0%, #f6e1a6 35%, #d4af37 60%, #fff1c4 85%); --e5-kisim: linear-gradient(105deg, #b8872c 0%, #f6e1a6 35%, #d4af37 60%, #fff1c4 85%);
+    --e5-hero: radial-gradient(60% 40% at 50% 28%, rgba(212, 175, 55, .3), transparent 70%), linear-gradient(180deg, #e7e9dc, #f1f2ea 70%); --e5-kapanis: radial-gradient(70% 55% at 50% 40%, #3e4a23, #10140a);
+    --e5-fw: 700; --e5-fst: normal; --e5-s1: clamp(34px, 9.6vw, 54px); --e5-s2: clamp(30px, 8.6vw, 46px); --e5-s3: clamp(26px, 7.6vw, 36px);
+    --e5-golge: rgba(35, 40, 26, 0.55); --e5-cerceve: rgba(75, 90, 38, 0.3);
+}
+.e5-kamuflaj { --w: 200px; --h: 200px; --cikis: 0.05s; } .e5-amblem-kamuflaj { --aw: 190px; }
+.js .perde.perde-kamuflaj.acildi { transition: opacity .6s ease 1.3s, visibility 0s linear 2.0s; }
+
+/* ---------- İmza · Davul Zurna (Asker) — Davulun tokmağı vurur, notalar uçuşur: geleneksel asker uğurlaması başlar. ---------- */
+.stil-davul {
+    --zemin: #fbf3ea; --kart: #ffffff; --yazi: #3a1410; --soluk: #80625a; --vurgu: #c1121f; --vurgu-koyu: #8f0d17; --cizgi: #efdccf; --ust: #f5e6db;
+    --el: "Fredoka", system-ui, sans-serif; --baslik: "Cinzel", Georgia, serif; --altin: linear-gradient(180deg, #c1121f 0%, #8f0d17 100%);
+    --kagit: radial-gradient(circle 1.5px at 50% 50%, rgba(193, 18, 31, 0.12) 98%, transparent) 0 0 / 22px 22px;
+    --e5-dbg: #f4ead5; --e5-drenk: #8f0d17; --e5-baslik: "Cinzel", Georgia, serif; --e5-p1: #ffd166; --e5-p2: #f4ead5;
+    --e5-perde: radial-gradient(70% 55% at 50% 40%, #8a1420 0%, #4d0a12 60%, #200407 100%); --e5-hdbg: #c1121f; --e5-hdrenk: #fff;
+    --e5-pyazi: #f6e3d4; --e5-pisim: linear-gradient(180deg, #fff4dc 0%, #f4ead5 55%, #ffd166 100%); --e5-kisim: linear-gradient(180deg, #fff4dc 0%, #f4ead5 55%, #ffd166 100%);
+    --e5-hero: radial-gradient(60% 40% at 50% 28%, rgba(193, 18, 31, .2), transparent 70%), linear-gradient(180deg, #f5e6db, #fbf3ea 70%); --e5-kapanis: radial-gradient(70% 55% at 50% 40%, #8a1420, #200407);
+    --e5-fw: 700; --e5-fst: normal; --e5-s1: clamp(50px, 14.5vw, 78px); --e5-s2: clamp(44px, 12.5vw, 64px); --e5-s3: clamp(34px, 9.5vw, 46px);
+    --e5-golge: rgba(58, 20, 16, 0.55); --e5-cerceve: rgba(193, 18, 31, 0.3);
+}
+.e5-davul { --w: 230px; --h: 209px; --cikis: 1.2s; } .e5-amblem-davul { --aw: 220px; }
+.js .perde.perde-davul.acildi { transition: opacity .6s ease 1.5s, visibility 0s linear 2.2s; }
+
+/* ---------- İmza · Kurdele Kesimi (Açılış) — Altın makas kırmızı kurdeleyi keser, iki yana açılır ve konfetiler yağar. ---------- */
+.stil-makas {
+    --zemin: #fbf7ef; --kart: #ffffff; --yazi: #2b2216; --soluk: #7a6c58; --vurgu: #b3182a; --vurgu-koyu: #8a1220; --cizgi: #ece2d0; --ust: #f3ebdc;
+    --el: "Great Vibes", cursive; --baslik: "Cinzel", Georgia, serif; --altin: linear-gradient(105deg, #9a7322 0%, #d4a537 35%, #8a6a1c 60%, #c99a3c 85%);
+    --kagit: radial-gradient(circle 1.5px at 50% 50%, rgba(179, 24, 42, 0.12) 98%, transparent) 0 0 / 22px 22px;
+    --e5-dbg: #b3182a; --e5-drenk: #fff; --e5-baslik: "Cinzel", Georgia, serif; --e5-p1: #d4a537; --e5-p2: #d62839;
+    --e5-perde: radial-gradient(70% 55% at 50% 40%, #fffdf7 0%, #f6ebd6 60%, #e6d2ad 100%); --e5-hdbg: #b3182a; --e5-hdrenk: #fff;
+    --e5-pyazi: #5a4630; --e5-pisim: linear-gradient(105deg, #9a7322 0%, #d4a537 35%, #8a6a1c 60%, #c99a3c 85%); --e5-kisim: linear-gradient(180deg, #ffffff 0%, #d4a537 100%);
+    --e5-hero: radial-gradient(60% 40% at 50% 28%, rgba(212, 165, 55, .3), transparent 70%), linear-gradient(180deg, #f3ebdc, #fbf7ef 70%); --e5-kapanis: linear-gradient(135deg, #b3182a, #6e0f19);
+    --e5-fw: 400; --e5-fst: normal; --e5-s1: clamp(60px, 17vw, 92px); --e5-s2: clamp(52px, 14vw, 74px); --e5-s3: clamp(44px, 12vw, 58px);
+    --e5-golge: rgba(43, 34, 22, 0.55); --e5-cerceve: rgba(179, 24, 42, 0.3);
+}
+.e5-makas { --w: 240px; --h: 120px; --cikis: 1.2s; } .e5-amblem-makas { --aw: 240px; }
+.js .perde.perde-makas.acildi { transition: opacity .6s ease 1.5s, visibility 0s linear 2.2s; }
+.perde-makas::after { display: none; }
+
+/* ---------- İmza · Neon Tabela (Açılış) — Tuğla duvardaki neon tabela cızırdayarak yanar: işletmenin adı ve "AÇILDIK". ---------- */
+.stil-tabela {
+    --zemin: #f6f2f4; --kart: #ffffff; --yazi: #24161c; --soluk: #6f6068; --vurgu: #e0368a; --vurgu-koyu: #b01f68; --cizgi: #eadde4; --ust: #f2e7ec;
+    --el: "Great Vibes", cursive; --baslik: "Montserrat", system-ui, sans-serif; --altin: linear-gradient(180deg, #e0368a 0%, #b01f68 100%);
+    --kagit: radial-gradient(circle 1.5px at 50% 50%, rgba(224, 54, 138, 0.12) 98%, transparent) 0 0 / 22px 22px;
+    --e5-dbg: #e0368a; --e5-drenk: #fff; --e5-baslik: "Montserrat", system-ui, sans-serif; --e5-p1: #ff4fa3; --e5-p2: #5ff2ff;
+    --e5-perde: linear-gradient(rgba(12, 5, 8, .55), rgba(12, 5, 8, .8)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M0 1h44M0 23h44M1 0v22M23 22v22' stroke='%232e1814' stroke-width='2'/%3E%3C/svg%3E"), linear-gradient(90deg, #5e3026, #6b382b 50%, #5a2e24); --e5-hdbg: #e0368a; --e5-hdrenk: #fff;
+    --e5-pyazi: #f3dce8; --e5-pisim: linear-gradient(180deg, #ffffff 0%, #ffd6ec 60%, #ff8fc8 100%); --e5-kisim: linear-gradient(180deg, #ffffff 0%, #ffd6ec 60%, #ff8fc8 100%);
+    --e5-hero: radial-gradient(60% 40% at 50% 28%, rgba(255, 79, 163, .2), transparent 70%), linear-gradient(180deg, #f2e7ec, #f6f2f4 70%); --e5-kapanis: radial-gradient(70% 55% at 50% 40%, #3b2026, #0d0709);
+    --e5-fw: 400; --e5-fst: normal; --e5-s1: clamp(60px, 17vw, 92px); --e5-s2: clamp(52px, 14vw, 74px); --e5-s3: clamp(44px, 12vw, 58px);
+    --e5-golge: rgba(36, 22, 28, 0.55); --e5-cerceve: rgba(224, 54, 138, 0.3);
+}
+.e5-tabela { --w: 280px; --h: 204px; --cikis: 1.0s; } .e5-amblem-tabela { --aw: 260px; }
+.js .perde.perde-tabela.acildi { transition: opacity .6s ease 1.3s, visibility 0s linear 2.0s; }
+
+/* ---------- İmza · Kepenk Açılışı (Açılış) — Çizgili tenteli dükkânın kepengi kalkar, ışıl ışıl vitrin ortaya çıkar. ---------- */
+.stil-kepenk {
+    --zemin: #fbf5ec; --kart: #ffffff; --yazi: #2a2218; --soluk: #786a58; --vurgu: #d62839; --vurgu-koyu: #a51d2b; --cizgi: #eee2d0; --ust: #f5ebdc;
+    --el: "Fredoka", system-ui, sans-serif; --baslik: "Fredoka", system-ui, sans-serif; --altin: linear-gradient(180deg, #d62839 0%, #a51d2b 100%);
+    --kagit: radial-gradient(circle 1.5px at 50% 50%, rgba(214, 40, 57, 0.12) 98%, transparent) 0 0 / 22px 22px;
+    --e5-dbg: #1d3557; --e5-drenk: #ffe08a; --e5-baslik: "Fredoka", system-ui, sans-serif; --e5-p1: #d62839; --e5-p2: #ffd166;
+    --e5-perde: linear-gradient(180deg, #ffcf99 0%, #ffe6c7 55%, #fff6ea 100%); --e5-hdbg: #1d3557; --e5-hdrenk: #ffe08a;
+    --e5-pyazi: #6a4a2a; --e5-pisim: linear-gradient(180deg, #d62839 0%, #a51d2b 100%); --e5-kisim: linear-gradient(180deg, #ffffff 0%, #d62839 100%);
+    --e5-hero: linear-gradient(180deg, #ffe6c7, #fbf5ec 70%); --e5-kapanis: linear-gradient(180deg, #1d3557, #0f1f35);
+    --e5-fw: 700; --e5-fst: normal; --e5-s1: clamp(50px, 14.5vw, 78px); --e5-s2: clamp(44px, 12.5vw, 64px); --e5-s3: clamp(34px, 9.5vw, 46px);
+    --e5-golge: rgba(42, 34, 24, 0.55); --e5-cerceve: rgba(214, 40, 57, 0.3);
+}
+.e5-kepenk { --w: 250px; --h: 227px; --cikis: 1.4s; } .e5-amblem-kepenk { --aw: 240px; }
+.js .perde.perde-kepenk.acildi { transition: opacity .6s ease 1.7s, visibility 0s linear 2.4s; }
+.perde-kepenk::after { display: none; }
+
+/* ---------- İmza · Gala Gecesi (Kurumsal) — Kırmızı halı, kesişen spot ışıkları ve altın çerçeveli davet kartı. ---------- */
+.stil-gala {
+    --zemin: #f5f2ec; --kart: #ffffff; --yazi: #16130e; --soluk: #6e675c; --vurgu: #b08d2f; --vurgu-koyu: #86691c; --cizgi: #e6dfd2; --ust: #efe9de;
+    --el: "Great Vibes", cursive; --baslik: "Cinzel", Georgia, serif; --altin: linear-gradient(105deg, #9a7322 0%, #d4a537 35%, #8a6a1c 60%, #c99a3c 85%);
+    --kagit: radial-gradient(circle 1.5px at 50% 50%, rgba(176, 141, 47, 0.12) 98%, transparent) 0 0 / 22px 22px;
+    --e5-dbg: linear-gradient(105deg, #b8872c, #f6d57a, #b8872c); --e5-drenk: #16130e; --e5-baslik: "Cinzel", Georgia, serif; --e5-p1: #d4af37; --e5-p2: #fff4c4;
+    --e5-perde: radial-gradient(70% 55% at 50% 36%, #2a2418 0%, #120f0a 55%, #000 100%); --e5-hdbg: linear-gradient(105deg, #b8872c, #f6d57a, #b8872c); --e5-hdrenk: #16130e;
+    --e5-pyazi: #e9dfc6; --e5-pisim: linear-gradient(105deg, #b8872c 0%, #fff1b8 32%, #d4af37 55%, #fff4c4 80%); --e5-kisim: linear-gradient(105deg, #b8872c 0%, #fff1b8 32%, #d4af37 55%, #fff4c4 80%);
+    --e5-hero: radial-gradient(60% 40% at 50% 28%, rgba(212, 175, 55, .35), transparent 70%), linear-gradient(180deg, #efe9de, #f5f2ec 70%); --e5-kapanis: radial-gradient(70% 55% at 50% 40%, #2a2418, #000);
+    --e5-fw: 400; --e5-fst: normal; --e5-s1: clamp(60px, 17vw, 92px); --e5-s2: clamp(52px, 14vw, 74px); --e5-s3: clamp(44px, 12vw, 58px);
+    --e5-golge: rgba(22, 19, 14, 0.55); --e5-cerceve: rgba(176, 141, 47, 0.3);
+}
+.e5-gala { --w: 230px; --h: 230px; --cikis: 1.3s; } .e5-amblem-gala { --aw: 220px; }
+.js .perde.perde-gala.acildi { transition: opacity .6s ease 1.6s, visibility 0s linear 2.3s; }
+
+/* ---------- İmza · Ürün Lansmanı (Kurumsal) — Sahnede 3-2-1 geri sayımı, ipek örtü kalkar, ışıldayan ürün ortaya çıkar. ---------- */
+.stil-lansman {
+    --zemin: #f2f3f9; --kart: #ffffff; --yazi: #151832; --soluk: #5d6283; --vurgu: #5a3fd1; --vurgu-koyu: #3f28a8; --cizgi: #dcdef0; --ust: #e6e8f5;
+    --el: "Montserrat", system-ui, sans-serif; --baslik: "Montserrat", system-ui, sans-serif; --altin: linear-gradient(180deg, #5a3fd1 0%, #3f28a8 100%);
+    --kagit: radial-gradient(circle 1.5px at 50% 50%, rgba(90, 63, 209, 0.12) 98%, transparent) 0 0 / 22px 22px;
+    --e5-dbg: linear-gradient(90deg, #7b2cbf, #3f6dff); --e5-drenk: #fff; --e5-baslik: "Montserrat", system-ui, sans-serif; --e5-p1: #bde0ff; --e5-p2: #c77dff;
+    --e5-perde: radial-gradient(70% 55% at 50% 40%, #262b55 0%, #13162e 55%, #05060f 100%); --e5-hdbg: linear-gradient(90deg, #7b2cbf, #3f6dff); --e5-hdrenk: #fff;
+    --e5-pyazi: #dfe3ff; --e5-pisim: linear-gradient(180deg, #ffffff 0%, #bde0ff 60%, #8f7bff 100%); --e5-kisim: linear-gradient(180deg, #ffffff 0%, #bde0ff 60%, #8f7bff 100%);
+    --e5-hero: radial-gradient(60% 40% at 50% 28%, rgba(106, 168, 255, .3), transparent 70%), linear-gradient(180deg, #e6e8f5, #f2f3f9 70%); --e5-kapanis: radial-gradient(70% 55% at 50% 40%, #262b55, #05060f);
+    --e5-fw: 700; --e5-fst: normal; --e5-s1: clamp(34px, 9.6vw, 54px); --e5-s2: clamp(30px, 8.6vw, 46px); --e5-s3: clamp(25px, 7.2vw, 33px);
+    --e5-golge: rgba(21, 24, 50, 0.55); --e5-cerceve: rgba(90, 63, 209, 0.3);
+}
+.e5-lansman { --w: 200px; --h: 220px; --cikis: 1.6s; } .e5-amblem-lansman { --aw: 190px; }
+.js .perde.perde-lansman.acildi { transition: opacity .6s ease 1.9s, visibility 0s linear 2.6s; }
+
+/* ---------- Masaüstü kenar zeminleri ---------- */
+@media (min-width: 600px) {
+    .stil-cinsiyet { background: #f7e3ea; }
+    .stil-leylek { background: #cfe6fb; }
+    .stil-dis { background: #f6e2bd; }
+    .stil-mevlit { background: #06180f; }
+    .stil-besik { background: #1b1238; }
+    .stil-kep { background: #0b1030; }
+    .stil-diploma { background: #2a190d; }
+    .stil-tahta { background: #10241c; }
+    .stil-yillik { background: #e4d8bf; }
+    .stil-madalya { background: #2a0509; }
+    .stil-bayrak { background: #8fc3ef; }
+    .stil-kunye { background: #141a20; }
+    .stil-askermektup { background: #2c2a16; }
+    .stil-kamuflaj { background: #1a2010; }
+    .stil-davul { background: #2c060b; }
+    .stil-makas { background: #eadbbd; }
+    .stil-tabela { background: #1a0d12; }
+    .stil-kepenk { background: #f6d3a6; }
+    .stil-gala { background: #0b0906; }
+    .stil-lansman { background: #090b1a; }
+}

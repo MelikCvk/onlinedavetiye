@@ -27,7 +27,7 @@ public sealed class SablonDeposu
     }
 
     /// <summary>Hazır şablon seti büyüdükçe artırılır; eksik hazır şablonlar (ada göre) bir kez eklenir.</summary>
-    public const int Surum = 6;
+    public const int Surum = 7;
     private string _surumDosyasi => Path.Combine(Path.GetDirectoryName(_dosya)!, "sablon-surumu.txt");
 
     private void EksikleriEkle()
@@ -269,6 +269,86 @@ public sealed class SablonDeposu
             S(58, "Sünnet · Gece Kahramanı", "sunnet", "gece", "Sünnet olacak çocuğun", "", s => { s.Stil = "maske"; s.UstBaslik = "Kahramanımızın sünnet düğünü"; s.Galeri = false; s.Kapak = false; }),
             S(59, "Sünnet · Uçan Kahraman", "sunnet", "gece", "Sünnet olacak çocuğun", "", s => { s.Stil = "pelerin"; s.UstBaslik = "Uçan kahramanımızın sünnet düğünü"; s.Galeri = false; s.Kapak = false; }),
             S(49, "Sünnet · Robot Kahraman", "sunnet", "zeytin", "Sünnet olacak çocuğun", "", s => { s.Stil = "robot"; s.UstBaslik = "Robot kahramanımızın sünnet düğünü"; s.Galeri = false; s.Kapak = false; }),
+            S(80, "Bebek · Cinsiyet Partisi", "bebek", "gul", "Anne ve babanın", "", s =>
+            {
+                s.Stil = "cinsiyet"; s.UstBaslik = "Kız mı, erkek mi? Birlikte öğreniyoruz!"; s.Kapak = false; s.AzamiKisi = 4; s.AileMetni = false; s.KapanisMetni = "Sizi de aramızda görmek isteriz!";
+            }),
+            S(81, "Bebek · Leylek (Baby Shower)", "bebek", "gece", "Bebeğin", "", s =>
+            {
+                s.Stil = "leylek"; s.UstBaslik = "Leylek yolda, minik misafirimiz geliyor!"; s.Kapak = false; s.AzamiKisi = 3; s.Hediye = true; s.KapanisMetni = "Sizi de aramızda görmek isteriz!";
+            }),
+            S(82, "Bebek · Diş Buğdayı", "bebek", "altin", "Bebeğin", "", s =>
+            {
+                s.Stil = "dis"; s.UstBaslik = "İlk dişimi birlikte kutlayalım!"; s.Kapak = false; s.AzamiKisi = 4; s.KapanisMetni = "Sizi de aramızda görmek isteriz!";
+            }),
+            S(83, "Bebek · Mevlit", "bebek", "zeytin", "Bebeğin", "", s =>
+            {
+                s.Stil = "mevlit"; s.UstBaslik = "Bebeğimizin mevlidine davetlisiniz"; s.Kapak = false; s.AzamiKisi = 4; s.KapanisMetni = "Sizi de aramızda görmek isteriz!";
+            }),
+            S(84, "Bebek · Beşik (Hoş Geldin Bebek)", "bebek", "lavanta", "Bebeğin", "", s =>
+            {
+                s.Stil = "besik"; s.UstBaslik = "Hoş geldin minik yıldızımız"; s.Kapak = false; s.AzamiKisi = 3; s.Hediye = true; s.KapanisMetni = "Sizi de aramızda görmek isteriz!";
+            }),
+            S(90, "Mezuniyet · Kep Atma", "mezuniyet", "gece", "Mezunun", "", s =>
+            {
+                s.Stil = "kep"; s.UstBaslik = "Mezun oldum, kutlamaya davetlisin!"; s.Kapak = false; s.AzamiKisi = 3; s.AileMetni = false; s.KapanisMetni = "Seni de aramızda görmek isterim!";
+            }),
+            S(91, "Mezuniyet · Diploma", "mezuniyet", "bordo", "Mezunun", "", s =>
+            {
+                s.Stil = "diploma"; s.UstBaslik = "Diplomamı alıyorum, bu gurur hepimizin!"; s.Kapak = false; s.AzamiKisi = 3; s.KapanisMetni = "Seni de aramızda görmek isterim!";
+            }),
+            S(92, "Mezuniyet · Kara Tahta (Okul)", "mezuniyet", "zeytin", "Mezunun", "", s =>
+            {
+                s.Stil = "tahta"; s.UstBaslik = "Okulu bitirdim, kutlamaya bekliyorum!"; s.Kapak = false; s.AzamiKisi = 3; s.KapanisMetni = "Seni de aramızda görmek isterim!";
+            }),
+            S(93, "Mezuniyet · Okul Yıllığı (Lise)", "mezuniyet", "altin", "Mezunun", "", s =>
+            {
+                s.Stil = "yillik"; s.UstBaslik = "Bu sayfaya senin imzan da lazım!"; s.Kapak = false; s.AzamiKisi = 2; s.AileMetni = false; s.KapanisMetni = "Seni de aramızda görmek isterim!";
+            }),
+            S(94, "Mezuniyet · Altın Madalya", "mezuniyet", "bordo", "Mezunun", "", s =>
+            {
+                s.Stil = "madalya"; s.UstBaslik = "Dereceyle mezun oldum, gururumu paylaşın!"; s.Kapak = false; s.AzamiKisi = 3; s.KapanisMetni = "Seni de aramızda görmek isterim!";
+            }),
+            S(100, "Asker Uğurlama · Ay Yıldız", "asker", "bordo", "Askerin", "", s =>
+            {
+                s.Stil = "bayrak"; s.UstBaslik = "Askerimizi uğurluyoruz"; s.Kapak = false; s.AzamiKisi = 4; s.Galeri = false; s.KapanisMetni = "Dualarınızla yanımızda olmanızı isteriz.";
+            }),
+            S(101, "Asker Uğurlama · Künye", "asker", "gece", "Askerin", "", s =>
+            {
+                s.Stil = "kunye"; s.UstBaslik = "Vatan görevine uğurluyoruz"; s.Kapak = false; s.AzamiKisi = 4; s.Galeri = false; s.KapanisMetni = "Dualarınızla yanımızda olmanızı isteriz.";
+            }),
+            S(102, "Asker Uğurlama · Asker Mektubu", "asker", "altin", "Askerin", "", s =>
+            {
+                s.Stil = "askermektup"; s.UstBaslik = "Aslanımızı askere uğurluyoruz"; s.Kapak = false; s.AzamiKisi = 4; s.Galeri = false; s.KapanisMetni = "Dualarınızla yanımızda olmanızı isteriz.";
+            }),
+            S(103, "Asker Uğurlama · Kamuflaj", "asker", "zeytin", "Askerin", "", s =>
+            {
+                s.Stil = "kamuflaj"; s.UstBaslik = "Kahramanımızı vatan görevine uğurluyoruz"; s.Kapak = false; s.AzamiKisi = 4; s.Galeri = false; s.KapanisMetni = "Dualarınızla yanımızda olmanızı isteriz.";
+            }),
+            S(104, "Asker Uğurlama · Davul Zurna", "asker", "bordo", "Askerin", "", s =>
+            {
+                s.Stil = "davul"; s.UstBaslik = "Davul zurnayla askere uğurluyoruz"; s.Kapak = false; s.AzamiKisi = 5; s.Galeri = false; s.KapanisMetni = "Dualarınızla yanımızda olmanızı isteriz.";
+            }),
+            S(110, "Açılış · Kurdele Kesimi", "acilis", "altin", "İşletmenin", "", s =>
+            {
+                s.Stil = "makas"; s.UstBaslik = "Açılışımıza davetlisiniz"; s.Kapak = false; s.AzamiKisi = 2; s.AileMetni = false; s.Galeri = false; s.KapanisMetni = "Sizi aramızda görmekten mutluluk duyarız.";
+            }),
+            S(111, "Açılış · Neon Tabela", "acilis", "gece", "İşletmenin", "", s =>
+            {
+                s.Stil = "tabela"; s.UstBaslik = "Işıklarımızı yakıyoruz, açılışa bekleriz!"; s.Kapak = false; s.AzamiKisi = 2; s.AileMetni = false; s.Galeri = false; s.KapanisMetni = "Sizi aramızda görmekten mutluluk duyarız.";
+            }),
+            S(112, "Açılış · Kepenk (Dükkân)", "acilis", "altin", "İşletmenin", "", s =>
+            {
+                s.Stil = "kepenk"; s.UstBaslik = "Kepenklerimizi açıyoruz!"; s.Kapak = false; s.AzamiKisi = 2; s.AileMetni = false; s.Galeri = false; s.KapanisMetni = "Sizi aramızda görmekten mutluluk duyarız.";
+            }),
+            S(113, "Kurumsal · Gala Gecesi", "acilis", "gece", "Şirketin", "", s =>
+            {
+                s.Stil = "gala"; s.UstBaslik = "Gala gecemize davetlisiniz"; s.Kapak = false; s.AzamiKisi = 2; s.AileMetni = false; s.Galeri = false; s.KapanisMetni = "Sizi aramızda görmekten mutluluk duyarız.";
+            }),
+            S(114, "Kurumsal · Ürün Lansmanı", "acilis", "lavanta", "Şirketin", "", s =>
+            {
+                s.Stil = "lansman"; s.UstBaslik = "Lansmanımıza davetlisiniz"; s.Kapak = false; s.AzamiKisi = 2; s.AileMetni = false; s.Galeri = false; s.KapanisMetni = "Sizi aramızda görmekten mutluluk duyarız.";
+            }),
             S(1, "Düğün · Klasik", "dugun", "altin", "Gelin", "Damat", s => s.Album = true),
             S(7, "Düğün · Kemer", "dugun", "gul", "Gelin", "Damat", s => { s.Stil = "kemer"; s.Hediye = true; s.Album = true; }),
             S(2, "Nişan", "nisan", "gul", "Gelin adayı", "Damat adayı", s => s.Galeri = false),

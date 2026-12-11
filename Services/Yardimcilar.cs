@@ -190,7 +190,7 @@ public static class Takvim
 /// </summary>
 public static class OrnekDavetiye
 {
-    public const int Surum = 9;
+    public const int Surum = 10;
 
     public static IReadOnlyList<Davetiye> Liste()
     {
@@ -618,11 +618,172 @@ public static class OrnekDavetiye
         robot.Tarih = tarih.AddDays(-12).AddHours(13); robot.HediyeMetni = ""; robot.Iban = ""; robot.IbanSahibi = ""; robot.AzamiKisi = 4;
         robot.KapanisMetni = "Görev başlıyor, seni de bekliyoruz!"; robot.LcvNotu = parti.LcvNotu;
 
+        // ---------- İmza Koleksiyon 5: bebek, mezuniyet, asker uğurlama, açılış & kurumsal ----------
+        var e5Cinsiyet = Temel("ornek-bebek-cinsiyet", "cinsiyet", "gul", "Elif & Burak", "");
+        e5Cinsiyet.Tur = "bebek"; e5Cinsiyet.UstBaslik = "Kız mı, erkek mi? Birlikte öğreniyoruz!"; e5Cinsiyet.KapakYolu = null; e5Cinsiyet.Galeri = []; e5Cinsiyet.MuzikYolu = "/muzik/muzik-kutusu.mp3";
+        e5Cinsiyet.DavetMetni = "Pembe mi, mavi mi? Merakla beklediğimiz an geldi!\n\nBebeğimizin cinsiyetini sevdiklerimizle birlikte öğrenmek istiyoruz. Tahminini yap, partimize gel!";
+        e5Cinsiyet.AileMetni = ""; e5Cinsiyet.MekanAdi = "Bahçe Kafe Moda"; e5Cinsiyet.Adres = "Moda Caddesi, Kadıköy / İstanbul";
+        e5Cinsiyet.Program = [new() { Saat = "15:00", Baslik = "Karşılama ve tahmin panosu" }, new() { Saat = "15:45", Baslik = "Oyunlar" }, new() { Saat = "16:30", Baslik = "Büyük an: balon patlıyor!" }];
+        e5Cinsiyet.Tarih = tarih.AddDays(-8).AddHours(15); e5Cinsiyet.HediyeMetni = ""; e5Cinsiyet.Iban = ""; e5Cinsiyet.IbanSahibi = ""; e5Cinsiyet.AzamiKisi = 4;
+        e5Cinsiyet.KapanisMetni = "Tahminini yap, partide görüşelim!"; e5Cinsiyet.LcvNotu = "Lütfen katılım durumunuzu birkaç gün önceden bildirin.";
+
+        var e5Leylek = Temel("ornek-bebek-leylek", "leylek", "gece", "Minik Can", "");
+        e5Leylek.Tur = "bebek"; e5Leylek.UstBaslik = "Leylek yolda, minik misafirimiz geliyor!"; e5Leylek.KapakYolu = null; e5Leylek.Galeri = []; e5Leylek.MuzikYolu = "/muzik/muzik-kutusu.mp3";
+        e5Leylek.DavetMetni = "Ailemize yeni bir üye katılıyor!\n\nMinik misafirimizi karşılamadan önce sevdiklerimizle bir araya gelmek istiyoruz. Baby shower partimize bekleriz.";
+        e5Leylek.AileMetni = "Annesi & Babası\nZeynep & Emre Koç"; e5Leylek.MekanAdi = "Lavanta Bahçe Evi"; e5Leylek.Adres = "Bağdat Caddesi, Suadiye / İstanbul";
+        e5Leylek.Program = [new() { Saat = "14:00", Baslik = "Karşılama" }, new() { Saat = "14:30", Baslik = "Bebek oyunları" }, new() { Saat = "15:30", Baslik = "Hediyeler ve pasta" }];
+        e5Leylek.Tarih = tarih.AddDays(-5).AddHours(14); e5Leylek.HediyeMetni = ""; e5Leylek.Iban = ""; e5Leylek.IbanSahibi = ""; e5Leylek.AzamiKisi = 3;
+        e5Leylek.KapanisMetni = "Minik Can sizi şimdiden çok seviyor!"; e5Leylek.LcvNotu = "Lütfen katılım durumunuzu birkaç gün önceden bildirin.";
+
+        var e5Dis = Temel("ornek-bebek-dis", "dis", "altin", "Asya", "");
+        e5Dis.Tur = "bebek"; e5Dis.UstBaslik = "İlk dişimi birlikte kutlayalım!"; e5Dis.KapakYolu = null; e5Dis.Galeri = []; e5Dis.MuzikYolu = "/muzik/muzik-kutusu.mp3";
+        e5Dis.DavetMetni = "Minik bir inci gibi ilk dişim çıktı!\n\nDiş buğdayımızı kaynattık; makas mı, kalem mi, kitap mı seçeceğimi birlikte görelim.";
+        e5Dis.AileMetni = "Annesi & Babası\nMerve & Onur Yalçın"; e5Dis.MekanAdi = "Yalçın Ailesi Evi"; e5Dis.Adres = "Çamlıca Mahallesi, Üsküdar / İstanbul";
+        e5Dis.Program = [new() { Saat = "14:00", Baslik = "Karşılama ve ikram" }, new() { Saat = "14:45", Baslik = "Diş buğdayı töreni" }, new() { Saat = "15:30", Baslik = "Hatıra fotoğrafları" }];
+        e5Dis.Tarih = tarih.AddDays(-11).AddHours(14); e5Dis.HediyeMetni = ""; e5Dis.Iban = ""; e5Dis.IbanSahibi = ""; e5Dis.AzamiKisi = 4;
+        e5Dis.KapanisMetni = "Sizi de aramızda görmek isteriz!"; e5Dis.LcvNotu = "Lütfen katılım durumunuzu birkaç gün önceden bildirin.";
+
+        var e5Mevlit = Temel("ornek-bebek-mevlit", "mevlit", "zeytin", "Ömer Asaf", "");
+        e5Mevlit.Tur = "bebek"; e5Mevlit.UstBaslik = "Bebeğimizin mevlidine davetlisiniz"; e5Mevlit.KapakYolu = null; e5Mevlit.Galeri = []; e5Mevlit.MuzikYolu = null;
+        e5Mevlit.DavetMetni = "Rabbimizin bize lütfettiği evladımız Ömer Asaf için mevlit okutuyoruz.\n\nDualarınızla bu güzel günümüzde bizleri yalnız bırakmamanızı rica ederiz.";
+        e5Mevlit.AileMetni = "Annesi & Babası\nHatice & Yusuf Demirci"; e5Mevlit.MekanAdi = "Demirci Ailesi Evi"; e5Mevlit.Adres = "Fatih Mahallesi, Sultanbeyli / İstanbul";
+        e5Mevlit.Program = [new() { Saat = "14:00", Baslik = "Karşılama" }, new() { Saat = "14:30", Baslik = "Mevlid-i Şerif" }, new() { Saat = "15:30", Baslik = "İkram" }];
+        e5Mevlit.Tarih = tarih.AddDays(-2).AddHours(14); e5Mevlit.HediyeMetni = ""; e5Mevlit.Iban = ""; e5Mevlit.IbanSahibi = ""; e5Mevlit.AzamiKisi = 4;
+        e5Mevlit.KapanisMetni = "Dualarınızı bekleriz."; e5Mevlit.LcvNotu = "Lütfen katılım durumunuzu birkaç gün önceden bildirin.";
+
+        var e5Besik = Temel("ornek-bebek-besik", "besik", "lavanta", "Defne", "");
+        e5Besik.Tur = "bebek"; e5Besik.UstBaslik = "Hoş geldin minik yıldızımız"; e5Besik.KapakYolu = null; e5Besik.Galeri = []; e5Besik.MuzikYolu = "/muzik/muzik-kutusu.mp3";
+        e5Besik.DavetMetni = "Gökyüzünden bir yıldız indi, adını Defne koyduk.\n\nMinik kızımıza \"hoş geldin\" demek için sizi de aramızda görmek istiyoruz.";
+        e5Besik.AileMetni = "Annesi & Babası\nGizem & Kaan Aksoy"; e5Besik.MekanAdi = "Yıldız Çay Bahçesi"; e5Besik.Adres = "Yıldız Parkı, Beşiktaş / İstanbul";
+        e5Besik.Program = [new() { Saat = "15:00", Baslik = "Karşılama" }, new() { Saat = "15:30", Baslik = "Tanışma ve ikram" }, new() { Saat = "16:30", Baslik = "Hatıra fotoğrafları" }];
+        e5Besik.Tarih = tarih.AddDays(-14).AddHours(15); e5Besik.HediyeMetni = ""; e5Besik.Iban = ""; e5Besik.IbanSahibi = ""; e5Besik.AzamiKisi = 3;
+        e5Besik.KapanisMetni = "Defne ile tanışmaya bekleriz!"; e5Besik.LcvNotu = "Lütfen katılım durumunuzu birkaç gün önceden bildirin.";
+
+        var e5Kep = Temel("ornek-mezuniyet-kep", "kep", "gece", "Selin Arslan", "");
+        e5Kep.Tur = "mezuniyet"; e5Kep.UstBaslik = "Mezun oldum, kutlamaya davetlisin!"; e5Kep.KapakYolu = null; e5Kep.Galeri = []; e5Kep.MuzikYolu = "/muzik/neseli-kutlama.mp3";
+        e5Kep.DavetMetni = "Dört yılın emeği, uykusuz geceler ve sayısız kahve… Sonunda kepimi atıyorum!\n\nBu mutlu günü seninle kutlamak istiyorum.";
+        e5Kep.AileMetni = ""; e5Kep.MekanAdi = "Kampüs Teras Restoran"; e5Kep.Adres = "Bebek Mahallesi, Beşiktaş / İstanbul";
+        e5Kep.Program = [new() { Saat = "19:00", Baslik = "Karşılama" }, new() { Saat = "20:00", Baslik = "Akşam yemeği" }, new() { Saat = "21:30", Baslik = "Kep atma ve müzik" }];
+        e5Kep.Tarih = tarih.AddDays(-1).AddHours(19); e5Kep.HediyeMetni = ""; e5Kep.Iban = ""; e5Kep.IbanSahibi = ""; e5Kep.AzamiKisi = 3;
+        e5Kep.KapanisMetni = "Geleceğe birlikte kadeh kaldıralım!"; e5Kep.LcvNotu = "Lütfen geleceğini birkaç gün önceden haber ver.";
+
+        var e5Diploma = Temel("ornek-mezuniyet-diploma", "diploma", "bordo", "Dr. Berk Yıldırım", "");
+        e5Diploma.Tur = "mezuniyet"; e5Diploma.UstBaslik = "Diplomamı alıyorum, bu gurur hepimizin!"; e5Diploma.KapakYolu = null; e5Diploma.Galeri = []; e5Diploma.MuzikYolu = "/muzik/kanon.mp3";
+        e5Diploma.DavetMetni = "Yıllar süren emeğin sonunda beyaz önlüğümü giyiyorum.\n\nTıp fakültesi mezuniyet törenimde ve ardından düzenleyeceğimiz kutlamada sizi de aramızda görmek isterim.";
+        e5Diploma.AileMetni = "Annesi & Babası\nNesrin & Hakan Yıldırım"; e5Diploma.MekanAdi = "Tarihi Kongre Salonu"; e5Diploma.Adres = "Cağaloğlu, Fatih / İstanbul";
+        e5Diploma.Program = [new() { Saat = "11:00", Baslik = "Mezuniyet töreni" }, new() { Saat = "13:00", Baslik = "Diploma takdimi" }, new() { Saat = "14:00", Baslik = "Kutlama yemeği" }];
+        e5Diploma.Tarih = tarih.AddDays(-3).AddHours(11); e5Diploma.HediyeMetni = ""; e5Diploma.Iban = ""; e5Diploma.IbanSahibi = ""; e5Diploma.AzamiKisi = 3;
+        e5Diploma.KapanisMetni = "Desteğiniz için hepinize teşekkürler!"; e5Diploma.LcvNotu = "Lütfen geleceğini birkaç gün önceden haber ver.";
+
+        var e5Tahta = Temel("ornek-mezuniyet-tahta", "tahta", "zeytin", "Kerem", "");
+        e5Tahta.Tur = "mezuniyet"; e5Tahta.UstBaslik = "İlkokulu bitirdim, kutlamaya bekliyorum!"; e5Tahta.KapakYolu = null; e5Tahta.Galeri = []; e5Tahta.MuzikYolu = "/muzik/neseli-kutlama.mp3";
+        e5Tahta.DavetMetni = "Okuma yazmayı öğrendim, sayıları saydım, harika arkadaşlar edindim!\n\nİlkokul mezuniyetimi kutluyoruz, sen de gel.";
+        e5Tahta.AileMetni = "Annesi & Babası\nAyşe & Tolga Kaya"; e5Tahta.MekanAdi = "Okul Bahçesi Kafeterya"; e5Tahta.Adres = "Ataköy 7-8. Kısım, Bakırköy / İstanbul";
+        e5Tahta.Program = [new() { Saat = "16:00", Baslik = "Karşılama" }, new() { Saat = "16:30", Baslik = "Karne ve hatıra fotoğrafı" }, new() { Saat = "17:00", Baslik = "Pasta ve oyunlar" }];
+        e5Tahta.Tarih = tarih.AddDays(-6).AddHours(16); e5Tahta.HediyeMetni = ""; e5Tahta.Iban = ""; e5Tahta.IbanSahibi = ""; e5Tahta.AzamiKisi = 3;
+        e5Tahta.KapanisMetni = "Seni de aramızda görmek isterim!"; e5Tahta.LcvNotu = "Lütfen geleceğini birkaç gün önceden haber ver.";
+
+        var e5Yillik = Temel("ornek-mezuniyet-yillik", "yillik", "altin", "Lara", "");
+        e5Yillik.Tur = "mezuniyet"; e5Yillik.UstBaslik = "Bu sayfaya senin imzan da lazım!"; e5Yillik.KapakYolu = null; e5Yillik.Galeri = []; e5Yillik.MuzikYolu = "/muzik/neseli-kutlama.mp3";
+        e5Yillik.DavetMetni = "Lise biterken en güzel anılarımızı bir gecede toplamak istiyorum.\n\nMezuniyet balomuza gel, yıllığımın son sayfasını birlikte dolduralım!";
+        e5Yillik.AileMetni = ""; e5Yillik.MekanAdi = "Boğaz Balo Salonu"; e5Yillik.Adres = "Kuruçeşme Caddesi, Beşiktaş / İstanbul";
+        e5Yillik.Program = [new() { Saat = "20:00", Baslik = "Karşılama ve fotoğraf köşesi" }, new() { Saat = "21:00", Baslik = "Yemek" }, new() { Saat = "22:00", Baslik = "Balo ve dans" }];
+        e5Yillik.Tarih = tarih.AddDays(2).AddHours(20); e5Yillik.HediyeMetni = ""; e5Yillik.Iban = ""; e5Yillik.IbanSahibi = ""; e5Yillik.AzamiKisi = 2;
+        e5Yillik.KapanisMetni = "Unutulmaz bir gece olacak!"; e5Yillik.LcvNotu = "Lütfen geleceğini birkaç gün önceden haber ver.";
+
+        var e5Madalya = Temel("ornek-mezuniyet-madalya", "madalya", "bordo", "Ece Korkmaz", "");
+        e5Madalya.Tur = "mezuniyet"; e5Madalya.UstBaslik = "Dereceyle mezun oldum, gururumu paylaşın!"; e5Madalya.KapakYolu = null; e5Madalya.Galeri = []; e5Madalya.MuzikYolu = "/muzik/kanon.mp3";
+        e5Madalya.DavetMetni = "Bölüm birincisi olarak mezun oluyorum!\n\nBu başarının arkasındaki herkesle, yani sizlerle birlikte kutlamak istiyorum.";
+        e5Madalya.AileMetni = "Annesi & Babası\nSevgi & Murat Korkmaz"; e5Madalya.MekanAdi = "Galata Teras"; e5Madalya.Adres = "Bereketzade Mahallesi, Beyoğlu / İstanbul";
+        e5Madalya.Program = [new() { Saat = "19:00", Baslik = "Karşılama kokteyli" }, new() { Saat = "20:00", Baslik = "Akşam yemeği" }, new() { Saat = "21:30", Baslik = "Teşekkür konuşması ve müzik" }];
+        e5Madalya.Tarih = tarih.AddDays(-4).AddHours(19); e5Madalya.HediyeMetni = ""; e5Madalya.Iban = ""; e5Madalya.IbanSahibi = ""; e5Madalya.AzamiKisi = 3;
+        e5Madalya.KapanisMetni = "Başarı hep birlikte güzel!"; e5Madalya.LcvNotu = "Lütfen geleceğini birkaç gün önceden haber ver.";
+
+        var e5Bayrak = Temel("ornek-asker-bayrak", "bayrak", "bordo", "Mehmet Ali", "");
+        e5Bayrak.Tur = "asker"; e5Bayrak.UstBaslik = "Askerimizi uğurluyoruz"; e5Bayrak.KapakYolu = null; e5Bayrak.Galeri = []; e5Bayrak.MuzikYolu = null;
+        e5Bayrak.DavetMetni = "Vatan görevine uğurluyoruz!\n\nAslanımızı davul zurnayla, dualarla uğurlamak için sizleri de aramızda görmek istiyoruz.";
+        e5Bayrak.AileMetni = "Annesi & Babası\nFadime & Hasan Çelik"; e5Bayrak.MekanAdi = "Çelik Ailesi Bahçesi"; e5Bayrak.Adres = "Merkez Mahallesi, Sultangazi / İstanbul";
+        e5Bayrak.Program = [new() { Saat = "18:00", Baslik = "Karşılama" }, new() { Saat = "19:00", Baslik = "Yemek" }, new() { Saat = "20:30", Baslik = "Davul zurna ve uğurlama" }];
+        e5Bayrak.Tarih = tarih.AddDays(-7).AddHours(18); e5Bayrak.HediyeMetni = ""; e5Bayrak.Iban = ""; e5Bayrak.IbanSahibi = ""; e5Bayrak.AzamiKisi = 4;
+        e5Bayrak.KapanisMetni = "Yolun açık olsun aslanım!"; e5Bayrak.LcvNotu = "Lütfen kaç kişi geleceğinizi bildirin.";
+
+        var e5Kunye = Temel("ornek-asker-kunye", "kunye", "gece", "Emre Şahin", "");
+        e5Kunye.Tur = "asker"; e5Kunye.UstBaslik = "Vatan görevine uğurluyoruz"; e5Kunye.KapakYolu = null; e5Kunye.Galeri = []; e5Kunye.MuzikYolu = null;
+        e5Kunye.DavetMetni = "Künyesi hazır, çantası toplandı.\n\nKardeşimizi vatan görevine uğurlarken bu anlamlı gecede sizleri de yanımızda görmek istiyoruz.";
+        e5Kunye.AileMetni = "Ailesi\nŞahin Ailesi"; e5Kunye.MekanAdi = "Bahçe Düğün Salonu"; e5Kunye.Adres = "Yenimahalle, Bağcılar / İstanbul";
+        e5Kunye.Program = [new() { Saat = "19:00", Baslik = "Karşılama" }, new() { Saat = "20:00", Baslik = "Yemek" }, new() { Saat = "21:00", Baslik = "Uğurlama" }];
+        e5Kunye.Tarih = tarih.AddDays(-9).AddHours(19); e5Kunye.HediyeMetni = ""; e5Kunye.Iban = ""; e5Kunye.IbanSahibi = ""; e5Kunye.AzamiKisi = 4;
+        e5Kunye.KapanisMetni = "Sağ salim dönmesi dileğiyle!"; e5Kunye.LcvNotu = "Lütfen kaç kişi geleceğinizi bildirin.";
+
+        var e5Askermektup = Temel("ornek-asker-mektup", "askermektup", "altin", "Yusuf", "");
+        e5Askermektup.Tur = "asker"; e5Askermektup.UstBaslik = "Aslanımızı askere uğurluyoruz"; e5Askermektup.KapakYolu = null; e5Askermektup.Galeri = []; e5Askermektup.MuzikYolu = null;
+        e5Askermektup.DavetMetni = "Mektuplarımız şimdiden yola çıktı!\n\nOğlumuzu askere uğurlarken dualarınızla yanımızda olmanızı isteriz.";
+        e5Askermektup.AileMetni = "Annesi & Babası\nEmine & İbrahim Doğan"; e5Askermektup.MekanAdi = "Doğan Ailesi Evi"; e5Askermektup.Adres = "Bahçelievler Mahallesi, Esenler / İstanbul";
+        e5Askermektup.Program = [new() { Saat = "17:00", Baslik = "Karşılama" }, new() { Saat = "18:00", Baslik = "Akşam yemeği" }, new() { Saat = "19:30", Baslik = "Kına ve uğurlama" }];
+        e5Askermektup.Tarih = tarih.AddDays(-3).AddHours(17); e5Askermektup.HediyeMetni = ""; e5Askermektup.Iban = ""; e5Askermektup.IbanSahibi = ""; e5Askermektup.AzamiKisi = 4;
+        e5Askermektup.KapanisMetni = "Mektuplarını bekliyoruz!"; e5Askermektup.LcvNotu = "Lütfen kaç kişi geleceğinizi bildirin.";
+
+        var e5Kamuflaj = Temel("ornek-asker-kamuflaj", "kamuflaj", "zeytin", "Burak", "");
+        e5Kamuflaj.Tur = "asker"; e5Kamuflaj.UstBaslik = "Kahramanımızı vatan görevine uğurluyoruz"; e5Kamuflaj.KapakYolu = null; e5Kamuflaj.Galeri = []; e5Kamuflaj.MuzikYolu = null;
+        e5Kamuflaj.DavetMetni = "Postallar boyandı, görev yeri belli oldu!\n\nAskerimizi coşkuyla uğurlamak için hep birlikte olalım.";
+        e5Kamuflaj.AileMetni = "Ailesi\nYılmaz Ailesi"; e5Kamuflaj.MekanAdi = "Kır Bahçesi Restoran"; e5Kamuflaj.Adres = "Kemerburgaz, Eyüpsultan / İstanbul";
+        e5Kamuflaj.Program = [new() { Saat = "18:00", Baslik = "Karşılama" }, new() { Saat = "19:00", Baslik = "Yemek" }, new() { Saat = "20:30", Baslik = "Uğurlama" }];
+        e5Kamuflaj.Tarih = tarih.AddDays(-12).AddHours(18); e5Kamuflaj.HediyeMetni = ""; e5Kamuflaj.Iban = ""; e5Kamuflaj.IbanSahibi = ""; e5Kamuflaj.AzamiKisi = 4;
+        e5Kamuflaj.KapanisMetni = "Yolun açık, bahtın açık olsun!"; e5Kamuflaj.LcvNotu = "Lütfen kaç kişi geleceğinizi bildirin.";
+
+        var e5Davul = Temel("ornek-asker-davul", "davul", "bordo", "Ahmet", "");
+        e5Davul.Tur = "asker"; e5Davul.UstBaslik = "Davul zurnayla askere uğurluyoruz"; e5Davul.KapakYolu = null; e5Davul.Galeri = []; e5Davul.MuzikYolu = "/muzik/neseli-kutlama.mp3";
+        e5Davul.DavetMetni = "Davullar çalınacak, halaylar çekilecek!\n\nAhmet'imizi geleneklerimize yakışır şekilde uğurluyoruz. Siz de gelin, coşkumuza ortak olun.";
+        e5Davul.AileMetni = "Annesi & Babası\nHatice & Ramazan Kara"; e5Davul.MekanAdi = "Köy Meydanı Düğün Alanı"; e5Davul.Adres = "Kayabaşı Mahallesi, Başakşehir / İstanbul";
+        e5Davul.Program = [new() { Saat = "19:00", Baslik = "Karşılama" }, new() { Saat = "20:00", Baslik = "Yemek" }, new() { Saat = "21:00", Baslik = "Davul zurna ve halay" }];
+        e5Davul.Tarih = tarih.AddDays(-5).AddHours(19); e5Davul.HediyeMetni = ""; e5Davul.Iban = ""; e5Davul.IbanSahibi = ""; e5Davul.AzamiKisi = 5;
+        e5Davul.KapanisMetni = "Gözü yaşlı değil, gönlü coşkulu uğurlayalım!"; e5Davul.LcvNotu = "Lütfen kaç kişi geleceğinizi bildirin.";
+
+        var e5Makas = Temel("ornek-acilis-makas", "makas", "altin", "Çevik Kahve", "");
+        e5Makas.Tur = "acilis"; e5Makas.UstBaslik = "Açılışımıza davetlisiniz"; e5Makas.KapakYolu = null; e5Makas.Galeri = []; e5Makas.MuzikYolu = "/muzik/kanon.mp3";
+        e5Makas.DavetMetni = "Kapılarımızı ilk kez sizin için açıyoruz!\n\nYeni şubemizin açılış kurdelesini birlikte kesmek ve ilk kahvemizi sizinle içmek isteriz.";
+        e5Makas.AileMetni = ""; e5Makas.MekanAdi = "Çevik Kahve Nişantaşı"; e5Makas.Adres = "Teşvikiye Caddesi No: 12, Şişli / İstanbul";
+        e5Makas.Program = [new() { Saat = "11:00", Baslik = "Karşılama" }, new() { Saat = "11:30", Baslik = "Kurdele kesimi" }, new() { Saat = "12:00", Baslik = "İkram ve tadım" }];
+        e5Makas.Tarih = tarih.AddDays(-10).AddHours(11); e5Makas.HediyeMetni = ""; e5Makas.Iban = ""; e5Makas.IbanSahibi = ""; e5Makas.AzamiKisi = 2;
+        e5Makas.KapanisMetni = "Sizi ağırlamaktan mutluluk duyacağız."; e5Makas.LcvNotu = "Lütfen katılım durumunuzu önceden bildirin.";
+
+        var e5Tabela = Temel("ornek-acilis-tabela", "tabela", "gece", "Gece Burger", "");
+        e5Tabela.Tur = "acilis"; e5Tabela.UstBaslik = "Işıklarımızı yakıyoruz, açılışa bekleriz!"; e5Tabela.KapakYolu = null; e5Tabela.Galeri = []; e5Tabela.MuzikYolu = "/muzik/neseli-kutlama.mp3";
+        e5Tabela.DavetMetni = "Kadıköy'ün yeni lezzet durağı açılıyor!\n\nAçılış gecemizde ilk burger bizden. Müzik, ikram ve sürprizlerle sizi bekliyoruz.";
+        e5Tabela.AileMetni = ""; e5Tabela.MekanAdi = "Gece Burger Kadıköy"; e5Tabela.Adres = "Kadife Sokak No: 7, Kadıköy / İstanbul";
+        e5Tabela.Program = [new() { Saat = "19:00", Baslik = "Işıklar yanıyor" }, new() { Saat = "19:30", Baslik = "Tadım ve ikram" }, new() { Saat = "21:00", Baslik = "DJ performansı" }];
+        e5Tabela.Tarih = tarih.AddDays(-2).AddHours(19); e5Tabela.HediyeMetni = ""; e5Tabela.Iban = ""; e5Tabela.IbanSahibi = ""; e5Tabela.AzamiKisi = 2;
+        e5Tabela.KapanisMetni = "Açılışta görüşmek üzere!"; e5Tabela.LcvNotu = "Lütfen katılım durumunuzu önceden bildirin.";
+
+        var e5Kepenk = Temel("ornek-acilis-kepenk", "kepenk", "altin", "Usta Fırın", "");
+        e5Kepenk.Tur = "acilis"; e5Kepenk.UstBaslik = "Kepenklerimizi açıyoruz!"; e5Kepenk.KapakYolu = null; e5Kepenk.Galeri = []; e5Kepenk.MuzikYolu = "/muzik/neseli-kutlama.mp3";
+        e5Kepenk.DavetMetni = "Mahallemizin yeni fırını açılıyor!\n\nTaze ekmeğimizi ve sıcak simidimizi ilk sizinle paylaşmak isteriz. Açılış günümüzde bekleriz.";
+        e5Kepenk.AileMetni = ""; e5Kepenk.MekanAdi = "Usta Fırın"; e5Kepenk.Adres = "Çarşı Caddesi No: 24, Ümraniye / İstanbul";
+        e5Kepenk.Program = [new() { Saat = "09:00", Baslik = "Kepenk açılışı" }, new() { Saat = "09:30", Baslik = "Dua ve ikram" }, new() { Saat = "10:00", Baslik = "Açılış indirimi başlıyor" }];
+        e5Kepenk.Tarih = tarih.AddDays(-6).AddHours(9); e5Kepenk.HediyeMetni = ""; e5Kepenk.Iban = ""; e5Kepenk.IbanSahibi = ""; e5Kepenk.AzamiKisi = 2;
+        e5Kepenk.KapanisMetni = "Bereketli günler dileriz!"; e5Kepenk.LcvNotu = "Lütfen katılım durumunuzu önceden bildirin.";
+
+        var e5Gala = Temel("ornek-kurumsal-gala", "gala", "gece", "Atlas Holding", "");
+        e5Gala.Tur = "acilis"; e5Gala.UstBaslik = "25. yıl gala gecemize davetlisiniz"; e5Gala.KapakYolu = null; e5Gala.Galeri = []; e5Gala.MuzikYolu = "/muzik/kanon.mp3";
+        e5Gala.DavetMetni = "Çeyrek asırlık yolculuğumuzu sizinle kutlamak istiyoruz.\n\nİş ortaklarımız ve çalışma arkadaşlarımızla birlikte olacağımız gala gecemize katılımınızı rica ederiz.";
+        e5Gala.AileMetni = ""; e5Gala.MekanAdi = "Grand Boğaziçi Balo Salonu"; e5Gala.Adres = "Çırağan Caddesi, Beşiktaş / İstanbul";
+        e5Gala.Program = [new() { Saat = "20:00", Baslik = "Kırmızı halı ve kokteyl" }, new() { Saat = "21:00", Baslik = "Gala yemeği" }, new() { Saat = "22:30", Baslik = "Ödül töreni ve konser" }];
+        e5Gala.Tarih = tarih.AddDays(1).AddHours(20); e5Gala.HediyeMetni = ""; e5Gala.Iban = ""; e5Gala.IbanSahibi = ""; e5Gala.AzamiKisi = 2;
+        e5Gala.KapanisMetni = "Kıyafet kodu: Black tie"; e5Gala.LcvNotu = "Lütfen katılım durumunuzu önceden bildirin.";
+
+        var e5Lansman = Temel("ornek-kurumsal-lansman", "lansman", "lavanta", "Nova Teknoloji", "");
+        e5Lansman.Tur = "acilis"; e5Lansman.UstBaslik = "Yeni ürünümüzün lansmanına davetlisiniz"; e5Lansman.KapakYolu = null; e5Lansman.Galeri = []; e5Lansman.MuzikYolu = null;
+        e5Lansman.DavetMetni = "Aylardır üzerinde çalıştığımız yeniliği ilk kez sahnede tanıtıyoruz.\n\nLansman etkinliğimizde aramızda olmanızdan onur duyarız.";
+        e5Lansman.AileMetni = ""; e5Lansman.MekanAdi = "Zorlu PSM Studio"; e5Lansman.Adres = "Levazım Mahallesi, Beşiktaş / İstanbul";
+        e5Lansman.Program = [new() { Saat = "18:00", Baslik = "Karşılama" }, new() { Saat = "18:30", Baslik = "Lansman sunumu" }, new() { Saat = "19:30", Baslik = "Deneyim alanı ve kokteyl" }];
+        e5Lansman.Tarih = tarih.AddDays(-1).AddHours(18); e5Lansman.HediyeMetni = ""; e5Lansman.Iban = ""; e5Lansman.IbanSahibi = ""; e5Lansman.AzamiKisi = 2;
+        e5Lansman.KapanisMetni = "Geleceği birlikte görelim."; e5Lansman.LcvNotu = "Lütfen katılım durumunuzu önceden bildirin.";
         return [Temel("ornek", "sinematik", "altin", "Elif", "Can"), kemer, klasik, gece, botanik, editoryal, kina, mektup, masal, araba, kapadokya, bogaz,
             nisan, nisanBotanik, soz, kinaSin, sunnet, parti, dogumMasal, otuz,
             deco, ege, kis, sampanya, kagit, kurdele, cini, duvak, kinadesen, uzay, karinca, neon, okyanus,
             plak, kitap, polaroid, vitray, kahve, ferman, bohca, tepsi, kale, dino, piksel, hediye,
             saat, fener, bilet, origami, kafes, yildiz, kilit, oya, ayna, nar, kandil, cizgi, tren, sihir, dondurma,
-            maske, pelerin, yildizkiz, robot];
+            maske, pelerin, yildizkiz, robot,
+            e5Cinsiyet, e5Leylek, e5Dis, e5Mevlit, e5Besik, e5Kep, e5Diploma, e5Tahta, e5Yillik, e5Madalya, e5Bayrak, e5Kunye, e5Askermektup, e5Kamuflaj, e5Davul, e5Makas, e5Tabela, e5Kepenk, e5Gala, e5Lansman];
     }
 }

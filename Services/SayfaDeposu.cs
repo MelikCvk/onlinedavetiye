@@ -39,11 +39,18 @@ public sealed class SayfaDeposu
             _liste = [.. _liste, .. YasalSayfalar.Liste().Where(s => !kodlar.Contains(s.Kod))];
             okunan = null;
         }
+        if (File.Exists(_dosya) && mevcut < 4)
+        {
+            // Sürüm 4: bebek, mezuniyet, asker uğurlama ve açılış sayfaları (silinmiş eski sayfalar geri gelmez)
+            var kodlar = _liste.Select(s => s.Kod).ToHashSet();
+            _liste = [.. _liste, .. SeoSayfalari.Liste().Where(s => s.Sira >= 15 && !kodlar.Contains(s.Kod))];
+            okunan = null;
+        }
         if (okunan is null) Yaz();
         if (mevcut < Surum) File.WriteAllText(surumDosyasi, Surum.ToString());
     }
 
-    public const int Surum = 3;
+    public const int Surum = 4;
 
     public IReadOnlyList<SiteSayfa> Hepsi() => Volatile.Read(ref _liste).OrderBy(s => s.Sira).ThenBy(s => s.Baslik).ToList();
     public IReadOnlyList<SiteSayfa> Yayinda() => Hepsi().Where(s => s.Yayinda).ToList();

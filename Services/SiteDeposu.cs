@@ -38,6 +38,7 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
             if (l.Adres.Contains("cevikpos.com/#iletisim", StringComparison.OrdinalIgnoreCase)) { l.Adres = "/bilgi-al"; if (l.Ad == "İletişim") l.Ad = "Bilgi al"; }
         if (s.SayfaBasligi == SiteVarsayilan.EskiBaslik) s.SayfaBasligi = SiteVarsayilan.Baslik;
         if (s.HeroRozet == SiteVarsayilan.EskiRozet) s.HeroRozet = SiteVarsayilan.Rozet;
+        if (s.SayfaAciklamasi == SiteVarsayilan.EskiAciklama) s.SayfaAciklamasi = SiteVarsayilan.Aciklama;
         if (s.IletisimYontemi is not ("whatsapp" or "form")) s.IletisimYontemi = "whatsapp";
         YeniDemolariEkle(s);
         VeriSorumlusunuDoldur(s);
@@ -70,8 +71,17 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
         [
             ("Sünnet", "ornek-sunnet-pelerin"),
             ("Doğum Günü", "ornek-dogumgunu-maske, ornek-dogumgunu-yildizkiz, ornek-dogumgunu-robot")
+        ],
+        [
+            ("Bebek", "ornek-bebek-cinsiyet, ornek-bebek-leylek, ornek-bebek-dis, ornek-bebek-mevlit, ornek-bebek-besik"),
+            ("Mezuniyet", "ornek-mezuniyet-kep, ornek-mezuniyet-diploma, ornek-mezuniyet-tahta, ornek-mezuniyet-yillik, ornek-mezuniyet-madalya"),
+            ("Asker Uğurlama", "ornek-asker-bayrak, ornek-asker-kunye, ornek-asker-mektup, ornek-asker-kamuflaj, ornek-asker-davul"),
+            ("Açılış & Kurumsal", "ornek-acilis-makas, ornek-acilis-tabela, ornek-acilis-kepenk, ornek-kurumsal-gala, ornek-kurumsal-lansman")
         ]
     ];
+
+    /// <summary>Sonradan eklenen davet türleri: vitrinde kategorisi yoksa bir kez oluşturulur (panelden silinirse geri gelmez).</summary>
+    private static readonly HashSet<string> _yeniKategoriler = new(StringComparer.OrdinalIgnoreCase) { "Bebek", "Mezuniyet", "Asker Uğurlama", "Açılış & Kurumsal" };
 
     private static void YeniDemolariEkle(SiteIcerik s)
     {
@@ -79,7 +89,12 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
             foreach (var (ad, kodlar) in _demoPaketleri[surum])
             {
                 var k = s.Kategoriler.FirstOrDefault(x => string.Equals(x.Ad.Trim(), ad, StringComparison.OrdinalIgnoreCase));
-                if (k is null) continue;
+                if (k is null)
+                {
+                    if (!_yeniKategoriler.Contains(ad)) continue;
+                    k = new SiteKategori { Ad = ad, Kodlar = "" };
+                    s.Kategoriler.Add(k);
+                }
                 var mevcut = k.Kodlar.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList();
                 foreach (var kod in kodlar.Split(", "))
                     if (!mevcut.Contains(kod, StringComparer.OrdinalIgnoreCase)) mevcut.Add(kod);

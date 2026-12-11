@@ -1,0 +1,115 @@
+@model DavetiyeWeb.Pages.DavetiyeGorunumu
+@* Beşinci ek koleksiyon (bebek, mezuniyet, asker uğurlama, açılış & kurumsal): açılış sahneleri — yalnızca Stiller.Ek5 düzenlerinde çağrılır *@
+@{
+    var d = Model.D;
+    var ilk = $"{d.Isim1.Trim().FirstOrDefault()}".ToUpper(Gorunum.Tr);
+    var kelimeler = d.Isim1.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+    var ad = kelimeler.FirstOrDefault(x => !x.EndsWith('.')) ?? kelimeler.FirstOrDefault() ?? "";
+    var kunyeAd = new string(ad.ToUpper(Gorunum.Tr).Take(10).ToArray());
+    var rozet = Ek5Cizim.Rozet(d.Stil, d.Tarih);
+}
+@switch (d.Stil)
+{
+    case "leylek":
+        <div class="e5-zemin e5-bulut" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        break;
+    case "dis":
+        <div class="e5-zemin" aria-hidden="true"><span class="e5-isin"></span></div>
+        break;
+    case "mevlit":
+        <div class="e5-zemin e5-yildizlar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        break;
+    case "besik":
+        <div class="e5-zemin e5-yildizlar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        break;
+    case "kep":
+        <div class="e5-zemin e5-yildizlar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        break;
+    case "madalya":
+        <div class="e5-zemin" aria-hidden="true"><span class="e5-isin"></span></div>
+        break;
+    case "bayrak":
+        <div class="e5-zemin e5-bulut" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        break;
+    case "kunye":
+        <div class="e5-zemin e5-yildizlar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        break;
+    case "kamuflaj":
+        <div class="e5-zemin" aria-hidden="true"><i class="km-kapi"></i><i class="km-kapi"></i></div>
+        break;
+    case "gala":
+        <div class="e5-zemin" aria-hidden="true"><i class="gl-isik"></i><i class="gl-isik"></i><div class="gl-flas"><i></i><i></i><i></i><i></i><i></i><i></i></div><i class="gl-patlama"></i></div>
+        break;
+    case "lansman":
+        <div class="e5-zemin e5-yildizlar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        break;
+}
+<div class="e5-sahne e5-@d.Stil" aria-hidden="true">
+    @switch (d.Stil)
+    {
+        case "cinsiyet":
+            @Html.Raw(Ek5Cizim.Svg("cinsiyet"))<div class="e5-patla" style="--pg:.25s"><i style="--x:139px;--y:-21px;--r:-521deg;--c:#ff8fb1"></i><i style="--x:78px;--y:5px;--r:-227deg;--c:#7cc4ff"></i><i style="--x:83px;--y:20px;--r:-412deg;--c:#ffffff"></i><i style="--x:102px;--y:72px;--r:-318deg;--c:#ff8fb1"></i><i style="--x:55px;--y:72px;--r:489deg;--c:#7cc4ff"></i><i style="--x:16px;--y:96px;--r:198deg;--c:#ffffff"></i><i style="--x:-30px;--y:116px;--r:-341deg;--c:#ff8fb1"></i><i style="--x:-72px;--y:89px;--r:-205deg;--c:#7cc4ff"></i><i style="--x:-58px;--y:47px;--r:-410deg;--c:#ffffff"></i><i style="--x:-125px;--y:38px;--r:467deg;--c:#ff8fb1"></i><i style="--x:-119px;--y:27px;--r:-517deg;--c:#7cc4ff"></i><i style="--x:-86px;--y:-31px;--r:418deg;--c:#ffffff"></i><i style="--x:-142px;--y:-72px;--r:374deg;--c:#ff8fb1"></i><i style="--x:-103px;--y:-87px;--r:183deg;--c:#7cc4ff"></i><i style="--x:-67px;--y:-102px;--r:452deg;--c:#ffffff"></i><i style="--x:-45px;--y:-81px;--r:218deg;--c:#ff8fb1"></i><i style="--x:6px;--y:-130px;--r:325deg;--c:#7cc4ff"></i><i style="--x:12px;--y:-147px;--r:-450deg;--c:#ffffff"></i><i style="--x:30px;--y:-114px;--r:354deg;--c:#ff8fb1"></i><i style="--x:56px;--y:-91px;--r:397deg;--c:#7cc4ff"></i><i style="--x:74px;--y:-62px;--r:-280deg;--c:#ffffff"></i><i style="--x:92px;--y:-53px;--r:-467deg;--c:#ff8fb1"></i></div>
+            break;
+        case "leylek":
+            <div class="lk-govde">@Html.Raw(Ek5Cizim.Svg("leylek"))</div>
+            break;
+        case "dis":
+            @Html.Raw(Ek5Cizim.Svg("dis"))<div class="e5-patla" style="--pg:.35s"><i style="--x:158px;--y:5px;--r:-219deg;--c:#ffd166"></i><i style="--x:79px;--y:11px;--r:-487deg;--c:#ffffff"></i><i style="--x:81px;--y:33px;--r:-327deg;--c:#d4943a"></i><i style="--x:61px;--y:85px;--r:-247deg;--c:#ffd166"></i><i style="--x:27px;--y:105px;--r:341deg;--c:#ffffff"></i><i style="--x:-57px;--y:54px;--r:-370deg;--c:#d4943a"></i><i style="--x:-122px;--y:62px;--r:397deg;--c:#ffd166"></i><i style="--x:-116px;--y:43px;--r:386deg;--c:#ffffff"></i><i style="--x:-114px;--y:-33px;--r:-370deg;--c:#d4943a"></i><i style="--x:-116px;--y:-44px;--r:-414deg;--c:#ffd166"></i><i style="--x:-82px;--y:-115px;--r:312deg;--c:#ffffff"></i><i style="--x:-35px;--y:-146px;--r:-272deg;--c:#d4943a"></i><i style="--x:-16px;--y:-89px;--r:222deg;--c:#ffd166"></i><i style="--x:55px;--y:-93px;--r:384deg;--c:#ffffff"></i><i style="--x:51px;--y:-75px;--r:465deg;--c:#d4943a"></i><i style="--x:103px;--y:-71px;--r:-270deg;--c:#ffd166"></i></div>
+            break;
+        case "mevlit":
+            <span class="mv-isik"></span>@Html.Raw(Ek5Cizim.Svg("mevlit"))
+            break;
+        case "besik":
+            @Html.Raw(Ek5Cizim.Svg("besik"))<div class="e5-patla" style="--pg:.3s"><i style="--x:147px;--y:-34px;--r:508deg;--c:#ffe08a"></i><i style="--x:118px;--y:32px;--r:369deg;--c:#ffd1df"></i><i style="--x:106px;--y:61px;--r:327deg;--c:#ffffff"></i><i style="--x:38px;--y:55px;--r:-293deg;--c:#ffe08a"></i><i style="--x:-4px;--y:77px;--r:499deg;--c:#ffd1df"></i><i style="--x:-28px;--y:51px;--r:-323deg;--c:#ffffff"></i><i style="--x:-69px;--y:43px;--r:392deg;--c:#ffe08a"></i><i style="--x:-117px;--y:7px;--r:-235deg;--c:#ffd1df"></i><i style="--x:-88px;--y:-10px;--r:531deg;--c:#ffffff"></i><i style="--x:-153px;--y:-61px;--r:395deg;--c:#ffe08a"></i><i style="--x:-73px;--y:-73px;--r:-349deg;--c:#ffd1df"></i><i style="--x:-55px;--y:-125px;--r:-417deg;--c:#ffffff"></i><i style="--x:-8px;--y:-96px;--r:230deg;--c:#ffe08a"></i><i style="--x:54px;--y:-130px;--r:-403deg;--c:#ffd1df"></i><i style="--x:68px;--y:-103px;--r:-388deg;--c:#ffffff"></i><i style="--x:90px;--y:-48px;--r:396deg;--c:#ffe08a"></i></div>
+            break;
+        case "kep":
+            <span class="kp-kep k2">@Html.Raw(Ek5Cizim.Svg("kep"))</span><span class="kp-kep k3">@Html.Raw(Ek5Cizim.Svg("kep"))</span><span class="kp-kep k1">@Html.Raw(Ek5Cizim.Svg("kep"))</span><div class="e5-patla" style="--pg:.15s"><i style="--x:143px;--y:-39px;--r:417deg;--c:#e9c46a"></i><i style="--x:151px;--y:23px;--r:236deg;--c:#ffffff"></i><i style="--x:85px;--y:19px;--r:364deg;--c:#2b3270"></i><i style="--x:79px;--y:93px;--r:465deg;--c:#e9c46a"></i><i style="--x:68px;--y:88px;--r:-502deg;--c:#ffffff"></i><i style="--x:17px;--y:64px;--r:312deg;--c:#2b3270"></i><i style="--x:-39px;--y:99px;--r:-399deg;--c:#e9c46a"></i><i style="--x:-40px;--y:61px;--r:521deg;--c:#ffffff"></i><i style="--x:-61px;--y:43px;--r:206deg;--c:#2b3270"></i><i style="--x:-114px;--y:64px;--r:-411deg;--c:#e9c46a"></i><i style="--x:-78px;--y:8px;--r:-286deg;--c:#ffffff"></i><i style="--x:-144px;--y:2px;--r:-433deg;--c:#2b3270"></i><i style="--x:-151px;--y:-61px;--r:-390deg;--c:#e9c46a"></i><i style="--x:-59px;--y:-68px;--r:-284deg;--c:#ffffff"></i><i style="--x:-77px;--y:-94px;--r:-206deg;--c:#2b3270"></i><i style="--x:-50px;--y:-137px;--r:487deg;--c:#e9c46a"></i><i style="--x:-10px;--y:-139px;--r:438deg;--c:#ffffff"></i><i style="--x:-3px;--y:-92px;--r:313deg;--c:#2b3270"></i><i style="--x:48px;--y:-83px;--r:-352deg;--c:#e9c46a"></i><i style="--x:87px;--y:-130px;--r:392deg;--c:#ffffff"></i><i style="--x:132px;--y:-97px;--r:461deg;--c:#2b3270"></i><i style="--x:126px;--y:-56px;--r:-234deg;--c:#e9c46a"></i></div>
+            break;
+        case "diploma":
+            @Html.Raw(Ek5Cizim.Svg("diploma"))<div class="dp-kagit"><small>DİPLOMA</small><b style="font-size:@(d.Isim1.Length > 14 ? 25 : d.Isim1.Length > 9 ? 29 : 36)px">@d.Isim1</b><em>@d.Tarih.Year</em><i></i></div>
+            break;
+        case "tahta":
+            @Html.Raw(Ek5Cizim.Svg("tahta"))<span class="th-yazi">Mezun oldum!</span><div class="e5-patla" style="--pg:.15s"><i style="--x:154px;--y:6px;--r:-291deg;--c:#f4f1e6"></i><i style="--x:128px;--y:14px;--r:-284deg;--c:#ffe08a"></i><i style="--x:117px;--y:51px;--r:-257deg;--c:#ffffff"></i><i style="--x:64px;--y:69px;--r:366deg;--c:#f4f1e6"></i><i style="--x:23px;--y:105px;--r:-471deg;--c:#ffe08a"></i><i style="--x:-73px;--y:95px;--r:510deg;--c:#ffffff"></i><i style="--x:-57px;--y:46px;--r:-239deg;--c:#f4f1e6"></i><i style="--x:-115px;--y:6px;--r:453deg;--c:#ffe08a"></i><i style="--x:-90px;--y:-19px;--r:-354deg;--c:#ffffff"></i><i style="--x:-72px;--y:-56px;--r:292deg;--c:#f4f1e6"></i><i style="--x:-77px;--y:-75px;--r:434deg;--c:#ffe08a"></i><i style="--x:-21px;--y:-99px;--r:540deg;--c:#ffffff"></i><i style="--x:7px;--y:-147px;--r:472deg;--c:#f4f1e6"></i><i style="--x:70px;--y:-108px;--r:221deg;--c:#ffe08a"></i><i style="--x:56px;--y:-84px;--r:-479deg;--c:#ffffff"></i><i style="--x:94px;--y:-49px;--r:-530deg;--c:#f4f1e6"></i></div>
+            break;
+        case "yillik":
+            <div class="yl-sayfa"><div class="yl-foto"><b>@ilk</b></div><span>Hep böyle gül! ♥</span><span>Sınıfın yıldızı ★</span><span>Asla değişme :)</span></div>@Html.Raw(Ek5Cizim.Svg("yillik"))
+            break;
+        case "madalya":
+            <span class="md-isik"></span>@Html.Raw(Ek5Cizim.Svg("madalya"))<div class="e5-patla" style="--pg:.5s"><i style="--x:104px;--y:-3px;--r:498deg;--c:#ffd84a"></i><i style="--x:92px;--y:19px;--r:180deg;--c:#ffffff"></i><i style="--x:118px;--y:61px;--r:412deg;--c:#9b1d2a"></i><i style="--x:74px;--y:56px;--r:-317deg;--c:#ffd84a"></i><i style="--x:23px;--y:69px;--r:441deg;--c:#ffffff"></i><i style="--x:-37px;--y:85px;--r:265deg;--c:#9b1d2a"></i><i style="--x:-61px;--y:51px;--r:-285deg;--c:#ffd84a"></i><i style="--x:-106px;--y:40px;--r:270deg;--c:#ffffff"></i><i style="--x:-93px;--y:-1px;--r:450deg;--c:#9b1d2a"></i><i style="--x:-116px;--y:-1px;--r:-479deg;--c:#ffd84a"></i><i style="--x:-107px;--y:-63px;--r:481deg;--c:#ffffff"></i><i style="--x:-73px;--y:-71px;--r:-343deg;--c:#9b1d2a"></i><i style="--x:-59px;--y:-108px;--r:430deg;--c:#ffd84a"></i><i style="--x:-11px;--y:-133px;--r:399deg;--c:#ffffff"></i><i style="--x:38px;--y:-104px;--r:440deg;--c:#9b1d2a"></i><i style="--x:101px;--y:-120px;--r:-487deg;--c:#ffd84a"></i><i style="--x:105px;--y:-96px;--r:275deg;--c:#ffffff"></i><i style="--x:124px;--y:-76px;--r:263deg;--c:#9b1d2a"></i></div>
+            break;
+        case "bayrak":
+            @Html.Raw(Ek5Cizim.Svg("bayrak"))<div class="e5-patla" style="--pg:.2s"><i style="--x:98px;--y:-13px;--r:-531deg;--c:#e30a17"></i><i style="--x:107px;--y:22px;--r:413deg;--c:#ffffff"></i><i style="--x:99px;--y:37px;--r:-236deg;--c:#c8102e"></i><i style="--x:50px;--y:41px;--r:496deg;--c:#e30a17"></i><i style="--x:33px;--y:101px;--r:382deg;--c:#ffffff"></i><i style="--x:-43px;--y:82px;--r:356deg;--c:#c8102e"></i><i style="--x:-62px;--y:97px;--r:180deg;--c:#e30a17"></i><i style="--x:-99px;--y:55px;--r:226deg;--c:#ffffff"></i><i style="--x:-118px;--y:36px;--r:500deg;--c:#c8102e"></i><i style="--x:-165px;--y:-17px;--r:440deg;--c:#e30a17"></i><i style="--x:-150px;--y:-73px;--r:356deg;--c:#ffffff"></i><i style="--x:-59px;--y:-77px;--r:470deg;--c:#c8102e"></i><i style="--x:-61px;--y:-126px;--r:-236deg;--c:#e30a17"></i><i style="--x:-16px;--y:-130px;--r:-281deg;--c:#ffffff"></i><i style="--x:18px;--y:-123px;--r:458deg;--c:#c8102e"></i><i style="--x:88px;--y:-112px;--r:430deg;--c:#e30a17"></i><i style="--x:120px;--y:-111px;--r:243deg;--c:#ffffff"></i><i style="--x:127px;--y:-40px;--r:509deg;--c:#c8102e"></i></div>
+            break;
+        case "kunye":
+            <div class="ku-govde">@Html.Raw(Ek5Cizim.Svg("kunye"))<span class="ku-yazi" style="--fs:@(kunyeAd.Length > 7 ? 17 : 22)px">@for (var i = 0; i < kunyeAd.Length; i++) {<i style="--i:@i">@kunyeAd[i]</i>}</span></div>
+            break;
+        case "askermektup":
+            <div class="am-mektup">Canım <b>@ad</b>,<br>yolun açık, bahtın açık olsun! ♥</div><div class="am-zarf">@Html.Raw(Ek5Cizim.Svg("askermektup"))</div>
+            break;
+        case "kamuflaj":
+            @Html.Raw(Ek5Cizim.Svg("kamuflaj"))
+            break;
+        case "davul":
+            @Html.Raw(Ek5Cizim.Svg("davul"))<div class="dv-notalar"><i style="--l:60%;--d:0.0s;--x:-43px;--r:25deg">♪</i><i style="--l:20%;--d:-0.4s;--x:15px;--r:-24deg">♫</i><i style="--l:33%;--d:-0.8s;--x:34px;--r:-39deg">♬</i><i style="--l:18%;--d:-1.2s;--x:-25px;--r:8deg">♩</i><i style="--l:56%;--d:-1.6s;--x:8px;--r:40deg">♪</i><i style="--l:53%;--d:-2.0s;--x:9px;--r:-15deg">♫</i></div><div class="e5-patla" style="--pg:.2s"><i style="--x:85px;--y:-24px;--r:-442deg;--c:#ffd166"></i><i style="--x:132px;--y:8px;--r:-283deg;--c:#f4ead5"></i><i style="--x:88px;--y:48px;--r:417deg;--c:#ffffff"></i><i style="--x:39px;--y:106px;--r:457deg;--c:#ffd166"></i><i style="--x:-26px;--y:97px;--r:263deg;--c:#f4ead5"></i><i style="--x:-37px;--y:50px;--r:-449deg;--c:#ffffff"></i><i style="--x:-73px;--y:61px;--r:471deg;--c:#ffd166"></i><i style="--x:-87px;--y:5px;--r:512deg;--c:#f4ead5"></i><i style="--x:-133px;--y:-37px;--r:538deg;--c:#ffffff"></i><i style="--x:-122px;--y:-56px;--r:309deg;--c:#ffd166"></i><i style="--x:-120px;--y:-90px;--r:-253deg;--c:#f4ead5"></i><i style="--x:-23px;--y:-91px;--r:-519deg;--c:#ffffff"></i><i style="--x:21px;--y:-149px;--r:-485deg;--c:#ffd166"></i><i style="--x:62px;--y:-119px;--r:380deg;--c:#f4ead5"></i><i style="--x:53px;--y:-77px;--r:-339deg;--c:#ffffff"></i><i style="--x:75px;--y:-50px;--r:-208deg;--c:#ffd166"></i></div>
+            break;
+        case "makas":
+            <div class="mk-kurdele"><i></i><i></i></div>@Html.Raw(Ek5Cizim.Svg("makas"))<div class="e5-patla" style="--pg:.25s"><i style="--x:159px;--y:-47px;--r:494deg;--c:#d4a537"></i><i style="--x:112px;--y:1px;--r:272deg;--c:#d62839"></i><i style="--x:123px;--y:72px;--r:-350deg;--c:#ffffff"></i><i style="--x:59px;--y:48px;--r:-540deg;--c:#d4a537"></i><i style="--x:81px;--y:98px;--r:-422deg;--c:#d62839"></i><i style="--x:40px;--y:84px;--r:-182deg;--c:#ffffff"></i><i style="--x:-10px;--y:70px;--r:281deg;--c:#d4a537"></i><i style="--x:-58px;--y:53px;--r:-321deg;--c:#d62839"></i><i style="--x:-87px;--y:46px;--r:379deg;--c:#ffffff"></i><i style="--x:-61px;--y:29px;--r:-428deg;--c:#d4a537"></i><i style="--x:-80px;--y:9px;--r:421deg;--c:#d62839"></i><i style="--x:-134px;--y:-1px;--r:-375deg;--c:#ffffff"></i><i style="--x:-100px;--y:-35px;--r:383deg;--c:#d4a537"></i><i style="--x:-117px;--y:-92px;--r:-293deg;--c:#d62839"></i><i style="--x:-67px;--y:-89px;--r:-468deg;--c:#ffffff"></i><i style="--x:-46px;--y:-116px;--r:-289deg;--c:#d4a537"></i><i style="--x:-36px;--y:-115px;--r:513deg;--c:#d62839"></i><i style="--x:28px;--y:-121px;--r:198deg;--c:#ffffff"></i><i style="--x:29px;--y:-85px;--r:375deg;--c:#d4a537"></i><i style="--x:61px;--y:-103px;--r:467deg;--c:#d62839"></i><i style="--x:96px;--y:-85px;--r:199deg;--c:#ffffff"></i><i style="--x:140px;--y:-52px;--r:-346deg;--c:#d4a537"></i></div>
+            break;
+        case "tabela":
+            @Html.Raw(Ek5Cizim.Svg("tabela"))<div class="tb-neon"><b>Açıldık!</b><small>HOŞ GELDİNİZ</small></div>
+            break;
+        case "kepenk":
+            @Html.Raw(Ek5Cizim.Svg("kepenk"))<span class="kpk-isik"></span><span class="kpk-ad">@d.Isim1</span><div class="e5-patla" style="--pg:1s"><i style="--x:147px;--y:-1px;--r:-481deg;--c:#d62839"></i><i style="--x:111px;--y:-3px;--r:477deg;--c:#ffd166"></i><i style="--x:67px;--y:39px;--r:-211deg;--c:#ffffff"></i><i style="--x:67px;--y:87px;--r:-219deg;--c:#d62839"></i><i style="--x:10px;--y:74px;--r:318deg;--c:#ffd166"></i><i style="--x:-44px;--y:111px;--r:-233deg;--c:#ffffff"></i><i style="--x:-83px;--y:79px;--r:509deg;--c:#d62839"></i><i style="--x:-94px;--y:62px;--r:429deg;--c:#ffd166"></i><i style="--x:-88px;--y:6px;--r:-292deg;--c:#ffffff"></i><i style="--x:-88px;--y:-19px;--r:-532deg;--c:#d62839"></i><i style="--x:-106px;--y:-40px;--r:-200deg;--c:#ffd166"></i><i style="--x:-91px;--y:-103px;--r:-432deg;--c:#ffffff"></i><i style="--x:-63px;--y:-115px;--r:-415deg;--c:#d62839"></i><i style="--x:-2px;--y:-137px;--r:-497deg;--c:#ffd166"></i><i style="--x:27px;--y:-92px;--r:-512deg;--c:#ffffff"></i><i style="--x:50px;--y:-81px;--r:-273deg;--c:#d62839"></i><i style="--x:98px;--y:-70px;--r:407deg;--c:#ffd166"></i><i style="--x:145px;--y:-78px;--r:426deg;--c:#ffffff"></i></div>
+            break;
+        case "gala":
+            @Html.Raw(Ek5Cizim.Svg("gala"))<div class="e5-patla" style="--pg:.6s"><i style="--x:96px;--y:-18px;--r:358deg;--c:#d4af37"></i><i style="--x:81px;--y:6px;--r:460deg;--c:#fff4c4"></i><i style="--x:81px;--y:65px;--r:526deg;--c:#ffffff"></i><i style="--x:88px;--y:88px;--r:-394deg;--c:#d4af37"></i><i style="--x:25px;--y:61px;--r:-390deg;--c:#fff4c4"></i><i style="--x:-23px;--y:58px;--r:-388deg;--c:#ffffff"></i><i style="--x:-45px;--y:47px;--r:-537deg;--c:#d4af37"></i><i style="--x:-65px;--y:42px;--r:410deg;--c:#fff4c4"></i><i style="--x:-147px;--y:3px;--r:-518deg;--c:#ffffff"></i><i style="--x:-101px;--y:-17px;--r:264deg;--c:#d4af37"></i><i style="--x:-79px;--y:-38px;--r:-431deg;--c:#fff4c4"></i><i style="--x:-70px;--y:-58px;--r:-535deg;--c:#ffffff"></i><i style="--x:-70px;--y:-105px;--r:-340deg;--c:#d4af37"></i><i style="--x:-30px;--y:-102px;--r:287deg;--c:#fff4c4"></i><i style="--x:18px;--y:-121px;--r:476deg;--c:#ffffff"></i><i style="--x:54px;--y:-143px;--r:336deg;--c:#d4af37"></i><i style="--x:115px;--y:-76px;--r:302deg;--c:#fff4c4"></i><i style="--x:132px;--y:-37px;--r:-269deg;--c:#ffffff"></i></div>
+            break;
+        case "lansman":
+            @Html.Raw(Ek5Cizim.Svg("lansman"))<div class="ln-sayac"><b>3</b><b>2</b><b>1</b></div><div class="e5-patla"><i style="--x:110px;--y:-30px;--r:-364deg;--c:#bde0ff"></i><i style="--x:102px;--y:20px;--r:523deg;--c:#c77dff"></i><i style="--x:106px;--y:53px;--r:316deg;--c:#ffffff"></i><i style="--x:92px;--y:69px;--r:400deg;--c:#bde0ff"></i><i style="--x:69px;--y:95px;--r:-463deg;--c:#c77dff"></i><i style="--x:3px;--y:54px;--r:404deg;--c:#ffffff"></i><i style="--x:-38px;--y:95px;--r:-467deg;--c:#bde0ff"></i><i style="--x:-69px;--y:72px;--r:424deg;--c:#c77dff"></i><i style="--x:-80px;--y:48px;--r:200deg;--c:#ffffff"></i><i style="--x:-145px;--y:43px;--r:-434deg;--c:#bde0ff"></i><i style="--x:-131px;--y:-26px;--r:-306deg;--c:#c77dff"></i><i style="--x:-127px;--y:-53px;--r:-456deg;--c:#ffffff"></i><i style="--x:-83px;--y:-91px;--r:-310deg;--c:#bde0ff"></i><i style="--x:-96px;--y:-101px;--r:-325deg;--c:#c77dff"></i><i style="--x:-44px;--y:-139px;--r:259deg;--c:#ffffff"></i><i style="--x:-16px;--y:-89px;--r:435deg;--c:#bde0ff"></i><i style="--x:22px;--y:-155px;--r:197deg;--c:#c77dff"></i><i style="--x:103px;--y:-105px;--r:391deg;--c:#ffffff"></i><i style="--x:80px;--y:-90px;--r:-308deg;--c:#bde0ff"></i><i style="--x:84px;--y:-30px;--r:330deg;--c:#c77dff"></i></div>
+            break;
+    }
+    @if (rozet.Length > 0)
+    {
+        <span class="e5-rozet">@rozet</span>
+    }
+</div>

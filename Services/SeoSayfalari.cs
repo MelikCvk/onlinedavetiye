@@ -58,7 +58,31 @@ public static class SeoSayfalari
             "Çocuk ve yetişkin doğum günleri için müzikli online davetiye. Linki paylaşın, kimlerin geleceğini görün.",
             "Doğum günü partiniz için eğlenceli, fotoğraflı ve müzikli bir davetiye. **Online doğum günü davetiyesi** ile davetlilerinizi bir link ile çağırın; kaç kişinin geleceğini önceden bilin.\n\n" +
             OrtakOzellikler + NasilCalisir +
-            "[Örnek doğum günü davetiyesini açın](/ornek-dogumgunu).")
+            "[Örnek doğum günü davetiyesini açın](/ornek-dogumgunu)."),
+
+        Sayfa(15, "Online Bebek Davetiyesi", "online-bebek-davetiyesi", "Baby shower, cinsiyet partisi ve mevlit davetiyesi",
+            "Baby shower, cinsiyet partisi, diş buğdayı ve bebek mevlidi için müzikli online davetiye. Linki paylaşın, katılımı takip edin.",
+            "Minik misafiriniz için hazırladığınız her kutlamaya yakışan bir davetiye. **Online bebek davetiyesi** ile baby shower, cinsiyet partisi, diş buğdayı, hoş geldin bebek ya da mevlit davetinizi tek linkle duyurun; leylekli, balonlu, beşikli animasyonlu tasarımlar arasından seçin.\n\n" +
+            OrtakOzellikler + NasilCalisir +
+            "[Örnek bebek davetiyesini açın](/ornek-bebek-leylek)."),
+
+        Sayfa(16, "Online Mezuniyet Davetiyesi", "online-mezuniyet-davetiyesi", "Dijital mezuniyet ve balo davetiyesi",
+            "Mezuniyet töreni, kutlama yemeği ve balo için müzikli online davetiye. Kep atmalı, diplomalı animasyonlu tasarımlar.",
+            "Yılların emeğini sevdiklerinizle kutlayın. **Online mezuniyet davetiyesi** ile ilkokuldan üniversiteye her mezuniyet için tören, kutlama yemeği ya da balo davetinizi tek linkte paylaşın; kep atmalı, diplomalı, kara tahtalı tasarımlarla misafirlerinizi şaşırtın.\n\n" +
+            OrtakOzellikler + NasilCalisir +
+            "[Örnek mezuniyet davetiyesini açın](/ornek-mezuniyet-kep)."),
+
+        Sayfa(17, "Online Asker Uğurlama Davetiyesi", "online-asker-ugurlama-davetiyesi", "Dijital asker uğurlama davetiyesi",
+            "Asker uğurlama yemeği ve kınası için ay yıldızlı, müzikli online davetiye. Konum, saat ve katılım tek linkte.",
+            "Vatan görevine uğurlayacağınız askeriniz için anlamlı bir davetiye. **Online asker uğurlama davetiyesi** ile uğurlama yemeğinin ya da asker kınasının saatini, mekânını ve programını akraba ve dostlarınıza tek linkle iletin; ay yıldızlı bayrak, künye, asker mektubu ve davul zurna tasarımları arasından seçin.\n\n" +
+            OrtakOzellikler + NasilCalisir +
+            "[Örnek asker uğurlama davetiyesini açın](/ornek-asker-bayrak)."),
+
+        Sayfa(18, "Online Açılış ve Kurumsal Davetiye", "online-acilis-davetiyesi", "Dükkân açılışı, gala ve lansman davetiyesi",
+            "İşyeri açılışı, gala gecesi ve ürün lansmanı için animasyonlu online kurumsal davetiye. Katılımı tek ekrandan takip edin.",
+            "Yeni işyerinizin açılışını ya da şirketinizin gala ve lansman etkinliğini profesyonel bir davetiyeyle duyurun. **Online açılış davetiyesi** kurdele kesimi, kepenk açılışı, neon tabela, kırmızı halı ve 3-2-1 lansman sahneleriyle açılır; misafir listenizi ve katılımı tek ekrandan yönetirsiniz.\n\n" +
+            OrtakOzellikler + NasilCalisir +
+            "[Örnek açılış davetiyesini açın](/ornek-acilis-makas).")
     ];
 
     private static SiteSayfa Sayfa(int sira, string baslik, string kod, string ust, string ozet, string icerik) => new()

@@ -142,6 +142,14 @@ public static class Turler
             "Oğlumuzun sünnet düğününde mutluluğumuzu sizinle paylaşmak istiyoruz.", false),
         ("dogumgunu", "Doğum günü", "Doğum günü partisine davetlisiniz",
             "Yeni yaşımı sevdiklerimle kutlamak istiyorum. Sen de gel, birlikte eğlenelim!", false),
+        ("bebek", "Bebek & baby shower", "Minik misafirimizi birlikte karşılayalım",
+            "Ailemizin en yeni üyesini sevdiklerimizle birlikte karşılamak istiyoruz. Bu mutlu günümüzde sizi de aramızda görmek isteriz.", false),
+        ("mezuniyet", "Mezuniyet", "Mezuniyet kutlamasına davetlisiniz",
+            "Yılların emeği taçlanıyor! Bu gurur dolu günü sevdiklerimle birlikte kutlamak istiyorum.", false),
+        ("asker", "Asker uğurlama", "Askerimizi uğurluyoruz",
+            "Vatan görevine uğurlayacağımız aslanımız için düzenlediğimiz uğurlama yemeğinde sizleri de aramızda görmek isteriz.", false),
+        ("acilis", "Açılış & kurumsal", "Açılışımıza davetlisiniz",
+            "Yeni yolculuğumuzun ilk gününde sizleri de aramızda görmekten mutluluk duyarız.", false),
         ("diger", "Diğer", "Davetlisiniz",
             "Bu özel günümüzde sizleri de aramızda görmekten mutluluk duyarız.", false)
     ];
@@ -231,6 +239,26 @@ public static class Stiller
         ("pelerin", "İmza · Uçan Kahraman (Çocuk)", "Pelerinli kahraman bulutların arasından süzülür ve gökyüzüne fırlar."),
         ("yildizkiz", "İmza · Yıldız Kızı (Çocuk)", "Sihirli maskeli dev yıldız döner, yıldız tozuyla patlar."),
         ("robot", "İmza · Robot Kahraman (Çocuk)", "Robot parça parça birleşir, göğüs çekirdeği yanar ve roketle havalanır."),
+        ("cinsiyet", "İmza · Cinsiyet Partisi (Bebek)", "Dev soru işaretli balon patlar, pembe ve mavi konfetiler saçılır: kız mı, erkek mi?"),
+        ("leylek", "İmza · Leylek (Bebek)", "Bulutların arasından gelen leylek, gagasındaki bohçayla minik misafiri getirir."),
+        ("dis", "İmza · Diş Buğdayı (Bebek)", "Buğday kâsesinden minik diş zıplar; ilk dişin sevinci parıltılarla kutlanır."),
+        ("mevlit", "İmza · Bebek Mevlidi (Bebek)", "Altın kemerli pencerede hilal ve yıldız; ışık yayılır, gül yaprakları süzülür."),
+        ("besik", "İmza · Beşik ve Dönence (Bebek)", "Gece gökyüzünde beşik sallanır, ay ve yıldızlı dönence döner."),
+        ("kep", "İmza · Kep Atma (Mezuniyet)", "Lacivert gecede üç kep birden havaya fırlar, altın konfetiler yağar."),
+        ("diploma", "İmza · Diploma (Mezuniyet)", "Kırmızı kurdele çözülür, rulo diploma açılır ve mezunun adı belirir."),
+        ("tahta", "İmza · Kara Tahta (Mezuniyet)", "Tebeşir kara tahtaya \"Mezun oldum!\" yazar, kep çizimi kendiliğinden belirir."),
+        ("yillik", "İmza · Okul Yıllığı (Mezuniyet)", "Lacivert yıllık açılır; içinde polaroid ve arkadaş imzaları."),
+        ("madalya", "İmza · Altın Madalya (Mezuniyet)", "Kurdeleye asılı altın madalya sallanır, döner ve ışıl ışıl parlar."),
+        ("bayrak", "İmza · Ay Yıldızlı Bayrak (Asker)", "Mavi gökyüzünde ay yıldızlı bayrak dalgalanır: \"Vatan sana emanet\"."),
+        ("kunye", "İmza · Künye (Asker)", "Çelik künyenin üzerine askerin adı harf harf basılır."),
+        ("askermektup", "İmza · Asker Mektubu (Asker)", "Kırmızı beyaz kenarlı asker mektubu açılır, içinden sevgi dolu satırlar çıkar."),
+        ("kamuflaj", "İmza · Kamuflaj (Asker)", "Kamuflaj desenli kapılar iki yana açılır, altın yıldızlı arma parlar."),
+        ("davul", "İmza · Davul Zurna (Asker)", "Davulun tokmağı vurur, notalar uçuşur: geleneksel asker uğurlaması başlar."),
+        ("makas", "İmza · Kurdele Kesimi (Açılış)", "Altın makas kırmızı kurdeleyi keser, iki yana açılır ve konfetiler yağar."),
+        ("tabela", "İmza · Neon Tabela (Açılış)", "Tuğla duvardaki neon tabela cızırdayarak yanar: işletmenin adı ve \"AÇILDIK\"."),
+        ("kepenk", "İmza · Kepenk Açılışı (Açılış)", "Çizgili tenteli dükkânın kepengi kalkar, ışıl ışıl vitrin ortaya çıkar."),
+        ("gala", "İmza · Gala Gecesi (Kurumsal)", "Kırmızı halı, kesişen spot ışıkları ve altın çerçeveli davet kartı."),
+        ("lansman", "İmza · Ürün Lansmanı (Kurumsal)", "Sahnede 3-2-1 geri sayımı, ipek örtü kalkar, ışıldayan ürün ortaya çıkar."),
     ];
 
     /// <summary>Ek koleksiyondaki düzenler: stilleri ayrı dosyadan (davetiye-ek.css) gelir.</summary>
@@ -245,6 +273,9 @@ public static class Stiller
     /// <summary>Dördüncü ek koleksiyon: süper kahramanlar (davetiye-ek4.css).</summary>
     public static bool Ek4(string? kod) => kod is "maske" or "pelerin" or "yildizkiz" or "robot";
 
+    /// <summary>Beşinci ek koleksiyon: bebek, mezuniyet, asker uğurlama, açılış &amp; kurumsal (davetiye-ek5.css).</summary>
+    public static bool Ek5(string? kod) => kod is "cinsiyet" or "leylek" or "dis" or "mevlit" or "besik" or "kep" or "diploma" or "tahta" or "yillik" or "madalya" or "bayrak" or "kunye" or "askermektup" or "kamuflaj" or "davul" or "makas" or "tabela" or "kepenk" or "gala" or "lansman";
+
     public static bool Var(string? kod) => Liste.Any(t => t.Kod == kod);
 
     /// <summary>Tam ekran, animasyon motorlu "imza" düzenleri (klasik ve kemer dışındakiler).</summary>
@@ -255,7 +286,7 @@ public static class Stiller
     {
         "gece" => "#0b1430", "botanik" => "#f4f1e8", "editoryal" => "#f2efe9", "lale" => "#3b0d18", "mektup" => "#e9dcc3", "masal" => "#fff4e8", "yuzuk" => "#fbf3ee", "sehzade" => "#0f2259", "parti" => "#1f1236", "araba" => "#1d2754", "balon" => "#2a3a78", "bogaz" => "#040922",
         "deco" => "#0d0c0a", "ege" => "#f6f3ec", "kis" => "#e9f0f7", "sampanya" => "#f7ede4", "kagit" => "#fbeee6", "kurdele" => "#fbf6ee", "cini" => "#f5f8fc", "duvak" => "#3a0710", "kinadesen" => "#f6eadb", "uzay" => "#0b0a2a", "karinca" => "#fdf4e3", "neon" => "#120d14", "okyanus" => "#0b4f6c",
-        "plak" => "#f3ece1", "kitap" => "#f5efe1", "polaroid" => "#f4f1ea", "vitray" => "#f7f4ee", "kahve" => "#f6efe6", "ferman" => "#efe3c8", "bohca" => "#2c0f3d", "tepsi" => "#f8f1e4", "kale" => "#eaf3fb", "dino" => "#f4f8e8", "piksel" => "#1a1033", "hediye" => "#fff6f8", "saat" => "#f4efe6", "fener" => "#fbf3ea", "bilet" => "#f1ece0", "origami" => "#faf1ef", "kafes" => "#f1f3ea", "yildiz" => "#f2f0ea", "kilit" => "#f7eeec", "oya" => "#f6f1e7", "ayna" => "#f7efe8", "nar" => "#f8efe6", "kandil" => "#f2efe6", "cizgi" => "#fff8e6", "tren" => "#eef6ff", "sihir" => "#f4f0fa", "dondurma" => "#fff5f7", "maske" => "#eef1f8", "pelerin" => "#eef5ff", "yildizkiz" => "#fbf1fa", "robot" => "#eef6f8", _ => null
+        "plak" => "#f3ece1", "kitap" => "#f5efe1", "polaroid" => "#f4f1ea", "vitray" => "#f7f4ee", "kahve" => "#f6efe6", "ferman" => "#efe3c8", "bohca" => "#2c0f3d", "tepsi" => "#f8f1e4", "kale" => "#eaf3fb", "dino" => "#f4f8e8", "piksel" => "#1a1033", "hediye" => "#fff6f8", "saat" => "#f4efe6", "fener" => "#fbf3ea", "bilet" => "#f1ece0", "origami" => "#faf1ef", "kafes" => "#f1f3ea", "yildiz" => "#f2f0ea", "kilit" => "#f7eeec", "oya" => "#f6f1e7", "ayna" => "#f7efe8", "nar" => "#f8efe6", "kandil" => "#f2efe6", "cizgi" => "#fff8e6", "tren" => "#eef6ff", "sihir" => "#f4f0fa", "dondurma" => "#fff5f7", "maske" => "#eef1f8", "pelerin" => "#eef5ff", "yildizkiz" => "#fbf1fa", "robot" => "#eef6f8", "cinsiyet" => "#fff7f4", "leylek" => "#f3f8fd", "dis" => "#fffaf0", "mevlit" => "#f3f1e8", "besik" => "#f6f2fb", "kep" => "#f1f2f8", "diploma" => "#f7f1e3", "tahta" => "#eef3ef", "yillik" => "#f5f2ea", "madalya" => "#f8f2ec", "bayrak" => "#f6f3f2", "kunye" => "#eef0f2", "askermektup" => "#f6f1e3", "kamuflaj" => "#f1f2ea", "davul" => "#fbf3ea", "makas" => "#fbf7ef", "tabela" => "#f6f2f4", "kepenk" => "#fbf5ec", "gala" => "#f5f2ec", "lansman" => "#f2f3f9", _ => null
     };
 }
 
