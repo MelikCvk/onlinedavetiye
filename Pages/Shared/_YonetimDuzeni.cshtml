@@ -27,8 +27,10 @@
     <title>@ViewData["Title"] · Davetiye Yönetim</title>
     <link rel="icon" href="/site-ikonu">
     <link rel="stylesheet" href="~/assets/yonetim.css" asp-append-version="true">
+    <partial name="_UygulamaBas" />
 </head>
 <body class="yonetim">
+<partial name="_UygulamaPerde" />
 <div class="duzen">
     <aside class="yan">
         <a class="yan-marka" href="/yonetim">
@@ -44,6 +46,7 @@
             }
         </nav>
         <div class="yan-alt">
+            <button type="button" class="yan-cikis" data-uygulama-yukle hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></svg><span>Uygulamayı yükle</span></button>
             <a href="/" target="_blank" rel="noopener" class="yan-site">@Ikonlar.Svg("magaza")<span>Tanıtım sayfası</span></a>
             <form method="post" asp-page="/Yonetim/Cikis">
                 <button type="submit" class="yan-cikis">@Ikonlar.Sabit(Ikonlar.OkYolu)<span>Çıkış (@User.Identity?.Name)</span></button>

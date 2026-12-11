@@ -1,0 +1,15 @@
+@* Yönetim paneli ana ekrana eklenebilen uygulama: bildirim, simgeler, iPhone/iPad açılış görselleri, perde betiği. *@
+@using U = DavetiyeWeb.Services.Uygulama
+<link rel="manifest" href="@U.ManifestAdresi">
+<meta name="theme-color" content="#0a0f24">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="@U.KisaAd">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="/uygulama/@(U.Gorsel)-apple.png">
+@foreach (var (medya, adres) in U.AcilisGorselleri())
+{
+    <link rel="apple-touch-startup-image" media="@medya" href="@adres">
+}
+<link rel="stylesheet" href="~/uygulama/uygulama.css" asp-append-version="true">
+<script src="~/uygulama/uygulama.js" asp-append-version="true" data-uygulama="@U.Kod"></script>

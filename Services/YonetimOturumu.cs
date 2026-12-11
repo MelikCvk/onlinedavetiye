@@ -14,7 +14,8 @@ public static class YonetimOturumu
             new Claim("damga", yonetici.Damga)
         ], CookieAuthenticationDefaults.AuthenticationScheme);
         return http.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(kimlik),
-            new AuthenticationProperties { IsPersistent = false });
+            // Ana ekrana eklenen uygulama kapatılıp açılınca oturum düşmesin (süre yine 8 saat, kullandıkça uzar)
+            new AuthenticationProperties { IsPersistent = true });
     }
 
     public static string Ip(HttpContext http) => http.Connection.RemoteIpAddress?.ToString() ?? "bilinmiyor";

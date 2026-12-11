@@ -187,6 +187,9 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.MapRazorPages();
 
+// Ana ekrana eklenen yönetim uygulamasının bildirimi (manifest)
+app.MapGet(Uygulama.ManifestAdresi, () => Results.Text(Uygulama.Manifest(), "application/manifest+json; charset=utf-8"));
+
 // Sekme ikonu: Site içeriği'nde logo yüklüyse o, değilse varsayılan işaret
 app.MapGet("/site-ikonu", (SiteDeposu site) =>
 {

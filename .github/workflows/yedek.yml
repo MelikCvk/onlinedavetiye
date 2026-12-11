@@ -4,9 +4,9 @@ name: Yedek (her gece)
 
 on:
   schedule:
-    - cron: '23 0 * * *'   # 03:23 (İstanbul)
-    - cron: '23 2 * * *'   # 05:23 — önceki deneme başarısızsa tekrar
-    - cron: '23 5 * * *'   # 08:23 — son deneme
+    - cron: '33 0 * * *'   # 03:33 (İstanbul)
+    - cron: '33 2 * * *'   # 05:33 — önceki deneme başarısızsa tekrar
+    - cron: '33 5 * * *'   # 08:33 — son deneme
   workflow_dispatch:
 
 concurrency:
@@ -61,7 +61,7 @@ jobs:
         run: |
           mkdir -p yedek/App_Data
           tekrar() { for i in 1 2 3; do "$@" && return 0; if [ "$i" -lt 3 ]; then echo "Deneme $i başarısız, 30 sn sonra tekrar deneniyor..."; sleep 30; fi; done; echo "::error::3 denemede de olmadı."; return 1; }
-          tekrar lftp -u "$FTP_USERNAME,$FTP_PASSWORD" -e "set ftp:ssl-force true; set ssl:verify-certificate no; set net:timeout 30; set net:max-retries 5; set net:reconnect-interval-base 10; mirror --parallel=4 $VERI_DIR yedek/App_Data; bye" "$FTP_SERVER"
+          tekrar lftp -u "$FTP_USERNAME,$FTP_PASSWORD" -e "set ftp:ssl-force true; set ssl:verify-certificate no; set net:timeout 30; set net:max-retries 5; set net:reconnect-interval-base 10; mirror --parallel=2 $VERI_DIR yedek/App_Data; bye" "$FTP_SERVER"
           adet=$(find yedek/App_Data -type f | wc -l)
           echo "Dosya: $adet, boyut: $(du -sh yedek/App_Data | cut -f1)"
           [ "$adet" -gt 0 ] || { echo "::error::App_Data boş geldi; yedek alınmadı."; exit 1; }

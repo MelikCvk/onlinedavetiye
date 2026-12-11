@@ -10,6 +10,11 @@ on:
     # Yedek iş akışları değişince site yeniden yayınlanmaz
     paths-ignore: ['.github/workflows/yedek.yml', '.github/workflows/geri-yukle.yml']
   workflow_dispatch:
+    inputs:
+      hepsi:
+        description: 'Değişmeyenler dahil bütün dosyaları yeniden yükle'
+        type: boolean
+        default: false
 
 concurrency:
   group: onlinedavetiye-yayin
@@ -94,6 +99,26 @@ jobs:
             exit 1
           fi
 
+          # Değişen dosyalar: sunucudaki yayin-ozet.txt'de son yayının dosya özetleri durur, aynı olanlar yeniden yüklenmez
+          (cd yayin && find . -type f -print0 | sort -z | xargs -0 sha256sum | sed 's|  \./|  |') > yeni-ozet.txt
+          if [ "${{ inputs.hepsi }}" = "true" ] || ! ftp -o eski-ozet.txt "ftp://$FTP_SERVER${SITE_DIR}yayin-ozet.txt" 2>/dev/null; then : > eski-ozet.txt; fi
+          comm -23 <(sort yeni-ozet.txt) <(sort eski-ozet.txt) | sed 's/^[0-9a-f]*  //' | sort > degisen.txt
+          grep '^wwwroot/' degisen.txt > statik.txt || true
+          grep -v '^wwwroot/' degisen.txt > uygulama.txt || true
+          echo "Değişen: $(wc -l < statik.txt) statik dosya, $(wc -l < uygulama.txt) uygulama dosyası (toplam $(wc -l < yeni-ozet.txt))"
+
+          # A) Görsel, stil, betik: site açıkken yüklenir (IIS bunları kilitlemez)
+          while IFS= read -r f; do yukle "yayin/$f" "${SITE_DIR}$f"; done < statik.txt
+
+          # 2) App_Data yoksa boş olarak oluştur (varsa içeriğine dokunulmaz)
+          ftp -o /dev/null --list-only -Q "*MKD ${SITE_DIR}App_Data" "ftp://$FTP_SERVER$SITE_DIR" || true
+
+          if [ ! -s uygulama.txt ]; then
+            echo "Uygulama dosyası değişmedi; site kapatılmadan yayınlandı."
+            yukle yeni-ozet.txt "${SITE_DIR}yayin-ozet.txt"
+            exit 0
+          fi
+
           # 1) Bakım sayfası: IIS uygulamayı durdurur, DLL kilitleri kalkar.
           #    Sitenin panelden ürettiği sürüm (logo, marka adı, metin) varsa o kullanılır.
           BAKIM=deploy/app_offline.htm
@@ -106,21 +131,19 @@ jobs:
           yukle "$BAKIM" "${SITE_DIR}app_offline.htm"
           sleep 10
 
-          # 2) App_Data yoksa boş olarak oluştur (varsa içeriğine dokunulmaz)
-          ftp -o /dev/null --list-only -Q "*MKD ${SITE_DIR}App_Data" "ftp://$FTP_SERVER$SITE_DIR" || true
-
-          # 3) Uygulama dosyaları; web.config en sona
-          cd yayin
-          mapfile -t dosyalar < <(find . -type f ! -name web.config | sed 's|^\./||' | sort)
+          # 3) Değişen uygulama dosyaları; web.config en sona
+          mapfile -t dosyalar < <(grep -vx 'web.config' uygulama.txt || true)
           for f in "${dosyalar[@]}"; do
-            yukle "$f" "${SITE_DIR}$f"
+            yukle "yayin/$f" "${SITE_DIR}$f"
           done
-          yukle web.config "${SITE_DIR}web.config"
+          if grep -qx 'web.config' uygulama.txt; then yukle yayin/web.config "${SITE_DIR}web.config"; fi
 
           # 4) Bakım sayfasını kaldır; site yeni sürümle açılır
           dene -o /dev/null --list-only -Q "DELE ${SITE_DIR}app_offline.htm" "ftp://$FTP_SERVER$SITE_DIR" \
             || { echo "::error::app_offline.htm silinemedi; site bakım sayfasında kaldı."; exit 1; }
-          echo "Yüklendi: ${#dosyalar[@]} dosya + web.config"
+          echo "Yüklendi: $(wc -l < statik.txt) statik + $(wc -l < uygulama.txt) uygulama dosyası"
+          # Son: bu yayının özetleri (bir sonraki yayında yalnızca değişenler yüklenir)
+          yukle yeni-ozet.txt "${SITE_DIR}yayin-ozet.txt"
 
       - name: Siteyi kontrol et
         if: steps.guncel.outputs.atla != '1'
