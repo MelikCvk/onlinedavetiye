@@ -15,7 +15,7 @@ public static class Uygulama
     public const string Slogan = "Davetiyeleriniz, cebinizde";
     public const string ManifestAdresi = "/yonetim/uygulama.webmanifest";
     /// <summary>Android açılış ekranının zemini.</summary>
-    private const string Zemin = "#7c3aed";
+    private const string Zemin = "#1d1712";
     /// <summary>Durum çubuğu: panelin koyu üst çubuğuyla aynı.</summary>
     private const string Tema = "#0a0f24";
 

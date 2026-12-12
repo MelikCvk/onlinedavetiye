@@ -23,7 +23,7 @@ html.acilis-bitiyor .acilis-perde { opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .acilis-perde .acilis-cizgi::after { animation: none; width: 100%; } }
 .acilis-qrmenu { background: linear-gradient(#292524, #0c0a09); }
 .acilis-garson { background: linear-gradient(#ea580c, #9a3412); }
-.acilis-davetiye { background: linear-gradient(#7c3aed, #a21caf); }
+.acilis-davetiye { background: linear-gradient(#2e251c, #1d1712); color: #f5ecdc; }
 .acilis-cevikpos { background: linear-gradient(#1e1b4b, #0a0f24); }
 
 /* iPhone/iPad için "Ana ekrana ekle" tarifi */
