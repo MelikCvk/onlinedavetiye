@@ -189,6 +189,25 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.MapRazorPages();
 
+// Tanıtım sitesi ana ekrana eklendiğinde (Android) kullanılan bildirim
+app.MapGet("/site.webmanifest", () => Results.Text(System.Text.Json.JsonSerializer.Serialize(new
+{
+    name = "Online Davetiye",
+    short_name = "Davetiye",
+    lang = "tr",
+    start_url = "/",
+    scope = "/",
+    display = "browser",
+    background_color = "#faf6f0",
+    theme_color = "#faf6f0",
+    icons = new object[]
+    {
+        new { src = "/uygulama/davetiye-192.png", sizes = "192x192", type = "image/png", purpose = "any" },
+        new { src = "/uygulama/davetiye-512.png", sizes = "512x512", type = "image/png", purpose = "any" },
+        new { src = "/uygulama/davetiye-maskable.png", sizes = "512x512", type = "image/png", purpose = "maskable" },
+    },
+}), "application/manifest+json; charset=utf-8"));
+
 // Ana ekrana eklenen yönetim uygulamasının bildirimi (manifest)
 app.MapGet(Uygulama.ManifestAdresi, () => Results.Text(Uygulama.Manifest(), "application/manifest+json; charset=utf-8"));
 

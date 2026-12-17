@@ -4,7 +4,7 @@
     var kok = $"{Context.Request.Scheme}://{Context.Request.Host.ToUriComponent()}";
     var ozet = Vitrin.YerTutucular(s, p.Ozet, p.Guncelleme);
     var aciklama = string.IsNullOrWhiteSpace(ozet) ? s.SayfaAciklamasi : ozet;
-    var gorsel = p.GorselYolu ?? s.PaylasimGorseli ?? "/img/paylasim-altin.png";
+    var gorsel = p.GorselYolu ?? s.PaylasimGorseli ?? "/img/paylasim-site.jpg";
     var duz = p.Baslik.Replace("*", "");
     var baslik = string.IsNullOrWhiteSpace(s.SiteAdi) ? duz : $"{duz} · {s.SiteAdi}";
 }

@@ -235,7 +235,7 @@ main > section:not(:first-child) { content-visibility: auto; contain-intrinsic-s
     .v-ust { padding-left: 40px; padding-right: 40px; }
     .v-menu { display: flex; }
     .v-hero { grid-template-columns: 1.1fr .9fr; align-items: center; gap: 40px; max-width: 1240px; margin: 0 auto; padding: 60px 40px 90px; min-height: calc(100svh - 64px); overflow: visible; }
-    .v-hero-zemin { left: -50vw; right: -50vw; }
+    .v-hero-zemin { left: calc(50% - 50vw); right: calc(50% - 50vw); overflow: hidden; }
     .v-hero-metin { text-align: left; }
     .v-hero-tek { grid-template-columns: 1fr; min-height: 70svh; }
     .v-hero-tek .v-hero-metin { text-align: center; }
@@ -337,7 +337,7 @@ a.v-iletisim-kart:hover { transform: translateY(-2px); }
     .v-paket.onerilen { transform: translateY(-10px); }
     .v-sayfa-hero { max-width: 1240px; margin: 0 auto; padding: 90px 40px 70px; }
     .v-sayfa-hero.gorselli { grid-template-columns: 1.1fr .9fr; align-items: center; text-align: left; gap: 60px; }
-    .v-sayfa-hero .v-hero-zemin { left: -50vw; right: -50vw; }
+    .v-sayfa-hero .v-hero-zemin { left: calc(50% - 50vw); right: calc(50% - 50vw); overflow: hidden; }
     .v-sayfa-hero:not(.gorselli) .v-hero-alt { margin-left: auto; }
     .v-sayfa-hero.gorselli .v-hero-alt { margin-left: 0; }
     .v-iletisim > * { flex-basis: calc((100% - 28px) / 3); }

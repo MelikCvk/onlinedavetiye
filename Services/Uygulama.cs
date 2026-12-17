@@ -10,14 +10,14 @@ public static class Uygulama
 {
     public const string Kod = "yonetim";
     public const string Gorsel = "davetiye";
-    public const string Ad = "Davetiye Yönetim";
+    public const string Ad = "Online Davetiye Yönetim";
     public const string KisaAd = "Davetiye";
     public const string Slogan = "Davetiyeleriniz, cebinizde";
     public const string ManifestAdresi = "/yonetim/uygulama.webmanifest";
     /// <summary>Android açılış ekranının zemini.</summary>
     private const string Zemin = "#1d1712";
     /// <summary>Durum çubuğu: panelin koyu üst çubuğuyla aynı.</summary>
-    private const string Tema = "#0a0f24";
+    private const string Tema = "#1d1712";
 
     private static readonly (int G, int Y, int Oran)[] Iphone =
         [(440, 956, 3), (420, 912, 3), (402, 874, 3), (430, 932, 3), (393, 852, 3), (428, 926, 3), (390, 844, 3), (375, 812, 3), (414, 896, 3), (414, 896, 2), (414, 736, 3), (375, 667, 2), (320, 568, 2)];
