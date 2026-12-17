@@ -93,6 +93,7 @@ builder.Services.AddRazorPages(o =>
         o.Conventions.AuthorizeFolder("/Yonetim");
         o.Conventions.AllowAnonymousToPage("/Yonetim/Oturum");
         o.Conventions.AllowAnonymousToPage("/Yonetim/Kurulum");
+        o.Conventions.AllowAnonymousToPage("/Yonetim/SifreYenile");
     })
     .AddMvcOptions(o =>
     {

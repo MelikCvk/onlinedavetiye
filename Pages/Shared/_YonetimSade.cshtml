@@ -1,11 +1,13 @@
+@inject AyarDeposu MarkaAyarlari
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="robots" content="noindex, nofollow">
-    <title>@ViewData["Title"] · Davetiye Yönetim</title>
+    <title>@ViewData["Title"] · @MarkaAyarlari.Oku().MarkaAdi</title>
     <link rel="icon" href="/site-ikonu">
+    <link rel="stylesheet" href="/fonts/fontlar.css">
     <link rel="stylesheet" href="~/assets/yonetim.css" asp-append-version="true">
     <partial name="_UygulamaBas" />
 </head>
@@ -14,7 +16,7 @@
 <main class="sade-kutu">
     <div class="sade-marka">
         <img src="/site-ikonu" alt="" style="object-fit:contain" width="48" height="48">
-        <div><b>ÇevikPos Davetiye</b><small>Yönetim paneli</small></div>
+        <div><b>@MarkaAyarlari.Oku().MarkaAdi</b><small>Yönetim paneli · Geliştiren ÇevikPos</small></div>
     </div>
     @RenderBody()
 </main>

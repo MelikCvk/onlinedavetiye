@@ -18,6 +18,7 @@ public sealed class VeriYollari
     public string Kok { get; }
     public string YoneticiDosyasi => Path.Combine(Kok, "yonetici.json");
     public string KurulumKoduDosyasi => Path.Combine(Kok, "kurulum-kodu.txt");
+    public string SifreYenilemeDosyasi => Path.Combine(Kok, "sifre-yenileme-kodu.txt");
     public string YuklemeKlasoru => Path.Combine(Kok, "yuklenen");
     public string DavetiyeKlasoru => Path.Combine(Kok, "davetiyeler");
     public string YanitKlasoru => Path.Combine(Kok, "yanitlar");

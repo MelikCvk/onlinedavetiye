@@ -1,0 +1,63 @@
+@page "/yonetim/sifre-yenile"
+@model DavetiyeWeb.Pages.Yonetim.SifreYenileModel
+@{
+    Layout = "_YonetimSade";
+    ViewData["Title"] = "Şifre yenileme";
+}
+<h1>Şifremi unuttum</h1>
+<p class="sade-alt">Güvenliğiniz için yenileme kodu ekranda gösterilmez; yalnızca sunucuya yazılır. Kodu sadece site dosyalarına erişebilen siz görebilirsiniz.</p>
+
+@if (Model.Hata is not null)
+{
+    <div class="uyari uyari-hata" role="alert">@Model.Hata</div>
+}
+
+<ol class="yenile-adim">
+    <li class="@(Model.KodOlusturuldu ? "tamam" : "")">
+        <b>Kod oluşturun</b>
+        @if (Model.KodOlusturuldu)
+        {
+            <span>Kod sunucuya yazıldı. 30 dakika geçerli, tek kullanımlık.</span>
+        }
+        else
+        {
+            <form method="post" asp-page-handler="Kod">
+                <button type="submit" class="d d-ana d-tam">Yenileme kodu oluştur</button>
+            </form>
+        }
+    </li>
+    <li>
+        <b>Kodu sunucudan okuyun</b>
+        <span>Plesk → Dosya Yöneticisi → <code>App_Data</code> → <code>sifre-yenileme-kodu.txt</code>. Dosyanın ilk satırı koddur; kullanıcı adınız da dosyada yazar. FTP ile de açabilirsiniz.</span>
+    </li>
+    <li>
+        <b>Yeni şifrenizi belirleyin</b>
+        @if (!Model.KodOlusturuldu)
+        {
+            <span>Kodu oluşturduktan sonra form burada açılır. Zaten bir kodunuz varsa <a href="#" onclick="document.getElementById('yenile-form').hidden=false;this.parentElement.hidden=true;return false">kodu girin</a>.</span>
+        }
+    </li>
+</ol>
+
+<form method="post" asp-page="/Yonetim/SifreYenile" class="form" id="yenile-form" hidden="@(!Model.KodOlusturuldu)">
+    <div class="alan">
+        <label for="Kod">Yenileme kodu</label>
+        <input asp-for="Kod" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="40" required>
+    </div>
+    <div class="alan">
+        <label for="KullaniciAdi">Kullanıcı adı <small>(isteğe bağlı)</small></label>
+        <input asp-for="KullaniciAdi" autocomplete="username" autocapitalize="none" maxlength="40">
+        <p class="ipucu">Boş bırakırsanız mevcut kullanıcı adınız aynen kalır.</p>
+    </div>
+    <div class="alan">
+        <label for="Sifre">Yeni şifre</label>
+        <input asp-for="Sifre" type="password" autocomplete="new-password" minlength="10" maxlength="128" required>
+        <p class="ipucu">En az 10 karakter.</p>
+    </div>
+    <div class="alan">
+        <label for="SifreTekrar">Yeni şifre (tekrar)</label>
+        <input asp-for="SifreTekrar" type="password" autocomplete="new-password" minlength="10" maxlength="128" required>
+    </div>
+    <button type="submit" class="d d-ana d-tam">Şifreyi yenile</button>
+</form>
+<p class="sade-dip"><a href="/yonetim/oturum">← Girişe dön</a></p>

@@ -16,12 +16,16 @@ public sealed class YoneticiDeposu
     private const int Yineleme = 600_000;
     private const int AzamiHata = 5;
     private static readonly TimeSpan KilitSuresi = TimeSpan.FromMinutes(15);
+    public static readonly TimeSpan YenilemeSuresi = TimeSpan.FromMinutes(30);
+    private static readonly TimeSpan YenilemeAraligi = TimeSpan.FromMinutes(1);
 
     private readonly VeriYollari _yollar;
     private readonly ILogger<YoneticiDeposu> _log;
     private readonly Lock _kilit = new();
     private readonly ConcurrentDictionary<string, HataKaydi> _hatalar = new();
     private Hesap? _hesap;
+    private DateTime _sonYenilemeKodu;
+    private int _yenilemeHata;
 
     public YoneticiDeposu(VeriYollari yollar, ILogger<YoneticiDeposu> log)
     {
@@ -89,6 +93,68 @@ public sealed class YoneticiDeposu
             var hata = SifreKontrol(yeni) ?? KullaniciKontrol(ad);
             if (hata is not null) return hata;
             Kaydet(YeniHesap(ad, yeni));
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// "Şifremi unuttum": sunucuda App_Data/sifre-yenileme-kodu.txt dosyasına tek kullanımlık, 30 dakika geçerli kod yazar.
+    /// Kodu yalnızca sunucuya (Plesk / FTP) erişebilen kişi okuyabilir; ekranda veya e-postada gösterilmez.
+    /// </summary>
+    public void YenilemeKoduUret(string ip)
+    {
+        lock (_kilit)
+        {
+            if (_hesap is null) return;
+            var yol = _yollar.SifreYenilemeDosyasi;
+            // Art arda basılırsa mevcut geçerli kod bozulmasın
+            if (DateTime.UtcNow - _sonYenilemeKodu < YenilemeAraligi && File.Exists(yol)) return;
+            var kod = Convert.ToHexString(RandomNumberGenerator.GetBytes(6));
+            var bitis = Gorunum.TurkiyeSaati() + YenilemeSuresi;
+            File.WriteAllText(yol,
+                $"{kod}\n\n" +
+                "Yönetim paneli şifre yenileme kodu (tek kullanımlık).\n" +
+                $"Kullanıcı adınız: {_hesap.KullaniciAdi}\n" +
+                $"Geçerlilik: {bitis:dd.MM.yyyy HH:mm} (Türkiye saati) tarihine kadar.\n" +
+                "Bu isteği siz yapmadıysanız dosyayı silmeniz yeterli; şifreniz değişmez.\n");
+            _sonYenilemeKodu = DateTime.UtcNow;
+            _yenilemeHata = 0;
+            _log.LogWarning("Yönetim paneli: {Ip} adresinden şifre yenileme kodu istendi (App_Data/sifre-yenileme-kodu.txt).", ip);
+        }
+    }
+
+    public string? SifreYenile(string? kod, string? yeniKullaniciAdi, string? sifre)
+    {
+        lock (_kilit)
+        {
+            if (_hesap is null) return "Önce kurulum yapılmalı.";
+            var yol = _yollar.SifreYenilemeDosyasi;
+            if (!File.Exists(yol)) return "Geçerli bir yenileme kodu yok. Önce \"Yenileme kodu oluştur\" düğmesine basın.";
+            if (DateTime.UtcNow - File.GetLastWriteTimeUtc(yol) > YenilemeSuresi)
+            {
+                File.Delete(yol);
+                return "Kodun süresi doldu. Yeni kod oluşturun.";
+            }
+            var beklenen = File.ReadLines(yol).FirstOrDefault()?.Trim() ?? "";
+            if (beklenen.Length == 0 || !EsitMi(beklenen, (kod ?? "").Trim()))
+            {
+                if (++_yenilemeHata >= AzamiHata)
+                {
+                    File.Delete(yol);
+                    _yenilemeHata = 0;
+                    _log.LogWarning("Yönetim paneli: şifre yenileme kodu çok kez hatalı girildi, kod iptal edildi.");
+                    return "Kod çok kez hatalı girildi ve iptal edildi. Yeni kod oluşturun.";
+                }
+                return "Yenileme kodu hatalı.";
+            }
+            var ad = string.IsNullOrWhiteSpace(yeniKullaniciAdi) ? _hesap.KullaniciAdi : yeniKullaniciAdi.Trim();
+            var hata = SifreKontrol(sifre) ?? KullaniciKontrol(ad);
+            if (hata is not null) return hata;
+            Kaydet(YeniHesap(ad, sifre!)); // yeni damga: açık kalan tüm eski oturumlar kapanır
+            File.Delete(yol);
+            _yenilemeHata = 0;
+            _hatalar.Clear();
+            _log.LogWarning("Yönetim paneli: şifre, yenileme koduyla değiştirildi.");
             return null;
         }
     }
