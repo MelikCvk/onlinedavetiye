@@ -47,7 +47,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .yan-marka { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: none; }
 .yan-marka img { width: 34px; height: 34px; }
 .yan-marka span { display: none; }
-.yan-menu { display: flex; gap: 4px; }
+.yan-menu { display: flex; gap: 4px; flex: none; }
 .yan-menu a, .yan-site, .yan-cikis {
     display: flex; align-items: center; gap: 8px; flex: none;
     padding: 9px 12px; border-radius: 12px; border: 0; background: none;
@@ -56,7 +56,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .yan-menu a svg, .yan-site svg, .yan-cikis svg { width: 19px; height: 19px; flex: none; }
 .yan-menu a:hover, .yan-site:hover, .yan-cikis:hover { background: rgba(255, 255, 255, .08); color: #fff; }
 .yan-menu a.aktif { background: var(--yaldiz); color: #1d1712; box-shadow: 0 10px 24px -12px rgba(184, 137, 59, .75); }
-.yan-alt { display: flex; gap: 4px; margin-left: auto; }
+.yan-alt { display: flex; gap: 4px; margin-left: auto; flex: none; }
 .yan-alt form { margin: 0; }
 .yan-site { display: none; }
 
