@@ -38,6 +38,7 @@
             <img src="/site-ikonu" alt="" style="object-fit:contain" width="36" height="36">
             <span><b>@MarkaAyarlari.Oku().MarkaAdi</b><small>Yönetim paneli</small></span>
         </a>
+        <div class="yan-govde" id="yan-govde">
         <nav class="yan-menu" aria-label="Yönetim menüsü">
             @foreach (var m in menu)
             {
@@ -53,7 +54,15 @@
                 <button type="submit" class="yan-cikis">@Ikonlar.Sabit(Ikonlar.OkYolu)<span>Çıkış (@User.Identity?.Name)</span></button>
             </form>
         </div>
+        </div>
     </aside>
+    <nav class="alt-sekme" aria-label="Hızlı menü">
+        <a asp-page="/Yonetim/Index" class="@(menu[0].Aktif ? "aktif" : null)">@Ikonlar.Svg("davetiye")<span>Davetiyeler</span></a>
+        <a asp-page="/Yonetim/Duzenle" class="@(menu[1].Aktif ? "aktif" : null)">@Ikonlar.Svg("arti")<span>Yeni</span></a>
+        <a asp-page="/Yonetim/Talepler" class="@(menu[2].Aktif ? "aktif" : null)">@Ikonlar.Svg("kisi")<span>Talepler</span>@if (TalepKutusu.Okunmamis > 0) {<em class="yan-sayac">@TalepKutusu.Okunmamis</em>}</a>
+        <button type="button" class="@(menu.Take(3).Any(m => m.Aktif) ? null : "aktif")" data-menu-ac aria-controls="yan-govde" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg><span>Menü</span></button>
+    </nav>
+    <button type="button" class="menu-perde" data-menu-kapat aria-label="Menüyü kapat" hidden></button>
 
     <main class="icerik">
         <header class="icerik-ust">

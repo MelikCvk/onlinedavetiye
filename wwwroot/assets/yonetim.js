@@ -242,3 +242,46 @@
         });
     });
 })();
+
+// Mobil: alt sekmedeki "Menü" tüm bölümleri alttan açılan bir panelde gösterir
+(function () {
+    var ac = document.querySelector('[data-menu-ac]');
+    var perde = document.querySelector('[data-menu-kapat]');
+    var govde = document.getElementById('yan-govde');
+    if (!ac || !perde || !govde) return;
+    var ayarla = function (acik) {
+        document.body.classList.toggle('menu-acik', acik);
+        ac.setAttribute('aria-expanded', acik ? 'true' : 'false');
+        perde.hidden = !acik;
+    };
+    ac.addEventListener('click', function () { ayarla(!document.body.classList.contains('menu-acik')); });
+    perde.addEventListener('click', function () { ayarla(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ayarla(false); });
+    govde.addEventListener('click', function (e) { if (e.target.closest('a')) ayarla(false); });
+    window.addEventListener('pageshow', function () { ayarla(false); });
+    if (window.matchMedia) {
+        var mq = window.matchMedia('(min-width: 1024px)');
+        var kapat = function () { if (mq.matches) ayarla(false); };
+        if (mq.addEventListener) mq.addEventListener('change', kapat); else if (mq.addListener) mq.addListener(kapat);
+    }
+})();
+
+// Davetiye listesinde anlık arama
+(function () {
+    var kutu = document.querySelector('[data-liste-ara]');
+    if (!kutu) return;
+    var bos = document.querySelector('[data-liste-ara-bos]');
+    var satirlar = Array.prototype.slice.call(document.querySelectorAll('.urun-listesi > .urun-satir'));
+    var sade = function (m) { return (m || '').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i'); };
+    var metinler = satirlar.map(function (s) { return sade(s.querySelector('.urun-bilgi') ? s.querySelector('.urun-bilgi').textContent : s.textContent); });
+    kutu.addEventListener('input', function () {
+        var parcalar = sade(kutu.value).split(/\s+/).filter(Boolean);
+        var gorunen = 0;
+        satirlar.forEach(function (s, i) {
+            var uyar = parcalar.every(function (p) { return metinler[i].indexOf(p) !== -1; });
+            s.hidden = !uyar;
+            if (uyar) gorunen++;
+        });
+        if (bos) bos.hidden = gorunen > 0;
+    });
+})();

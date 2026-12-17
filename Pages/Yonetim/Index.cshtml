@@ -24,6 +24,14 @@
     <section class="panel bos">Henüz davetiye yok. <a asp-page="/Yonetim/Duzenle">İlk davetiyeyi oluşturun →</a></section>
 }
 
+@if (Model.Liste.Count > 4)
+{
+    <div class="liste-ara">
+        <input type="search" data-liste-ara placeholder="Davetiye ara: isim, link kodu, tür…" aria-label="Davetiye ara" autocomplete="off">
+        <p class="liste-ara-bos" data-liste-ara-bos hidden>Aramanıza uyan davetiye yok.</p>
+    </div>
+}
+
 <ul class="urun-listesi">
     @foreach (var (d, o) in Model.Liste)
     {
