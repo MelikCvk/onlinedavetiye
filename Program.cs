@@ -41,6 +41,7 @@ builder.Services.AddSingleton<BakimYazici>();
 builder.Services.AddSingleton<MuzikKutuphanesi>();
 builder.Services.AddSingleton<DavetiyeDeposu>();
 builder.Services.AddSingleton<YoneticiDeposu>();
+builder.Services.AddSingleton<PlanDeposu>();
 builder.Services.AddSingleton<DosyaYukleyici>();
 builder.Services.AddSingleton<LcvSiniri>();
 builder.Services.AddSingleton<AlbumSiniri>();
@@ -216,6 +217,31 @@ app.MapGet("/{kod}/liste.csv", (string kod, string? a, DavetiyeDeposu depo) =>
     if (d is null || d.SuresiDoldu(Gorunum.TurkiyeSaati()) || !Gorunum.EsitMi(a, d.SahipAnahtari)) return Results.NotFound();
     return Results.File(Csv.YanitListesi(depo.Yanitlar(d.Id)), "text/csv; charset=utf-8", $"{d.Kod}-lcv-listesi.csv");
 });
+
+// Davet sahibinin QR kodu (baskı için PNG)
+app.MapGet("/{kod}/qr.png", (string kod, string? a, HttpRequest r, DavetiyeDeposu depo) =>
+{
+    var d = depo.KodlaBul(kod?.ToLowerInvariant());
+    if (d is null || d.SuresiDoldu(Gorunum.TurkiyeSaati()) || !Gorunum.EsitMi(a, d.SahipAnahtari)) return Results.NotFound();
+    return Results.File(Qr.Png(SayfaAdresi(r, d)), "image/png", $"{d.Kod}-qr.png");
+});
+
+// Davet sahibinin masa düzeni ve masraf defteri (otomatik kayıt). Gizli anahtar hem yetki hem CSRF koruması işlevi görür.
+app.MapPost("/{kod}/plan", async (string kod, string? a, HttpRequest r, DavetiyeDeposu depo, PlanDeposu planlar) =>
+{
+    var d = depo.KodlaBul(kod?.ToLowerInvariant());
+    if (d is null || d.SuresiDoldu(Gorunum.TurkiyeSaati()) || !Gorunum.EsitMi(a, d.SahipAnahtari)) return Results.NotFound();
+    if (!r.HasJsonContentType()) return Results.StatusCode(StatusCodes.Status415UnsupportedMediaType);
+    if (r.ContentLength is > 512 * 1024) return Results.StatusCode(StatusCodes.Status413PayloadTooLarge);
+    DavetPlani? gelen;
+    try { gelen = await r.ReadFromJsonAsync<DavetPlani>(DavetiyeDeposu.JsonSecenekleri); }
+    catch (System.Text.Json.JsonException) { return Results.BadRequest(); }
+    if (gelen is null) return Results.BadRequest();
+    var (sonuc, plan) = planlar.Kaydet(d.Id, gelen);
+    return sonuc == PlanKayitSonucu.Tamam
+        ? Results.Json(new { surum = plan.Surum, plan }, DavetiyeDeposu.JsonSecenekleri)
+        : Results.Json(new { cakisma = true, surum = plan.Surum, plan }, DavetiyeDeposu.JsonSecenekleri, statusCode: StatusCodes.Status409Conflict);
+}).WithMetadata(new Microsoft.AspNetCore.Mvc.RequestSizeLimitAttribute(512 * 1024));
 
 // Panelden yanıt listesi (Excel)
 app.MapGet("/yonetim/yanitlar.csv", (string? id, DavetiyeDeposu depo) =>

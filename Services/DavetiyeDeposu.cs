@@ -12,7 +12,7 @@ public sealed class VeriYollari
     public VeriYollari(string kok)
     {
         Kok = kok;
-        foreach (var k in new[] { Kok, YuklemeKlasoru, DavetiyeKlasoru, YanitKlasoru, AlbumKlasoru, SilinenKlasoru }) Directory.CreateDirectory(k);
+        foreach (var k in new[] { Kok, YuklemeKlasoru, DavetiyeKlasoru, YanitKlasoru, AlbumKlasoru, SilinenKlasoru, PlanKlasoru }) Directory.CreateDirectory(k);
     }
 
     public string Kok { get; }
@@ -24,6 +24,8 @@ public sealed class VeriYollari
     public string YanitKlasoru => Path.Combine(Kok, "yanitlar");
     public string SilinenKlasoru => Path.Combine(Kok, "silinenler");
     public string AlbumKlasoru => Path.Combine(Kok, "album");
+    /// <summary>Davet sahibinin masa düzeni ve masraf defteri: plan/{davetiyeId}.json</summary>
+    public string PlanKlasoru => Path.Combine(Kok, "plan");
     public string AnahtarKlasoru => Path.Combine(Kok, "anahtarlar");
 
     /// <summary>Sunucuda App_Data yazma izni yoksa burada hata verir.</summary>
@@ -155,6 +157,7 @@ public sealed class DavetiyeDeposu
             var damga = Gorunum.TurkiyeSaati().ToString("yyyyMMdd-HHmmss");
             Tasi(Path.Combine(_yollar.DavetiyeKlasoru, id + ".json"), Path.Combine(_yollar.SilinenKlasoru, $"{damga}-{d.Kod}-davetiye.json"));
             Tasi(YanitDosyasi(id), Path.Combine(_yollar.SilinenKlasoru, $"{damga}-{d.Kod}-yanitlar.json"));
+            Tasi(Path.Combine(_yollar.PlanKlasoru, id + ".json"), Path.Combine(_yollar.SilinenKlasoru, $"{damga}-{d.Kod}-plan.json"));
             DosyalariSil(d);
         }
     }
@@ -200,6 +203,8 @@ public sealed class DavetiyeDeposu
             if (_yanitlar.TryGetValue(d.Id, out var l)) lock (l) l.Clear();
             if (File.Exists(YanitDosyasi(d.Id))) File.Delete(YanitDosyasi(d.Id));
             AlbumuSil(d.Id);
+            var plan = Path.Combine(_yollar.PlanKlasoru, d.Id + ".json");
+            if (File.Exists(plan)) File.Delete(plan); // misafir adları kişisel veridir
             if (_ayarlar.Oku().SureDolunca == "sil") Sil(d.Id);
 
             _log.LogInformation("Süresi dolan davetiye pasife alındı, verileri silindi: {Kod}", d.Kod);

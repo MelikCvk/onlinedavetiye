@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="/fonts/fontlar.css">
     <link rel="stylesheet" href="~/assets/liste.css" asp-append-version="true">
 </head>
-<body class="lp">
+<body class="lp" data-isimler="@d.Isimler" data-tarih="@Gorunum.UzunTarih(d.Tarih)">
 <header class="lp-ust">
     <div class="lp-marka"><span class="lp-isaret"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 10.5 16 18l12-7.5M5.5 7h21A1.5 1.5 0 0 1 28 8.5v15a1.5 1.5 0 0 1-1.5 1.5h-21A1.5 1.5 0 0 1 4 23.5v-15A1.5 1.5 0 0 1 5.5 7z"/></svg></span><span>Davet panelim</span></div>
     <a class="lp-ac" href="/@d.Kod" target="_blank" rel="noopener">Davetiyeyi aç ↗</a>
@@ -58,6 +58,10 @@
             <button type="button" role="tab" data-sekme="album">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="m3 17 5-4.5 4 3.5 3-2.5 6 4.5"/></svg>Albüm</button>
         }
+        <button type="button" role="tab" data-sekme="masalar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="3.6" r="1.6"/><circle cx="12" cy="20.4" r="1.6"/><circle cx="3.6" cy="12" r="1.6"/><circle cx="20.4" cy="12" r="1.6"/></svg>Masalar</button>
+        <button type="button" role="tab" data-sekme="masraf">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4M16 6V4.5"/></svg>Masraf</button>
         <button type="button" role="tab" data-sekme="paylas">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg>Paylaş</button>
     </nav>
@@ -176,12 +180,70 @@
         </section>
     }
 
+    @* ---------- MASALAR (liste.js doldurur) ---------- *@
+    <section class="lp-bolum" data-bolum="masalar" hidden>
+        <div class="lp-plan-ozet" data-masa-ozet></div>
+        <div class="lp-plan-arac">
+            <button type="button" class="lp-d lp-d-ana" data-masa-ekle>+ Masa ekle</button>
+            <button type="button" class="lp-d lp-d-ikincil" data-otomatik>Otomatik yerleştir</button>
+            <button type="button" class="lp-d lp-d-ikincil" data-yazdir-tur="masa">Yazdır</button>
+        </div>
+        <div class="lp-panel lp-hizli" data-hizli hidden>
+            <h2>Hızlıca masa kurun</h2>
+            <p class="lp-acik">Kaç masa ve masa başına kaç kişi olduğunu yazın; isimleri sonra değiştirebilirsiniz.</p>
+            <div class="lp-hizli-satir">
+                <label><span>Masa sayısı</span><input class="lp-girdi" type="number" min="1" max="150" value="10" inputmode="numeric" data-hizli-adet></label>
+                <label><span>Kişi / masa</span><input class="lp-girdi" type="number" min="1" max="100" value="10" inputmode="numeric" data-hizli-kapasite></label>
+            </div>
+            <button type="button" class="lp-d lp-d-ana lp-tam" data-hizli-olustur>Masaları oluştur</button>
+        </div>
+        <div class="lp-bekleyen" data-bekleyen></div>
+        <div class="lp-masalar" data-masalar></div>
+        <p class="lp-kayit" data-kayit-durum aria-live="polite"></p>
+    </section>
+
+    @* ---------- MASRAF DEFTERİ (liste.js doldurur) ---------- *@
+    <section class="lp-bolum" data-bolum="masraf" hidden>
+        <div class="lp-masraf-ozet" data-masraf-ozet></div>
+        <div class="lp-panel">
+            <h2 data-masraf-baslik>Masraf ekle</h2>
+            <form class="lp-masraf-form" data-masraf-form autocomplete="off">
+                <input class="lp-girdi" name="ad" placeholder="Örn. Düğün salonu" maxlength="80" required>
+                <select class="lp-girdi" name="kategori" data-kategori></select>
+                <div class="lp-hizli-satir">
+                    <label><span>Tutar (₺)</span><input class="lp-girdi" name="tutar" inputmode="decimal" placeholder="0" required></label>
+                    <label><span>Ödenen (₺)</span><input class="lp-girdi" name="odenen" inputmode="decimal" placeholder="0"></label>
+                </div>
+                <input class="lp-girdi" name="not" placeholder="Not (isteğe bağlı)" maxlength="200">
+                <p class="lp-form-hata" data-masraf-hata hidden></p>
+                <div class="lp-form-dugme">
+                    <button type="submit" class="lp-d lp-d-ana" data-masraf-kaydet>Ekle</button>
+                    <button type="button" class="lp-d lp-d-ikincil" data-masraf-vazgec hidden>Vazgeç</button>
+                </div>
+            </form>
+        </div>
+        <div data-masraf-liste></div>
+        <div class="lp-plan-arac lp-sag"><button type="button" class="lp-d lp-d-ikincil" data-yazdir-tur="masraf">Yazdır / PDF</button></div>
+        <p class="lp-kayit" data-kayit-durum aria-live="polite"></p>
+    </section>
+
     @* ---------- PAYLAŞ ---------- *@
     <section class="lp-bolum" data-bolum="paylas" hidden>
         <div class="lp-panel">
             <h2>Davetiye linkiniz</h2>
             <div class="lp-link"><input readonly value="@Model.DavetiyeAdresi" data-link><button type="button" class="lp-d lp-d-ikincil" data-kopyala>Kopyala</button></div>
             <a class="lp-d lp-d-wa lp-tam" href="https://wa.me/?text=@Uri.EscapeDataString($"{d.Isimler} davetiyesi: {Model.DavetiyeAdresi}")" target="_blank" rel="noopener">WhatsApp'ta paylaş</a>
+        </div>
+        <div class="lp-panel lp-qr">
+            <h2>QR kod</h2>
+            <p class="lp-acik">Masalara, karşılama panosuna ya da nikah şekerlerine koyun; misafir telefonla okutunca davetiyeniz açılır.</p>
+            <div class="lp-qr-ic">
+                <div class="lp-qr-kutu">@Html.Raw(Model.QrSvg)</div>
+                <div class="lp-qr-dugmeler">
+                    <a class="lp-d lp-d-ana" href="/@d.Kod/qr.png?a=@Model.Anahtar" download="@(d.Kod)-qr.png">PNG indir</a>
+                    <button type="button" class="lp-d lp-d-ikincil" data-yazdir-tur="qr">Masa kartı yazdır</button>
+                </div>
+            </div>
         </div>
         <div class="lp-panel">
             <h2>Kişiye özel link</h2>
@@ -196,7 +258,7 @@
 </main>
 
 @* Yazdırma / PDF görünümü *@
-<section class="lp-yazdir" aria-hidden="true">
+<section class="lp-yazdir lp-yazdir-liste" aria-hidden="true">
     <h1>Katılım listesi</h1>
     <p>@d.Isimler · @Gorunum.UzunTarih(d.Tarih) · @o.GelenKisi kişi geliyor, @o.GelenYanit katılım yanıtı, @o.Gelmeyen gelemiyor</p>
     <table>
@@ -212,6 +274,19 @@
     </table>
     <p class="lp-yazdir-alt">Online Davetiye · ÇevikPos — @Gorunum.TurkiyeSaati().ToString("d MMMM yyyy HH:mm", Gorunum.Tr)</p>
 </section>
+<section class="lp-yazdir lp-yazdir-qr" aria-hidden="true">
+    @for (var i = 0; i < 4; i++)
+    {
+        <div class="lp-qr-kart">
+            <p class="lp-qr-kart-ust">@Gorunum.UzunTarih(d.Tarih)</p>
+            <h2>@d.Isimler</h2>
+            <div class="lp-qr-kart-kod">@Html.Raw(Model.QrSvg)</div>
+            <p>Davetiyemizi görmek ve katılımınızı bildirmek için telefonunuzun kamerasıyla okutun.</p>
+        </div>
+    }
+</section>
+<section class="lp-yazdir lp-yazdir-js" aria-hidden="true" data-yazdir-js></section>
+<script type="application/json" id="lp-plan-veri">@Html.Raw(Model.PlanJson)</script>
 <script src="~/assets/liste.js" asp-append-version="true"></script>
 </body>
 </html>
