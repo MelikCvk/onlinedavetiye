@@ -1,0 +1,47 @@
+@page "/yonetim/cop-kutusu"
+@model DavetiyeWeb.Pages.Yonetim.CopKutusuModel
+@{
+    ViewData["Title"] = "Çöp kutusu";
+    ViewData["Aciklama"] = $"Silinen davetiyeler {DavetiyeDeposu.SilinenSaklamaGunu} gün burada kalır; bu sürede yanıtları ve masa planıyla birlikte geri alabilirsiniz. Sonra kendiliğinden kalıcı olarak silinir.";
+}
+@section UstDugmeler {
+    <a asp-page="/Yonetim/Index" class="d d-ikincil">← Davetiyeler</a>
+}
+
+@if (Model.Liste.Count == 0)
+{
+    <section class="panel bos">Çöp kutusu boş.</section>
+}
+else
+{
+    <ul class="urun-listesi cop-listesi">
+        @foreach (var s in Model.Liste)
+        {
+            var d = s.D;
+            var tema = Temalar.Liste.FirstOrDefault(t => t.Kod == d.Tema);
+            <li class="urun-satir" style="--c1:@(tema.Vurgu ?? "#b8893b");--c2:@(tema.Vurgu ?? "#b8893b")">
+                <span class="urun-rozet">@Ikonlar.Svg("davetiye")</span>
+                <div class="urun-bilgi">
+                    <b>@(string.IsNullOrWhiteSpace(d.Isimler) ? d.Kod : d.Isimler)</b>
+                    <div class="urun-etiketler">
+                        <span class="etiket">@Turler.Ad(d.Tur)</span>
+                        @if (d.Pasif) {<span class="etiket">Süresi dolmuş kayıt</span>}
+                        <small>@Gorunum.KisaTarih(d.Tarih) · /@d.Kod</small>
+                    </div>
+                    <div class="urun-etiketler">
+                        <small>Silindi: @s.Silinme.ToString("d MMMM yyyy HH:mm", Gorunum.Tr) · kalıcı silinme: @Gorunum.KisaTarih(s.KaliciSilinme)@(s.YanitVar ? " · yanıtlar saklı" : "")</small>
+                    </div>
+                </div>
+                <div class="urun-islemler">
+                    <form method="post" asp-page-handler="GeriYukle" asp-route-anahtar="@s.Anahtar">
+                        <button type="submit" class="d d-kucuk d-ana">Geri yükle</button>
+                    </form>
+                    <form method="post" asp-page-handler="Sil" asp-route-anahtar="@s.Anahtar" data-onay="“@d.Isimler” kalıcı olarak silinsin mi? Bu işlem geri alınamaz.">
+                        <button type="submit" class="d d-kucuk d-tehlike">Kalıcı sil</button>
+                    </form>
+                </div>
+            </li>
+        }
+    </ul>
+    <p class="ipucu" style="margin-top:14px">Geri yüklenen davetiyede misafirlerin anı albümü fotoğrafları bulunmaz; silme anında kaldırılır.</p>
+}

@@ -27,6 +27,7 @@ public sealed class TalepDeposu
 
     public IReadOnlyList<Talep> Hepsi() => Volatile.Read(ref _liste).OrderByDescending(t => t.Zaman).ToList();
     public int Okunmamis => Volatile.Read(ref _liste).Count(t => !t.Okundu);
+    public Talep? Bul(string? id) => string.IsNullOrEmpty(id) ? null : Volatile.Read(ref _liste).FirstOrDefault(t => t.Id == id);
 
     /// <summary>Aynı IP'den 10 dakikada en fazla 5 talep.</summary>
     public bool IzinVar(string? ip)

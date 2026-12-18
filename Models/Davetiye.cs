@@ -58,6 +58,14 @@ public class Davetiye
     public string MusteriNotu { get; set; } = "";
     /// <summary>Teslim mesajı WhatsApp'ta doğrudan bu numaraya açılır. Yalnızca panelde görünür.</summary>
     public string MusteriTelefon { get; set; } = "";
+    /// <summary>Yalnızca panelde: siparişin ücreti ve şimdiye kadar tahsil edilen tutar (₺).</summary>
+    public decimal Ucret { get; set; }
+    public decimal Odenen { get; set; }
+    /// <summary>"" (ücret girilmemiş), "odendi", "kismi" ya da "bekliyor".</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string OdemeDurumu => Ucret <= 0 ? "" : Odenen >= Ucret ? "odendi" : Odenen > 0 ? "kismi" : "bekliyor";
+    [System.Text.Json.Serialization.JsonIgnore]
+    public decimal KalanOdeme => Math.Max(0, Ucret - Odenen);
     public string? SablonId { get; set; }
 
     /// <summary>Süresi dolup verileri silinen davetiye: misafirler açamaz, panelde yalnızca kaydı kalır.</summary>
@@ -362,6 +370,10 @@ public class DavetiyeFormu
     public string MusteriNotu { get; set; } = "";
     [Display(Name = "Müşteri telefonu"), StringLength(24)]
     public string MusteriTelefon { get; set; } = "";
+    [Display(Name = "Ücret (₺)"), Range(0, 10_000_000, ErrorMessage = "0 ile 10.000.000 arasında olmalı.")]
+    public int? Ucret { get; set; }
+    [Display(Name = "Ödenen (₺)"), Range(0, 10_000_000, ErrorMessage = "0 ile 10.000.000 arasında olmalı.")]
+    public int? Odenen { get; set; }
 }
 
 /// <summary>Davetiye şablonu: hangi bilgilerin isteneceği ve formda hangi alanların görüneceği, varsayılan metinler.</summary>

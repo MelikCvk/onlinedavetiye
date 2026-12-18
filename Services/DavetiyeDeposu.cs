@@ -144,8 +144,9 @@ public sealed class DavetiyeDeposu
         JsonSerializer.Deserialize<Davetiye>(JsonSerializer.Serialize(d, JsonSecenekleri), JsonSecenekleri)!;
 
     /// <summary>
-    /// Davetiyeyi siler. Fotoğraf ve müzik dosyaları hemen silinir; davetiye ve yanıtların JSON yedeği
-    /// yanlışlıkla silmeye karşı App_Data/silinenler klasöründe <see cref="SilinenSaklamaGunu"/> gün kalır.
+    /// Davetiyeyi çöp kutusuna taşır: davetiye, yanıtlar ve masa planı App_Data/silinenler klasöründe
+    /// <see cref="SilinenSaklamaGunu"/> gün kalır, bu sürede panelden geri alınabilir. Kapak, galeri ve müzik
+    /// dosyaları da o zamana kadar saklanır, sonra silinir. Misafirlerin anı albümü fotoğrafları hemen silinir.
     /// </summary>
     public void Sil(string id)
     {
@@ -158,8 +159,104 @@ public sealed class DavetiyeDeposu
             Tasi(Path.Combine(_yollar.DavetiyeKlasoru, id + ".json"), Path.Combine(_yollar.SilinenKlasoru, $"{damga}-{d.Kod}-davetiye.json"));
             Tasi(YanitDosyasi(id), Path.Combine(_yollar.SilinenKlasoru, $"{damga}-{d.Kod}-yanitlar.json"));
             Tasi(Path.Combine(_yollar.PlanKlasoru, id + ".json"), Path.Combine(_yollar.SilinenKlasoru, $"{damga}-{d.Kod}-plan.json"));
-            DosyalariSil(d);
         }
+    }
+
+    // ---------- Çöp kutusu ----------
+
+    public sealed record SilinenDavetiye(string Anahtar, Davetiye D, DateTime Silinme, DateTime KaliciSilinme, bool YanitVar);
+
+    private static readonly System.Text.RegularExpressions.Regex SilinenAdi =
+        new(@"^(\d{8}-\d{6})-[A-Za-z0-9-]+$", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
+    /// <summary>Çöp kutusundaki davetiyeler, en son silinen üstte.</summary>
+    public IReadOnlyList<SilinenDavetiye> Silinenler()
+    {
+        var liste = new List<SilinenDavetiye>();
+        foreach (var f in new DirectoryInfo(_yollar.SilinenKlasoru).GetFiles("*-davetiye.json"))
+        {
+            var anahtar = f.Name[..^"-davetiye.json".Length];
+            var m = SilinenAdi.Match(anahtar);
+            if (!m.Success) continue;
+            Davetiye? d;
+            try { d = JsonSerializer.Deserialize<Davetiye>(File.ReadAllText(f.FullName), JsonSecenekleri); }
+            catch { continue; }
+            if (d is null) continue;
+            var silinme = DateTime.TryParseExact(m.Groups[1].Value, "yyyyMMdd-HHmmss", System.Globalization.CultureInfo.InvariantCulture,
+                System.Globalization.DateTimeStyles.None, out var t) ? t : f.LastWriteTime;
+            var kalici = f.LastWriteTimeUtc.AddDays(SilinenSaklamaGunu).AddHours(3); // Türkiye saati (UTC+3)
+            liste.Add(new SilinenDavetiye(anahtar, d, silinme, kalici, File.Exists(Path.Combine(_yollar.SilinenKlasoru, anahtar + "-yanitlar.json"))));
+        }
+        return liste.OrderByDescending(x => x.Silinme).ToList();
+    }
+
+    private string? SilinenYolu(string? anahtar, string ek) =>
+        anahtar is not null && SilinenAdi.IsMatch(anahtar) ? Path.Combine(_yollar.SilinenKlasoru, $"{anahtar}-{ek}.json") : null;
+
+    /// <summary>Çöp kutusundaki davetiyeyi geri yükler. Bağlantı adı bu arada alındıysa yeni ad verilir.</summary>
+    public (Davetiye? D, string Mesaj) GeriYukle(string? anahtar)
+    {
+        var dosya = SilinenYolu(anahtar, "davetiye");
+        if (dosya is null || !File.Exists(dosya)) return (null, "Kayıt çöp kutusunda bulunamadı.");
+        lock (_kilit)
+        {
+            Davetiye? d;
+            try { d = JsonSerializer.Deserialize<Davetiye>(File.ReadAllText(dosya), JsonSecenekleri); }
+            catch { d = null; }
+            if (d is null || string.IsNullOrEmpty(d.Id)) return (null, "Kayıt okunamadı.");
+            if (_davetiyeler.ContainsKey(d.Id)) return (null, "Bu davetiye zaten panelde.");
+
+            var eskiKod = d.Kod;
+            if (string.IsNullOrEmpty(d.Kod) || AyrilmisKodlar.Contains(d.Kod) || KodKullaniliyor(d.Kod, null))
+                d.Kod = YeniKod(d.Isimler);
+            // Silinmiş dosyalara bağlantı kalmasın (eski sürümde silinenlerin dosyaları hemen silinirdi)
+            bool Var(string? yol) => _dosyalar.DiskYolu(yol) is not { } disk || File.Exists(disk);
+            if (!Var(d.KapakYolu)) d.KapakYolu = null;
+            if (!Var(d.MuzikYolu)) d.MuzikYolu = null;
+            d.Galeri = d.Galeri.Where(Var).ToList();
+
+            var yanitlar = Oku<List<Yanit>>(SilinenYolu(anahtar, "yanitlar")!) ?? [];
+            Kaydet(d);
+            Yaz(YanitDosyasi(d.Id), yanitlar);
+            _yanitlar[d.Id] = yanitlar;
+            var plan = SilinenYolu(anahtar, "plan")!;
+            if (File.Exists(plan)) File.Move(plan, Path.Combine(_yollar.PlanKlasoru, d.Id + ".json"), overwrite: true);
+            File.Delete(dosya);
+            var yanitYedegi = SilinenYolu(anahtar, "yanitlar")!;
+            if (File.Exists(yanitYedegi)) File.Delete(yanitYedegi);
+            return (d, d.Kod == eskiKod
+                ? $"“{d.Isimler}” geri yüklendi; /{d.Kod} linki yeniden çalışıyor."
+                : $"“{d.Isimler}” geri yüklendi. /{eskiKod} başka bir davetiyede kullanıldığı için yeni linki /{d.Kod} oldu.");
+        }
+    }
+
+    /// <summary>Çöp kutusundaki kaydı ve dosyalarını beklemeden kalıcı olarak siler.</summary>
+    public bool KaliciSil(string? anahtar)
+    {
+        var dosya = SilinenYolu(anahtar, "davetiye");
+        if (dosya is null || !File.Exists(dosya)) return false;
+        lock (_kilit)
+        {
+            SilinenDosyalariSil(dosya);
+            foreach (var ek in new[] { "davetiye", "yanitlar", "plan" })
+            {
+                var f = SilinenYolu(anahtar, ek)!;
+                if (File.Exists(f)) File.Delete(f);
+            }
+            return true;
+        }
+    }
+
+    /// <summary>Çöp kutusundaki davetiyenin kapak, galeri ve müzik dosyalarını siler (panelde kullanılmıyorsa).</summary>
+    private void SilinenDosyalariSil(string davetiyeDosyasi)
+    {
+        Davetiye? d;
+        try { d = JsonSerializer.Deserialize<Davetiye>(File.ReadAllText(davetiyeDosyasi), JsonSecenekleri); }
+        catch { return; }
+        if (d is null || _davetiyeler.ContainsKey(d.Id)) return;
+        var kullanilan = _davetiyeler.Values.SelectMany(x => x.Galeri.Append(x.KapakYolu).Append(x.MuzikYolu)).ToHashSet();
+        foreach (var yol in d.Galeri.Append(d.KapakYolu).Append(d.MuzikYolu))
+            if (yol is not null && !kullanilan.Contains(yol)) _dosyalar.Sil(yol);
     }
 
     public const int SilinenSaklamaGunu = 30;
@@ -212,7 +309,11 @@ public sealed class DavetiyeDeposu
         }
 
         foreach (var f in new DirectoryInfo(_yollar.SilinenKlasoru).GetFiles())
-            if (f.LastWriteTimeUtc < DateTime.UtcNow.AddDays(-SilinenSaklamaGunu)) f.Delete();
+            if (f.LastWriteTimeUtc < DateTime.UtcNow.AddDays(-SilinenSaklamaGunu))
+            {
+                if (f.Name.EndsWith("-davetiye.json", StringComparison.Ordinal)) lock (_kilit) SilinenDosyalariSil(f.FullName);
+                f.Delete();
+            }
         return sayi;
     }
 

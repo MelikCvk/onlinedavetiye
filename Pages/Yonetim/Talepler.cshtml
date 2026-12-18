@@ -35,6 +35,7 @@
             @if (!string.IsNullOrEmpty(t.Mesaj)) {<p class="talep-mesaj">@t.Mesaj</p>}
             <div class="talep-alt">
                 <a class="d d-kucuk d-ana" href="@wa" target="_blank" rel="noopener">WhatsApp'tan yaz</a>
+                <a class="d d-kucuk d-ikincil" asp-page="/Yonetim/Duzenle" asp-route-talep="@t.Id">Davetiye oluştur</a>
                 <a class="d d-kucuk d-ikincil" href="@Vitrin.Telefonlink(t.Telefon)">@t.Telefon</a>
                 @if (!string.IsNullOrEmpty(t.Eposta)) {<a class="d d-kucuk d-ikincil" href="mailto:@t.Eposta">@t.Eposta</a>}
                 @if (!string.IsNullOrEmpty(t.Kaynak)) {<small>Kaynak: @t.Kaynak</small>}

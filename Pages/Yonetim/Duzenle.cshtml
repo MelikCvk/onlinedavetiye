@@ -20,6 +20,11 @@
     }
 }
 
+@if (Model.Talep is { } talepBilgi)
+{
+    <div class="uyari talep-bilgi">Talepten oluşturuluyor: <b>@talepBilgi.AdSoyad</b>@(string.IsNullOrWhiteSpace(talepBilgi.DavetTuru) ? "" : " · " + talepBilgi.DavetTuru)@(string.IsNullOrWhiteSpace(talepBilgi.Tarih) ? "" : " · " + talepBilgi.Tarih). @(Model.SablonSecimi ? "Şablonu seçin; telefon ve not forma kendiliğinden dolar." : "Telefon ve not dolduruldu; isimleri yazın, tarih ve saati kontrol edin.")</div>
+}
+
 @if (Model.SablonSecimi)
 {
     @foreach (var grup in Model.Sablonlar.GroupBy(x => x.Tur).OrderBy(g => Turler.Liste.ToList().FindIndex(t => t.Kod == g.Key)))
@@ -31,7 +36,7 @@
                 var tema = Temalar.Liste.FirstOrDefault(t => t.Kod == s.Tema);
                 var imza = Stiller.Imza(s.Stil);
                 <li>
-                    <a asp-page="/Yonetim/Duzenle" asp-route-sablon="@s.Id" style="--zemin:@(imza ? Stiller.Renk(s.Stil) ?? tema.Zemin : tema.Zemin);--vurgu:@tema.Vurgu">
+                    <a asp-page="/Yonetim/Duzenle" asp-route-sablon="@s.Id" asp-route-talep="@Model.Talep?.Id" style="--zemin:@(imza ? Stiller.Renk(s.Stil) ?? tema.Zemin : tema.Zemin);--vurgu:@tema.Vurgu">
                         <span class="sablon-ornek@(imza ? " imza" : "")"><i>@s.UstBaslik</i></span>
                         <b>@s.Ad</b>
                         <small>@(s.CiftIsim ? $"{s.Isim1Etiket} & {s.Isim2Etiket}" : s.Isim1Etiket)</small>
@@ -42,7 +47,7 @@
     }
     <ul class="sablon-secim">
         <li>
-            <a asp-page="/Yonetim/Duzenle" asp-route-sablon="hepsi" class="sablon-bos">
+            <a asp-page="/Yonetim/Duzenle" asp-route-sablon="hepsi" asp-route-talep="@Model.Talep?.Id" class="sablon-bos">
                 <span class="sablon-ornek"><i>Tüm alanlar</i></span>
                 <b>Şablonsuz</b>
                 <small>Bütün alanlar görünür</small>
@@ -66,8 +71,8 @@
         <a class="d d-ana" asp-page="/Yonetim/Duzenle" asp-route-id="@m.Id" asp-route-yeniden="true">Yeniden kullan</a>
     </section>
     <section class="panel tehlike-bolgesi">
-        <form method="post" asp-page-handler="Sil" asp-route-id="@m.Id" data-onay="Kayıt tamamen silinsin mi?">
-            <button type="submit" class="d d-kucuk d-tehlike">Kaydı tamamen sil</button>
+        <form method="post" asp-page-handler="Sil" asp-route-id="@m.Id" data-onay="Kayıt silinsin mi? @DavetiyeDeposu.SilinenSaklamaGunu gün boyunca Çöp kutusundan geri alınabilir.">
+            <button type="submit" class="d d-kucuk d-tehlike">Kaydı sil</button>
         </form>
     </section>
     return;
@@ -390,11 +395,27 @@
                 <textarea asp-for="Form.MusteriNotu" rows="2" maxlength="1000" placeholder="Müşteri adı, ücret, ödeme durumu…"></textarea>
             </div>
         </div>
+        <div class="alanlar odeme-alanlari" data-odeme>
+            <div class="alan">
+                <label asp-for="Form.Ucret"></label>
+                <input asp-for="Form.Ucret" type="number" inputmode="numeric" min="0" max="10000000" step="1" placeholder="Örn. 1500" data-odeme-ucret>
+                <span asp-validation-for="Form.Ucret" class="hata"></span>
+            </div>
+            <div class="alan">
+                <label asp-for="Form.Odenen"></label>
+                <div class="odeme-satir">
+                    <input asp-for="Form.Odenen" type="number" inputmode="numeric" min="0" max="10000000" step="1" placeholder="0" data-odeme-odenen>
+                    <button type="button" class="d d-kucuk d-ikincil" data-odeme-tamam>Tamamı ödendi</button>
+                </div>
+                <span asp-validation-for="Form.Odenen" class="hata"></span>
+            </div>
+        </div>
+        <p class="ipucu">Ücret ve ödeme yalnızca sizin panelinizde görünür; Davetiyeler sayfasındaki “Ödemeler” özetine eklenir.</p>
     </section>
 
     @if (sb is not null && !Model.Tum)
     {
-        <p class="ipucu ortali">Bu formda yalnızca “@sb.Ad” şablonunun alanları var. <a href="?@(m is null ? "sablon=" + sb.Id : "id=" + m.Id)&tum=true">Tüm alanları göster</a></p>
+        <p class="ipucu ortali">Bu formda yalnızca “@sb.Ad” şablonunun alanları var. <a href="?@(m is null ? "sablon=" + sb.Id : "id=" + m.Id)&tum=true@(Model.Talep is null ? "" : "&talep=" + Model.Talep.Id)">Tüm alanları göster</a></p>
     }
 
     <div class="kaydet-cubugu">
@@ -411,7 +432,7 @@
             <form method="post" asp-page-handler="YeniAnahtar" asp-route-id="@m.Id" data-onay="Katılım listesi linki yenilensin mi? Eski link artık açılmaz.">
                 <button type="submit" class="d d-kucuk d-ikincil">Katılım listesi linkini yenile</button>
             </form>
-            <form method="post" asp-page-handler="Sil" asp-route-id="@m.Id" data-onay="“@m.Isimler” davetiyesi ve tüm yanıtları silinsin mi?">
+            <form method="post" asp-page-handler="Sil" asp-route-id="@m.Id" data-onay="“@m.Isimler” davetiyesi silinsin mi? @DavetiyeDeposu.SilinenSaklamaGunu gün boyunca Çöp kutusundan geri alınabilir.">
                 <button type="submit" class="d d-kucuk d-tehlike">Davetiyeyi sil</button>
             </form>
         </div>

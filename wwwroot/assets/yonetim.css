@@ -589,3 +589,27 @@ input[type="color"] { width: 100%; height: 46px; padding: 4px; border-radius: 12
     .urun-satir .urun-islemler { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
     .urun-satir .urun-islemler .d { width: 100%; min-width: 0; padding: 0 6px; font-size: 13px; }
 }
+
+/* ---------- Ödemeler, teslim, çöp kutusu ---------- */
+.odeme-ozeti-ust { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.odeme-ozeti-ust small { color: var(--soluk); font-weight: 600; }
+.odeme-kutulari { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.odeme-kutulari > div { padding: 12px 14px; border-radius: 14px; background: #fbf7f1; box-shadow: inset 0 0 0 1px var(--cizgi); min-width: 0; }
+.odeme-kutulari b { display: block; font-size: 20px; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.odeme-kutulari span { display: block; margin-top: 2px; color: var(--soluk); font-size: 12.5px; line-height: 1.35; }
+.odeme-kutulari .odeme-bekleyen b { color: #b45309; }
+@media (max-width: 559px) {
+    .odeme-kutulari { grid-template-columns: 1fr; gap: 8px; }
+    .odeme-kutulari > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .odeme-kutulari span { text-align: right; margin: 0; }
+}
+[data-odeme-filtre][aria-pressed="true"] { background: var(--koyu); color: #fff; box-shadow: none; }
+.odeme-satir { display: flex; gap: 8px; align-items: center; }
+.odeme-satir input { flex: 1; min-width: 0; }
+.odeme-satir .d { flex: none; }
+.talep-bilgi { margin-bottom: 16px; }
+.cop-baglanti { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 18px 0 0; color: var(--soluk); font-size: 13px; }
+.cop-baglanti a { display: inline-flex; align-items: center; gap: 6px; color: var(--yazi); font-weight: 700; text-decoration: none; }
+.cop-baglanti a:hover { text-decoration: underline; }
+.cop-baglanti svg { width: 17px; height: 17px; }
+@media (max-width: 899px) { .urun-satir .urun-islemler .urun-teslim { grid-column: 1 / -1; } }

@@ -266,22 +266,48 @@
     }
 })();
 
-// Davetiye listesinde anlık arama
+// Davetiye listesinde anlık arama ve "ödeme bekleyenler" süzgeci
 (function () {
     var kutu = document.querySelector('[data-liste-ara]');
-    if (!kutu) return;
+    var filtre = document.querySelector('[data-odeme-filtre]');
+    if (!kutu && !filtre) return;
     var bos = document.querySelector('[data-liste-ara-bos]');
     var satirlar = Array.prototype.slice.call(document.querySelectorAll('.urun-listesi > .urun-satir'));
     var sade = function (m) { return (m || '').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i'); };
     var metinler = satirlar.map(function (s) { return sade(s.querySelector('.urun-bilgi') ? s.querySelector('.urun-bilgi').textContent : s.textContent); });
-    kutu.addEventListener('input', function () {
-        var parcalar = sade(kutu.value).split(/\s+/).filter(Boolean);
+    var yalnizBekleyen = false;
+    var uygula = function () {
+        var parcalar = kutu ? sade(kutu.value).split(/\s+/).filter(Boolean) : [];
         var gorunen = 0;
         satirlar.forEach(function (s, i) {
-            var uyar = parcalar.every(function (p) { return metinler[i].indexOf(p) !== -1; });
+            var uyar = parcalar.every(function (p) { return metinler[i].indexOf(p) !== -1; })
+                && (!yalnizBekleyen || s.getAttribute('data-odeme') === 'bekliyor');
             s.hidden = !uyar;
             if (uyar) gorunen++;
         });
         if (bos) bos.hidden = gorunen > 0;
+    };
+    if (kutu) kutu.addEventListener('input', uygula);
+    if (filtre) filtre.addEventListener('click', function () {
+        yalnizBekleyen = !yalnizBekleyen;
+        filtre.setAttribute('aria-pressed', yalnizBekleyen ? 'true' : 'false');
+        filtre.textContent = yalnizBekleyen ? 'Tüm davetiyeleri göster' : 'Yalnızca ödeme bekleyenleri göster';
+        uygula();
+        var liste = document.querySelector('.urun-listesi');
+        if (yalnizBekleyen && liste && liste.scrollIntoView) liste.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+})();
+
+// Düzenleme formu: "Tamamı ödendi" ödenen tutarı ücrete eşitler
+(function () {
+    var tamam = document.querySelector('[data-odeme-tamam]');
+    if (!tamam) return;
+    var ucret = document.querySelector('[data-odeme-ucret]');
+    var odenen = document.querySelector('[data-odeme-odenen]');
+    tamam.addEventListener('click', function () {
+        if (!ucret || !odenen) return;
+        if (!ucret.value) { ucret.focus(); return; }
+        odenen.value = ucret.value;
+        odenen.dispatchEvent(new Event('input', { bubbles: true }));
     });
 })();

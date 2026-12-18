@@ -21,6 +21,9 @@
 .lp-kahraman h1{margin:6px 0 0;font:500 clamp(38px,10vw,58px)/1.05 var(--serif);letter-spacing:-.01em}
 .lp-geri{display:inline-block;margin:12px 0 0;padding:6px 16px;border-radius:99px;background:#fff;border:1px solid rgba(184,137,59,.3);font-size:13px;color:var(--soluk)}
 .lp-geri b{color:var(--altin-koyu);font-size:15px}
+.lp-goruntu{display:flex;justify-content:center;align-items:center;gap:6px;margin:10px 0 0;font-size:12.5px;color:var(--soluk)}
+.lp-goruntu svg{width:15px;height:15px;flex:none;fill:none;stroke:var(--altin-koyu);stroke-width:2}
+.lp-goruntu b{color:var(--murekkep)}
 
 .lp-ozet{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 20px}
 .lp-kart{background:#fff;border:1px solid var(--cizgi);border-radius:18px;padding:14px 12px;text-align:center;box-shadow:0 8px 22px rgba(29,23,18,.05)}

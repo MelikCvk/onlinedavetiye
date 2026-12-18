@@ -7,7 +7,7 @@ namespace DavetiyeWeb.Pages.Yonetim;
 
 [RequestSizeLimit(64 * 1024 * 1024)]
 [RequestFormLimits(MultipartBodyLengthLimit = 64 * 1024 * 1024)]
-public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukleyici yukleyici, MuzikKutuphanesi kutuphane) : PageModel
+public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukleyici yukleyici, MuzikKutuphanesi kutuphane, TalepDeposu talepler) : PageModel
 {
     public const int AzamiGaleri = 12;
     public const int ProgramSatiri = 6;
@@ -19,6 +19,9 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
     [BindProperty(SupportsGet = true)] public bool Tum { get; set; }
     /// <summary>Süresi dolmuş (pasif) davetiyenin linkini yeni bilgilerle tekrar kullan.</summary>
     [BindProperty(SupportsGet = true)] public bool Yeniden { get; set; }
+    /// <summary>"Bilgi al" talebinden oluşturuluyorsa talebin kimliği: bilgiler forma dolar, kayıtta talep okundu olur.</summary>
+    [BindProperty(SupportsGet = true, Name = "talep")] public string? TalepId { get; set; }
+    public Talep? Talep { get; private set; }
 
     [BindProperty] public DavetiyeFormu Form { get; set; } = new();
     [BindProperty] public IFormFile? Kapak { get; set; }
@@ -64,6 +67,7 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
     {
         if (Id is null)
         {
+            Talep = talepler.Bul(TalepId);
             Sablonlar = sablonlar.Hepsi();
             Sablon = sablonlar.Bul(SablonId);
             if (Sablon is null && SablonId != "hepsi")
@@ -72,6 +76,7 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
                 return Page();
             }
             Form = Sablon is null ? BosForm() : SablondanForm(Sablon);
+            if (Talep is not null) TalepdenDoldur(Talep);
         }
         else
         {
@@ -79,7 +84,7 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
             if (Mevcut is null) return NotFound();
             Sablon = sablonlar.Bul(Mevcut.SablonId);
             Form = FormaAktar(Mevcut);
-            if (Mevcut.Pasif && Yeniden) { Form.Tarih = null; Form.Yayinda = true; Form.LcvSonTarih = null; }
+            if (Mevcut.Pasif && Yeniden) { Form.Tarih = null; Form.Yayinda = true; Form.LcvSonTarih = null; Form.Ucret = null; Form.Odenen = null; }
         }
         ProgramSatirlariniDoldur();
         return Page();
@@ -148,6 +153,7 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
 
         depo.Kaydet(d);
         foreach (var s in silinecek) yukleyici.Sil(s);
+        if (Mevcut is null && talepler.Bul(TalepId) is { } talep) talepler.Isaretle(talep.Id, true);
 
         TempData["Bilgi"] = yenidenKullanildi
             ? $"/{d.Kod} linki yeni bilgilerle tekrar aktif edildi. Teslim mesajını müşteriye gönderebilirsiniz."
@@ -162,7 +168,7 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
         var d = depo.Bul(Id);
         if (d is null) return NotFound();
         depo.Sil(d.Id);
-        TempData["Bilgi"] = $"“{d.Isimler}” davetiyesi silindi.";
+        TempData["Bilgi"] = $"“{d.Isimler}” davetiyesi çöp kutusuna taşındı. {DavetiyeDeposu.SilinenSaklamaGunu} gün içinde geri alabilirsiniz.";
         return RedirectToPage("/Yonetim/Index");
     }
 
@@ -205,6 +211,8 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
             ModelState.AddModelError("Form.Iban", "IBAN TR ile başlamalı ve 26 karakter olmalı.");
         if (Form.MusteriTelefon.Trim().Length > 0 && Gorunum.UluslararasiNumara(Form.MusteriTelefon) is null)
             ModelState.AddModelError("Form.MusteriTelefon", "Numarayı 0532 123 45 67 biçiminde yazın.");
+        if ((Form.Odenen ?? 0) > (Form.Ucret ?? 0))
+            ModelState.AddModelError("Form.Odenen", (Form.Ucret ?? 0) == 0 ? "Önce ücreti yazın." : "Ödenen, ücretten fazla olamaz.");
         foreach (var (p, i) in Form.Program.Select((p, i) => (p, i)))
         {
             if ((p.Saat?.Length ?? 0) > 10 || (p.Baslik?.Length ?? 0) > 60)
@@ -257,6 +265,22 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
         else if (Mevcut is null) d.LcvAcik = false;
         d.MusteriNotu = f.MusteriNotu.Trim();
         d.MusteriTelefon = f.MusteriTelefon.Trim();
+        d.Ucret = f.Ucret ?? 0;
+        d.Odenen = Math.Min(f.Odenen ?? 0, d.Ucret);
+    }
+
+    /// <summary>Talepteki bilgileri yeni davetiye formuna aktarır (isimler bilerek boş bırakılır).</summary>
+    private void TalepdenDoldur(Talep t)
+    {
+        if (DateOnly.TryParse(t.Tarih, out var gun) && gun.ToDateTime(TimeOnly.MinValue) >= Gorunum.TurkiyeSaati().Date)
+            Form.Tarih = gun.ToDateTime(new TimeOnly(19, 0));
+        if (Gorunum.UluslararasiNumara(t.Telefon) is not null) Form.MusteriTelefon = t.Telefon.Trim();
+        var not = $"Talep: {t.AdSoyad}"
+            + (string.IsNullOrWhiteSpace(t.Telefon) ? "" : " · " + t.Telefon.Trim())
+            + (string.IsNullOrWhiteSpace(t.Eposta) ? "" : " · " + t.Eposta.Trim())
+            + (string.IsNullOrWhiteSpace(t.DavetTuru) ? "" : " · " + t.DavetTuru.Trim())
+            + (string.IsNullOrWhiteSpace(t.Mesaj) ? "" : "\n" + t.Mesaj.Trim());
+        Form.MusteriNotu = not.Length > 1000 ? not[..1000] : not;
     }
 
     private static DavetiyeFormu BosForm()
@@ -279,7 +303,8 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
         Program = d.Program.Select(p => new ProgramMaddesi { Saat = p.Saat, Baslik = p.Baslik }).ToList(),
         Tema = d.Tema, Stil = d.Stil,
         HazirMuzik = string.IsNullOrEmpty(d.MuzikYolu) ? "" : kutuphane.Kod(d.MuzikYolu) ?? "ozel", HediyeMetni = d.HediyeMetni, Iban = d.Iban, IbanSahibi = d.IbanSahibi, AlbumAcik = d.AlbumAcik, LcvAcik = d.LcvAcik, LcvSonTarih = d.LcvSonTarih, AzamiKisi = d.AzamiKisi, LcvNotu = d.LcvNotu,
-        MusteriNotu = d.MusteriNotu, MusteriTelefon = d.MusteriTelefon
+        MusteriNotu = d.MusteriNotu, MusteriTelefon = d.MusteriTelefon,
+        Ucret = d.Ucret > 0 ? (int)Math.Round(d.Ucret) : null, Odenen = d.Odenen > 0 ? (int)Math.Round(d.Odenen) : null
     };
 
     private void ProgramSatirlariniDoldur()

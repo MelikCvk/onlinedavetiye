@@ -35,7 +35,7 @@ public class LcvFormu
 
 [RequestSizeLimit(64 * 1024 * 1024)]
 [RequestFormLimits(MultipartBodyLengthLimit = 64 * 1024 * 1024)]
-public class DavetiyeModel(DavetiyeDeposu depo, LcvSiniri sinir, AlbumSiniri albumSiniri, DosyaYukleyici yukleyici) : PageModel
+public class DavetiyeModel(DavetiyeDeposu depo, LcvSiniri sinir, AlbumSiniri albumSiniri, DosyaYukleyici yukleyici, GoruntulenmeSayaci sayac) : PageModel
 {
     /// <summary>Tek seferde yüklenebilecek fotoğraf sayısı.</summary>
     public const int AlbumTekSeferde = 20;
@@ -50,6 +50,7 @@ public class DavetiyeModel(DavetiyeDeposu depo, LcvSiniri sinir, AlbumSiniri alb
         var d = Yayindaki(kod);
         if (d is null) return NotFound();
         if (d.SuresiDoldu(Services.Gorunum.TurkiyeSaati())) return SureDoldu(d);
+        sayac.Say(HttpContext, d.Id);
         var onceki = depo.YanitBul(d.Id, Request.Cookies[CerezAdi(d)]);
         var misafir = string.IsNullOrWhiteSpace(ad) ? null : ad.Trim()[..Math.Min(ad.Trim().Length, 60)];
         Veri = Olustur(d, onceki, misafir, onceki is null ? new LcvFormu { Ad = misafir ?? "" } : FormdanYanit(onceki));

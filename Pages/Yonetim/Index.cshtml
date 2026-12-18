@@ -19,6 +19,26 @@
     <div class="ozet-kutu"><b>@Model.Liste.Sum(x => x.O.Yanit)</b><span>LCV yanıtı (@toplamKisi kişi)</span></div>
 </div>
 
+<section class="panel odeme-ozeti">
+    <div class="odeme-ozeti-ust">
+        <h2>Ödemeler</h2>
+        <small>@Gorunum.TurkiyeSaati().ToString("MMMM yyyy", Gorunum.Tr)</small>
+    </div>
+    <div class="odeme-kutulari">
+        <div><b>@Gorunum.Tl(Model.BuAyTahsil)</b><span>bu ay tahsil · @Model.BuAySiparis sipariş, @Gorunum.Tl(Model.BuAyTutar)</span></div>
+        <div class="@(Model.Bekleyen > 0 ? "odeme-bekleyen" : null)"><b>@Gorunum.Tl(Model.Bekleyen)</b><span>bekleyen ödeme · @Model.BekleyenSayi davetiye</span></div>
+        <div><b>@Gorunum.Tl(Model.ToplamTahsil)</b><span>toplam tahsilat</span></div>
+    </div>
+    @if (!Model.UcretGirilmis)
+    {
+        <p class="ipucu" style="margin-top:10px">Ücreti davetiyeyi düzenlerken “Müşteri” bölümüne yazın; ödemeler burada toplanır.</p>
+    }
+    else if (Model.Liste.Any(x => x.D.KalanOdeme > 0))
+    {
+        <button type="button" class="d d-kucuk d-ikincil" style="margin-top:12px" data-odeme-filtre aria-pressed="false">Yalnızca ödeme bekleyenleri göster</button>
+    }
+</section>
+
 @if (Model.Liste.Count == 0)
 {
     <section class="panel bos">Henüz davetiye yok. <a asp-page="/Yonetim/Duzenle">İlk davetiyeyi oluşturun →</a></section>
@@ -40,7 +60,8 @@
         var sahip = $"{adres}/liste?a={d.SahipAnahtari}";
         var gecti = d.Tarih < simdi.Date;
         var paylas = $"{d.Isimler} · {d.UstBaslik}\n{Gorunum.UzunTarih(d.Tarih)} · {Gorunum.Saat(d.Tarih)}\n\nDavetiyemiz: {adres}";
-        <li class="urun-satir @(d.Yayinda ? null : "gizli")" style="--c1:@tema.Vurgu;--c2:@tema.Vurgu">
+        var goruntu = Model.Goruntulenme(d.Id);
+        <li class="urun-satir @(d.Yayinda ? null : "gizli")" data-odeme="@(d.KalanOdeme > 0 ? "bekliyor" : null)" style="--c1:@tema.Vurgu;--c2:@tema.Vurgu">
             <span class="urun-rozet">
                 @if (Gorunum.GuvenliYol(d.KapakYolu))
                 {
@@ -66,9 +87,19 @@
                     {
                         <span class="etiket">Örnek</span>
                     }
+                    @switch (d.OdemeDurumu)
+                    {
+                        case "odendi": <span class="etiket etiket-canli">@Gorunum.Tl(d.Ucret) · ödendi</span> break;
+                        case "kismi": <span class="etiket etiket-uyari">@Gorunum.Tl(d.KalanOdeme) kaldı</span> break;
+                        case "bekliyor": <span class="etiket etiket-uyari">@Gorunum.Tl(d.Ucret) · ödeme bekliyor</span> break;
+                    }
                 </div>
                 <div class="urun-etiketler">
                     <small>/@d.Kod · <b>@o.Yanit</b> yanıt · <b>@o.GelenKisi</b> kişi geliyor</small>
+                    @if (goruntu > 0)
+                    {
+                        <small>· <b>@goruntu.ToString("N0", Gorunum.Tr)</b> açılma</small>
+                    }
                 </div>
             </div>
             <div class="urun-islemler">
@@ -81,6 +112,12 @@
                     <a class="d d-kucuk d-ikincil" href="https://wa.me/?text=@Uri.EscapeDataString(paylas)" target="_blank" rel="noopener">WhatsApp</a>
                 }
                 <button type="button" class="d d-kucuk d-ikincil" data-kopyala="@sahip" title="Davet sahibinin yanıtları gördüğü gizli bağlantı">Liste linki</button>
+                @if (d.Yayinda)
+                {
+                    var no = Gorunum.UluslararasiNumara(d.MusteriTelefon);
+                    var teslim = SablonDeposu.TeslimMetni(d, adres, sahip);
+                    <a class="d d-kucuk d-ikincil urun-teslim" href="https://wa.me/@(no)?text=@Uri.EscapeDataString(teslim)" target="_blank" rel="noopener" title="Davetiye ve müşteri linkini hazır mesajla müşteriye WhatsApp'tan gönderir">Müşteriye teslim et</a>
+                }
             </div>
         </li>
     }
@@ -105,7 +142,7 @@
             @foreach (var (d, _) in Model.Pasifler)
             {
                 <li>
-                    <span><b>@d.Isimler</b><small>@Turler.Ad(d.Tur) · @Gorunum.KisaTarih(d.Tarih) · pasif: @d.PasifTarihi?.ToString("d MMMM yyyy", Gorunum.Tr)</small></span>
+                    <span><b>@d.Isimler</b><small>@Turler.Ad(d.Tur) · @Gorunum.KisaTarih(d.Tarih) · pasif: @d.PasifTarihi?.ToString("d MMMM yyyy", Gorunum.Tr)@(d.KalanOdeme > 0 ? " · " + Gorunum.Tl(d.KalanOdeme) + " ödeme bekliyor" : "")</small></span>
                     <span class="urun-islemler">
                         <a class="d d-kucuk d-ana" asp-page="/Yonetim/Duzenle" asp-route-id="@d.Id" asp-route-yeniden="true">Yeniden kullan</a>
                         <a class="d d-kucuk d-ikincil" asp-page="/Yonetim/Duzenle" asp-route-id="@d.Id">Kayıt</a>
@@ -115,3 +152,5 @@
         </ul>
     </details>
 }
+
+<p class="cop-baglanti"><a asp-page="/Yonetim/CopKutusu">@Ikonlar.Sabit("<path d=\"M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5\"/>")<span>Çöp kutusu@(Model.SilinenSayisi > 0 ? $" ({Model.SilinenSayisi})" : "")</span></a><small>Silinen davetiyeler @DavetiyeDeposu.SilinenSaklamaGunu gün burada kalır.</small></p>

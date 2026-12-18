@@ -6,13 +6,15 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 namespace DavetiyeWeb.Pages;
 
 /// <summary>Davet sahibinin, gizli bağlantıyla yanıtları gördüğü sayfa (giriş gerektirmez).</summary>
-public class ListeModel(DavetiyeDeposu depo, PlanDeposu planlar) : PageModel
+public class ListeModel(DavetiyeDeposu depo, PlanDeposu planlar, GoruntulenmeSayaci sayac) : PageModel
 {
     public Davetiye D { get; private set; } = null!;
     public IReadOnlyList<Yanit> Yanitlar { get; private set; } = [];
     public string Anahtar { get; private set; } = "";
     public IReadOnlyList<AlbumFoto> Album { get; private set; } = [];
     public YanitOzeti Ozet { get; private set; } = null!;
+    /// <summary>Davetiyenin kaç kez açıldığı (aynı cihazdan tekrarlar sayılmaz).</summary>
+    public int Goruntulenme => sayac.Sayi(D.Id);
     /// <summary>Etkinliğe kalan gün; geçtiyse negatif.</summary>
     public int KalanGun { get; private set; }
     public string DavetiyeAdresi { get; private set; } = "";

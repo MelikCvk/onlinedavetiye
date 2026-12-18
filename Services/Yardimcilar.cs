@@ -19,6 +19,8 @@ public static partial class Gorunum
     /// <summary>"Cumartesi, 14 Haziran 2027"</summary>
     public static string UzunTarih(DateTime t) => t.ToString("dddd, d MMMM yyyy", Tr);
     public static string KisaTarih(DateTime t) => t.ToString("d MMMM yyyy", Tr);
+    /// <summary>Tutar: 1500 → "₺1.500", 1500,5 → "₺1.500,50".</summary>
+    public static string Tl(decimal t) => "₺" + t.ToString(t == Math.Floor(t) ? "N0" : "N2", Tr);
     public static string Saat(DateTime t) => t.ToString("HH:mm", Tr);
 
     /// <summary>Geri sayım için saat dilimli ISO tarih: 2027-06-14T19:00:00+03:00</summary>

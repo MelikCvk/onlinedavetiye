@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace DavetiyeWeb.Pages.Yonetim;
 
-public class IndexModel(DavetiyeDeposu depo, AyarDeposu ayarlar) : PageModel
+public class IndexModel(DavetiyeDeposu depo, AyarDeposu ayarlar, GoruntulenmeSayaci sayac) : PageModel
 {
     public string SureDolunca => ayarlar.Oku().SureDolunca;
 
@@ -12,6 +12,18 @@ public class IndexModel(DavetiyeDeposu depo, AyarDeposu ayarlar) : PageModel
     public string Kok { get; private set; } = "";
 
     public IReadOnlyList<(Davetiye D, YanitOzeti O)> Pasifler { get; private set; } = [];
+
+    public int Goruntulenme(string davetiyeId) => sayac.Sayi(davetiyeId);
+    public int SilinenSayisi { get; private set; }
+
+    // Ödemeler özeti (örnek davetiyeler hariç)
+    public bool UcretGirilmis { get; private set; }
+    public int BuAySiparis { get; private set; }
+    public decimal BuAyTutar { get; private set; }
+    public decimal BuAyTahsil { get; private set; }
+    public decimal Bekleyen { get; private set; }
+    public int BekleyenSayi { get; private set; }
+    public decimal ToplamTahsil { get; private set; }
 
     public void OnGet()
     {
@@ -27,6 +39,17 @@ public class IndexModel(DavetiyeDeposu depo, AyarDeposu ayarlar) : PageModel
             .OrderBy(x => x.d.Tarih < simdi)
             .ThenBy(x => x.d.Tarih < simdi ? -x.d.Tarih.Ticks : x.d.Tarih.Ticks)
             .ToList();
+
+        var gercek = depo.Hepsi().Where(d => !d.Demo).ToList();
+        var buAy = gercek.Where(d => d.Olusturma.Year == simdi.Year && d.Olusturma.Month == simdi.Month).ToList();
+        UcretGirilmis = gercek.Any(d => d.Ucret > 0);
+        BuAySiparis = buAy.Count;
+        BuAyTutar = buAy.Sum(d => d.Ucret);
+        BuAyTahsil = buAy.Sum(d => Math.Min(d.Odenen, d.Ucret));
+        Bekleyen = gercek.Sum(d => d.KalanOdeme);
+        BekleyenSayi = gercek.Count(d => d.KalanOdeme > 0);
+        ToplamTahsil = gercek.Sum(d => Math.Min(d.Odenen, d.Ucret));
+        SilinenSayisi = depo.Silinenler().Count;
     }
 
     public Microsoft.AspNetCore.Mvc.IActionResult OnPostAyar(string? sureDolunca)
