@@ -96,6 +96,15 @@ public sealed class DavetiyeDeposu
             if (eski is not null) { yeni.Id = eski.Id; yeni.Olusturma = eski.Olusturma; yeni.MuzikYolu = eski.MuzikYolu; } // panelden seçilen müzik korunur
             Kaydet(yeni);
         }
+        // Kaldırılan tasarımların demoları silinir (yalnızca demo kayıtları; müşteri davetiyelerine dokunulmaz)
+        foreach (var kod in OrnekDavetiye.Kaldirilanlar)
+        {
+            if (KodlaBul(kod) is not { Demo: true } eskiDemo) continue;
+            _davetiyeler.TryRemove(eskiDemo.Id, out _);
+            _yanitlar.TryRemove(eskiDemo.Id, out _);
+            foreach (var f in new[] { Path.Combine(_yollar.DavetiyeKlasoru, eskiDemo.Id + ".json"), YanitDosyasi(eskiDemo.Id) })
+                if (File.Exists(f)) File.Delete(f);
+        }
         File.WriteAllText(surumDosyasi, OrnekDavetiye.Surum.ToString());
         _log.LogInformation("Satış demoları {Surum}. sürüme güncellendi.", OrnekDavetiye.Surum);
     }
@@ -213,6 +222,7 @@ public sealed class DavetiyeDeposu
             bool Var(string? yol) => _dosyalar.DiskYolu(yol) is not { } disk || File.Exists(disk);
             if (!Var(d.KapakYolu)) d.KapakYolu = null;
             if (!Var(d.MuzikYolu)) d.MuzikYolu = null;
+            if (!Var(d.VideoYolu)) d.VideoYolu = null;
             d.Galeri = d.Galeri.Where(Var).ToList();
 
             var yanitlar = Oku<List<Yanit>>(SilinenYolu(anahtar, "yanitlar")!) ?? [];
@@ -254,8 +264,8 @@ public sealed class DavetiyeDeposu
         try { d = JsonSerializer.Deserialize<Davetiye>(File.ReadAllText(davetiyeDosyasi), JsonSecenekleri); }
         catch { return; }
         if (d is null || _davetiyeler.ContainsKey(d.Id)) return;
-        var kullanilan = _davetiyeler.Values.SelectMany(x => x.Galeri.Append(x.KapakYolu).Append(x.MuzikYolu)).ToHashSet();
-        foreach (var yol in d.Galeri.Append(d.KapakYolu).Append(d.MuzikYolu))
+        var kullanilan = _davetiyeler.Values.SelectMany(x => x.Galeri.Append(x.KapakYolu).Append(x.MuzikYolu).Append(x.VideoYolu)).ToHashSet();
+        foreach (var yol in d.Galeri.Append(d.KapakYolu).Append(d.MuzikYolu).Append(d.VideoYolu))
             if (yol is not null && !kullanilan.Contains(yol)) _dosyalar.Sil(yol);
     }
 
@@ -292,7 +302,8 @@ public sealed class DavetiyeDeposu
             p.DavetMetni = p.AileMetni = p.KapanisMetni = p.MekanAdi = p.Adres = p.HaritaBaglantisi = p.LcvNotu = "";
             p.HediyeMetni = p.Iban = p.IbanSahibi = "";
             p.Program = [];
-            p.KapakYolu = p.MuzikYolu = null;
+            p.KapakYolu = p.MuzikYolu = p.VideoYolu = null;
+            p.HikayeMetni = p.Sehirler = "";
             p.Galeri = [];
             p.SahipAnahtari = Davetiye.YeniAnahtar();
             Kaydet(p);
@@ -321,6 +332,7 @@ public sealed class DavetiyeDeposu
     {
         _dosyalar.Sil(d.KapakYolu);
         _dosyalar.Sil(d.MuzikYolu);
+        _dosyalar.Sil(d.VideoYolu);
         foreach (var g in d.Galeri) _dosyalar.Sil(g);
     }
 

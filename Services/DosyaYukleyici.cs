@@ -11,6 +11,7 @@ public sealed partial class DosyaYukleyici(VeriYollari yollar)
 {
     public const long AzamiGorsel = 8 * 1024 * 1024;
     public const long AzamiMuzik = 12 * 1024 * 1024;
+    public const long AzamiVideo = 40 * 1024 * 1024;
     public const string WebYolu = "/yuklenen/";
 
     public Task<(string? Yol, string? Hata)> GorselKaydetAsync(IFormFile? dosya) =>
@@ -18,6 +19,9 @@ public sealed partial class DosyaYukleyici(VeriYollari yollar)
 
     public Task<(string? Yol, string? Hata)> MuzikKaydetAsync(IFormFile? dosya) =>
         KaydetAsync(dosya, AzamiMuzik, MuzikTuru, "Müzik dosyası en fazla 12 MB olabilir.", "Yalnızca MP3 veya M4A müzik dosyası yükleyebilirsiniz.");
+
+    public Task<(string? Yol, string? Hata)> VideoKaydetAsync(IFormFile? dosya) =>
+        KaydetAsync(dosya, AzamiVideo, VideoTuru, "Video en fazla 40 MB olabilir.", "Yalnızca MP4 video yükleyebilirsiniz.");
 
     private async Task<(string? Yol, string? Hata)> KaydetAsync(IFormFile? dosya, long azami, Func<byte[], string?> tur, string buyukHata, string turHata)
     {
@@ -76,6 +80,14 @@ public sealed partial class DosyaYukleyici(VeriYollari yollar)
         return null;
     }
 
-    [GeneratedRegex(@"^[0-9a-f]{32}\.(png|jpg|webp|mp3|m4a)$")]
+    // MP4: "ftyp" kutusu; M4A (ses) markası hariç
+    private static string? VideoTuru(byte[] b)
+    {
+        if (b[4] != 'f' || b[5] != 't' || b[6] != 'y' || b[7] != 'p') return null;
+        var marka = System.Text.Encoding.ASCII.GetString(b, 8, 4);
+        return marka is "M4A " or "M4B " ? null : ".mp4";
+    }
+
+    [GeneratedRegex(@"^[0-9a-f]{32}\.(png|jpg|webp|mp3|m4a|mp4)$")]
     private static partial Regex DosyaAdi();
 }

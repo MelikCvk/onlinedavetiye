@@ -85,7 +85,24 @@
     if (zarf && !zarf.hidden) {
         var ac = zarf.querySelector('[data-zarf-ac]');
         ac.focus({ preventScroll: true });
+        // Premium bekleyen açılışlar: deneyimi davetiye-premium.js oynatır, bitince DavetiyePerde.kapat çağırır
+        var bekle = zarf.hasAttribute('data-zarf-bekle');
+        if (bekle) {
+            window.DavetiyePerde = {
+                cal: cal,
+                ac: function () { zarf.classList.add('acildi'); window.scrollTo(0, 0); },
+                kapat: function (sure) {
+                    if (zarf.classList.contains('kapaniyor')) return;
+                    sure = sure || 900;
+                    zarf.classList.add('acildi', 'kapaniyor');
+                    zarf.style.setProperty('--kapanis', sure + 'ms');
+                    setTimeout(function () { zarf.hidden = true; }, sure);
+                    setTimeout(acBolumleri, Math.round(sure * 0.35));
+                }
+            };
+        }
         ac.addEventListener('click', function () {
+            if (bekle && window.PremiumAcilis) return;
             cal();
             zarf.classList.add('acildi');
             window.scrollTo(0, 0);

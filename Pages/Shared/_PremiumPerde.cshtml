@@ -1,0 +1,127 @@
+@model DavetiyeWeb.Pages.DavetiyeGorunumu
+@* Premium açılışları: her düzenin kendine ait deneyimi. Yalnızca Stiller.PremiumDuzen düzenlerinde çağrılır.
+   Bekleyen açılışlarda (hikaye, nabiz, mozaik, karanlikoda) perdeyi davetiye-premium.js kapatır. *@
+@{
+    var d = Model.D;
+    var kapak = Gorunum.GuvenliYol(d.KapakYolu) ? d.KapakYolu : null;
+    var galeri = d.Galeri.Where(Gorunum.GuvenliYol).ToList();
+    var video = Gorunum.GuvenliYol(d.VideoYolu) ? d.VideoYolu : null;
+    var cift = !string.IsNullOrWhiteSpace(d.Isim2);
+    var monogram = cift ? $"{d.Isim1.Trim().FirstOrDefault()}{d.Isim2.Trim().FirstOrDefault()}" : $"{d.Isim1.Trim().FirstOrDefault()}";
+    var tarihKisa = d.Tarih.ToString("dd · MM · yyyy", Gorunum.Tr);
+}
+@switch (d.Stil)
+{
+    case "hikaye":
+        var satirlar = d.HikayeMetni.Replace("\r", "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Take(6).ToList();
+        if (satirlar.Count == 0)
+        {
+            satirlar = cift
+                ? ["Bir gün yollarımız kesişti", "Sonra her şey birlikte güzelleşti", "Ve bir gün “evet” dedik", "Şimdi hikâyemizin en güzel sayfası"]
+                : ["Her anı bir hikâye", "Ve en güzel sayfası şimdi yazılıyor", "Bu günü sizinle paylaşmak istiyoruz"];
+        }
+        var fotolar = galeri.Count > 0 ? galeri : kapak is not null ? [kapak] : new List<string>();
+        <div class="pp-arka" style="@(kapak is null ? null : $"background-image:url('{kapak}')")" aria-hidden="true"></div>
+        <div class="hk" data-hikaye hidden>
+            <div class="hk-cubuklar" aria-hidden="true">
+                @for (var i = 0; i <= satirlar.Count; i++)
+                {
+                    <i><b></b></i>
+                }
+            </div>
+            <div class="hk-bas">
+                <span class="hk-avatar" aria-hidden="true">@monogram</span>
+                <b>@d.Isimler</b><small>şimdi</small>
+                <button type="button" class="hk-atla" data-hk-atla>Atla</button>
+            </div>
+            @for (var i = 0; i < satirlar.Count; i++)
+            {
+                <figure class="hk-kare">
+                    @if (fotolar.Count > 0)
+                    {
+                        <img src="@fotolar[i % fotolar.Count]" alt="" @(i == 0 ? null : "loading=lazy")>
+                    }
+                    <figcaption><span>@satirlar[i]</span></figcaption>
+                </figure>
+            }
+            <figure class="hk-kare hk-son">
+                @if (kapak is not null)
+                {
+                    <img src="@kapak" alt="" loading="lazy">
+                }
+                <figcaption>
+                    <small>Ve şimdi…</small>
+                    <strong class="altin-yazi">@d.Isim1@if (cift) {<i> &amp; </i>@d.Isim2}</strong>
+                    <span>@tarihKisa</span>
+                </figcaption>
+            </figure>
+            <button type="button" class="hk-geri" data-hk="-1" aria-label="Önceki kare"></button>
+            <button type="button" class="hk-ileri" data-hk="1" aria-label="Sonraki kare"></button>
+        </div>
+        break;
+
+    case "nabiz":
+        <div class="nb-zemin" aria-hidden="true">
+            <svg class="nb-ekg" viewBox="0 0 600 120" preserveAspectRatio="none"><path pathLength="1" d="M0 60h170l12-16 12 16h18l10 14 16-70 18 104 12-48h26l14-12 14 12h278"/></svg>
+            <span class="nb-isik"></span>
+            <span class="nb-dolgu"></span>
+        </div>
+        break;
+
+    case "mozaik":
+        var parcalar = galeri.Take(9).ToList();
+        <div class="mz-kolaj" aria-hidden="true">
+            @for (var i = 0; i < 9; i++)
+            {
+                var f = parcalar.Count > 0 ? parcalar[i % parcalar.Count] : kapak;
+                <i style="--i:@i;@(f is null ? null : $"background-image:url('{f}')")"></i>
+            }
+        </div>
+        <canvas class="mz-tuval" data-mozaik data-kapak="@kapak" data-fotolar="@string.Join("|", parcalar)" aria-hidden="true"></canvas>
+        break;
+
+    case "karanlikoda":
+        <div class="ko" aria-hidden="true">
+            <span class="ko-lamba"></span>
+            <div class="ko-ip"><i></i><i></i><i></i></div>
+            <div class="ko-tepsi">
+                <span class="ko-sivi"></span>
+                <div class="ko-kagit">@if (kapak is not null) {<img src="@kapak" alt="">}</div>
+            </div>
+            <p class="ko-durum" data-ko-durum></p>
+        </div>
+        break;
+
+    case "harita":
+        <div class="ph-zemin" aria-hidden="true">
+            <svg class="ph-ulke" viewBox="0 0 1000 440"><use href="#trHarita"/></svg>
+            <svg class="ph-pusula" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="38"/><path d="M50 6l6 44-6 44-6-44zM6 50l44-5 44 5-44 5z"/><path class="dolu" d="M50 6l6 44h-12z"/></svg>
+        </div>
+        break;
+
+    case "derinlik":
+        <div class="pd-zemin" aria-hidden="true"><span class="pd-cerceve"></span><span class="pd-mono">@monogram</span></div>
+        break;
+
+    case "sinema":
+        <div class="ps-zemin" aria-hidden="true">
+            @if (kapak is not null)
+            {
+                <span class="ps-foto" style="background-image:url('@kapak')"></span>
+            }
+            <i class="ps-bant ps-ust"></i><i class="ps-bant ps-alt"></i><i class="ps-kumlu"></i>
+            <div class="ps-geri"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle class="ps-tarama" cx="50" cy="50" r="22" pathLength="1"/><path d="M50 0v100M0 50h100"/></svg><b>3</b><b>2</b><b>1</b></div>
+        </div>
+        break;
+
+    case "video":
+        @if (video is not null)
+        {
+            <video class="pv-video" src="@video" poster="@kapak" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+        }
+        else if (kapak is not null)
+        {
+            <span class="pv-video pv-foto" style="background-image:url('@kapak')" aria-hidden="true"></span>
+        }
+        break;
+}

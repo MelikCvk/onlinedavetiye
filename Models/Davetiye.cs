@@ -33,6 +33,12 @@ public class Davetiye
     public string? KapakYolu { get; set; }
     public List<string> Galeri { get; set; } = [];
     public string? MuzikYolu { get; set; }
+    /// <summary>Premium "Video Kapak" düzeninde kapakta sessiz dönen video (MP4).</summary>
+    public string? VideoYolu { get; set; }
+    /// <summary>Premium "Hikâyemiz": her satır bir hikâye karesinin yazısı (boşsa hazır metinler).</summary>
+    public string HikayeMetni { get; set; } = "";
+    /// <summary>Premium "Yollarımız Kesişti": "İzmir, Ankara, İstanbul" — birinci kişinin, ikinci kişinin ve etkinliğin şehri.</summary>
+    public string Sehirler { get; set; } = "";
 
     public bool LcvAcik { get; set; } = true;
     public DateTime? LcvSonTarih { get; set; }
@@ -209,14 +215,14 @@ public static class Stiller
         ("balon", "İmza · Kapadokya", "Gün doğumunda peribacalarının üzerinden sıcak hava balonları yükselir"),
         ("bogaz", "İmza · Boğaz Gecesi", "Işıklı köprünün altından vapur geçer, gökyüzünde havai fişekler patlar"),
         // Premium koleksiyon: tamamı sinematik sahneli, yalnızca Premium pakette
-        ("saray", "Premium · Çiçekli Kameriye", "Gerçek fotoğrafla çiçekli bahçe kameriyesi; sinematik yavaş yaklaşma, altın varak isimler, süzülen gül yaprakları"),
-        ("bagevi", "Premium · Bağ Evi", "Gerçek fotoğrafla güneş ışığında asma salkımları; sinematik yaklaşma, altın varak isimler"),
-        ("dagevi", "Premium · Karlı Dağ Evi", "Gerçek fotoğrafla yıldızlı gecede karlı dağ evi; yavaş yaklaşma, süzülen kar taneleri"),
-        ("teras", "Premium · Söz ve Yüzük (Nişan)", "Gerçek fotoğrafla yüzük ve gelin buketi; pudra ve gül altını tonlar, parıltılar"),
-        ("kinagecesi", "Premium · Kırmızı Güller (Kına)", "Gerçek fotoğrafla karanlıkta kırmızı güller; bordo ve altın, kıvılcım ışıkları"),
-        ("alay", "Premium · Beyaz At (Sünnet)", "Gerçek fotoğrafla gün batımında beyaz at; altın ışık, şehzadeye yakışır zarafet"),
-        ("lunapark", "Premium · Dönme Dolap (Doğum günü)", "Gerçek fotoğrafla gün batımında ışıklı dönme dolap; konfeti ve şeker renkleri"),
-        ("bulut", "Premium · Pembe Bulutlar (Bebek)", "Gerçek fotoğrafla pembe gökyüzünde hilal ve bulutlar; yumuşak yıldız parıltıları"),
+        ("hikaye", "Premium · Hikâyemiz (Düğün)", "Instagram hikâyesi gibi tam ekran, dokundukça ilerleyen kareler: tanışmanızdan düğün gününe"),
+        ("sinema", "Premium · Kaydırdıkça Sinema (Düğün)", "Aşağı kaydırdıkça fotoğraflar büyür, yazılar sahne sahne girer; bir film açılışı gibi"),
+        ("derinlik", "Premium · Derinlik (Düğün)", "Telefonu eğdikçe kart, fotoğraf ve altın yaldız ayrı katmanlarda süzülür; elde tutulan gerçek kart hissi"),
+        ("harita", "Premium · Yollarımız Kesişti (Nişan)", "İki şehirden çıkan iki yol harita üzerinde ilerler, etkinlik şehrinde kalp olarak birleşir"),
+        ("nabiz", "Premium · Kalp Atışı (Kına)", "Ekrana basılı tutun: kalp atışı hızlanır, telefon titrer, davetiye nabızla açılır"),
+        ("video", "Premium · Video Kapak (Sünnet)", "Kapakta fotoğraf yerine sizin videonuz sessizce döner; isimler videonun üzerinde"),
+        ("mozaik", "Premium · Anı Mozaiği (Doğum günü)", "Yüzlerce küçük fotoğraf uçuşarak birleşir ve kapak fotoğrafını oluşturur"),
+        ("karanlikoda", "Premium · Karanlık Oda (Bebek)", "Kırmızı ışıklı karanlık odada fotoğraf banyo edilir; minik misafir yavaş yavaş belirir"),
         // Ek koleksiyon (davetiye-ek.css)
         ("deco", "İmza · Art Deco", "Siyah-şampanya altını: güneş ışınlı kapılar açılır, geometrik altın çerçeve, büyük harfli zarif başlıklar"),
         ("ege", "İmza · Ege", "Badanalı duvarda mavi ahşap kapı açılır, denize bakan kemerli pencere, uçuşan begonvil yaprakları"),
@@ -310,17 +316,19 @@ public static class Stiller
     /// <summary>Klasik paketin ek düzenleri (davetiye-klasik.css).</summary>
     public static bool KlasikEk(string? kod) => kod is "cerceve" or "dantel" or "minimal" or "suluboya" or "mermer" or "monogram";
 
-    /// <summary>Premium paketin 8 özel düzeni: sıfırdan çizilmiş sinematik sahneler (davetiye-premium.css).</summary>
-    public static bool PremiumDuzen(string? kod) => kod is "saray" or "bagevi" or "dagevi" or "teras" or "kinagecesi" or "alay" or "lunapark" or "bulut";
+    /// <summary>Premium paketin 8 özel düzeni: her biri sitede başka hiçbir tasarımda olmayan bir deneyim (davetiye-premium.css/.js).</summary>
+    public static bool PremiumDuzen(string? kod) => kod is "hikaye" or "sinema" or "derinlik" or "harita" or "nabiz" or "video" or "mozaik" or "karanlikoda";
+
+    /// <summary>Açılışı kendi deneyimiyle biten premium düzenler: perde, deneyim bitince davetiye-premium.js tarafından kaldırılır.</summary>
+    public static bool PremiumAcilis(string? kod) => kod is "hikaye" or "nabiz" or "mozaik" or "karanlikoda";
 
     /// <summary>Açılışında canlı illüstrasyonlu sahne oynayan düzenler (kamera gökyüzüne kayar, isimler sahnede belirir).</summary>
-    public static bool Sahneli(string? kod) => kod is "araba" or "balon" or "bogaz" || PremiumDuzen(kod);
+    public static bool Sahneli(string? kod) => kod is "araba" or "balon" or "bogaz";
 
     /// <summary>Kameranın durduğu sahne yüksekliği (400 birim genişlikli çizimde, üstten).</summary>
     public static int SahneUst(string? kod) => kod switch
     {
         "araba" => 300, "balon" => 380, "bogaz" => 240,
-        "saray" or "bagevi" or "dagevi" or "teras" or "kinagecesi" or "alay" or "lunapark" or "bulut" => 140,
         _ => 0
     };
 
@@ -332,7 +340,8 @@ public static class Stiller
     /// <summary>İmza düzenleri kendi renk paletiyle gelir; tarayıcı çubuğu rengi.</summary>
     public static string? Renk(string? kod) => kod switch
     {
-        "gece" => "#0b1430", "botanik" => "#f4f1e8", "editoryal" => "#f2efe9", "lale" => "#3b0d18", "mektup" => "#e9dcc3", "masal" => "#fff4e8", "yuzuk" => "#fbf3ee", "sehzade" => "#0f2259", "parti" => "#1f1236", "araba" => "#1d2754", "balon" => "#2a3a78", "bogaz" => "#040922", "saray" => "#0d1711", "bagevi" => "#15120c", "dagevi" => "#071629", "teras" => "#18120f", "kinagecesi" => "#160407", "alay" => "#130f09", "lunapark" => "#06141a", "bulut" => "#1c1830",
+        "hikaye" => "#0c0a09", "sinema" => "#050505", "derinlik" => "#efe8dc", "harita" => "#f3ecdf", "nabiz" => "#14040a", "video" => "#0a0a0a", "mozaik" => "#101018", "karanlikoda" => "#120203",
+        "gece" => "#0b1430", "botanik" => "#f4f1e8", "editoryal" => "#f2efe9", "lale" => "#3b0d18", "mektup" => "#e9dcc3", "masal" => "#fff4e8", "yuzuk" => "#fbf3ee", "sehzade" => "#0f2259", "parti" => "#1f1236", "araba" => "#1d2754", "balon" => "#2a3a78", "bogaz" => "#040922",
         "deco" => "#0d0c0a", "ege" => "#f6f3ec", "kis" => "#e9f0f7", "sampanya" => "#f7ede4", "kagit" => "#fbeee6", "kurdele" => "#fbf6ee", "cini" => "#f5f8fc", "duvak" => "#3a0710", "kinadesen" => "#f6eadb", "uzay" => "#0b0a2a", "karinca" => "#fdf4e3", "neon" => "#120d14", "okyanus" => "#0b4f6c",
         "plak" => "#f3ece1", "kitap" => "#f5efe1", "polaroid" => "#f4f1ea", "vitray" => "#f7f4ee", "kahve" => "#f6efe6", "ferman" => "#efe3c8", "bohca" => "#2c0f3d", "tepsi" => "#f8f1e4", "kale" => "#eaf3fb", "dino" => "#f4f8e8", "piksel" => "#1a1033", "hediye" => "#fff6f8", "saat" => "#f4efe6", "fener" => "#fbf3ea", "bilet" => "#f1ece0", "origami" => "#faf1ef", "kafes" => "#f1f3ea", "yildiz" => "#f2f0ea", "kilit" => "#f7eeec", "oya" => "#f6f1e7", "ayna" => "#f7efe8", "nar" => "#f8efe6", "kandil" => "#f2efe6", "cizgi" => "#fff8e6", "tren" => "#eef6ff", "sihir" => "#f4f0fa", "dondurma" => "#fff5f7", "maske" => "#eef1f8", "pelerin" => "#eef5ff", "yildizkiz" => "#fbf1fa", "robot" => "#eef6f8", "cinsiyet" => "#fff7f4", "leylek" => "#f3f8fd", "dis" => "#fffaf0", "mevlit" => "#f3f1e8", "besik" => "#f6f2fb", "kep" => "#f1f2f8", "diploma" => "#f7f1e3", "tahta" => "#eef3ef", "yillik" => "#f5f2ea", "madalya" => "#f8f2ec", "bayrak" => "#f6f3f2", "kunye" => "#eef0f2", "askermektup" => "#f6f1e3", "kamuflaj" => "#f1f2ea", "davul" => "#fbf3ea", "makas" => "#fbf7ef", "tabela" => "#f6f2f4", "kepenk" => "#fbf5ec", "gala" => "#f5f2ec", "lansman" => "#f2f3f9", _ => null
     };
@@ -390,6 +399,11 @@ public class DavetiyeFormu
     public bool AlbumAcik { get; set; }
     /// <summary>"" müzik yok, hazır müzik kodu ya da "ozel" (yüklenen dosya).</summary>
     public string HazirMuzik { get; set; } = "";
+
+    [Display(Name = "Hikâye kareleri"), StringLength(600)]
+    public string HikayeMetni { get; set; } = "";
+    [Display(Name = "Şehirler"), StringLength(80)]
+    public string Sehirler { get; set; } = "";
 
     [Display(Name = "Hediye metni"), StringLength(300)]
     public string HediyeMetni { get; set; } = "";

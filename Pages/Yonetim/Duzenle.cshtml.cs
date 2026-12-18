@@ -30,6 +30,8 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
     [BindProperty] public List<string> GaleriKaldir { get; set; } = [];
     [BindProperty] public IFormFile? Muzik { get; set; }
     [BindProperty] public bool MuzikKaldir { get; set; }
+    [BindProperty] public IFormFile? Video { get; set; }
+    [BindProperty] public bool VideoKaldir { get; set; }
 
     /// <summary>Kayıtlı hali; yeni davetiyede null.</summary>
     public Davetiye? Mevcut { get; private set; }
@@ -131,6 +133,13 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
             if (yol is null) break;
             d.Galeri.Add(yol);
         }
+
+        if (Video is { Length: > 0 })
+        {
+            var yol = await Yukle(yukleyici.VideoKaydetAsync(Video), nameof(Video));
+            if (yol is not null) { silinecek.Add(d.VideoYolu); d.VideoYolu = yol; }
+        }
+        else if (VideoKaldir) { silinecek.Add(d.VideoYolu); d.VideoYolu = null; }
 
         if (Muzik is { Length: > 0 })
         {
@@ -248,6 +257,8 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
                 .ToList();
         d.Tema = Temalar.Var(f.Tema) ? f.Tema : "altin";
         d.Stil = Stiller.Var(f.Stil) ? f.Stil : "klasik";
+        d.HikayeMetni = f.HikayeMetni.Trim();
+        d.Sehirler = f.Sehirler.Trim();
         if (Goster("hediye"))
         {
             d.HediyeMetni = f.HediyeMetni.Trim();
@@ -301,7 +312,7 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
         DavetMetni = d.DavetMetni, AileMetni = d.AileMetni, KapanisMetni = d.KapanisMetni, Tarih = d.Tarih,
         MekanAdi = d.MekanAdi, Adres = d.Adres, HaritaBaglantisi = d.HaritaBaglantisi,
         Program = d.Program.Select(p => new ProgramMaddesi { Saat = p.Saat, Baslik = p.Baslik }).ToList(),
-        Tema = d.Tema, Stil = d.Stil,
+        Tema = d.Tema, Stil = d.Stil, HikayeMetni = d.HikayeMetni, Sehirler = d.Sehirler,
         HazirMuzik = string.IsNullOrEmpty(d.MuzikYolu) ? "" : kutuphane.Kod(d.MuzikYolu) ?? "ozel", HediyeMetni = d.HediyeMetni, Iban = d.Iban, IbanSahibi = d.IbanSahibi, AlbumAcik = d.AlbumAcik, LcvAcik = d.LcvAcik, LcvSonTarih = d.LcvSonTarih, AzamiKisi = d.AzamiKisi, LcvNotu = d.LcvNotu,
         MusteriNotu = d.MusteriNotu, MusteriTelefon = d.MusteriTelefon,
         Ucret = d.Ucret > 0 ? (int)Math.Round(d.Ucret) : null, Odenen = d.Odenen > 0 ? (int)Math.Round(d.Odenen) : null

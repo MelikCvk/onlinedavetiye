@@ -106,7 +106,7 @@ public static partial class Gorunum
         (yol.StartsWith(DosyaYukleyici.WebYolu, StringComparison.Ordinal) || MuzikKutuphanesi.KutuphaneYolu(yol) || HazirDosya().IsMatch(yol));
 
     /// <summary>Uygulamayla gelen demo fotoğrafları ve hazır müzikler.</summary>
-    [System.Text.RegularExpressions.GeneratedRegex(@"^/(demo/[a-z0-9-]+\.jpg|muzik/[a-z0-9-]+\.mp3)$")]
+    [System.Text.RegularExpressions.GeneratedRegex(@"^/(demo/[a-z0-9-]+\.(jpg|mp4)|muzik/[a-z0-9-]+\.mp3)$")]
     private static partial System.Text.RegularExpressions.Regex HazirDosya();
 
     /// <summary>Türkçe karakterleri dönüştürüp kısa kod üretir: "Ayşe & Mehmet" → "ayse-mehmet".</summary>
@@ -192,7 +192,10 @@ public static class Takvim
 /// </summary>
 public static class OrnekDavetiye
 {
-    public const int Surum = 14;
+    public const int Surum = 15;
+
+    /// <summary>Artık sunulmayan tasarımların demo kodları; sürüm güncellemesinde silinir.</summary>
+    public static readonly string[] Kaldirilanlar = ["ornek-saray", "ornek-bagevi", "ornek-dagevi", "ornek-teras", "ornek-kinagecesi", "ornek-alay", "ornek-lunapark", "ornek-bulut"];
 
     public static IReadOnlyList<Davetiye> Liste()
     {
@@ -798,52 +801,53 @@ public static class OrnekDavetiye
         e5Lansman.Program = [new() { Saat = "18:00", Baslik = "Karşılama" }, new() { Saat = "18:30", Baslik = "Lansman sunumu" }, new() { Saat = "19:30", Baslik = "Deneyim alanı ve kokteyl" }];
         e5Lansman.Tarih = tarih.AddDays(-1).AddHours(18); e5Lansman.HediyeMetni = ""; e5Lansman.Iban = ""; e5Lansman.IbanSahibi = ""; e5Lansman.AzamiKisi = 2;
         e5Lansman.KapanisMetni = "Geleceği birlikte görelim."; e5Lansman.LcvNotu = "Lütfen katılım durumunuzu önceden bildirin.";
-        // ---------- Premium koleksiyon: gerçek fotoğraflı sinematik kapaklar (kapak vitrin kartı içindir) ----------
-        Davetiye PremiumDemo(string kod, string stil, string tema, string isim1, string isim2)
-        {
-            var x = Temel(kod, stil, tema, isim1, isim2);
-            x.KapakYolu = $"/demo/p-{stil}.jpg";
-            return x;
-        }
-        var pSaray = PremiumDemo("ornek-saray", "saray", "gece", "Selin", "Kerem");
-        pSaray.UstBaslik = "Hayatımızın en güzel gününde"; pSaray.Galeri = G(9, 2, 15, 6, 18); pSaray.MuzikYolu = "/muzik/kanon.mp3";
-        pSaray.MekanAdi = "Feriye Saray Bahçesi"; pSaray.Adres = "Ortaköy Mahallesi, Çırağan Caddesi, Beşiktaş / İstanbul";
-        var pBag = PremiumDemo("ornek-bagevi", "bagevi", "altin", "Ece", "Mert");
-        pBag.UstBaslik = "Gün batımında evleniyoruz"; pBag.Galeri = G(11, 12, 13, 1, 3); pBag.MuzikYolu = "/muzik/romantik-piyano.mp3";
-        pBag.MekanAdi = "Asma Altı Bağ Evi"; pBag.Adres = "Bozcaada Bağları, Bozcaada / Çanakkale";
-        var pDag = PremiumDemo("ornek-dagevi", "dagevi", "gece", "Derin", "Alp");
-        pDag.UstBaslik = "Karlar arasında evleniyoruz"; pDag.Galeri = G(19, 17, 2, 6, 9); pDag.MuzikYolu = "/muzik/muzik-kutusu.mp3";
-        pDag.MekanAdi = "Çam Köşkü Dağ Evi"; pDag.Adres = "Kartalkaya, Merkez / Bolu";
-        var pTeras = PremiumDemo("ornek-teras", "teras", "gul", "Zeynep", "Barış");
-        pTeras.Tur = "nisan"; pTeras.UstBaslik = "Nişanlanıyoruz"; pTeras.Galeri = G(16, 10, 4, 19, 15); pTeras.MuzikYolu = "/muzik/romantik-piyano.mp3";
-        pTeras.MekanAdi = "Galata Teras"; pTeras.Adres = "Bereketzade Mahallesi, Beyoğlu / İstanbul";
-        pTeras.DavetMetni = "Hayatımızı birleştirme yolundaki ilk adımımızda sizleri de yanımızda görmek istiyoruz.\n\nSevdiklerimizle birlikte yüzüklerimizi takacağız.";
-        pTeras.Program = [new() { Saat = "19:30", Baslik = "Karşılama kokteyli" }, new() { Saat = "20:30", Baslik = "Yüzük töreni" }, new() { Saat = "21:00", Baslik = "Akşam yemeği" }, new() { Saat = "22:00", Baslik = "Müzik ve dans" }];
-        var pKina = PremiumDemo("ornek-kinagecesi", "kinagecesi", "bordo", "Merve", "Burak");
-        pKina.Tur = "kina"; pKina.UstBaslik = "Kına gecemize davetlisiniz"; pKina.Galeri = G(14, 15, 16, 13, 8); pKina.MuzikYolu = "/muzik/kina-gecesi.mp3";
-        pKina.MekanAdi = "Konak Avlusu"; pKina.Adres = "Kuzguncuk Mahallesi, Üsküdar / İstanbul";
-        pKina.DavetMetni = "Gelinimizin baba ocağından uğurlandığı bu anlamlı gecede kına yakıp türküler söyleyeceğiz.\n\nGüllerin ve mumların ışığında bu geceyi sizinle paylaşmak istiyoruz.";
-        pKina.Program = [new() { Saat = "19:30", Baslik = "Karşılama ve ikram" }, new() { Saat = "20:30", Baslik = "Gelin alayı" }, new() { Saat = "21:00", Baslik = "Kına yakma töreni" }, new() { Saat = "22:00", Baslik = "Eğlence ve müzik" }];
-        var pAlay = PremiumDemo("ornek-alay", "alay", "altin", "Ömer Asaf", "");
-        pAlay.Tur = "sunnet"; pAlay.UstBaslik = "Sünnet düğünüme davetlisiniz"; pAlay.Galeri = []; pAlay.MuzikYolu = "/muzik/neseli-kutlama.mp3";
-        pAlay.DavetMetni = sunnet.DavetMetni; pAlay.AileMetni = "Annesi & Babası\nAyşe & Mehmet Yıldız"; pAlay.Program = sunnet.Program;
-        pAlay.MekanAdi = "Otağ Bahçe Davet Alanı"; pAlay.Adres = "Beykoz Korusu, Beykoz / İstanbul"; pAlay.Tarih = tarih.AddDays(1).AddHours(13);
-        pAlay.HediyeMetni = sunnet.HediyeMetni;
-        var pLuna = PremiumDemo("ornek-lunapark", "lunapark", "lavanta", "Defne", "");
-        pLuna.Tur = "dogumgunu"; pLuna.UstBaslik = "7. yaş günüme davetlisin!"; pLuna.Galeri = []; pLuna.MuzikYolu = "/muzik/neseli-kutlama.mp3";
-        pLuna.DavetMetni = "Dönme dolaplar, pamuk şekerler ve bolca kahkaha!\n\nDoğum günümü lunaparkta kutluyorum, seni de aramızda görmek istiyorum.";
-        pLuna.AileMetni = ""; pLuna.MekanAdi = "Işıklı Lunapark"; pLuna.Adres = "Sahil Yolu, Ataköy / İstanbul";
-        pLuna.Program = parti.Program; pLuna.Tarih = tarih.AddDays(-12).AddHours(15); pLuna.HediyeMetni = ""; pLuna.Iban = ""; pLuna.IbanSahibi = "";
-        pLuna.KapanisMetni = parti.KapanisMetni; pLuna.LcvNotu = parti.LcvNotu;
-        var pBulut = PremiumDemo("ornek-bulut", "bulut", "lavanta", "Minik Ada", "");
-        pBulut.Tur = "bebek"; pBulut.UstBaslik = "Bulutların ardından minik bir yıldız geliyor"; pBulut.Galeri = []; pBulut.MuzikYolu = "/muzik/muzik-kutusu.mp3";
-        pBulut.DavetMetni = "Ailemize yeni bir üye katılıyor!\n\nMinik misafirimizi karşılamadan önce sevdiklerimizle bir araya gelmek istiyoruz.";
-        pBulut.AileMetni = "Annesi & Babası\nDeniz & Kaan Aydın"; pBulut.MekanAdi = "Bulut Bahçe"; pBulut.Adres = "Bağdat Caddesi, Caddebostan / İstanbul";
-        pBulut.Program = [new() { Saat = "14:00", Baslik = "Karşılama" }, new() { Saat = "14:30", Baslik = "Bebek oyunları" }, new() { Saat = "15:30", Baslik = "Hediyeler ve pasta" }];
-        pBulut.Tarih = tarih.AddDays(-5).AddHours(14); pBulut.HediyeMetni = ""; pBulut.Iban = ""; pBulut.IbanSahibi = ""; pBulut.AzamiKisi = 3;
-        pBulut.KapanisMetni = "Minik Ada sizi şimdiden çok seviyor!";
+        // ---------- Premium koleksiyon: her biri başka hiçbir tasarımda olmayan bir deneyim ----------
+        var pHikaye = Temel("ornek-hikaye", "hikaye", "altin", "Selin", "Kerem");
+        pHikaye.KapakYolu = "/demo/g7.jpg"; pHikaye.Galeri = G(19, 4, 17, 9, 2, 15); pHikaye.MuzikYolu = "/muzik/kanon.mp3";
+        pHikaye.UstBaslik = "Bizim hikâyemiz";
+        pHikaye.HikayeMetni = "Bir sonbahar akşamı tanıştık\nAynı şarkıyı sevdik, aynı yollarda yürüdük\nVe bir gün “evet” dedi\nŞimdi hikâyemizin en güzel sayfası";
+        pHikaye.MekanAdi = "Feriye Saray Bahçesi"; pHikaye.Adres = "Ortaköy Mahallesi, Çırağan Caddesi, Beşiktaş / İstanbul";
+        var pSinema = Temel("ornek-sinema", "sinema", "gece", "Ece", "Mert");
+        pSinema.KapakYolu = "/demo/kemer-kapak.jpg"; pSinema.Galeri = G(6, 5, 3, 1, 11, 12); pSinema.MuzikYolu = "/muzik/romantik-piyano.mp3";
+        pSinema.UstBaslik = "Evleniyoruz";
+        pSinema.HikayeMetni = "Her büyük hikâye\nküçük bir tesadüfle başlar\nBizimki de öyle başladı";
+        pSinema.MekanAdi = "Sait Halim Paşa Yalısı"; pSinema.Adres = "Yeniköy Mahallesi, Köybaşı Caddesi, Sarıyer / İstanbul";
+        var pDerinlik = Temel("ornek-derinlik", "derinlik", "altin", "Derin", "Alp");
+        pDerinlik.KapakYolu = "/demo/kapak.jpg"; pDerinlik.Galeri = G(10, 16, 13, 9, 18); pDerinlik.MuzikYolu = "/muzik/kanon.mp3";
+        pDerinlik.UstBaslik = "Evleniyoruz";
+        pDerinlik.MekanAdi = "Four Seasons Bosphorus"; pDerinlik.Adres = "Yıldız Mahallesi, Çırağan Caddesi, Beşiktaş / İstanbul";
+        var pHarita = Temel("ornek-harita", "harita", "gul", "Zeynep", "Barış");
+        pHarita.Tur = "nisan"; pHarita.UstBaslik = "Nişanlanıyoruz"; pHarita.KapakYolu = "/demo/pk-harita.jpg"; pHarita.Galeri = G(16, 10, 4, 19, 15); pHarita.MuzikYolu = "/muzik/romantik-piyano.mp3";
+        pHarita.Sehirler = "İzmir, Ankara, İstanbul";
+        pHarita.MekanAdi = "Galata Teras"; pHarita.Adres = "Bereketzade Mahallesi, Beyoğlu / İstanbul";
+        pHarita.DavetMetni = "İki ayrı şehirde başlayan yollarımız aynı yerde buluştu.\n\nHayatımızı birleştirme yolundaki ilk adımımızda sizleri de yanımızda görmek istiyoruz.";
+        pHarita.Program = [new() { Saat = "19:30", Baslik = "Karşılama kokteyli" }, new() { Saat = "20:30", Baslik = "Yüzük töreni" }, new() { Saat = "21:00", Baslik = "Akşam yemeği" }, new() { Saat = "22:00", Baslik = "Müzik ve dans" }];
+        var pNabiz = Temel("ornek-nabiz", "nabiz", "bordo", "Merve", "Burak");
+        pNabiz.Tur = "kina"; pNabiz.UstBaslik = "Kına gecemize davetlisiniz"; pNabiz.KapakYolu = "/demo/pk-nabiz.jpg"; pNabiz.Galeri = G(14, 15, 16, 13, 8); pNabiz.MuzikYolu = "/muzik/kina-gecesi.mp3";
+        pNabiz.MekanAdi = "Konak Avlusu"; pNabiz.Adres = "Kuzguncuk Mahallesi, Üsküdar / İstanbul";
+        pNabiz.DavetMetni = "Gelinimizin baba ocağından uğurlandığı bu anlamlı gecede kına yakıp türküler söyleyeceğiz.\n\nKalbimiz sizinle birlikte atsın istiyoruz.";
+        pNabiz.Program = [new() { Saat = "19:30", Baslik = "Karşılama ve ikram" }, new() { Saat = "20:30", Baslik = "Gelin alayı" }, new() { Saat = "21:00", Baslik = "Kına yakma töreni" }, new() { Saat = "22:00", Baslik = "Eğlence ve müzik" }];
+        var pVideo = Temel("ornek-video", "video", "altin", "Ömer Asaf", "");
+        pVideo.Tur = "sunnet"; pVideo.UstBaslik = "Sünnet düğünüme davetlisiniz"; pVideo.KapakYolu = "/demo/pk-video.jpg"; pVideo.VideoYolu = "/demo/video-kapak.mp4"; pVideo.Galeri = []; pVideo.MuzikYolu = "/muzik/neseli-kutlama.mp3";
+        pVideo.DavetMetni = sunnet.DavetMetni; pVideo.AileMetni = "Annesi & Babası\nAyşe & Mehmet Yıldız"; pVideo.Program = sunnet.Program;
+        pVideo.MekanAdi = "Otağ Bahçe Davet Alanı"; pVideo.Adres = "Beykoz Korusu, Beykoz / İstanbul"; pVideo.Tarih = tarih.AddDays(1).AddHours(13);
+        pVideo.HediyeMetni = sunnet.HediyeMetni;
+        var pMozaik = Temel("ornek-mozaik", "mozaik", "lavanta", "Defne", "");
+        pMozaik.Tur = "dogumgunu"; pMozaik.UstBaslik = "7. yaş günüme davetlisin!"; pMozaik.KapakYolu = "/demo/dogum-kapak.jpg";
+        pMozaik.Galeri = ["/demo/dogum-g1.jpg", "/demo/dogum-g2.jpg", "/demo/dogum-g3.jpg", "/demo/dogum-g4.jpg", "/demo/kapadokya-kapak.jpg", "/demo/g11.jpg"]; pMozaik.MuzikYolu = "/muzik/neseli-kutlama.mp3";
+        pMozaik.DavetMetni = "Yedi yılın bütün güzel anıları bir araya geliyor!\n\nDoğum günümü kutluyorum, seni de aramızda görmek istiyorum.";
+        pMozaik.AileMetni = ""; pMozaik.MekanAdi = "Işıklı Bahçe"; pMozaik.Adres = "Sahil Yolu, Ataköy / İstanbul";
+        pMozaik.Program = parti.Program; pMozaik.Tarih = tarih.AddDays(-12).AddHours(15); pMozaik.HediyeMetni = ""; pMozaik.Iban = ""; pMozaik.IbanSahibi = "";
+        pMozaik.KapanisMetni = parti.KapanisMetni; pMozaik.LcvNotu = parti.LcvNotu;
+        var pKaranlik = Temel("ornek-karanlikoda", "karanlikoda", "lavanta", "Minik Ada", "");
+        pKaranlik.Tur = "bebek"; pKaranlik.UstBaslik = "İlk fotoğrafı sizinle"; pKaranlik.KapakYolu = "/demo/pk-karanlikoda.jpg"; pKaranlik.Galeri = []; pKaranlik.MuzikYolu = "/muzik/muzik-kutusu.mp3";
+        pKaranlik.DavetMetni = "Ailemize yeni bir üye katılıyor!\n\nMinik misafirimizi karşılamadan önce sevdiklerimizle bir araya gelmek istiyoruz.";
+        pKaranlik.AileMetni = "Annesi & Babası\nDeniz & Kaan Aydın"; pKaranlik.MekanAdi = "Bulut Bahçe"; pKaranlik.Adres = "Bağdat Caddesi, Caddebostan / İstanbul";
+        pKaranlik.Program = [new() { Saat = "14:00", Baslik = "Karşılama" }, new() { Saat = "14:30", Baslik = "Bebek oyunları" }, new() { Saat = "15:30", Baslik = "Hediyeler ve pasta" }];
+        pKaranlik.Tarih = tarih.AddDays(-5).AddHours(14); pKaranlik.HediyeMetni = ""; pKaranlik.Iban = ""; pKaranlik.IbanSahibi = ""; pKaranlik.AzamiKisi = 3;
+        pKaranlik.KapanisMetni = "Minik Ada sizi şimdiden çok seviyor!";
 
-        return [Temel("ornek", "sinematik", "altin", "Elif", "Can"), kemer, klasik, pSaray, pBag, pDag, pTeras, pKina, pAlay, pLuna, pBulut, kCerceve, kDantel, kMinimal, kSuluboya, kMermer, kMonogram, gece, botanik, editoryal, kina, mektup, masal, araba, kapadokya, bogaz,
+        return [Temel("ornek", "sinematik", "altin", "Elif", "Can"), kemer, klasik, pHikaye, pSinema, pDerinlik, pHarita, pNabiz, pVideo, pMozaik, pKaranlik, kCerceve, kDantel, kMinimal, kSuluboya, kMermer, kMonogram, gece, botanik, editoryal, kina, mektup, masal, araba, kapadokya, bogaz,
             nisan, nisanBotanik, soz, kinaSin, sunnet, parti, dogumMasal, otuz,
             deco, ege, kis, sampanya, kagit, kurdele, cini, duvak, kinadesen, uzay, karinca, neon, okyanus,
             plak, kitap, polaroid, vitray, kahve, ferman, bohca, tepsi, kale, dino, piksel, hediye,

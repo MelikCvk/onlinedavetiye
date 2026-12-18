@@ -92,6 +92,14 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
             ("Sünnet", "ornek-alay"),
             ("Doğum Günü", "ornek-lunapark"),
             ("Bebek", "ornek-bulut")
+        ],
+        [
+            ("Düğün", "ornek-hikaye, ornek-sinema, ornek-derinlik"),
+            ("Nişan & Söz", "ornek-harita"),
+            ("Kına", "ornek-nabiz"),
+            ("Sünnet", "ornek-video"),
+            ("Doğum Günü", "ornek-mozaik"),
+            ("Bebek", "ornek-karanlikoda")
         ]
     ];
 
@@ -212,13 +220,13 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
     // Premium tasarımlar yenilendi: eski tasarım adlarını taşıyan paket metnini bir kez günceller (yönetici değiştirdiyse dokunmaz)
     private void PremiumMetniniGuncelle(SiteIcerik s)
     {
-        var isaret = Path.Combine(yollar.Kok, "paket-surumu-2.txt");
+        var isaret = Path.Combine(yollar.Kok, "paket-surumu-3.txt");
         if (File.Exists(isaret)) return;
         try
         {
             var degisti = false;
             foreach (var p in s.Paketler)
-                if (p.Ozellikler.Replace("\r\n", "\n") == SiteIcerik.EskiPremiumOzellikleri) { p.Ozellikler = SiteIcerik.PremiumOzellikleri; degisti = true; }
+                if (SiteIcerik.EskiPremiumOzellikleri.Contains(p.Ozellikler.Replace("\r\n", "\n"))) { p.Ozellikler = SiteIcerik.PremiumOzellikleri; degisti = true; }
             if (degisti)
             {
                 File.WriteAllText(Dosya + ".tmp", JsonSerializer.Serialize(s, DavetiyeDeposu.JsonSecenekleri));

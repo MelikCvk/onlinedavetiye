@@ -156,9 +156,13 @@ public sealed class SiteIcerik
     public string PaketNotu { get; set; } = "Fiyatlara KDV dahildir. Özel istekleriniz için bize yazın.";
     /// <summary>Paket düğmesinin WhatsApp mesajı; {paket} paket adıyla değişir.</summary>
     public string PaketMesaji { get; set; } = "Merhaba, {paket} paketi hakkında bilgi almak istiyorum.";
-    public const string PremiumOzellikleri = "8 premium tasarım: Çiçekli Kameriye, Bağ Evi, Karlı Dağ Evi, Söz ve Yüzük, Kırmızı Güller, Beyaz At, Dönme Dolap, Pembe Bulutlar\nGerçek fotoğraflı sinematik kapaklar\nİmza paketindeki her şey\nKişiye özel karşılama\nÖncelikli teslim";
-    /// <summary>Premium paketin önceki (eski tasarım adlı) metni; kayıtlı sitede bu varsa yenisiyle değiştirilir.</summary>
-    public const string EskiPremiumOzellikleri = "8 premium tasarım: Gelin Arabası, Kapadokya, Boğaz Gecesi, Yıldızlı Gece, Art Deco, Yüzük, Şehzade, Al Duvak\nSinematik açılış sahneleri\nİmza paketindeki her şey\nKişiye özel karşılama\nÖncelikli teslim";
+    public const string PremiumOzellikleri = "8 premium tasarım, her biri bambaşka bir deneyim\nHikâye modu, kaydırdıkça sinema, telefonu eğince derinlik\nHarita yolculuğu, kalp atışıyla açılış, video kapak\nAnı mozaiği ve karanlık oda banyosu\nİmza paketindeki her şey\nKişiye özel karşılama\nÖncelikli teslim";
+    /// <summary>Premium paketin önceki metinleri; kayıtlı sitede bunlardan biri varsa yenisiyle değiştirilir.</summary>
+    public static readonly string[] EskiPremiumOzellikleri =
+    [
+        "8 premium tasarım: Gelin Arabası, Kapadokya, Boğaz Gecesi, Yıldızlı Gece, Art Deco, Yüzük, Şehzade, Al Duvak\nSinematik açılış sahneleri\nİmza paketindeki her şey\nKişiye özel karşılama\nÖncelikli teslim",
+        "8 premium tasarım: Çiçekli Kameriye, Bağ Evi, Karlı Dağ Evi, Söz ve Yüzük, Kırmızı Güller, Beyaz At, Dönme Dolap, Pembe Bulutlar\nGerçek fotoğraflı sinematik kapaklar\nİmza paketindeki her şey\nKişiye özel karşılama\nÖncelikli teslim"
+    ];
     public List<SitePaket> Paketler { get; set; } =
     [
         new() { Ad = "Klasik", Aciklama = "Şık ve sade bir davetiye", Fiyat = "", FiyatNotu = "", Dugme = "Bilgi al",

@@ -273,6 +273,33 @@
             </div>
         }
 
+        <details class="premium-ayar" @(Stiller.PremiumDuzen(Model.Form.Stil) ? "open" : null)>
+            <summary>Premium tasarım ayarları <small class="ipucu">(yalnızca Premium tasarımlarda kullanılır)</small></summary>
+            <div class="alan">
+                <label asp-for="Form.HikayeMetni"></label>
+                <textarea asp-for="Form.HikayeMetni" rows="4" placeholder="Bir yaz akşamı tanıştık&#10;Aynı kahveyi sevdik&#10;Ve “evet” dedi"></textarea>
+                <p class="ipucu"><b>Hikâyemiz</b> ve <b>Kaydırdıkça Sinema</b> için: her satır bir kare. Fotoğraflar galeriden sırayla alınır. Boş bırakılırsa hazır metinler kullanılır.</p>
+                <span asp-validation-for="Form.HikayeMetni" class="hata"></span>
+            </div>
+            <div class="alan">
+                <label asp-for="Form.Sehirler"></label>
+                <input asp-for="Form.Sehirler" placeholder="İzmir, Ankara, İstanbul">
+                <p class="ipucu"><b>Yollarımız Kesişti</b> için: birinci kişinin şehri, ikinci kişinin şehri, etkinliğin şehri (virgülle).</p>
+                <span asp-validation-for="Form.Sehirler" class="hata"></span>
+            </div>
+            <div class="alan">
+                <label for="Video">Kapak videosu</label>
+                @if (!string.IsNullOrEmpty(m?.VideoYolu) && Gorunum.GuvenliYol(m.VideoYolu))
+                {
+                    <video src="@m.VideoYolu" muted playsinline controls preload="metadata" style="max-width:220px;border-radius:10px;display:block;margin-bottom:8px"></video>
+                    <label class="secim"><input asp-for="VideoKaldir" type="checkbox"> Videoyu kaldır</label>
+                }
+                <input asp-for="Video" type="file" accept="video/mp4">
+                <p class="ipucu"><b>Video Kapak</b> için: MP4, en fazla 40 MB. 10–30 saniyelik dikey video en iyi görünür; ses çalınmaz.</p>
+                <span asp-validation-for="Video" class="hata"></span>
+            </div>
+        </details>
+
         @if (Model.Goster("galeri"))
         {
             <h3>Galeri <small class="ipucu">(en fazla @DuzenleModel.AzamiGaleri fotoğraf)</small></h3>

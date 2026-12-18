@@ -92,9 +92,10 @@
             "makas" or "gala" => new[] { "great-vibes-normal-latin", "cinzel-latin" },
             "lansman" => new[] { "montserrat-latin" },
             "sihir" => new[] { "playfair-display-latin-900-normal", "montserrat-latin" },
-            "saray" or "teras" or "alay" => new[] { "great-vibes-normal-latin", "cinzel-latin" },
-            "bagevi" or "kinagecesi" => new[] { "great-vibes-normal-latin", "cinzel-latin" },
-            "dagevi" or "bulut" or "lunapark" => new[] { "great-vibes-normal-latin", "montserrat-latin" },
+            "hikaye" or "sinema" or "mozaik" => new[] { "playfair-display-latin-400-italic", "montserrat-latin" },
+            "derinlik" or "nabiz" or "video" => new[] { "great-vibes-normal-latin", "cinzel-latin" },
+            "harita" => new[] { "great-vibes-normal-latin", "montserrat-latin" },
+            "karanlikoda" => new[] { "caveat-latin-700-normal", "montserrat-latin" },
             _ => new[] { "pinyon-script-latin", "cinzel-latin" }
         };
         foreach (var fnt in onFontlar)
@@ -172,5 +173,9 @@
 }
 
 <script src="~/assets/davetiye.js" asp-append-version="true"></script>
+@if (Stiller.PremiumDuzen(stil))
+{
+    <script src="~/assets/davetiye-premium.js" asp-append-version="true"></script>
+}
 </body>
 </html>
