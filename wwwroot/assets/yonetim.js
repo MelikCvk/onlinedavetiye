@@ -311,3 +311,21 @@
         odenen.dispatchEvent(new Event('input', { bubbles: true }));
     });
 })();
+
+// Tasarım paketleri: arama ve canlı sayaçlar
+(function () {
+    var form = document.querySelector('.tp-form');
+    if (!form) return;
+    var ara = form.querySelector('[data-tp-ara]');
+    var satirlar = form.querySelectorAll('.tp-satir');
+    if (ara) ara.addEventListener('input', function () {
+        var q = ara.value.trim().toLocaleLowerCase('tr');
+        satirlar.forEach(function (s) { s.hidden = q.length > 0 && s.getAttribute('data-tp-ad').indexOf(q) < 0; });
+    });
+    function say() {
+        var sayi = {};
+        form.querySelectorAll('.tp-secim input:checked').forEach(function (i) { sayi[i.value] = (sayi[i.value] || 0) + 1; });
+        form.querySelectorAll('[data-tp-say]').forEach(function (e) { e.querySelector('b').textContent = sayi[e.getAttribute('data-tp-say')] || 0; });
+    }
+    form.addEventListener('change', say);
+})();

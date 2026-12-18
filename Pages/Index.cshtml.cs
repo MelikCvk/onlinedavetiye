@@ -5,12 +5,9 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 namespace DavetiyeWeb.Pages;
 
 /// <summary>Tanıtım sayfası: tüm içerik yönetim panelindeki "Site içeriği" sayfasından gelir.</summary>
-public class IndexModel(DavetiyeDeposu depo, SiteDeposu site, SayfaDeposu sayfalar) : PageModel
+public class IndexModel(DavetiyeDeposu depo, SiteDeposu site, SayfaDeposu sayfalar, TasarimPaketDeposu paketler) : PageModel
 {
-    public record DemoKart(string Kod, string Duzen, string Isimler, string? Kapak, string Stil)
-    {
-        public string Paket => Stiller.Paket(Stil);
-    }
+    public record DemoKart(string Kod, string Duzen, string Isimler, string? Kapak, string Stil, string Paket);
     public record Kategori(string Id, string Ad, List<DemoKart> Demolar);
 
     public SiteIcerik Icerik { get; private set; } = new();
@@ -49,7 +46,7 @@ public class IndexModel(DavetiyeDeposu depo, SiteDeposu site, SayfaDeposu sayfal
                 var duzen = (Stiller.Liste.FirstOrDefault(s => s.Kod == d.Stil).Ad ?? "Klasik").Replace("İmza · ", "").Replace("Premium · ", "");
                 var parantez = duzen.IndexOf(" (", StringComparison.Ordinal);
                 if (parantez > 0) duzen = duzen[..parantez];
-                liste.Add(new(d.Kod, duzen, d.Isimler, Gorunum.GuvenliYol(d.KapakYolu) ? d.KapakYolu : null, d.Stil));
+                liste.Add(new(d.Kod, duzen, d.Isimler, Gorunum.GuvenliYol(d.KapakYolu) ? d.KapakYolu : null, d.Stil, paketler.Paket(d.Stil)));
             }
             if (liste.Count == 0) continue;
             var id = Gorunum.KisaKod(k.Ad);

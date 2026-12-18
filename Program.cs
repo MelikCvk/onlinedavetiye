@@ -43,6 +43,7 @@ builder.Services.AddSingleton<DavetiyeDeposu>();
 builder.Services.AddSingleton<YoneticiDeposu>();
 builder.Services.AddSingleton<PlanDeposu>();
 builder.Services.AddSingleton<GoruntulenmeSayaci>();
+builder.Services.AddSingleton<TasarimPaketDeposu>();
 builder.Services.AddSingleton<DosyaYukleyici>();
 builder.Services.AddSingleton<LcvSiniri>();
 builder.Services.AddSingleton<AlbumSiniri>();

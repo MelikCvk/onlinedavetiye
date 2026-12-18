@@ -1,0 +1,50 @@
+@page "/yonetim/tasarim-paketleri"
+@model DavetiyeWeb.Pages.Yonetim.TasarimPaketleriModel
+@{
+    ViewData["Title"] = "Tasarım paketleri";
+    ViewData["Aciklama"] = "Her tasarımın ana sayfada hangi pakette görüneceğini seçin. Rozetler, paket filtresi ve Premium vitrini buna göre değişir. Paket fiyat ve yazıları Site içeriği → Paketler'den düzenlenir.";
+    var sayilar = Model.Satirlar.GroupBy(s => s.Paket).ToDictionary(g => g.Key, g => g.Count());
+}
+@section UstDugmeler {
+    <a href="/#tasarimlar" target="_blank" rel="noopener" class="d d-ikincil">Ana sayfada gör</a>
+}
+
+<form method="post" class="tp-form">
+    <div class="tp-ozet panel">
+        @foreach (var p in TasarimPaketDeposu.Paketler)
+        {
+            <span class="tp-say" data-tp-say="@p"><b>@sayilar.GetValueOrDefault(p)</b> @Stiller.PaketAdi(p)</span>
+        }
+        <input type="search" class="tp-ara" placeholder="Tasarım ara…" aria-label="Tasarım ara" data-tp-ara>
+    </div>
+
+    <ul class="tp-liste">
+        @foreach (var s in Model.Satirlar)
+        {
+            <li class="tp-satir" data-tp-ad="@s.Ad.ToLower(Gorunum.Tr) @s.Kod">
+                <div class="tp-bilgi">
+                    <b>@s.Ad @if (s.Paket != s.Varsayilan) {<span class="etiket tp-degisti">Taşındı</span>}</b>
+                    <small>@s.Aciklama</small>
+                    @if (s.Ornek is not null) {<a href="/@s.Ornek" target="_blank" rel="noopener">Örneği aç ↗</a>}
+                </div>
+                <div class="tp-secim" role="radiogroup" aria-label="@s.Ad paketi">
+                    @foreach (var p in TasarimPaketDeposu.Paketler)
+                    {
+                        <label class="tp-@p">
+                            <input type="radio" name="Secim[@s.Kod]" value="@p" checked="@(s.Paket == p)">
+                            <span>@Stiller.PaketAdi(p)</span>
+                        </label>
+                    }
+                </div>
+            </li>
+        }
+    </ul>
+
+    <div class="tp-kaydet">
+        <button type="submit" class="d d-ana">Kaydet</button>
+    </div>
+</form>
+<form method="post" asp-page-handler="Sifirla" data-onay="Tüm tasarımlar varsayılan paketlerine dönsün mü?" style="margin-top:10px">
+    <button type="submit" class="d d-ikincil d-kucuk">Varsayılana döndür</button>
+</form>
+<p class="ipucu" style="margin-top:14px">Not: Paket değiştirmek tasarımın görünümünü değiştirmez; yalnızca ana sayfada hangi pakette listelendiğini belirler. Premium paketin özellik yazısındaki tasarım sayısını Site içeriği → Paketler'den güncellemeyi unutmayın.</p>
