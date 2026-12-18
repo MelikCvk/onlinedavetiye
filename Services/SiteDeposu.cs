@@ -26,6 +26,7 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
             // Önceki sürümde WhatsApp numarası panel ayarlarındaydı
             _icerik ??= new SiteIcerik { WhatsApp = ayarlar.Oku().WhatsApp };
             Gecir(_icerik);
+            AcilisFiyatlariniUygula(_icerik);
             return _icerik;
         }
     }
@@ -122,6 +123,40 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
 
     /// <summary>site.json'un son değişme zamanı (site haritası için).</summary>
     public DateTime SonGuncelleme => File.Exists(Dosya) ? File.GetLastWriteTimeUtc(Dosya) : DateTime.UtcNow;
+
+    /// <summary>
+    /// Açılış fiyatlarını bir kez yazar (App_Data/fiyat-surumu.txt ile işaretlenir). Panelden fiyat girilmiş pakete
+    /// ve elle değiştirilmiş alt nota dokunulmaz; sonrasında her şey Site içeriği → Paketler ve fiyat'tan düzenlenir.
+    /// </summary>
+    private void AcilisFiyatlariniUygula(SiteIcerik s)
+    {
+        var isaret = Path.Combine(yollar.Kok, "fiyat-surumu.txt");
+        if (File.Exists(isaret)) return;
+        try
+        {
+            var hepsiBos = s.Paketler.All(p => string.IsNullOrWhiteSpace(p.Fiyat));
+            foreach (var p in s.Paketler.Where(p => string.IsNullOrWhiteSpace(p.Fiyat)))
+            {
+                switch (p.Ad.Trim())
+                {
+                    case "Klasik": p.Fiyat = "₺999"; if (string.IsNullOrWhiteSpace(p.FiyatNotu)) p.FiyatNotu = "KDV dahil"; break;
+                    case "İmza": p.Fiyat = "₺1.499"; if (string.IsNullOrWhiteSpace(p.FiyatNotu)) p.FiyatNotu = "Açılışa özel hediyeli"; break;
+                    case "Sahne": if (string.IsNullOrWhiteSpace(p.FiyatNotu)) p.FiyatNotu = "Kişiye özel teklif"; break;
+                }
+            }
+            if (hepsiBos)
+            {
+                s.PaketGoster = true;
+                if (s.PaketNotu == new SiteIcerik().PaketNotu)
+                    s.PaketNotu = "Açılış hediyesi: 31 Ocak'a kadar verilen siparişlerde QR kodlu masa kartı tasarımı ücretsiz. Fiyatlara KDV dahildir.";
+            }
+            File.WriteAllText(Dosya + ".tmp", JsonSerializer.Serialize(s, DavetiyeDeposu.JsonSecenekleri));
+            File.Move(Dosya + ".tmp", Dosya, overwrite: true);
+            File.WriteAllText(isaret, "1");
+            log.LogInformation("Açılış fiyatları uygulandı.");
+        }
+        catch (Exception ex) { log.LogError(ex, "Açılış fiyatları uygulanamadı."); }
+    }
 
     /// <summary>Kayıttan sonra tetiklenir (güncelleme sayfası bununla yenilenir).</summary>
     public event Action? Kaydedildi;
