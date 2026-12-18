@@ -141,7 +141,7 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
                 {
                     case "Klasik": p.Fiyat = "₺999"; if (string.IsNullOrWhiteSpace(p.FiyatNotu)) p.FiyatNotu = "KDV dahil"; break;
                     case "İmza": p.Fiyat = "₺1.499"; if (string.IsNullOrWhiteSpace(p.FiyatNotu)) p.FiyatNotu = "Açılışa özel hediyeli"; break;
-                    case "Sahne": if (string.IsNullOrWhiteSpace(p.FiyatNotu)) p.FiyatNotu = "Kişiye özel teklif"; break;
+                    case "Sahne": p.Fiyat = "₺1.599"; if (string.IsNullOrWhiteSpace(p.FiyatNotu)) p.FiyatNotu = "Sinematik sahneler dahil"; break;
                 }
             }
             if (hepsiBos)
