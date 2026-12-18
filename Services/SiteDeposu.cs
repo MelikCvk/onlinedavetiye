@@ -28,6 +28,7 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
             Gecir(_icerik);
             AcilisFiyatlariniUygula(_icerik);
             PaketleriGuncelle(_icerik);
+            PremiumMetniniGuncelle(_icerik);
             return _icerik;
         }
     }
@@ -83,6 +84,14 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
         ],
         [
             ("Düğün", "ornek-cerceve, ornek-dantel, ornek-minimal, ornek-suluboya, ornek-mermer, ornek-monogram")
+        ],
+        [
+            ("Düğün", "ornek-saray, ornek-bagevi, ornek-dagevi"),
+            ("Nişan & Söz", "ornek-teras"),
+            ("Kına", "ornek-kinagecesi"),
+            ("Sünnet", "ornek-alay"),
+            ("Doğum Günü", "ornek-lunapark"),
+            ("Bebek", "ornek-bulut")
         ]
     ];
 
@@ -198,6 +207,27 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
             File.WriteAllText(isaret, "1");
         }
         catch (Exception ex) { log.LogError(ex, "Paketler güncellenemedi."); }
+    }
+
+    // Premium tasarımlar yenilendi: eski tasarım adlarını taşıyan paket metnini bir kez günceller (yönetici değiştirdiyse dokunmaz)
+    private void PremiumMetniniGuncelle(SiteIcerik s)
+    {
+        var isaret = Path.Combine(yollar.Kok, "paket-surumu-2.txt");
+        if (File.Exists(isaret)) return;
+        try
+        {
+            var degisti = false;
+            foreach (var p in s.Paketler)
+                if (p.Ozellikler.Replace("\r\n", "\n") == SiteIcerik.EskiPremiumOzellikleri) { p.Ozellikler = SiteIcerik.PremiumOzellikleri; degisti = true; }
+            if (degisti)
+            {
+                File.WriteAllText(Dosya + ".tmp", JsonSerializer.Serialize(s, DavetiyeDeposu.JsonSecenekleri));
+                File.Move(Dosya + ".tmp", Dosya, overwrite: true);
+                log.LogInformation("Premium paket metni yeni tasarımlarla güncellendi.");
+            }
+            File.WriteAllText(isaret, "1");
+        }
+        catch (Exception ex) { log.LogError(ex, "Premium paket metni güncellenemedi."); }
     }
 
     /// <summary>Kayıttan sonra tetiklenir (güncelleme sayfası bununla yenilenir).</summary>

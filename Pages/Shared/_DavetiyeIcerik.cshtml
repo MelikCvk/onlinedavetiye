@@ -92,6 +92,9 @@
             "makas" or "gala" => new[] { "great-vibes-normal-latin", "cinzel-latin" },
             "lansman" => new[] { "montserrat-latin" },
             "sihir" => new[] { "playfair-display-latin-900-normal", "montserrat-latin" },
+            "saray" or "teras" or "alay" => new[] { "great-vibes-normal-latin", "cinzel-latin" },
+            "bagevi" or "kinagecesi" => new[] { "great-vibes-normal-latin", "cinzel-latin" },
+            "dagevi" or "bulut" or "lunapark" => new[] { "great-vibes-normal-latin", "montserrat-latin" },
             _ => new[] { "pinyon-script-latin", "cinzel-latin" }
         };
         foreach (var fnt in onFontlar)
@@ -129,13 +132,17 @@
     {
         <link rel="stylesheet" href="~/assets/davetiye-ek4.css" asp-append-version="true">
     }
+    @if (Stiller.PremiumDuzen(stil))
+    {
+        <link rel="stylesheet" href="~/assets/davetiye-premium.css" asp-append-version="true">
+    }
     @if (Stiller.Ek5(stil))
     {
         <link rel="stylesheet" href="~/assets/davetiye-ek5.css" asp-append-version="true">
     }
     <script>document.documentElement.className = 'js';</script>
 </head>
-<body class="tema-@d.Tema stil-@stil@(Stiller.Imza(stil) ? " imzastil" : "")@(Model.Onizleme ? " onizleme" : "")">
+<body class="tema-@d.Tema stil-@stil@(Stiller.Imza(stil) ? " imzastil" : "")@(Stiller.PremiumDuzen(stil) ? " premium" : "")@(Model.Onizleme ? " onizleme" : "")">
 
 @if (Model.Onizleme)
 {

@@ -20,3 +20,12 @@ bilet 1509927083803-4bd519298ac4 · origami 1535254973040-607b474cb50d · kafes 
 kilit 1545232979-8bf68ee9b1af · oya 1607190074257-dd4b7af0309f · ayna 1591892150204-2f872745bc4b · nar 1530023367847-a683933f4172
 kandil 1511795409834-ef04bbd61622 · dondurma 1558301211-0d8c8ddee6ec · klasik 1482482097755-0b595893ba63 · ege 1519657337289-077653f724ed
 sampanya 1504993945773-3f38e1b6a626 · kagit 1522748906645-95d8adfd52c7 · duvak 1496062031456-07b8f162a322 · kinadesen 1533616688419-b7a585564566
+Premium (wwwroot/premium/, Unsplash lisansı): kameriye 1523438885200-e635ba2c371e
+  bagevi 1563232714-54dab6ab6656 (unsplash.com/photos/5P8KiSpkzQ4)
+  dagevi 1582883691295-8075744083b9 (unsplash.com/photos/EHmlpAKNc_I)
+  teras 1542526274-aee22b91a7aa (unsplash.com/photos/brgihxn3nhY)
+  kinagecesi 1546370870-b58ca161d476 (unsplash.com/photos/XozrPLL0M9M)
+  alay 1587908009123-01351914c2fa (unsplash.com/photos/gUU2P6KNEAk)
+  lunapark 1518223483962-2849e519d6e0 (unsplash.com/photos/vx9S7Unasuw)
+  bulut 1589967753951-bedee3727d93 (unsplash.com/photos/BP0RBHQZMcI)
+Vitrin kapakları p-*: bu premium tasarımların ekran görüntüsü

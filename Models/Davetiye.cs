@@ -196,27 +196,36 @@ public static class Stiller
         ("suluboya", "Suluboya", "Köşelerde yumuşak suluboya lekeleri; pastel ve ferah"),
         ("mermer", "Mermer & Altın", "Beyaz mermer dokusu, altın çizgiler, el yazısı isimler"),
         ("monogram", "Monogram", "Baş harflerinizle mühür gibi monogram açılışı; asil ve klasik"),
-        ("gece", "Premium · Yıldızlı Gece", "Gece mavisi gökyüzü, parıldayan ve kayan yıldızlar, ay ışığında altın isimler"),
+        ("gece", "İmza · Yıldızlı Gece", "Gece mavisi gökyüzü, parıldayan ve kayan yıldızlar, ay ışığında altın isimler"),
         ("botanik", "İmza · Botanik", "Açılan yeşil dallar, suluboya yapraklar, uçuşan kelebekler, kemerli fotoğraf"),
         ("editoryal", "İmza · Editoryal", "Dergi kapağı gibi: dev tipografi, siyah-beyaz fotoğraflar, kayan yazı şeridi"),
         ("lale", "İmza · Lale (Kına)", "Bordo-altın Osmanlı motifleri, sallanan fenerler, yükselen altın kıvılcımlar"),
         ("mektup", "İmza · Vintage Mektup", "Mühürlü zarf açılır, mektup çıkar; daktilo yazısı, posta pulu, polaroid"),
         ("masal", "İmza · Masal (Sünnet & Doğum günü)", "Hediye kutusu açılır, konfeti patlar, balonlar uçar; renkli ve neşeli"),
-        ("yuzuk", "Premium · Yüzük (Nişan)", "Kadife yüzük kutusu açılır, pırlanta parlar; rose gold renkler, yüzük çerçeveli fotoğraf"),
-        ("sehzade", "Premium · Şehzade (Sünnet)", "Kırmızı kadife perde aralanır, altın taç belirir; lacivert-altın saray havası"),
+        ("yuzuk", "İmza · Yüzük (Nişan)", "Kadife yüzük kutusu açılır, pırlanta parlar; rose gold renkler, yüzük çerçeveli fotoğraf"),
+        ("sehzade", "İmza · Şehzade (Sünnet)", "Kırmızı kadife perde aralanır, altın taç belirir; lacivert-altın saray havası"),
         ("parti", "İmza · Parti (Doğum günü)", "Mumlu pasta: mumları üfleyince konfeti patlar; bayraklar, parlak balonlar"),
-        ("araba", "Premium · Gelin Arabası", "Çiçekli gelin arabası gün batımında sahil yolunda uzaklaşır, kamera gökyüzüne kayar, isimler belirir"),
-        ("balon", "Premium · Kapadokya", "Gün doğumunda peribacalarının üzerinden sıcak hava balonları yükselir"),
-        ("bogaz", "Premium · Boğaz Gecesi", "Işıklı köprünün altından vapur geçer, gökyüzünde havai fişekler patlar"),
+        ("araba", "İmza · Gelin Arabası", "Çiçekli gelin arabası gün batımında sahil yolunda uzaklaşır, kamera gökyüzüne kayar, isimler belirir"),
+        ("balon", "İmza · Kapadokya", "Gün doğumunda peribacalarının üzerinden sıcak hava balonları yükselir"),
+        ("bogaz", "İmza · Boğaz Gecesi", "Işıklı köprünün altından vapur geçer, gökyüzünde havai fişekler patlar"),
+        // Premium koleksiyon: tamamı sinematik sahneli, yalnızca Premium pakette
+        ("saray", "Premium · Çiçekli Kameriye", "Gerçek fotoğrafla çiçekli bahçe kameriyesi; sinematik yavaş yaklaşma, altın varak isimler, süzülen gül yaprakları"),
+        ("bagevi", "Premium · Bağ Evi", "Gerçek fotoğrafla güneş ışığında asma salkımları; sinematik yaklaşma, altın varak isimler"),
+        ("dagevi", "Premium · Karlı Dağ Evi", "Gerçek fotoğrafla yıldızlı gecede karlı dağ evi; yavaş yaklaşma, süzülen kar taneleri"),
+        ("teras", "Premium · Söz ve Yüzük (Nişan)", "Gerçek fotoğrafla yüzük ve gelin buketi; pudra ve gül altını tonlar, parıltılar"),
+        ("kinagecesi", "Premium · Kırmızı Güller (Kına)", "Gerçek fotoğrafla karanlıkta kırmızı güller; bordo ve altın, kıvılcım ışıkları"),
+        ("alay", "Premium · Beyaz At (Sünnet)", "Gerçek fotoğrafla gün batımında beyaz at; altın ışık, şehzadeye yakışır zarafet"),
+        ("lunapark", "Premium · Dönme Dolap (Doğum günü)", "Gerçek fotoğrafla gün batımında ışıklı dönme dolap; konfeti ve şeker renkleri"),
+        ("bulut", "Premium · Pembe Bulutlar (Bebek)", "Gerçek fotoğrafla pembe gökyüzünde hilal ve bulutlar; yumuşak yıldız parıltıları"),
         // Ek koleksiyon (davetiye-ek.css)
-        ("deco", "Premium · Art Deco", "Siyah-şampanya altını: güneş ışınlı kapılar açılır, geometrik altın çerçeve, büyük harfli zarif başlıklar"),
+        ("deco", "İmza · Art Deco", "Siyah-şampanya altını: güneş ışınlı kapılar açılır, geometrik altın çerçeve, büyük harfli zarif başlıklar"),
         ("ege", "İmza · Ege", "Badanalı duvarda mavi ahşap kapı açılır, denize bakan kemerli pencere, uçuşan begonvil yaprakları"),
         ("kis", "İmza · Kış Masalı", "Kar küresi sallanır, kar taneleri savrulur; buz mavisi ve gümüş, buğulu oval fotoğraf"),
         ("sampanya", "İmza · Şampanya (Nişan)", "İki kadeh tokuşur, köpükler yükselir; şampanya ve pudra tonları, ışıltılı yazılar"),
         ("kagit", "İmza · Kâğıt Kesik (Nişan)", "Kat kat kesilmiş pastel kâğıt bulutlar ve kalpler aralanır; derinlikli, el yapımı görünüm"),
         ("kurdele", "İmza · Kurdele (Söz)", "Kırmızı söz kurdelesi kesilir, iki yüzük belirir; fildişi zemin, kırmızı ve altın"),
         ("cini", "İmza · Çini (Söz)", "İznik çinisi madalyon açılır; kobalt mavisi, turkuaz ve nazar boncuğu motifleri"),
-        ("duvak", "Premium · Al Duvak (Kına)", "Pullu kırmızı duvak kalkar, mum ışığı parlar; altın pullar süzülür"),
+        ("duvak", "İmza · Al Duvak (Kına)", "Pullu kırmızı duvak kalkar, mum ışığı parlar; altın pullar süzülür"),
         ("kinadesen", "İmza · Kına Deseni (Kına)", "Kına deseni çizgi çizgi kendiliğinden çizilir; krem zemin, kına kızılı ve bakır"),
         ("uzay", "İmza · Uzay (Sünnet)", "Geri sayımla roket fırlatılır, gezegenler döner; lacivert uzay ve neon turuncu"),
         ("karinca", "İmza · Atlıkarınca (Sünnet)", "Işıklı atlıkarınca dönmeye başlar, atlar iner kalkar; kırmızı-krem çizgiler ve altın"),
@@ -301,8 +310,19 @@ public static class Stiller
     /// <summary>Klasik paketin ek düzenleri (davetiye-klasik.css).</summary>
     public static bool KlasikEk(string? kod) => kod is "cerceve" or "dantel" or "minimal" or "suluboya" or "mermer" or "monogram";
 
-    /// <summary>Premium paketin 8 özel düzeni (yalnızca bu pakette): sinematik sahneler ve her davet türünden en gösterişlileri.</summary>
-    public static bool PremiumDuzen(string? kod) => kod is "araba" or "balon" or "bogaz" or "gece" or "deco" or "yuzuk" or "sehzade" or "duvak";
+    /// <summary>Premium paketin 8 özel düzeni: sıfırdan çizilmiş sinematik sahneler (davetiye-premium.css).</summary>
+    public static bool PremiumDuzen(string? kod) => kod is "saray" or "bagevi" or "dagevi" or "teras" or "kinagecesi" or "alay" or "lunapark" or "bulut";
+
+    /// <summary>Açılışında canlı illüstrasyonlu sahne oynayan düzenler (kamera gökyüzüne kayar, isimler sahnede belirir).</summary>
+    public static bool Sahneli(string? kod) => kod is "araba" or "balon" or "bogaz" || PremiumDuzen(kod);
+
+    /// <summary>Kameranın durduğu sahne yüksekliği (400 birim genişlikli çizimde, üstten).</summary>
+    public static int SahneUst(string? kod) => kod switch
+    {
+        "araba" => 300, "balon" => 380, "bogaz" => 240,
+        "saray" or "bagevi" or "dagevi" or "teras" or "kinagecesi" or "alay" or "lunapark" or "bulut" => 140,
+        _ => 0
+    };
 
     /// <summary>Tasarımın satıldığı paket: "klasik", "premium" ya da "imza" (diğer tüm düzenler).</summary>
     public static string Paket(string? kod) => string.IsNullOrEmpty(kod) || KlasikDuzen(kod) ? "klasik" : PremiumDuzen(kod) ? "premium" : "imza";
@@ -312,7 +332,7 @@ public static class Stiller
     /// <summary>İmza düzenleri kendi renk paletiyle gelir; tarayıcı çubuğu rengi.</summary>
     public static string? Renk(string? kod) => kod switch
     {
-        "gece" => "#0b1430", "botanik" => "#f4f1e8", "editoryal" => "#f2efe9", "lale" => "#3b0d18", "mektup" => "#e9dcc3", "masal" => "#fff4e8", "yuzuk" => "#fbf3ee", "sehzade" => "#0f2259", "parti" => "#1f1236", "araba" => "#1d2754", "balon" => "#2a3a78", "bogaz" => "#040922",
+        "gece" => "#0b1430", "botanik" => "#f4f1e8", "editoryal" => "#f2efe9", "lale" => "#3b0d18", "mektup" => "#e9dcc3", "masal" => "#fff4e8", "yuzuk" => "#fbf3ee", "sehzade" => "#0f2259", "parti" => "#1f1236", "araba" => "#1d2754", "balon" => "#2a3a78", "bogaz" => "#040922", "saray" => "#0d1711", "bagevi" => "#15120c", "dagevi" => "#071629", "teras" => "#18120f", "kinagecesi" => "#160407", "alay" => "#130f09", "lunapark" => "#06141a", "bulut" => "#1c1830",
         "deco" => "#0d0c0a", "ege" => "#f6f3ec", "kis" => "#e9f0f7", "sampanya" => "#f7ede4", "kagit" => "#fbeee6", "kurdele" => "#fbf6ee", "cini" => "#f5f8fc", "duvak" => "#3a0710", "kinadesen" => "#f6eadb", "uzay" => "#0b0a2a", "karinca" => "#fdf4e3", "neon" => "#120d14", "okyanus" => "#0b4f6c",
         "plak" => "#f3ece1", "kitap" => "#f5efe1", "polaroid" => "#f4f1ea", "vitray" => "#f7f4ee", "kahve" => "#f6efe6", "ferman" => "#efe3c8", "bohca" => "#2c0f3d", "tepsi" => "#f8f1e4", "kale" => "#eaf3fb", "dino" => "#f4f8e8", "piksel" => "#1a1033", "hediye" => "#fff6f8", "saat" => "#f4efe6", "fener" => "#fbf3ea", "bilet" => "#f1ece0", "origami" => "#faf1ef", "kafes" => "#f1f3ea", "yildiz" => "#f2f0ea", "kilit" => "#f7eeec", "oya" => "#f6f1e7", "ayna" => "#f7efe8", "nar" => "#f8efe6", "kandil" => "#f2efe6", "cizgi" => "#fff8e6", "tren" => "#eef6ff", "sihir" => "#f4f0fa", "dondurma" => "#fff5f7", "maske" => "#eef1f8", "pelerin" => "#eef5ff", "yildizkiz" => "#fbf1fa", "robot" => "#eef6f8", "cinsiyet" => "#fff7f4", "leylek" => "#f3f8fd", "dis" => "#fffaf0", "mevlit" => "#f3f1e8", "besik" => "#f6f2fb", "kep" => "#f1f2f8", "diploma" => "#f7f1e3", "tahta" => "#eef3ef", "yillik" => "#f5f2ea", "madalya" => "#f8f2ec", "bayrak" => "#f6f3f2", "kunye" => "#eef0f2", "askermektup" => "#f6f1e3", "kamuflaj" => "#f1f2ea", "davul" => "#fbf3ea", "makas" => "#fbf7ef", "tabela" => "#f6f2f4", "kepenk" => "#fbf5ec", "gala" => "#f5f2ec", "lansman" => "#f2f3f9", _ => null
     };
