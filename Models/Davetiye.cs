@@ -190,27 +190,33 @@ public static class Stiller
         ("sinematik", "Sinematik", "Tam ekran fotoğraf, yağan yapraklar, altın yaldızlı isimler, animasyonlu bölümler"),
         ("klasik", "Klasik", "Zarf açılışı, alt alta kartlar"),
         ("kemer", "Kemer", "Mühürlü kapı açılışı, kemerli çerçeve, her bölüm tam ekran"),
-        ("gece", "İmza · Yıldızlı Gece", "Gece mavisi gökyüzü, parıldayan ve kayan yıldızlar, ay ışığında altın isimler"),
+        ("cerceve", "Altın Çerçeve", "Çift altın çerçeveli kartlar, köşe süslemeleri; sade ve zarif"),
+        ("dantel", "Dantel", "Dantel kenarlı kartlar, yuvarlak fotoğraf; romantik ve hafif"),
+        ("minimal", "Modern Minimal", "Bol boşluk, ince çizgiler, büyük harfli modern yazı"),
+        ("suluboya", "Suluboya", "Köşelerde yumuşak suluboya lekeleri; pastel ve ferah"),
+        ("mermer", "Mermer & Altın", "Beyaz mermer dokusu, altın çizgiler, el yazısı isimler"),
+        ("monogram", "Monogram", "Baş harflerinizle mühür gibi monogram açılışı; asil ve klasik"),
+        ("gece", "Premium · Yıldızlı Gece", "Gece mavisi gökyüzü, parıldayan ve kayan yıldızlar, ay ışığında altın isimler"),
         ("botanik", "İmza · Botanik", "Açılan yeşil dallar, suluboya yapraklar, uçuşan kelebekler, kemerli fotoğraf"),
         ("editoryal", "İmza · Editoryal", "Dergi kapağı gibi: dev tipografi, siyah-beyaz fotoğraflar, kayan yazı şeridi"),
         ("lale", "İmza · Lale (Kına)", "Bordo-altın Osmanlı motifleri, sallanan fenerler, yükselen altın kıvılcımlar"),
         ("mektup", "İmza · Vintage Mektup", "Mühürlü zarf açılır, mektup çıkar; daktilo yazısı, posta pulu, polaroid"),
         ("masal", "İmza · Masal (Sünnet & Doğum günü)", "Hediye kutusu açılır, konfeti patlar, balonlar uçar; renkli ve neşeli"),
-        ("yuzuk", "İmza · Yüzük (Nişan)", "Kadife yüzük kutusu açılır, pırlanta parlar; rose gold renkler, yüzük çerçeveli fotoğraf"),
-        ("sehzade", "İmza · Şehzade (Sünnet)", "Kırmızı kadife perde aralanır, altın taç belirir; lacivert-altın saray havası"),
+        ("yuzuk", "Premium · Yüzük (Nişan)", "Kadife yüzük kutusu açılır, pırlanta parlar; rose gold renkler, yüzük çerçeveli fotoğraf"),
+        ("sehzade", "Premium · Şehzade (Sünnet)", "Kırmızı kadife perde aralanır, altın taç belirir; lacivert-altın saray havası"),
         ("parti", "İmza · Parti (Doğum günü)", "Mumlu pasta: mumları üfleyince konfeti patlar; bayraklar, parlak balonlar"),
-        ("araba", "Sahne · Gelin Arabası", "Çiçekli gelin arabası gün batımında sahil yolunda uzaklaşır, kamera gökyüzüne kayar, isimler belirir"),
-        ("balon", "Sahne · Kapadokya", "Gün doğumunda peribacalarının üzerinden sıcak hava balonları yükselir"),
-        ("bogaz", "Sahne · Boğaz Gecesi", "Işıklı köprünün altından vapur geçer, gökyüzünde havai fişekler patlar"),
+        ("araba", "Premium · Gelin Arabası", "Çiçekli gelin arabası gün batımında sahil yolunda uzaklaşır, kamera gökyüzüne kayar, isimler belirir"),
+        ("balon", "Premium · Kapadokya", "Gün doğumunda peribacalarının üzerinden sıcak hava balonları yükselir"),
+        ("bogaz", "Premium · Boğaz Gecesi", "Işıklı köprünün altından vapur geçer, gökyüzünde havai fişekler patlar"),
         // Ek koleksiyon (davetiye-ek.css)
-        ("deco", "İmza · Art Deco", "Siyah-şampanya altını: güneş ışınlı kapılar açılır, geometrik altın çerçeve, büyük harfli zarif başlıklar"),
+        ("deco", "Premium · Art Deco", "Siyah-şampanya altını: güneş ışınlı kapılar açılır, geometrik altın çerçeve, büyük harfli zarif başlıklar"),
         ("ege", "İmza · Ege", "Badanalı duvarda mavi ahşap kapı açılır, denize bakan kemerli pencere, uçuşan begonvil yaprakları"),
         ("kis", "İmza · Kış Masalı", "Kar küresi sallanır, kar taneleri savrulur; buz mavisi ve gümüş, buğulu oval fotoğraf"),
         ("sampanya", "İmza · Şampanya (Nişan)", "İki kadeh tokuşur, köpükler yükselir; şampanya ve pudra tonları, ışıltılı yazılar"),
         ("kagit", "İmza · Kâğıt Kesik (Nişan)", "Kat kat kesilmiş pastel kâğıt bulutlar ve kalpler aralanır; derinlikli, el yapımı görünüm"),
         ("kurdele", "İmza · Kurdele (Söz)", "Kırmızı söz kurdelesi kesilir, iki yüzük belirir; fildişi zemin, kırmızı ve altın"),
         ("cini", "İmza · Çini (Söz)", "İznik çinisi madalyon açılır; kobalt mavisi, turkuaz ve nazar boncuğu motifleri"),
-        ("duvak", "İmza · Al Duvak (Kına)", "Pullu kırmızı duvak kalkar, mum ışığı parlar; altın pullar süzülür"),
+        ("duvak", "Premium · Al Duvak (Kına)", "Pullu kırmızı duvak kalkar, mum ışığı parlar; altın pullar süzülür"),
         ("kinadesen", "İmza · Kına Deseni (Kına)", "Kına deseni çizgi çizgi kendiliğinden çizilir; krem zemin, kına kızılı ve bakır"),
         ("uzay", "İmza · Uzay (Sünnet)", "Geri sayımla roket fırlatılır, gezegenler döner; lacivert uzay ve neon turuncu"),
         ("karinca", "İmza · Atlıkarınca (Sünnet)", "Işıklı atlıkarınca dönmeye başlar, atlar iner kalkar; kırmızı-krem çizgiler ve altın"),
@@ -287,17 +293,21 @@ public static class Stiller
     public static bool Var(string? kod) => Liste.Any(t => t.Kod == kod);
 
     /// <summary>Tam ekran, animasyon motorlu "imza" düzenleri (klasik ve kemer dışındakiler).</summary>
-    public static bool Imza(string? kod) => Var(kod) && kod is not ("klasik" or "kemer");
+    public static bool Imza(string? kod) => Var(kod) && !KlasikDuzen(kod);
 
-    /// <summary>Tasarımın satıldığı paket: "klasik" (Klasik, Kemer), "sahne" (sinematik sahneler) veya "imza".</summary>
-    public static string Paket(string? kod) => kod switch
-    {
-        null or "" or "klasik" or "kemer" => "klasik",
-        "araba" or "balon" or "bogaz" => "sahne",
-        _ => "imza"
-    };
+    /// <summary>Klasik paket düzenleri: zarf + kartlar yapısı (_DuzenKlasik); yeni olanlar davetiye-klasik.css ile süslenir.</summary>
+    public static bool KlasikDuzen(string? kod) => kod is "klasik" or "kemer" || KlasikEk(kod);
 
-    public static string PaketAdi(string paket) => paket switch { "sahne" => "Sahne", "imza" => "İmza", _ => "Klasik" };
+    /// <summary>Klasik paketin ek düzenleri (davetiye-klasik.css).</summary>
+    public static bool KlasikEk(string? kod) => kod is "cerceve" or "dantel" or "minimal" or "suluboya" or "mermer" or "monogram";
+
+    /// <summary>Premium paketin 8 özel düzeni (yalnızca bu pakette): sinematik sahneler ve her davet türünden en gösterişlileri.</summary>
+    public static bool PremiumDuzen(string? kod) => kod is "araba" or "balon" or "bogaz" or "gece" or "deco" or "yuzuk" or "sehzade" or "duvak";
+
+    /// <summary>Tasarımın satıldığı paket: "klasik", "premium" ya da "imza" (diğer tüm düzenler).</summary>
+    public static string Paket(string? kod) => string.IsNullOrEmpty(kod) || KlasikDuzen(kod) ? "klasik" : PremiumDuzen(kod) ? "premium" : "imza";
+
+    public static string PaketAdi(string paket) => paket switch { "premium" => "Premium", "imza" => "İmza", _ => "Klasik" };
 
     /// <summary>İmza düzenleri kendi renk paletiyle gelir; tarayıcı çubuğu rengi.</summary>
     public static string? Renk(string? kod) => kod switch

@@ -1,0 +1,158 @@
+/* Klasik paket ek düzenleri: Altın Çerçeve, Dantel, Modern Minimal, Suluboya, Mermer & Altın, Monogram.
+   Hepsi _DuzenKlasik yapısını kullanır (zarf + kartlar); burada yalnızca görünüm değişir. */
+
+/* ---------- Altın Çerçeve ---------- */
+.stil-cerceve {
+    --kose: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23b8893b' stroke-width='1.3'%3E%3Cpath d='M2 38V8a6 6 0 0 1 6-6h30'/%3E%3Cpath d='M7 38V13a6 6 0 0 1 6-6h25'/%3E%3Ccircle cx='8' cy='8' r='2.2' fill='%23b8893b'/%3E%3Cpath d='M16 13c3-4 8-4 10 0M13 16c-4 3-4 8 0 10'/%3E%3C/svg%3E");
+}
+.stil-cerceve .zarf-ic, .stil-cerceve .kapak, .stil-cerceve .bolum {
+    border-radius: 2px;
+    background:
+        var(--kose) top 14px left 14px / 38px no-repeat,
+        var(--kose) top 14px right 14px / 38px no-repeat,
+        var(--kose) bottom 14px left 14px / 38px no-repeat,
+        var(--kose) bottom 14px right 14px / 38px no-repeat,
+        var(--kart);
+    box-shadow: 0 24px 50px -32px rgba(0, 0, 0, .4), 0 0 0 1px var(--vurgu), inset 0 0 0 6px var(--kart), inset 0 0 0 7px var(--vurgu), inset 0 0 0 10px var(--kart), inset 0 0 0 11px color-mix(in srgb, var(--vurgu) 40%, transparent);
+}
+.stil-cerceve .zarf-ic { padding: 62px 34px 50px; }
+.stil-cerceve .bolum, .stil-cerceve .kapak { padding-left: 34px; padding-right: 34px; }
+.stil-cerceve .zarf-ust, .stil-cerceve .ust-baslik { font-family: "Cinzel", var(--serif); letter-spacing: .24em; }
+.stil-cerceve .kapak-foto { border-radius: 2px; padding: 6px; box-shadow: 0 0 0 1px var(--vurgu), inset 0 0 0 1px var(--cizgi); }
+.stil-cerceve .kapak-foto img { border-radius: 0; }
+.stil-cerceve .zarf-dugme, .stil-cerceve .dugme { border-radius: 2px; }
+
+/* ---------- Dantel ---------- */
+.stil-dantel { --dantel: color-mix(in srgb, var(--vurgu) 38%, var(--kart)); }
+.stil-dantel .zarf-ic, .stil-dantel .kapak, .stil-dantel .bolum {
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 50% 0, var(--dantel) 5px, transparent 5.6px) top / 16px 9px repeat-x,
+        radial-gradient(circle at 50% 100%, var(--dantel) 5px, transparent 5.6px) bottom / 16px 9px repeat-x,
+        radial-gradient(circle 1.5px, var(--dantel) 96%, transparent) left 0 top 15px / 16px 8px repeat-x,
+        radial-gradient(circle 1.5px, var(--dantel) 96%, transparent) left 0 bottom 15px / 16px 8px repeat-x,
+        var(--kart);
+    box-shadow: 0 24px 50px -32px rgba(0, 0, 0, .35), 0 0 0 1px var(--cizgi);
+}
+.stil-dantel .zarf-ic { padding-top: 60px; padding-bottom: 50px; }
+.stil-dantel .bolum, .stil-dantel .kapak { padding-top: 44px; padding-bottom: 44px; }
+.stil-dantel .kapak-foto { width: min(78%, 300px); aspect-ratio: 1; border-radius: 50%; padding: 7px; box-shadow: 0 0 0 1px var(--cizgi), 0 0 0 7px var(--kart), 0 0 0 8px var(--dantel); }
+.stil-dantel .kapak-foto img { border-radius: 50%; }
+.stil-dantel .susleme i { background: radial-gradient(circle 1.6px, var(--vurgu) 96%, transparent) 0 50% / 8px 4px repeat-x; height: 4px; }
+.stil-dantel .susleme i:last-child { transform: none; }
+
+/* ---------- Modern Minimal ---------- */
+.stil-minimal { background: var(--zemin); }
+.js .stil-minimal .zarf:not([hidden]) { background: var(--zemin); }
+.stil-minimal .zarf-ic, .stil-minimal .kapak, .stil-minimal .bolum {
+    border-radius: 0; background: var(--kart);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--yazi) 16%, transparent);
+}
+.stil-minimal .zarf-ic { padding: 64px 30px 54px; }
+.stil-minimal .zarf-isimler, .stil-minimal .isimler {
+    font: 300 clamp(30px, 9vw, 46px)/1.15 "Montserrat", var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--yazi);
+}
+.stil-minimal .zarf-isimler .ve, .stil-minimal .isimler .ve { font-size: .5em; margin: .5em 0; color: var(--vurgu); letter-spacing: 0; }
+.stil-minimal .zarf-ust, .stil-minimal .ust-baslik { font: 500 11px "Montserrat", var(--sans); letter-spacing: .4em; color: var(--soluk); }
+.stil-minimal .zarf-tarih { font: 400 13px "Montserrat", var(--sans); letter-spacing: .3em; }
+.stil-minimal .bolum-baslik { font: 500 14px "Montserrat", var(--sans); letter-spacing: .36em; text-transform: uppercase; color: var(--yazi); }
+.stil-minimal .bolum-baslik::after { content: ""; display: block; width: 36px; height: 1px; margin: 16px auto 0; background: var(--vurgu); }
+.stil-minimal .kapak-foto { border-radius: 0; padding: 0; aspect-ratio: 4 / 5; box-shadow: none; }
+.stil-minimal .kapak-foto img { border-radius: 0; }
+.stil-minimal .kapak-tarih b { font-family: "Montserrat", var(--sans); font-weight: 300; }
+.stil-minimal .susleme svg { display: none; }
+.stil-minimal .susleme i { width: 40px; background: var(--vurgu); }
+.stil-minimal .zarf-dugme, .stil-minimal .dugme { border-radius: 0; letter-spacing: .14em; text-transform: uppercase; font-size: 12.5px; }
+.stil-minimal .zarf-dugme { background: var(--yazi); color: var(--kart); box-shadow: none; animation: none; }
+.stil-minimal .dugme-ana { background: var(--yazi); color: var(--kart); box-shadow: none; }
+.stil-minimal .dugme-ana:hover { background: var(--vurgu-koyu); }
+
+/* ---------- Suluboya ---------- */
+.stil-suluboya {
+    --boya-1: color-mix(in srgb, var(--vurgu) 34%, transparent);
+    --boya-2: rgba(244, 178, 186, .38);
+    --boya-3: rgba(164, 202, 222, .36);
+    background:
+        radial-gradient(38% 26% at 6% 4%, var(--boya-1), transparent 70%),
+        radial-gradient(30% 22% at 22% 0%, var(--boya-2), transparent 70%),
+        radial-gradient(34% 24% at 96% 98%, var(--boya-3), transparent 70%),
+        radial-gradient(28% 20% at 80% 100%, var(--boya-1), transparent 70%),
+        var(--zemin);
+    background-attachment: fixed;
+}
+.js .stil-suluboya .zarf:not([hidden]) {
+    background:
+        radial-gradient(46% 30% at 0% 0%, var(--boya-1), transparent 70%),
+        radial-gradient(34% 24% at 26% 2%, var(--boya-2), transparent 70%),
+        radial-gradient(44% 30% at 100% 100%, var(--boya-3), transparent 70%),
+        radial-gradient(30% 22% at 76% 100%, var(--boya-2), transparent 70%),
+        var(--zemin);
+}
+.stil-suluboya .zarf-ic, .stil-suluboya .kapak, .stil-suluboya .bolum {
+    border-radius: 26px;
+    background:
+        radial-gradient(60% 40% at 0% 0%, var(--boya-2), transparent 70%),
+        radial-gradient(60% 40% at 100% 100%, var(--boya-3), transparent 70%),
+        color-mix(in srgb, var(--kart) 90%, transparent);
+    box-shadow: 0 24px 50px -34px rgba(0, 0, 0, .3), 0 0 0 1px color-mix(in srgb, var(--cizgi) 70%, transparent);
+}
+.stil-suluboya .kapak-foto { border-radius: 46% 54% 50% 50% / 42% 44% 56% 58%; padding: 0; box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .35); }
+.stil-suluboya .kapak-foto img { border-radius: inherit; }
+.stil-suluboya .zarf-dugme, .stil-suluboya .dugme-ana { background: color-mix(in srgb, var(--vurgu) 88%, #fff); }
+
+/* ---------- Mermer & Altın ---------- */
+.stil-mermer {
+    --mermer:
+        linear-gradient(118deg, transparent 38%, rgba(110, 110, 124, .07) 39%, transparent 41.5%),
+        linear-gradient(32deg, transparent 58%, rgba(110, 110, 124, .06) 59%, transparent 60.5%),
+        linear-gradient(152deg, transparent 18%, rgba(184, 137, 59, .16) 18.5%, transparent 19.4%),
+        linear-gradient(72deg, transparent 76%, rgba(110, 110, 124, .05) 77%, transparent 79%),
+        radial-gradient(70% 50% at 20% 10%, rgba(255, 255, 255, .5), transparent 70%);
+    background: var(--mermer), var(--zemin);
+    background-attachment: fixed;
+}
+.js .stil-mermer .zarf:not([hidden]) { background: var(--mermer), var(--zemin); }
+.stil-mermer .zarf-ic, .stil-mermer .kapak, .stil-mermer .bolum {
+    border-radius: 3px;
+    background: var(--mermer), var(--kart);
+    box-shadow: 0 24px 50px -32px rgba(0, 0, 0, .35), 0 0 0 1px var(--cizgi);
+}
+.stil-mermer .zarf-ic::before, .stil-mermer .kapak::before, .stil-mermer .bolum::before,
+.stil-mermer .zarf-ic::after, .stil-mermer .kapak::after, .stil-mermer .bolum::after {
+    content: ""; position: absolute; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--vurgu-koyu), color-mix(in srgb, var(--vurgu) 55%, #fff), var(--vurgu), color-mix(in srgb, var(--vurgu) 55%, #fff), var(--vurgu-koyu));
+}
+.stil-mermer .zarf-ic::before, .stil-mermer .kapak::before, .stil-mermer .bolum::before { top: 0; border-radius: 3px 3px 0 0; }
+.stil-mermer .zarf-ic::after, .stil-mermer .kapak::after, .stil-mermer .bolum::after { bottom: 0; border-radius: 0 0 3px 3px; }
+.stil-mermer .zarf-isimler, .stil-mermer .isimler, .stil-mermer .bolum-baslik { font-family: "Pinyon Script", var(--el); }
+.stil-mermer .zarf-ust, .stil-mermer .ust-baslik { font-family: "Cinzel", var(--serif); }
+.stil-mermer .kapak-foto { border-radius: 3px; padding: 0; box-shadow: 0 0 0 1px var(--vurgu), 0 0 0 6px var(--kart), 0 0 0 7px var(--cizgi); }
+.stil-mermer .kapak-foto img { border-radius: 3px; }
+
+/* ---------- Monogram ---------- */
+.monogram-muhur {
+    position: relative; display: grid; place-items: center; width: 150px; aspect-ratio: 1; margin: 0 auto 22px; border-radius: 50%;
+    color: var(--vurgu-koyu);
+    background: radial-gradient(circle, transparent 60%, color-mix(in srgb, var(--vurgu) 10%, transparent) 61%, transparent 70%);
+    box-shadow: 0 0 0 1px var(--vurgu), inset 0 0 0 6px var(--kart), inset 0 0 0 7px color-mix(in srgb, var(--vurgu) 55%, transparent);
+    animation: muhur-belir 1.4s cubic-bezier(.2, .7, .2, 1) both;
+}
+.monogram-muhur::before {
+    content: ""; position: absolute; inset: -14px; border-radius: 50%;
+    background: repeating-conic-gradient(from 0deg, var(--vurgu) 0 1.2deg, transparent 1.2deg 10deg);
+    -webkit-mask: radial-gradient(circle, transparent 66%, #000 67%, #000 70%, transparent 71%);
+    mask: radial-gradient(circle, transparent 66%, #000 67%, #000 70%, transparent 71%);
+    opacity: .7;
+}
+.monogram-muhur span { font: 500 54px/1 "Cinzel", var(--serif); letter-spacing: .06em; }
+@keyframes muhur-belir { from { opacity: 0; transform: scale(.86) rotate(-8deg); } }
+.stil-monogram .zarf-ic, .stil-monogram .kapak, .stil-monogram .bolum {
+    border-radius: 4px;
+    box-shadow: 0 24px 50px -32px rgba(0, 0, 0, .45), 0 0 0 1px color-mix(in srgb, var(--vurgu) 55%, transparent), inset 0 0 0 8px var(--kart), inset 0 0 0 9px color-mix(in srgb, var(--vurgu) 35%, transparent);
+}
+.stil-monogram .zarf-ust, .stil-monogram .ust-baslik { font-family: "Cinzel", var(--serif); }
+.stil-monogram .zarf-isimler { font-size: clamp(44px, 12vw, 60px); }
+.stil-monogram .kapak-foto { border-radius: 50% 50% 4px 4px / 36% 36% 4px 4px; }
+.stil-monogram .kapak-foto img { border-radius: 50% 50% 2px 2px / 36% 36% 2px 2px; }
+@media (prefers-reduced-motion: reduce) { .monogram-muhur { animation: none; } }
+.stil-mermer .zarf-isimler .ve, .stil-mermer .isimler .ve { font-family: var(--el); }

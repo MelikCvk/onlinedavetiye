@@ -85,6 +85,10 @@ else
 {
 <div class="zarf" data-zarf @(acilisGizli ? "hidden" : null)>
     <div class="zarf-ic">
+        @if (d.Stil == "monogram")
+        {
+            <div class="monogram-muhur" aria-hidden="true"><span>@monogram</span></div>
+        }
         @if (Model.Misafir is not null)
         {
             <p class="zarf-misafir">Sevgili @Model.Misafir,</p>

@@ -192,7 +192,7 @@ public static class Takvim
 /// </summary>
 public static class OrnekDavetiye
 {
-    public const int Surum = 10;
+    public const int Surum = 11;
 
     public static IReadOnlyList<Davetiye> Liste()
     {
@@ -236,6 +236,24 @@ public static class OrnekDavetiye
         var klasik = Temel("ornek-klasik", "klasik", "altin", "Zeynep", "Emre");
         klasik.KapakYolu = "/demo/s-klasik.jpg";
         klasik.Galeri = galeri.Skip(4).Take(6).ToList();
+
+        // ---------- Klasik paket: hediye/IBAN ve anı albümü İmza paketinde ----------
+        Davetiye KlasikDemo(string kod, string stil, string tema, string isim1, string isim2, string kapakYolu, List<string> g)
+        {
+            var x = Temel(kod, stil, tema, isim1, isim2);
+            x.KapakYolu = kapakYolu; x.Galeri = g;
+            x.HediyeMetni = ""; x.Iban = ""; x.IbanSahibi = ""; x.AlbumAcik = false;
+            return x;
+        }
+        foreach (var x in new[] { kemer, klasik }) { x.HediyeMetni = ""; x.Iban = ""; x.IbanSahibi = ""; x.AlbumAcik = false; }
+        var kCerceve = KlasikDemo("ornek-cerceve", "cerceve", "altin", "Ayşe", "Kerem", "/demo/g9.jpg", [.. galeri.Take(5)]);
+        var kDantel = KlasikDemo("ornek-dantel", "dantel", "gul", "Damla", "Onur", "/demo/g4.jpg", [.. galeri.Skip(2).Take(5)]);
+        var kMinimal = KlasikDemo("ornek-minimal", "minimal", "zeytin", "Ada", "Cem", "/demo/g2.jpg", [.. galeri.Skip(5).Take(5)]);
+        kMinimal.UstBaslik = "Evleniyoruz";
+        var kSuluboya = KlasikDemo("ornek-suluboya", "suluboya", "lavanta", "Melis", "Tolga", "/demo/g12.jpg", [.. galeri.Skip(1).Take(5)]);
+        kSuluboya.MekanAdi = "Bahçe Davet Evi"; kSuluboya.Adres = "Zekeriyaköy, Sarıyer / İstanbul";
+        var kMermer = KlasikDemo("ornek-mermer", "mermer", "altin", "Buse", "Emir", "/demo/g7.jpg", [.. galeri.Skip(3).Take(5)]);
+        var kMonogram = KlasikDemo("ornek-monogram", "monogram", "gece", "Sena", "Arda", "/demo/g15.jpg", [.. galeri.Skip(4).Take(5)]);
 
         List<string> G(params int[] n) => n.Select(i => $"/demo/g{i}.jpg").ToList();
         var gece = Temel("ornek-gece", "gece", "gece", "Defne", "Arda");
@@ -780,7 +798,7 @@ public static class OrnekDavetiye
         e5Lansman.Program = [new() { Saat = "18:00", Baslik = "Karşılama" }, new() { Saat = "18:30", Baslik = "Lansman sunumu" }, new() { Saat = "19:30", Baslik = "Deneyim alanı ve kokteyl" }];
         e5Lansman.Tarih = tarih.AddDays(-1).AddHours(18); e5Lansman.HediyeMetni = ""; e5Lansman.Iban = ""; e5Lansman.IbanSahibi = ""; e5Lansman.AzamiKisi = 2;
         e5Lansman.KapanisMetni = "Geleceği birlikte görelim."; e5Lansman.LcvNotu = "Lütfen katılım durumunuzu önceden bildirin.";
-        return [Temel("ornek", "sinematik", "altin", "Elif", "Can"), kemer, klasik, gece, botanik, editoryal, kina, mektup, masal, araba, kapadokya, bogaz,
+        return [Temel("ornek", "sinematik", "altin", "Elif", "Can"), kemer, klasik, kCerceve, kDantel, kMinimal, kSuluboya, kMermer, kMonogram, gece, botanik, editoryal, kina, mektup, masal, araba, kapadokya, bogaz,
             nisan, nisanBotanik, soz, kinaSin, sunnet, parti, dogumMasal, otuz,
             deco, ege, kis, sampanya, kagit, kurdele, cini, duvak, kinadesen, uzay, karinca, neon, okyanus,
             plak, kitap, polaroid, vitray, kahve, ferman, bohca, tepsi, kale, dino, piksel, hediye,

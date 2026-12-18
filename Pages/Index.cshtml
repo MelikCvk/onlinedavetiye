@@ -145,25 +145,25 @@
                     </div>
                     @{
                         var sahneler = Model.Sahneler;
-                        var sahnePaketi = s.PaketGoster ? s.Paketler.FirstOrDefault(p => Vitrin.PaketKodu(p.Ad) == "sahne" && !string.IsNullOrWhiteSpace(p.Fiyat)) : null;
+                        var sahnePaketi = s.PaketGoster ? s.Paketler.FirstOrDefault(p => Vitrin.PaketKodu(p.Ad) == "premium" && !string.IsNullOrWhiteSpace(p.Fiyat)) : null;
                         var paketSayilari = Model.PaketSayilari;
                     }
                     @if (sahneler.Count > 0)
                     {
-                        <div class="v-sahne" id="sahne" data-v>
+                        <div class="v-sahne" id="premium" data-v>
                             <div class="v-sahne-metin">
-                                <p class="v-etiket">Sahne koleksiyonu</p>
-                                <h3>Davetiyeniz bir <em>film sahnesiyle</em> açılsın</h3>
-                                <p>Sinematik bir açılış sahnesi: isimleriniz sahnenin içinde belirir, müziğiniz eşlik eder. Misafirleriniz davetiyeyi açtığı an etkilenir.</p>
+                                <p class="v-etiket">Premium koleksiyon</p>
+                                <h3>Sadece 8 tasarım, <em>hepsi benzersiz</em></h3>
+                                <p>Sinematik sahneler, yıldızlı geceler, kadife perdeler… Düğünden nişana, kınadan sünnete en gösterişli tasarımlar yalnızca bu koleksiyonda. Misafirleriniz davetiyeyi açtığı an etkilenir.</p>
                                 @if (sahnePaketi is not null) {<span class="v-sahne-fiyat">@sahnePaketi.Ad paketi · <b>@sahnePaketi.Fiyat</b></span>}
                             </div>
                             <div class="v-sahne-kartlar">
                                 @foreach (var demo in sahneler)
                                 {
-                                    <a class="v-sahne-kart" href="/@demo.Kod" target="_blank" rel="noopener" aria-label="@demo.Duzen sahnesini izle">
+                                    <a class="v-sahne-kart" href="/@demo.Kod" target="_blank" rel="noopener" aria-label="@demo.Duzen tasarımını aç">
                                         <span class="v-kart-foto" data-stil="@demo.Stil">@if (demo.Kapak is not null) {@Gorsel(KartGorseli(demo.Kapak), "(min-width:1024px) 300px, 70vw", "loading=\"lazy\" decoding=\"async\"")}</span>
                                         <span class="v-sahne-ad">@demo.Duzen</span>
-                                        <span class="v-sahne-izle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Sahneyi izle</span>
+                                        <span class="v-sahne-izle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>İzle</span>
                                     </a>
                                 }
                             </div>
@@ -174,12 +174,12 @@
                         <div class="v-paket-sec" data-v>
                             <div role="group" aria-label="Pakete göre tasarımlar">
                                 <button type="button" class="aktif" data-paket-filtre="hepsi" aria-pressed="true">Tüm paketler</button>
-                                @foreach (var pk in new[] { "klasik", "imza", "sahne" }.Where(paketSayilari.ContainsKey))
+                                @foreach (var pk in new[] { "klasik", "imza", "premium" }.Where(paketSayilari.ContainsKey))
                                 {
                                     <button type="button" data-paket-filtre="@pk" aria-pressed="false">@Stiller.PaketAdi(pk) <small>@paketSayilari[pk]</small></button>
                                 }
                             </div>
-                            <p><b>Klasik</b> sade ve zarif · <b>İmza</b> animasyonlu, tam ekran · <b>Sahne</b> sinematik açılış sahnesi</p>
+                            <p><b>Klasik</b> sade ve zarif · <b>İmza</b> animasyonlu, tam ekran · <b>Premium</b> en özel 8 tasarım</p>
                         </div>
                     }
                     @if (Model.Kategoriler.Count > 1)

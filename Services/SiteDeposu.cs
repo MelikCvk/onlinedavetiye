@@ -27,6 +27,7 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
             _icerik ??= new SiteIcerik { WhatsApp = ayarlar.Oku().WhatsApp };
             Gecir(_icerik);
             AcilisFiyatlariniUygula(_icerik);
+            PaketleriGuncelle(_icerik);
             return _icerik;
         }
     }
@@ -79,6 +80,9 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
             ("Mezuniyet", "ornek-mezuniyet-kep, ornek-mezuniyet-diploma, ornek-mezuniyet-tahta, ornek-mezuniyet-yillik, ornek-mezuniyet-madalya"),
             ("Asker Uğurlama", "ornek-asker-bayrak, ornek-asker-kunye, ornek-asker-mektup, ornek-asker-kamuflaj, ornek-asker-davul"),
             ("Açılış & Kurumsal", "ornek-acilis-makas, ornek-acilis-tabela, ornek-acilis-kepenk, ornek-kurumsal-gala, ornek-kurumsal-lansman")
+        ],
+        [
+            ("Düğün", "ornek-cerceve, ornek-dantel, ornek-minimal, ornek-suluboya, ornek-mermer, ornek-monogram")
         ]
     ];
 
@@ -141,7 +145,7 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
                 {
                     case "Klasik": p.Fiyat = "₺999"; if (string.IsNullOrWhiteSpace(p.FiyatNotu)) p.FiyatNotu = "KDV dahil"; break;
                     case "İmza": p.Fiyat = "₺1.499"; if (string.IsNullOrWhiteSpace(p.FiyatNotu)) p.FiyatNotu = "Açılışa özel hediyeli"; break;
-                    case "Sahne": p.Fiyat = "₺1.599"; if (string.IsNullOrWhiteSpace(p.FiyatNotu)) p.FiyatNotu = "Sinematik sahneler dahil"; break;
+                    case "Sahne" or "Premium": p.Fiyat = "₺1.599"; if (string.IsNullOrWhiteSpace(p.FiyatNotu)) p.FiyatNotu = "8 premium tasarım"; break;
                 }
             }
             if (hepsiBos)
@@ -156,6 +160,44 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
             log.LogInformation("Açılış fiyatları uygulandı.");
         }
         catch (Exception ex) { log.LogError(ex, "Açılış fiyatları uygulanamadı."); }
+    }
+
+    /// <summary>
+    /// Bir kerelik: "Sahne" paketi "Premium" oldu (8 özel tasarım) ve Klasik paketin "Klasik ve Kemer tasarımları"
+    /// satırı yeni klasik tasarımlarla güncellendi. Fiyata ve elle yazılmış metinlere dokunulmaz.
+    /// </summary>
+    private void PaketleriGuncelle(SiteIcerik s)
+    {
+        var isaret = Path.Combine(yollar.Kok, "paket-surumu.txt");
+        if (File.Exists(isaret)) return;
+        try
+        {
+            var degisti = false;
+            foreach (var p in s.Paketler)
+            {
+                if (p.Ad.Trim() == "Sahne")
+                {
+                    p.Ad = "Premium";
+                    if (p.Aciklama == "Sinematik illüstrasyonlu") p.Aciklama = "En özel 8 tasarım";
+                    if (p.FiyatNotu == "Sinematik sahneler dahil") p.FiyatNotu = "8 premium tasarım";
+                    if (p.Ozellikler.StartsWith("Gelin Arabası, Kapadokya, Boğaz sahneleri")) p.Ozellikler = SiteIcerik.PremiumOzellikleri;
+                    degisti = true;
+                }
+                if (p.Ad.Trim() == "Klasik" && p.Ozellikler.Contains("Klasik ve Kemer tasarımları"))
+                {
+                    p.Ozellikler = p.Ozellikler.Replace("Klasik ve Kemer tasarımları", "8 klasik tasarım (Altın Çerçeve, Dantel, Mermer…)");
+                    degisti = true;
+                }
+            }
+            if (degisti)
+            {
+                File.WriteAllText(Dosya + ".tmp", JsonSerializer.Serialize(s, DavetiyeDeposu.JsonSecenekleri));
+                File.Move(Dosya + ".tmp", Dosya, overwrite: true);
+                log.LogInformation("Paketler güncellendi (Sahne → Premium, yeni klasik tasarımlar).");
+            }
+            File.WriteAllText(isaret, "1");
+        }
+        catch (Exception ex) { log.LogError(ex, "Paketler güncellenemedi."); }
     }
 
     /// <summary>Kayıttan sonra tetiklenir (güncelleme sayfası bununla yenilenir).</summary>

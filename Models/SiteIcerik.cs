@@ -156,14 +156,15 @@ public sealed class SiteIcerik
     public string PaketNotu { get; set; } = "Fiyatlara KDV dahildir. Özel istekleriniz için bize yazın.";
     /// <summary>Paket düğmesinin WhatsApp mesajı; {paket} paket adıyla değişir.</summary>
     public string PaketMesaji { get; set; } = "Merhaba, {paket} paketi hakkında bilgi almak istiyorum.";
+    public const string PremiumOzellikleri = "8 premium tasarım: Gelin Arabası, Kapadokya, Boğaz Gecesi, Yıldızlı Gece, Art Deco, Yüzük, Şehzade, Al Duvak\nSinematik açılış sahneleri\nİmza paketindeki her şey\nKişiye özel karşılama\nÖncelikli teslim";
     public List<SitePaket> Paketler { get; set; } =
     [
         new() { Ad = "Klasik", Aciklama = "Şık ve sade bir davetiye", Fiyat = "", FiyatNotu = "", Dugme = "Bilgi al",
-            Ozellikler = "Klasik ve Kemer tasarımları\nMüzikli açılış\nGeri sayım ve konum\nKatılım takibi (LCV)" },
+            Ozellikler = "8 klasik tasarım (Altın Çerçeve, Dantel, Mermer…)\nMüzikli açılış\nGeri sayım ve konum\nKatılım takibi (LCV)" },
         new() { Ad = "İmza", Aciklama = "En çok tercih edilen", Fiyat = "", FiyatNotu = "", Dugme = "Bunu istiyorum", Onerilen = true,
             Ozellikler = "Tüm imza tasarımlar (Nişan, Kına, Sünnet, Doğum günü, Bebek, Mezuniyet…)\nAnimasyonlu açılış sahnesi\nKendi şarkınız\nKatılım takibi ve anı albümü\nHediye / IBAN" },
-        new() { Ad = "Sahne", Aciklama = "Sinematik illüstrasyonlu", Fiyat = "", FiyatNotu = "", Dugme = "Bilgi al",
-            Ozellikler = "Gelin Arabası, Kapadokya, Boğaz sahneleri\nİmza paketindeki her şey\nKişiye özel karşılama\nÖncelikli teslim" }
+        new() { Ad = "Premium", Aciklama = "En özel 8 tasarım", Fiyat = "", FiyatNotu = "", Dugme = "Bilgi al",
+            Ozellikler = PremiumOzellikleri }
     ];
 
     // ---------- SSS ----------

@@ -401,7 +401,7 @@ a.v-iletisim-kart:hover { transform: translateY(-2px); }
 /* Paketler ↔ tasarımlar: hangi tasarım hangi pakette */
 .v-kart-paket { position: absolute; left: 12px; top: 44px; padding: 4px 9px; border-radius: 999px; background: rgba(255, 255, 255, .92); color: var(--murekkep); font: 700 9.5px var(--sans); letter-spacing: .14em; text-transform: uppercase; }
 .v-kart-paket[data-paket="imza"] { background: var(--yaldiz); background-size: 200% 100%; color: var(--koyu-3); }
-.v-kart-paket[data-paket="sahne"] { background: linear-gradient(120deg, #1d2754, #3b2c7a); color: #ffe7a8; box-shadow: inset 0 0 0 1px rgba(255, 231, 168, .45); }
+.v-kart-paket[data-paket="premium"] { background: linear-gradient(120deg, #1d2754, #3b2c7a); color: #ffe7a8; box-shadow: inset 0 0 0 1px rgba(255, 231, 168, .45); }
 .v-paket-sec { display: grid; justify-items: center; gap: 10px; max-width: 1180px; margin: 0 auto 14px; text-align: center; }
 .v-paket-sec > div { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 4px; border-radius: 999px; background: var(--kart); box-shadow: inset 0 0 0 1px var(--cizgi); }
 .v-paket-sec button { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 0; border-radius: 999px; background: none; color: var(--yazi); font: 600 12.5px var(--sans); cursor: pointer; transition: background .2s ease, color .2s ease; }
@@ -411,7 +411,7 @@ a.v-iletisim-kart:hover { transform: translateY(-2px); }
 .v-paket-sec p { font-size: 12px; line-height: 1.5; color: var(--soluk); }
 .v-paket-sec p b { color: var(--murekkep); font-weight: 600; }
 
-/* Sahne koleksiyonu vitrini */
+/* Premium koleksiyon vitrini */
 .v-sahne { position: relative; display: grid; gap: 22px; max-width: 1180px; margin: 0 auto 34px; padding: 28px 20px 24px; border-radius: 28px; overflow: hidden; isolation: isolate; color: #e9e3ff; background: radial-gradient(120% 70% at 85% 0%, rgba(255, 196, 110, .22), transparent 60%), radial-gradient(90% 70% at 0% 100%, rgba(120, 90, 255, .28), transparent 65%), linear-gradient(160deg, #0b1030, #1d2754 55%, #2a1d4f); box-shadow: 0 30px 60px -30px rgba(13, 16, 48, .7), inset 0 0 0 1px rgba(255, 231, 168, .22); }
 .v-sahne::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .55; background: radial-gradient(circle 1.1px at 50% 50%, rgba(255, 255, 255, .9) 98%, transparent) 0 0 / 47px 53px, radial-gradient(circle .9px at 50% 50%, rgba(255, 231, 168, .8) 98%, transparent) 19px 31px / 71px 43px; }
 .v-sahne-metin .v-etiket { color: #ffd98a; }
@@ -420,16 +420,15 @@ a.v-iletisim-kart:hover { transform: translateY(-2px); }
 .v-sahne-metin p:not(.v-etiket) { margin-top: 10px; max-width: 460px; font-size: 14.5px; line-height: 1.6; color: rgba(233, 227, 255, .78); }
 .v-sahne-fiyat { display: inline-block; margin-top: 16px; padding: 8px 14px; border-radius: 999px; background: rgba(255, 231, 168, .12); box-shadow: inset 0 0 0 1px rgba(255, 231, 168, .35); font: 600 12.5px var(--sans); color: #ffe7a8; }
 .v-sahne-fiyat b { font: 600 16px var(--serif); color: #fff; }
-.v-sahne-kartlar { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(62%, 1fr); gap: 12px; margin: 0 -20px; padding: 0 20px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.v-sahne-kartlar { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(46%, 1fr); gap: 12px; margin: 0 -20px; padding: 0 20px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .v-sahne-kartlar::-webkit-scrollbar { display: none; }
 .v-sahne-kart { position: relative; display: block; aspect-ratio: 9 / 14; border-radius: 20px; overflow: hidden; isolation: isolate; scroll-snap-align: start; color: #fff; text-decoration: none; box-shadow: 0 18px 36px -18px rgba(0, 0, 0, .7), inset 0 0 0 1px rgba(255, 231, 168, .3); transform: translateZ(0); }
 .v-sahne-kart::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 45%, rgba(5, 6, 20, .88) 100%); }
-.v-sahne-kart .v-kart-foto:empty { background: radial-gradient(60% 40% at 50% 30%, rgba(255, 217, 138, .35), transparent 70%), linear-gradient(180deg, #1d2754, #0b1030); }
 .v-sahne-kart:hover .v-kart-foto img { transform: scale(1.06); }
 .v-sahne-ad { position: absolute; left: 14px; right: 14px; bottom: 44px; font: 500 24px/1.1 var(--serif); }
 .v-sahne-izle { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 6px; font: 600 11px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #ffd98a; }
 .v-sahne-izle svg { width: 12px; height: 12px; fill: currentColor; }
-/* Sahne paket kartı: imza kartı gibi özel görünüm */
+/* Premium paket kartı: imza kartı gibi özel görünüm */
 .v-paket.sahne { color: #e9e3ff; background: radial-gradient(120% 70% at 85% 0%, rgba(255, 196, 110, .2), transparent 60%), linear-gradient(160deg, #0b1030, #1d2754 60%, #2a1d4f); box-shadow: 0 30px 60px -30px rgba(13, 16, 48, .7), inset 0 0 0 1px rgba(255, 231, 168, .3); }
 .v-paket.sahne h3, .v-paket.sahne .v-paket-fiyat b { color: #fff; }
 .v-paket.sahne .v-paket-aciklama, .v-paket.sahne .v-paket-fiyat small { color: rgba(233, 227, 255, .72); }
@@ -441,7 +440,11 @@ a.v-iletisim-kart:hover { transform: translateY(-2px); }
 .v-paket.onerilen .v-paket-tasarim { color: var(--altin-acik); }
 .v-paket.sahne .v-paket-tasarim { color: #ffd98a; }
 @media (min-width: 768px) {
-    .v-sahne { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: center; gap: 30px; padding: 40px; }
-    .v-sahne-kartlar { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-columns: auto; margin: 0; padding: 0; overflow: visible; }
+    .v-sahne { gap: 28px; padding: 40px; }
+    .v-sahne-metin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; align-items: end; }
+    .v-sahne-metin .v-etiket, .v-sahne-metin h3 { grid-column: 1; }
+    .v-sahne-metin p:not(.v-etiket) { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+    .v-sahne-fiyat { grid-column: 2; justify-self: start; }
+    .v-sahne-kartlar { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-columns: auto; margin: 0; padding: 0; overflow: visible; }
 }
 @media (max-width: 420px) { .v-paket-sec > div { flex-wrap: nowrap; gap: 2px; } .v-paket-sec button { padding: 8px 10px; font-size: 12px; } }

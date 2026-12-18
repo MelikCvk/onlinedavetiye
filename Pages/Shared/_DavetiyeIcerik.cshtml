@@ -109,6 +109,10 @@
     }
     <link rel="stylesheet" href="/fonts/fontlar.css">
     <link rel="stylesheet" href="~/assets/davetiye.css" asp-append-version="true">
+    @if (Stiller.KlasikEk(stil))
+    {
+        <link rel="stylesheet" href="~/assets/davetiye-klasik.css" asp-append-version="true">
+    }
     @if (Stiller.Ek(stil))
     {
         <link rel="stylesheet" href="~/assets/davetiye-ek.css" asp-append-version="true">

@@ -137,6 +137,6 @@
         a.addEventListener('click', function (e) { e.preventDefault(); paketSec(a.getAttribute('data-paket-git'), 'git'); });
     });
     // Alt sayfadan gelen ?paket=… seçimi
-    var adresPaketi = (location.search.match(/[?&]paket=(klasik|imza|sahne)\b/) || [])[1];
+    var adresPaketi = (location.search.match(/[?&]paket=(klasik|imza|premium)\b/) || [])[1];
     if (adresPaketi && paketDugmeleri.length) paketSec(adresPaketi, false);
 })();

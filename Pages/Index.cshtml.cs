@@ -18,8 +18,8 @@ public class IndexModel(DavetiyeDeposu depo, SiteDeposu site, SayfaDeposu sayfal
     public int DemoSayisi => Kategoriler.Sum(k => k.Demolar.Count);
     public bool WhatsAppVar => Vitrin.WhatsAppla(Icerik);
     public VitrinCerceve Cerceve => new(Icerik, false, sayfalar.Yayinda(), DemoSayisi, Kategoriler.Count);
-    /// <summary>Sahne vitrini için sinematik tasarımlar (her düzen bir kez).</summary>
-    public List<DemoKart> Sahneler => Kategoriler.SelectMany(k => k.Demolar).Where(x => x.Paket == "sahne").DistinctBy(x => x.Stil).ToList();
+    /// <summary>Premium koleksiyon vitrini (her düzen bir kez).</summary>
+    public List<DemoKart> Sahneler => Kategoriler.SelectMany(k => k.Demolar).Where(x => x.Paket == "premium").DistinctBy(x => x.Stil).ToList();
     public Dictionary<string, int> PaketSayilari => Kategoriler.SelectMany(k => k.Demolar).GroupBy(x => x.Paket).ToDictionary(g => g.Key, g => g.Count());
     public string? IlkKapak => Kategoriler.SelectMany(k => k.Demolar).FirstOrDefault(x => x.Kapak is not null)?.Kapak;
 
@@ -46,7 +46,7 @@ public class IndexModel(DavetiyeDeposu depo, SiteDeposu site, SayfaDeposu sayfal
             {
                 var temiz = kod.Trim('/').Split('/').Last();
                 if (depo.KodlaBul(temiz) is not { Yayinda: true, Pasif: false } d) continue;
-                var duzen = (Stiller.Liste.FirstOrDefault(s => s.Kod == d.Stil).Ad ?? "Klasik").Replace("İmza · ", "").Replace("Sahne · ", "");
+                var duzen = (Stiller.Liste.FirstOrDefault(s => s.Kod == d.Stil).Ad ?? "Klasik").Replace("İmza · ", "").Replace("Premium · ", "");
                 var parantez = duzen.IndexOf(" (", StringComparison.Ordinal);
                 if (parantez > 0) duzen = duzen[..parantez];
                 liste.Add(new(d.Kod, duzen, d.Isimler, Gorunum.GuvenliYol(d.KapakYolu) ? d.KapakYolu : null, d.Stil));
