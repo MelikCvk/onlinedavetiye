@@ -92,20 +92,51 @@
         });
     });
 
-    // Tasarım filtresi
+    // Tasarım filtresi (davet türü + paket birlikte)
     var filtreler = d.querySelectorAll('[data-filtre]'), kartlar = d.querySelectorAll('.v-kart');
+    var paketDugmeleri = d.querySelectorAll('[data-paket-filtre]');
+    var secilenTur = 'hepsi', secilenPaket = 'hepsi';
+    function filtrele(kaydir) {
+        kartlar.forEach(function (k) {
+            var goster = (secilenTur === 'hepsi' || k.getAttribute('data-kategori') === secilenTur)
+                && (secilenPaket === 'hepsi' || k.getAttribute('data-paket') === secilenPaket);
+            k.hidden = !goster;
+            if (goster) k.classList.add('gorundu');
+        });
+        var bolum = d.getElementById('tasarimlar');
+        if (!bolum || !kaydir) return;
+        var hedef = d.querySelector('.v-paket-sec') || bolum;
+        var ustSinir = hedef.getBoundingClientRect().top + window.scrollY - 80;
+        if (kaydir === 'git' || window.scrollY > ustSinir) window.scrollTo({ top: ustSinir, behavior: 'smooth' });
+    }
+    function paketSec(p, kaydir) {
+        var bulundu = false;
+        paketDugmeleri.forEach(function (x) { if (x.getAttribute('data-paket-filtre') === p) bulundu = true; });
+        if (!bulundu) p = 'hepsi';
+        secilenPaket = p;
+        paketDugmeleri.forEach(function (x) {
+            var aktif = x.getAttribute('data-paket-filtre') === p;
+            x.classList.toggle('aktif', aktif);
+            x.setAttribute('aria-pressed', aktif ? 'true' : 'false');
+        });
+        filtrele(kaydir);
+    }
     filtreler.forEach(function (f) {
         f.addEventListener('click', function () {
-            var tur = f.getAttribute('data-filtre');
+            secilenTur = f.getAttribute('data-filtre');
             filtreler.forEach(function (x) { x.classList.toggle('aktif', x === f); });
-            kartlar.forEach(function (k) {
-                var goster = tur === 'hepsi' || k.getAttribute('data-kategori') === tur;
-                k.hidden = !goster;
-                if (goster) k.classList.add('gorundu');
-            });
-            var bolum = d.getElementById('tasarimlar');
-            var ustSinir = bolum.getBoundingClientRect().top + window.scrollY + 40;
-            if (window.scrollY > ustSinir) window.scrollTo({ top: ustSinir, behavior: 'smooth' });
+            filtrele(true);
         });
     });
+    paketDugmeleri.forEach(function (b) {
+        b.addEventListener('click', function () { paketSec(b.getAttribute('data-paket-filtre'), true); });
+    });
+    // Paket kartındaki "… tasarımlarını gör" bağlantısı
+    d.querySelectorAll('[data-paket-git]').forEach(function (a) {
+        if (!d.getElementById('tasarimlar') || !paketDugmeleri.length || a.getAttribute('href').charAt(0) !== '#') return;
+        a.addEventListener('click', function (e) { e.preventDefault(); paketSec(a.getAttribute('data-paket-git'), 'git'); });
+    });
+    // Alt sayfadan gelen ?paket=… seçimi
+    var adresPaketi = (location.search.match(/[?&]paket=(klasik|imza|sahne)\b/) || [])[1];
+    if (adresPaketi && paketDugmeleri.length) paketSec(adresPaketi, false);
 })();

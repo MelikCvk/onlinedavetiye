@@ -289,6 +289,16 @@ public static class Stiller
     /// <summary>Tam ekran, animasyon motorlu "imza" düzenleri (klasik ve kemer dışındakiler).</summary>
     public static bool Imza(string? kod) => Var(kod) && kod is not ("klasik" or "kemer");
 
+    /// <summary>Tasarımın satıldığı paket: "klasik" (Klasik, Kemer), "sahne" (sinematik sahneler) veya "imza".</summary>
+    public static string Paket(string? kod) => kod switch
+    {
+        null or "" or "klasik" or "kemer" => "klasik",
+        "araba" or "balon" or "bogaz" => "sahne",
+        _ => "imza"
+    };
+
+    public static string PaketAdi(string paket) => paket switch { "sahne" => "Sahne", "imza" => "İmza", _ => "Klasik" };
+
     /// <summary>İmza düzenleri kendi renk paletiyle gelir; tarayıcı çubuğu rengi.</summary>
     public static string? Renk(string? kod) => kod switch
     {

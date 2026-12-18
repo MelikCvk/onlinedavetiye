@@ -143,6 +143,45 @@
                         <h2>@SiteDeposu.Vurgula(s.TasarimBaslik)</h2>
                         @if (!string.IsNullOrWhiteSpace(s.TasarimMetin)) {<p>@s.TasarimMetin</p>}
                     </div>
+                    @{
+                        var sahneler = Model.Sahneler;
+                        var sahnePaketi = s.PaketGoster ? s.Paketler.FirstOrDefault(p => Vitrin.PaketKodu(p.Ad) == "sahne" && !string.IsNullOrWhiteSpace(p.Fiyat)) : null;
+                        var paketSayilari = Model.PaketSayilari;
+                    }
+                    @if (sahneler.Count > 0)
+                    {
+                        <div class="v-sahne" id="sahne" data-v>
+                            <div class="v-sahne-metin">
+                                <p class="v-etiket">Sahne koleksiyonu</p>
+                                <h3>Davetiyeniz bir <em>film sahnesiyle</em> açılsın</h3>
+                                <p>Sinematik bir açılış sahnesi: isimleriniz sahnenin içinde belirir, müziğiniz eşlik eder. Misafirleriniz davetiyeyi açtığı an etkilenir.</p>
+                                @if (sahnePaketi is not null) {<span class="v-sahne-fiyat">@sahnePaketi.Ad paketi · <b>@sahnePaketi.Fiyat</b></span>}
+                            </div>
+                            <div class="v-sahne-kartlar">
+                                @foreach (var demo in sahneler)
+                                {
+                                    <a class="v-sahne-kart" href="/@demo.Kod" target="_blank" rel="noopener" aria-label="@demo.Duzen sahnesini izle">
+                                        <span class="v-kart-foto" data-stil="@demo.Stil">@if (demo.Kapak is not null) {@Gorsel(KartGorseli(demo.Kapak), "(min-width:1024px) 300px, 70vw", "loading=\"lazy\" decoding=\"async\"")}</span>
+                                        <span class="v-sahne-ad">@demo.Duzen</span>
+                                        <span class="v-sahne-izle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Sahneyi izle</span>
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    }
+                    @if (paketSayilari.Count > 1)
+                    {
+                        <div class="v-paket-sec" data-v>
+                            <div role="group" aria-label="Pakete göre tasarımlar">
+                                <button type="button" class="aktif" data-paket-filtre="hepsi" aria-pressed="true">Tüm paketler</button>
+                                @foreach (var pk in new[] { "klasik", "imza", "sahne" }.Where(paketSayilari.ContainsKey))
+                                {
+                                    <button type="button" data-paket-filtre="@pk" aria-pressed="false">@Stiller.PaketAdi(pk) <small>@paketSayilari[pk]</small></button>
+                                }
+                            </div>
+                            <p><b>Klasik</b> sade ve zarif · <b>İmza</b> animasyonlu, tam ekran · <b>Sahne</b> sinematik açılış sahnesi</p>
+                        </div>
+                    }
                     @if (Model.Kategoriler.Count > 1)
                     {
                         <div class="v-filtre" role="tablist" aria-label="Davet türü">
@@ -159,15 +198,16 @@
                             foreach (var demo in k.Demolar)
                             {
                                 var istek = Model.Iletisim(s.TasarimMesaji.Replace("{tur}", k.Ad.ToLower(Gorunum.Tr)).Replace("{tasarim}", demo.Duzen).Replace("{link}", $"{kok}/{demo.Kod}"));
-                                <article class="v-kart" data-kategori="@k.Id" data-v>
+                                <article class="v-kart" data-kategori="@k.Id" data-paket="@demo.Paket" data-v>
                                     <a class="v-kart-gorsel" href="/@demo.Kod" target="_blank" rel="noopener" aria-label="@demo.Isimler · @demo.Duzen tasarımını aç">
                                         <span class="v-kart-foto" data-stil="@demo.Stil">@if (demo.Kapak is not null) {@Gorsel(KartGorseli(demo.Kapak), "(min-width:1024px) 280px, (min-width:768px) 30vw, 46vw", "loading=\"lazy\" decoding=\"async\"")}</span>
                                         <span class="v-kart-tur">@k.Ad</span>
+                                        <span class="v-kart-paket" data-paket="@demo.Paket">@Stiller.PaketAdi(demo.Paket)</span>
                                         <span class="v-kart-isim">@demo.Isimler</span>
                                         <span class="v-kart-oynat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
                                     </a>
                                     <div class="v-kart-alt">
-                                        <div><b>@demo.Duzen</b><small>@k.Ad davetiyesi</small></div>
+                                        <div><b>@demo.Duzen</b><small>@k.Ad davetiyesi · @Stiller.PaketAdi(demo.Paket) paketi</small></div>
                                         @if (!string.IsNullOrWhiteSpace(s.TasarimDugme)) {<a href="@istek" target="@hedef" rel="@rel">@s.TasarimDugme</a>}
                                     </div>
                                 </article>
