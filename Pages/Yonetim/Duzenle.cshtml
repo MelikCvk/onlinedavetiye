@@ -208,6 +208,46 @@
                 }
             </div>
         }
+
+        <h3>Ek etkinlik <small class="ipucu">(isteğe bağlı)</small></h3>
+        <label class="secim"><input asp-for="Form.EkEtkinlikAcik" type="checkbox" data-ac-kutu="ek-etkinlik"> Aynı davetiyede ikinci bir etkinlik de göster (kına, nikâh…)</label>
+        <div class="ek-etkinlik-kutu" data-kutu="ek-etkinlik" hidden="@(!Model.Form.EkEtkinlikAcik)">
+            <div class="alanlar">
+                <div class="alan">
+                    <label asp-for="Form.EkEtkinlikBaslik"></label>
+                    <input asp-for="Form.EkEtkinlikBaslik" maxlength="60" list="ek-etkinlik-adlari" placeholder="Kına Gecesi">
+                    <datalist id="ek-etkinlik-adlari">
+                        <option value="Kına Gecesi"></option>
+                        <option value="Nikâh Töreni"></option>
+                        <option value="Düğün Töreni"></option>
+                        <option value="Nişan Töreni"></option>
+                        <option value="Söz Töreni"></option>
+                        <option value="Gelin Alma"></option>
+                        <option value="After Party"></option>
+                    </datalist>
+                    <span asp-validation-for="Form.EkEtkinlikBaslik" class="hata"></span>
+                </div>
+                <div class="alan">
+                    <label asp-for="Form.EkEtkinlikTarih"></label>
+                    <input asp-for="Form.EkEtkinlikTarih" type="datetime-local" step="60">
+                    <span asp-validation-for="Form.EkEtkinlikTarih" class="hata"></span>
+                </div>
+            </div>
+            <div class="alan">
+                <label asp-for="Form.EkEtkinlikMekan"></label>
+                <input asp-for="Form.EkEtkinlikMekan" maxlength="80">
+            </div>
+            <div class="alan">
+                <label asp-for="Form.EkEtkinlikAdres"></label>
+                <textarea asp-for="Form.EkEtkinlikAdres" rows="2" maxlength="250"></textarea>
+            </div>
+            <div class="alan">
+                <label asp-for="Form.EkEtkinlikHarita"></label>
+                <input asp-for="Form.EkEtkinlikHarita" type="url" maxlength="500" placeholder="https://maps.app.goo.gl/...">
+                <p class="ipucu">Davetiyede ana etkinliğin altında ayrı bir kart olarak görünür; yol tarifi ve takvim düğmesiyle.</p>
+                <span asp-validation-for="Form.EkEtkinlikHarita" class="hata"></span>
+            </div>
+        </div>
     </section>
 
     <section class="panel">
@@ -228,6 +268,11 @@
             <label asp-for="Form.KapanisMetni"></label>
             <input asp-for="Form.KapanisMetni" maxlength="200">
         </div>
+        <details class="alan yazi-degistir" open="@(!string.IsNullOrWhiteSpace(Model.Form.YaziDegisiklikleri))">
+            <summary>Tasarımdaki sabit yazıları değiştir</summary>
+            <textarea asp-for="Form.YaziDegisiklikleri" rows="4" maxlength="3000" spellcheck="false" placeholder="Etkinlik Detayları = Düğün Bilgileri&#10;Bizimle olun = Sizi bekliyoruz&#10;Yol tarifi al = Konuma git"></textarea>
+            <p class="ipucu">Her satıra bir değişiklik: <b>Davetiyedeki yazı = Yeni yazı</b>. Başlıklar, düğmeler, perde yazıları — sayfadaki her kelime değiştirilebilir; büyük/küçük harf fark etmez. Silmek için eşittirin sağını boş bırakın. Kaydedip önizlemeden kontrol edin.</p>
+        </details>
     </section>
 
     <section class="panel">

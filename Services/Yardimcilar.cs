@@ -52,6 +52,43 @@ public static partial class Gorunum
                + "&details=" + Uri.EscapeDataString("Davetiye: " + sayfaAdresi);
     }
 
+    /// <summary>Ek etkinliğin (kına, nikâh…) yol tarifi bağlantısı.</summary>
+    public static string EkHaritaAdresi(Davetiye d)
+    {
+        if (GecerliAdres(d.EkEtkinlikHarita)) return d.EkEtkinlikHarita;
+        var sorgu = string.Join(", ", new[] { d.EkEtkinlikMekan, d.EkEtkinlikAdres }.Where(s => !string.IsNullOrWhiteSpace(s)));
+        return sorgu.Length == 0 ? "" : "https://www.google.com/maps/search/?api=1&query=" + Uri.EscapeDataString(sorgu);
+    }
+
+    public static string EkGoogleTakvim(Davetiye d, string sayfaAdresi)
+    {
+        if (d.EkEtkinlikTarih is not { } t) return "";
+        var bas = t.AddHours(-3);
+        var bit = bas.AddHours(4);
+        string F(DateTime x) => x.ToString("yyyyMMdd'T'HHmmss'Z'", CultureInfo.InvariantCulture);
+        return "https://calendar.google.com/calendar/render?action=TEMPLATE"
+               + "&text=" + Uri.EscapeDataString($"{d.Isimler} · {d.EkEtkinlikBaslik}")
+               + "&dates=" + F(bas) + "/" + F(bit)
+               + "&location=" + Uri.EscapeDataString(string.Join(", ", new[] { d.EkEtkinlikMekan, d.EkEtkinlikAdres }.Where(s => !string.IsNullOrWhiteSpace(s))))
+               + "&details=" + Uri.EscapeDataString("Davetiye: " + sayfaAdresi);
+    }
+
+    /// <summary>"Eski = Yeni" satırlarını sayfadaki yazı değiştiriciye verilecek çiftlere çevirir.</summary>
+    public static List<string[]> YaziCiftleri(string? metin)
+    {
+        var l = new List<string[]>();
+        if (string.IsNullOrWhiteSpace(metin)) return l;
+        foreach (var satir in metin.Replace("\r", "").Split('\n'))
+        {
+            var i = satir.IndexOf('=');
+            if (i <= 0) continue;
+            var eski = satir[..i].Trim();
+            var yeni = satir[(i + 1)..].Trim();
+            if (eski.Length > 0 && eski != yeni && l.Count < 60) l.Add([eski, yeni]);
+        }
+        return l;
+    }
+
     /// <summary>Çok satırlı metni paragraflara böler, HTML olarak kodlar.</summary>
     public static IHtmlContent Paragraflar(string? metin)
     {

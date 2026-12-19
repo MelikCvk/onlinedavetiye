@@ -329,3 +329,15 @@
     }
     form.addEventListener('change', say);
 })();
+
+// İşaretlenince açılan kutular (ör. ek etkinlik)
+(function () {
+    'use strict';
+    document.querySelectorAll('[data-ac-kutu]').forEach(function (c) {
+        var k = document.querySelector('[data-kutu="' + c.getAttribute('data-ac-kutu') + '"]');
+        if (!k) return;
+        var esitle = function () { k.hidden = !c.checked; };
+        c.addEventListener('change', function () { esitle(); if (c.checked) { var i = k.querySelector('input'); if (i && !i.value) i.focus(); } });
+        esitle();
+    });
+})();

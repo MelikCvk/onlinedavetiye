@@ -27,6 +27,19 @@ public class Davetiye
     public string HaritaBaglantisi { get; set; } = "";
     public List<ProgramMaddesi> Program { get; set; } = [];
 
+    /// <summary>İsteğe bağlı ikinci etkinlik (ör. düğün davetiyesinde kına gecesi ya da nikâh): ayrı tarih ve mekân kartı.</summary>
+    public bool EkEtkinlikAcik { get; set; }
+    public string EkEtkinlikBaslik { get; set; } = "";
+    public DateTime? EkEtkinlikTarih { get; set; }
+    public string EkEtkinlikMekan { get; set; } = "";
+    public string EkEtkinlikAdres { get; set; } = "";
+    public string EkEtkinlikHarita { get; set; } = "";
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool EkEtkinlikVar => EkEtkinlikAcik && EkEtkinlikTarih is not null;
+
+    /// <summary>Tasarımdaki sabit yazıları değiştirir: her satır "Eski yazı = Yeni yazı".</summary>
+    public string YaziDegisiklikleri { get; set; } = "";
+
     public string Tema { get; set; } = "altin";
     /// <summary>Sayfa düzeni: "klasik" (zarf + kartlar) ya da "kemer" (mühürlü kapı + kemerli tam ekran bölümler).</summary>
     public string Stil { get; set; } = "klasik";
@@ -84,7 +97,7 @@ public class Davetiye
     public const int SaklamaGunu = 14;
 
     /// <summary>Bu andan itibaren davetiye kapanır ve verileri silinir (Türkiye saati).</summary>
-    public DateTime BitisZamani => Tarih.Date.AddDays(SaklamaGunu + 1);
+    public DateTime BitisZamani => (EkEtkinlikVar && EkEtkinlikTarih!.Value > Tarih ? EkEtkinlikTarih.Value : Tarih).Date.AddDays(SaklamaGunu + 1);
 
     public bool SuresiDoldu(DateTime simdi) => Pasif || (!Demo && simdi >= BitisZamani);
 
@@ -411,6 +424,21 @@ public class DavetiyeFormu
     [Display(Name = "Google Haritalar bağlantısı"), StringLength(500)]
     public string HaritaBaglantisi { get; set; } = "";
     public List<ProgramMaddesi> Program { get; set; } = [];
+
+    public bool EkEtkinlikAcik { get; set; }
+    [Display(Name = "Etkinlik adı"), StringLength(60)]
+    public string EkEtkinlikBaslik { get; set; } = "";
+    [Display(Name = "Tarih ve saat")]
+    public DateTime? EkEtkinlikTarih { get; set; }
+    [Display(Name = "Mekân adı"), StringLength(80)]
+    public string EkEtkinlikMekan { get; set; } = "";
+    [Display(Name = "Adres"), StringLength(250)]
+    public string EkEtkinlikAdres { get; set; } = "";
+    [Display(Name = "Google Haritalar bağlantısı"), StringLength(500)]
+    public string EkEtkinlikHarita { get; set; } = "";
+
+    [Display(Name = "Yazı değişiklikleri"), StringLength(3000)]
+    public string YaziDegisiklikleri { get; set; } = "";
 
     public string Tema { get; set; } = "altin";
     public string Stil { get; set; } = "klasik";

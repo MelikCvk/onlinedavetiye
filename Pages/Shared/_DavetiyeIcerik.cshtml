@@ -177,6 +177,37 @@
     </dialog>
 }
 
+@{ var yaziCiftleri = Gorunum.YaziCiftleri(d.YaziDegisiklikleri); }
+@if (yaziCiftleri.Count > 0)
+{
+    @* Tasarımdaki sabit yazıları değiştirir (büyük/küçük harf fark etmez); diğer betiklerden önce çalışır. *@
+    <script>
+    (function (c) {
+        var tr = function (s) { return s.toLocaleLowerCase('tr'); };
+        c = c.map(function (x) { return [tr(x[0]), x[1]]; }).sort(function (a, b) { return b[0].length - a[0].length; });
+        function degistir(s) {
+            var k = tr(s);
+            if (k.length !== s.length) return s;
+            var o = '', i = 0, d = false;
+            while (i < s.length) {
+                var e = null;
+                for (var j = 0; j < c.length; j++) if (k.startsWith(c[j][0], i)) { e = c[j]; break; }
+                if (e) { o += e[1]; i += e[0].length; d = true; } else { o += s[i]; i++; }
+            }
+            return d ? o : s;
+        }
+        var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+            acceptNode: function (n) { var p = n.parentNode && n.parentNode.nodeName; return p === 'SCRIPT' || p === 'STYLE' || !n.nodeValue.trim() ? 2 : 1; }
+        }), n, l = [];
+        while ((n = w.nextNode())) l.push(n);
+        l.forEach(function (n) { var y = degistir(n.nodeValue); if (y !== n.nodeValue) n.nodeValue = y; });
+        document.querySelectorAll('[placeholder],[aria-label]').forEach(function (e) {
+            ['placeholder', 'aria-label'].forEach(function (a) { var v = e.getAttribute(a); if (v) { var y = degistir(v); if (y !== v) e.setAttribute(a, y); } });
+        });
+    })(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(yaziCiftleri)));
+    </script>
+}
+
 <script src="~/assets/davetiye.js" asp-append-version="true"></script>
 @if (Stiller.PremiumDuzen(stil))
 {

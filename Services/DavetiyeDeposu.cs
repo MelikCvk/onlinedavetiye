@@ -304,6 +304,9 @@ public sealed class DavetiyeDeposu
             p.Program = [];
             p.KapakYolu = p.MuzikYolu = p.VideoYolu = null;
             p.HikayeMetni = p.Sehirler = "";
+            p.EkEtkinlikAcik = false;
+            p.EkEtkinlikTarih = null;
+            p.EkEtkinlikBaslik = p.EkEtkinlikMekan = p.EkEtkinlikAdres = p.EkEtkinlikHarita = p.YaziDegisiklikleri = "";
             p.Galeri = [];
             p.SahipAnahtari = Davetiye.YeniAnahtar();
             Kaydet(p);

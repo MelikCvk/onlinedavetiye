@@ -790,6 +790,38 @@
         </div>
     </section>
 
+    @if (d.EkEtkinlikVar)
+    {
+        var ekTarih = d.EkEtkinlikTarih!.Value;
+        var ekHarita = Gorunum.EkHaritaAdresi(d);
+        <section class="sin-bolum sin-mekan ek-etkinlik">
+            <p class="sin-etiket" data-anim>Bir davetimiz daha var</p>
+            <h3 class="sin-baslik" data-harf>@d.EkEtkinlikBaslik</h3>
+            <div class="mekan-kart2" data-anim>
+                <span class="mekan-rozet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+                @if (!string.IsNullOrWhiteSpace(d.EkEtkinlikMekan))
+                {
+                    <h4>@d.EkEtkinlikMekan</h4>
+                }
+                <p class="mekan-zaman"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg> @Gorunum.UzunTarih(ekTarih) · @Gorunum.Saat(ekTarih)</p>
+                @if (!string.IsNullOrWhiteSpace(d.EkEtkinlikAdres))
+                {
+                    <p class="mekan-adres">@d.EkEtkinlikAdres</p>
+                }
+                <div class="dugmeler">
+                    @if (ekHarita.Length > 0)
+                    {
+                        <a class="altin-dugme kucuk" href="@ekHarita" target="_blank" rel="noopener">Yol tarifi al</a>
+                    }
+                    @if (Model.Simdi < ekTarih.Date.AddDays(1))
+                    {
+                        <a class="cizgi-dugme" href="@Gorunum.EkGoogleTakvim(d, Model.SayfaAdresi)" target="_blank" rel="noopener">Takvime ekle</a>
+                    }
+                </div>
+            </div>
+        </section>
+    }
+
     <partial name="_BolumHediye" model="Model" />
     <partial name="_BolumAlbum" model="Model" />
     <partial name="_BolumLcv" model="Model" />

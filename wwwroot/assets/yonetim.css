@@ -411,8 +411,11 @@ input[type="datetime-local"], input[type="date"], input[type="time"], input[type
 .cip span.secili, a.cip:hover span { background: var(--gecis); color: #fff; box-shadow: none; }
 a.cip { text-decoration: none; }
 .mesaj-kutusu { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 15px !important; line-height: 1.55; background: #f0fdf4 !important; border-color: #bbf7d0 !important; }
-.ozel-baglanti summary { cursor: pointer; color: var(--soluk); font-weight: 600; font-size: 14px; }
-.ozel-baglanti[open] summary { margin-bottom: 8px; }
+.ozel-baglanti summary, .yazi-degistir summary { cursor: pointer; color: var(--soluk); font-weight: 600; font-size: 14px; }
+.ozel-baglanti[open] summary, .yazi-degistir[open] summary { margin-bottom: 8px; }
+.ek-etkinlik-kutu { margin-top: 14px; padding: 14px; border: 1px dashed var(--cizgi, #d8d2c6); border-radius: 12px; }
+.ek-etkinlik-kutu[hidden] { display: none; }
+.yazi-degistir textarea { width: 100%; }
 .pasifler summary { cursor: pointer; list-style: none; }
 .pasifler summary h2 { display: inline; }
 .pasifler summary::before { content: "▸ "; color: var(--soluk); }

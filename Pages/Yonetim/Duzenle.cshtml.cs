@@ -212,6 +212,15 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
         }
         if (Goster("harita") && Form.HaritaBaglantisi.Trim().Length > 0 && !Gorunum.GecerliAdres(Form.HaritaBaglantisi))
             ModelState.AddModelError("Form.HaritaBaglantisi", "https:// ile başlayan bir bağlantı yapıştırın.");
+        if (Form.EkEtkinlikAcik)
+        {
+            if (string.IsNullOrWhiteSpace(Form.EkEtkinlikBaslik))
+                ModelState.AddModelError("Form.EkEtkinlikBaslik", "Etkinliğin adını yazın (ör. Kına Gecesi).");
+            if (Form.EkEtkinlikTarih is null)
+                ModelState.AddModelError("Form.EkEtkinlikTarih", "Ek etkinliğin tarih ve saatini seçin.");
+            if (Form.EkEtkinlikHarita.Trim().Length > 0 && !Gorunum.GecerliAdres(Form.EkEtkinlikHarita))
+                ModelState.AddModelError("Form.EkEtkinlikHarita", "https:// ile başlayan bir bağlantı yapıştırın.");
+        }
         if (Mevcut is { Pasif: true } && Form.Tarih is { } yt && yt.Date.AddDays(Davetiye.SaklamaGunu + 1) <= Gorunum.TurkiyeSaati())
             ModelState.AddModelError("Form.Tarih", "Yeniden kullanmak için yeni etkinlik tarihini girin.");
         if (Form.Tarih is { } t && Form.LcvSonTarih is { } s && s.Date > t.Date)
@@ -255,6 +264,13 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
                 .Where(p => !string.IsNullOrWhiteSpace(p.Baslik))
                 .Select(p => new ProgramMaddesi { Saat = (p.Saat ?? "").Trim(), Baslik = p.Baslik.Trim() })
                 .ToList();
+        d.EkEtkinlikAcik = f.EkEtkinlikAcik;
+        d.EkEtkinlikBaslik = f.EkEtkinlikBaslik.Trim();
+        d.EkEtkinlikTarih = f.EkEtkinlikTarih;
+        d.EkEtkinlikMekan = f.EkEtkinlikMekan.Trim();
+        d.EkEtkinlikAdres = f.EkEtkinlikAdres.Trim();
+        d.EkEtkinlikHarita = f.EkEtkinlikHarita.Trim();
+        d.YaziDegisiklikleri = f.YaziDegisiklikleri.Trim();
         d.Tema = Temalar.Var(f.Tema) ? f.Tema : "altin";
         d.Stil = Stiller.Var(f.Stil) ? f.Stil : "klasik";
         d.HikayeMetni = f.HikayeMetni.Trim();
@@ -312,6 +328,9 @@ public class DuzenleModel(DavetiyeDeposu depo, SablonDeposu sablonlar, DosyaYukl
         DavetMetni = d.DavetMetni, AileMetni = d.AileMetni, KapanisMetni = d.KapanisMetni, Tarih = d.Tarih,
         MekanAdi = d.MekanAdi, Adres = d.Adres, HaritaBaglantisi = d.HaritaBaglantisi,
         Program = d.Program.Select(p => new ProgramMaddesi { Saat = p.Saat, Baslik = p.Baslik }).ToList(),
+        EkEtkinlikAcik = d.EkEtkinlikAcik, EkEtkinlikBaslik = d.EkEtkinlikBaslik, EkEtkinlikTarih = d.EkEtkinlikTarih,
+        EkEtkinlikMekan = d.EkEtkinlikMekan, EkEtkinlikAdres = d.EkEtkinlikAdres, EkEtkinlikHarita = d.EkEtkinlikHarita,
+        YaziDegisiklikleri = d.YaziDegisiklikleri,
         Tema = d.Tema, Stil = d.Stil, HikayeMetni = d.HikayeMetni, Sehirler = d.Sehirler,
         HazirMuzik = string.IsNullOrEmpty(d.MuzikYolu) ? "" : kutuphane.Kod(d.MuzikYolu) ?? "ozel", HediyeMetni = d.HediyeMetni, Iban = d.Iban, IbanSahibi = d.IbanSahibi, AlbumAcik = d.AlbumAcik, LcvAcik = d.LcvAcik, LcvSonTarih = d.LcvSonTarih, AzamiKisi = d.AzamiKisi, LcvNotu = d.LcvNotu,
         MusteriNotu = d.MusteriNotu, MusteriTelefon = d.MusteriTelefon,
