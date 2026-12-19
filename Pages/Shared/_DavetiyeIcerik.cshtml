@@ -96,6 +96,7 @@
             "derinlik" or "nabiz" or "video" => new[] { "great-vibes-normal-latin", "cinzel-latin" },
             "harita" => new[] { "great-vibes-normal-latin", "montserrat-latin" },
             "karanlikoda" => new[] { "caveat-latin-700-normal", "montserrat-latin" },
+            "arama" or "mesaj" or "bugu" or "yapboz" or "gungece" or "salla" or "ufle" or "kazi" => new[] { "great-vibes-normal-latin", "montserrat-latin" },
             _ => new[] { "pinyon-script-latin", "cinzel-latin" }
         };
         foreach (var fnt in onFontlar)
@@ -136,6 +137,10 @@
     @if (Stiller.PremiumDuzen(stil))
     {
         <link rel="stylesheet" href="~/assets/davetiye-premium.css" asp-append-version="true">
+        @if (Stiller.PremiumIkinci(stil))
+        {
+            <link rel="stylesheet" href="~/assets/davetiye-premium2.css" asp-append-version="true">
+        }
     }
     @if (Stiller.Ek5(stil))
     {
@@ -176,6 +181,10 @@
 @if (Stiller.PremiumDuzen(stil))
 {
     <script src="~/assets/davetiye-premium.js" asp-append-version="true"></script>
+        @if (Stiller.PremiumIkinci(stil))
+        {
+            <script src="~/assets/davetiye-premium2.js" asp-append-version="true"></script>
+        }
 }
 </body>
 </html>

@@ -25,5 +25,9 @@ Premium demoları pk-* (Unsplash lisansı):
   pk-nabiz 1546370870-b58ca161d476 (unsplash.com/photos/XozrPLL0M9M)
   pk-video 1587908009123-01351914c2fa (unsplash.com/photos/gUU2P6KNEAk)
   pk-karanlikoda 1580411787708-b52f861e4ef9 (unsplash.com/photos/WMyYABAnS40)
+  pk-arama 1554755049-bcebd1782fcb
+  pk-yapboz 1575760416973-75c58424241e
+  pk-salla 1589167642085-b3e55c0178be
+  pk-kazi 1459886374943-a132b91a6e96
 video-kapak.mp4: pk-video fotoğrafından ffmpeg ile üretilmiş yavaş kamera hareketi
 Türkiye sınırı (_PremiumKahraman.cshtml): Natural Earth, kamu malı (github.com/datasets/geo-countries)

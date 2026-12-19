@@ -100,6 +100,14 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
             ("Sünnet", "ornek-video"),
             ("Doğum Günü", "ornek-mozaik"),
             ("Bebek", "ornek-karanlikoda")
+        ],
+        [
+            ("Düğün", "ornek-arama, ornek-yapboz"),
+            ("Nişan & Söz", "ornek-mesaj, ornek-bugu"),
+            ("Kına", "ornek-gungece"),
+            ("Sünnet", "ornek-salla"),
+            ("Doğum Günü", "ornek-ufle"),
+            ("Bebek", "ornek-kazi")
         ]
     ];
 

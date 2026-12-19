@@ -48,6 +48,7 @@
         "saat" or "ayna" => "parilti", "fener" or "kandil" => "kivilcim", "bilet" or "oya" => "toz", "origami" or "kilit" => "kalp", "kafes" => "yaprak", "yildiz" or "sihir" => "yildiz", "nar" => "pul", "cizgi" or "tren" or "dondurma" => "konfeti",
         "maske" or "pelerin" or "robot" => "konfeti", "yildizkiz" => "yildiz",
         "hikaye" or "sinema" or "harita" or "video" or "karanlikoda" => "", "derinlik" => "parilti", "nabiz" => "kivilcim", "mozaik" => "konfeti",
+        "arama" or "mesaj" or "bugu" or "gungece" => "", "yapboz" => "parilti", "salla" or "ufle" => "konfeti", "kazi" => "kalp",
         "cinsiyet" or "kep" or "davul" or "makas" or "kepenk" => "konfeti", "leylek" or "yillik" or "askermektup" => "kalp", "dis" or "madalya" or "gala" or "lansman" => "parilti", "mevlit" or "diploma" or "tahta" => "toz", "besik" => "yildiz", "bayrak" or "kamuflaj" or "tabela" => "", "kunye" => "kivilcim", _ => "yaprak" };
     var cerceveli = stil is "botanik" or "lale" or "mektup" or "masal" or "yuzuk" or "parti" or "sehzade" || (Stiller.Ek(stil) && stil != "duvak") || Stiller.Ek2(stil) || Stiller.Ek3(stil) || Stiller.Ek4(stil) || Stiller.Ek5(stil);
     var ek = Stiller.Ek(stil);
@@ -71,7 +72,7 @@
     // Premium: her düzen kendi deneyimiyle gelir (_PremiumPerde, _PremiumKahraman, davetiye-premium.js)
     var premium = Stiller.PremiumDuzen(stil);
     var premiumBekle = Stiller.PremiumAcilis(stil);
-    var premiumKahraman = stil is "harita" or "derinlik" or "sinema" or "video";
+    var premiumKahraman = stil is "harita" or "derinlik" or "sinema" or "video" or "gungece";
     var gg = stil switch { "araba" => 1.2, "balon" => 1.0, "bogaz" => 1.2, _ => 0.0 };
     string G(double v) => (v + gg).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
     var tarihKisa = d.Tarih.ToString("dd · MM · yyyy", Gorunum.Tr);
@@ -173,7 +174,7 @@
 
 @* ---------- Açılış: her imza düzeninin kendi sahnesi; dokununca .acildi ---------- *@
 @{
-    var perdeSure = sahne ? 700 : premium ? (stil switch { "harita" => 1200, "sinema" => 1400, "derinlik" => 1300, "video" => 1200, _ => 900 }) : stil switch { "deco" => 1700, "ege" => 1900, "kis" => 2100, "sampanya" => 1900, "kagit" => 1600, "kurdele" => 1900, "cini" => 1800, "duvak" => 1800, "kinadesen" => 1700, "uzay" => 2300, "karinca" => 2000, "neon" => 1500, "okyanus" => 2000, "plak" => 2200, "kitap" => 2000, "polaroid" => 2600, "vitray" => 1900, "kahve" => 1900, "ferman" => 2100, "bohca" => 1900, "tepsi" => 2300, "kale" => 2200, "dino" => 2300, "piksel" => 1700, "hediye" => 1900, "saat" => 2400, "fener" => 2400, "bilet" => 2300, "origami" => 2200, "kafes" => 2400, "yildiz" => 2500, "kilit" => 2400, "oya" => 2500, "ayna" => 2400, "nar" => 2500, "kandil" => 2500, "cizgi" => 1900, "tren" => 2400, "sihir" => 2400, "dondurma" => 2600, "maske" => 2400, "pelerin" => 2000, "yildizkiz" => 2200, "robot" => 2300, "cinsiyet" => 2000, "leylek" => 2300, "dis" => 2200, "mevlit" => 2400, "besik" => 2300, "kep" => 2000, "diploma" => 2400, "tahta" => 2300, "yillik" => 2400, "madalya" => 2200, "bayrak" => 2200, "kunye" => 2300, "askermektup" => 2300, "kamuflaj" => 2000, "davul" => 2200, "makas" => 2200, "tabela" => 2000, "kepenk" => 2400, "gala" => 2300, "lansman" => 2600, "yuzuk" => 2200, "parti" => 1900, "sehzade" => 1800, "mektup" => 2300, "lale" => 1900, "botanik" => 1700, "masal" => 1700, "editoryal" => 1300, _ => 1400 };
+    var perdeSure = sahne ? 700 : premium ? (stil switch { "harita" => 1200, "sinema" => 1400, "derinlik" => 1300, "video" => 1200, "gungece" => 1200, _ => 900 }) : stil switch { "deco" => 1700, "ege" => 1900, "kis" => 2100, "sampanya" => 1900, "kagit" => 1600, "kurdele" => 1900, "cini" => 1800, "duvak" => 1800, "kinadesen" => 1700, "uzay" => 2300, "karinca" => 2000, "neon" => 1500, "okyanus" => 2000, "plak" => 2200, "kitap" => 2000, "polaroid" => 2600, "vitray" => 1900, "kahve" => 1900, "ferman" => 2100, "bohca" => 1900, "tepsi" => 2300, "kale" => 2200, "dino" => 2300, "piksel" => 1700, "hediye" => 1900, "saat" => 2400, "fener" => 2400, "bilet" => 2300, "origami" => 2200, "kafes" => 2400, "yildiz" => 2500, "kilit" => 2400, "oya" => 2500, "ayna" => 2400, "nar" => 2500, "kandil" => 2500, "cizgi" => 1900, "tren" => 2400, "sihir" => 2400, "dondurma" => 2600, "maske" => 2400, "pelerin" => 2000, "yildizkiz" => 2200, "robot" => 2300, "cinsiyet" => 2000, "leylek" => 2300, "dis" => 2200, "mevlit" => 2400, "besik" => 2300, "kep" => 2000, "diploma" => 2400, "tahta" => 2300, "yillik" => 2400, "madalya" => 2200, "bayrak" => 2200, "kunye" => 2300, "askermektup" => 2300, "kamuflaj" => 2000, "davul" => 2200, "makas" => 2200, "tabela" => 2000, "kepenk" => 2400, "gala" => 2300, "lansman" => 2600, "yuzuk" => 2200, "parti" => 1900, "sehzade" => 1800, "mektup" => 2300, "lale" => 1900, "botanik" => 1700, "masal" => 1700, "editoryal" => 1300, _ => 1400 };
 }
 <div class="perde perde-@stil@(sahne ? " perde-sahne" : "")@(dikeyPerde ? " perde-dikey" : "")" data-zarf="@perdeSure" @(premiumBekle ? "data-zarf-bekle" : null) @(acilisGizli ? "hidden" : null)>
     @if (premium)
@@ -340,7 +341,7 @@
         case "cinsiyet" or "leylek" or "dis" or "mevlit" or "besik" or "kep" or "diploma" or "tahta" or "yillik" or "madalya" or "bayrak" or "kunye" or "askermektup" or "kamuflaj" or "davul" or "makas" or "tabela" or "kepenk" or "gala" or "lansman":
             <partial name="_Ek5Perde" />
             break;
-        case "hikaye" or "sinema" or "derinlik" or "harita" or "nabiz" or "video" or "mozaik" or "karanlikoda":
+        case "hikaye" or "sinema" or "derinlik" or "harita" or "nabiz" or "video" or "mozaik" or "karanlikoda" or "arama" or "mesaj" or "bugu" or "yapboz" or "gungece" or "salla" or "ufle" or "kazi":
             @* Premium açılışların zemini _PremiumPerde'de *@
             break;
         default:
@@ -400,7 +401,8 @@
             }
             else
             {
-                <span>@(stil switch { "hikaye" => "Hikâyemizi İzle", "sinema" => "Filmi Başlat", "derinlik" => "Davetiyeyi Aç", "harita" => "Yolculuğu Başlat", "nabiz" => "Basılı Tutun", "video" => "Davetiyeyi Aç", "mozaik" => "Anıları Birleştir", "karanlikoda" => "Fotoğrafı Banyo Et", "masal" => "Hediyeyi Aç", "lale" => "Kapıyı Arala", "botanik" => "Davetiyeyi Aç", "yuzuk" => "Kutuyu Aç", "parti" => "Mumları Üfle", "sehzade" => "Perdeyi Arala",
+                <span>@(stil switch { "hikaye" => "Hikâyemizi İzle", "sinema" => "Filmi Başlat", "derinlik" => "Davetiyeyi Aç", "harita" => "Yolculuğu Başlat", "nabiz" => "Basılı Tutun", "video" => "Davetiyeyi Aç", "mozaik" => "Anıları Birleştir", "karanlikoda" => "Fotoğrafı Banyo Et",
+                    "arama" => "Cevapla", "mesaj" => "Mesajı Aç", "bugu" => "Camı Sil", "yapboz" => "Parçayı Yerleştir", "gungece" => "Geceye Başla", "salla" => "Telefonu Salla", "ufle" => "Mumları Üfle", "kazi" => "Benim İçin Kazı", "masal" => "Hediyeyi Aç", "lale" => "Kapıyı Arala", "botanik" => "Davetiyeyi Aç", "yuzuk" => "Kutuyu Aç", "parti" => "Mumları Üfle", "sehzade" => "Perdeyi Arala",
                     "deco" => "Kapıları Aç", "ege" => "Kapıyı Aç", "kis" => "Küreyi Salla", "sampanya" => "Kadeh Kaldır", "kurdele" => "Kurdeleyi Kes", "duvak" => "Duvağı Kaldır", "kinadesen" => "Kınayı Yak", "uzay" => "Roketi Fırlat", "karinca" => "Atlıkarıncayı Çevir", "neon" => "Işıkları Yak", "okyanus" => "Sandığı Aç",
                     "plak" => "Plağı Çal", "kitap" => "Kitabı Aç", "polaroid" => "Fotoğrafı Çek", "vitray" => "Işığı Yak", "kahve" => "Kahveyi İç", "ferman" => "Fermanı Aç", "bohca" => "Bohçayı Aç", "tepsi" => "Mumları Yak", "kale" => "Köprüyü İndir", "dino" => "Yumurtayı Çatlat", "piksel" => "Press Start", "hediye" => "Kutuyu Aç",
                     "saat" => "Saati Aç", "fener" => "Feneri Uçur", "bilet" => "Bileti Zımbala", "origami" => "Turnayı Uçur", "kafes" => "Kafesi Aç", "yildiz" => "Yıldızları Birleştir", "kilit" => "Kilidi Aç", "oya" => "Oyayı İşle", "ayna" => "Aynaya Bak", "nar" => "Narı Aç", "kandil" => "Kandili Yak", "cizgi" => "Güç Kalkanı!", "tren" => "Düdüğü Çal", "sihir" => "Abrakadabra!", "dondurma" => "Topları Koy",

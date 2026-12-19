@@ -156,7 +156,7 @@ public sealed class SiteIcerik
     public string PaketNotu { get; set; } = "Fiyatlara KDV dahildir. Özel istekleriniz için bize yazın.";
     /// <summary>Paket düğmesinin WhatsApp mesajı; {paket} paket adıyla değişir.</summary>
     public string PaketMesaji { get; set; } = "Merhaba, {paket} paketi hakkında bilgi almak istiyorum.";
-    public const string PremiumOzellikleri = "8 premium tasarım, her biri bambaşka bir deneyim\nHikâye modu, kaydırdıkça sinema, telefonu eğince derinlik\nHarita yolculuğu, kalp atışıyla açılış, video kapak\nAnı mozaiği ve karanlık oda banyosu\nİmza paketindeki her şey\nKişiye özel karşılama\nÖncelikli teslim";
+    public const string PremiumOzellikleri = "16 premium tasarım, her biri bambaşka bir deneyim\nHikâye modu, kaydırdıkça sinema, telefonu eğince derinlik\nGelen arama, mesajlaşma, buğulu cam, kazı kazan\nTelefonu salla, mumları üfle, son yapboz parçası\nHarita yolculuğu, kalp atışı, video kapak ve daha fazlası\nİmza paketindeki her şey\nKişiye özel karşılama\nÖncelikli teslim";
     /// <summary>Premium paketin önceki metinleri; kayıtlı sitede bunlardan biri varsa yenisiyle değiştirilir.</summary>
     public static readonly string[] EskiPremiumOzellikleri =
     [

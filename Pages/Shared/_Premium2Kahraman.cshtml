@@ -1,0 +1,36 @@
+@model DavetiyeWeb.Pages.DavetiyeGorunumu
+@* Gün Batımından Geceye: kahraman fotoğrafı kaydırıcıyla gündüzden fenerli geceye döner (davetiye-premium2.js) *@
+@{
+    var d = Model.D;
+    var kapak = Gorunum.GuvenliYol(d.KapakYolu) ? d.KapakYolu : null;
+}
+<div class="gg" data-gungece style="--g:0">
+    <div class="gg-foto" aria-hidden="true">@if (kapak is not null) {<img src="@kapak" alt="" fetchpriority="high">}</div>
+    <span class="gg-katman gg-aksam" aria-hidden="true"></span>
+    <span class="gg-katman gg-gece" aria-hidden="true"></span>
+    <span class="gg-gunes" aria-hidden="true"></span>
+    <span class="gg-ay" aria-hidden="true"></span>
+    <div class="gg-yildizlar" aria-hidden="true">
+        @for (var i = 0; i < 28; i++)
+        {
+            <i style="--x:@((i * 37 + 11) % 100)%;--y:@((i * 53 + 7) % 46)%;--d:@((i % 7) * 0.6)s"></i>
+        }
+    </div>
+    <svg class="gg-fenerler" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-10 18Q100 78 200 40T410 22" />
+        @for (var i = 0; i < 15; i++)
+        {
+            var t = (i + 0.5) / 15.0;
+            // Yaklaşık iki parçalı kavis üzerinde ampuller
+            double x, y;
+            if (t < .5) { var u = t / .5; x = -10 + 210 * u; y = (1 - u) * (1 - u) * 18 + 2 * (1 - u) * u * 78 + u * u * 40; }
+            else { var u = (t - .5) / .5; x = 200 + 210 * u; y = (1 - u) * (1 - u) * 40 + 2 * (1 - u) * u * 2 + u * u * 22; }
+            <circle cx="@x.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture)" cy="@((y + 5).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture))" r="3.2" style="--i:@i" />
+        }
+    </svg>
+    <label class="gg-kaydirici">
+        <span class="gg-ikon" aria-hidden="true">☀</span>
+        <input type="range" min="0" max="100" value="0" data-gg-kaydir aria-label="Gündüzden geceye">
+        <span class="gg-ikon" aria-hidden="true">☾</span>
+    </label>
+</div>

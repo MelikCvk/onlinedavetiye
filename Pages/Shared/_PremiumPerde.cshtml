@@ -124,4 +124,10 @@
             <span class="pv-video pv-foto" style="background-image:url('@kapak')" aria-hidden="true"></span>
         }
         break;
+    default:
+        @if (Stiller.PremiumIkinci(d.Stil))
+        {
+            <partial name="_Premium2Perde" />
+        }
+        break;
 }

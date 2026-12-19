@@ -192,7 +192,7 @@ public static class Takvim
 /// </summary>
 public static class OrnekDavetiye
 {
-    public const int Surum = 15;
+    public const int Surum = 16;
 
     /// <summary>Artık sunulmayan tasarımların demo kodları; sürüm güncellemesinde silinir.</summary>
     public static readonly string[] Kaldirilanlar = ["ornek-saray", "ornek-bagevi", "ornek-dagevi", "ornek-teras", "ornek-kinagecesi", "ornek-alay", "ornek-lunapark", "ornek-bulut"];
@@ -847,7 +847,46 @@ public static class OrnekDavetiye
         pKaranlik.Tarih = tarih.AddDays(-5).AddHours(14); pKaranlik.HediyeMetni = ""; pKaranlik.Iban = ""; pKaranlik.IbanSahibi = ""; pKaranlik.AzamiKisi = 3;
         pKaranlik.KapanisMetni = "Minik Ada sizi şimdiden çok seviyor!";
 
-        return [Temel("ornek", "sinematik", "altin", "Elif", "Can"), kemer, klasik, pHikaye, pSinema, pDerinlik, pHarita, pNabiz, pVideo, pMozaik, pKaranlik, kCerceve, kDantel, kMinimal, kSuluboya, kMermer, kMonogram, gece, botanik, editoryal, kina, mektup, masal, araba, kapadokya, bogaz,
+        // Premium ikinci koleksiyon
+        var pArama = Temel("ornek-arama", "arama", "altin", "Ayşe", "Emre");
+        pArama.KapakYolu = "/demo/pk-arama.jpg"; pArama.Galeri = G(7, 19, 4, 17, 9); pArama.MuzikYolu = "/muzik/romantik-piyano.mp3";
+        pArama.MekanAdi = "Adile Sultan Kasrı"; pArama.Adres = "Kandilli Mahallesi, Üsküdar / İstanbul";
+        var pMesaj = Temel("ornek-mesaj", "mesaj", "gul", "Damla", "Onur");
+        pMesaj.Tur = "soz"; pMesaj.UstBaslik = "Söz törenimize davetlisiniz"; pMesaj.KapakYolu = "/demo/g17.jpg"; pMesaj.Galeri = G(16, 10, 4, 19); pMesaj.MuzikYolu = "/muzik/romantik-piyano.mp3";
+        pMesaj.DavetMetni = "Ailelerimizin bir araya geleceği bu güzel günde sözümüzü sevdiklerimizin önünde vermek istiyoruz.\n\nSizi de aramızda görmek bizi çok mutlu eder.";
+        pMesaj.MekanAdi = "Bahçe Köşk"; pMesaj.Adres = "Çengelköy Mahallesi, Üsküdar / İstanbul";
+        pMesaj.Program = [new() { Saat = "18:00", Baslik = "Karşılama" }, new() { Saat = "18:30", Baslik = "Söz merasimi" }, new() { Saat = "19:30", Baslik = "Akşam yemeği" }];
+        var pBugu = Temel("ornek-bugu", "bugu", "gece", "İrem", "Tolga");
+        pBugu.Tur = "nisan"; pBugu.UstBaslik = "Nişanlanıyoruz"; pBugu.KapakYolu = "/demo/g10.jpg"; pBugu.Galeri = G(13, 9, 18, 2); pBugu.MuzikYolu = "/muzik/kanon.mp3";
+        pBugu.DavetMetni = pHarita.DavetMetni; pBugu.Program = pHarita.Program;
+        pBugu.MekanAdi = "Sis Teras"; pBugu.Adres = "Arnavutköy Mahallesi, Beşiktaş / İstanbul";
+        var pYapboz = Temel("ornek-yapboz", "yapboz", "altin", "Melis", "Kaan");
+        pYapboz.KapakYolu = "/demo/pk-yapboz.jpg"; pYapboz.Galeri = G(15, 6, 11, 3, 12); pYapboz.MuzikYolu = "/muzik/kanon.mp3";
+        pYapboz.DavetMetni = "Hayatımızın yapbozunda eksik kalan son parça sizsiniz.\n\nEn güzel günümüzde bizi tamamlamanızı çok istiyoruz.";
+        pYapboz.MekanAdi = "Tarihi Bahçe Konağı"; pYapboz.Adres = "Emirgan Korusu, Sarıyer / İstanbul";
+        var pGungece = Temel("ornek-gungece", "gungece", "bordo", "Büşra", "Yiğit");
+        pGungece.Tur = "kina"; pGungece.UstBaslik = "Kına gecemize davetlisiniz"; pGungece.KapakYolu = "/demo/mekan.jpg"; pGungece.Galeri = G(14, 15, 16, 13, 8); pGungece.MuzikYolu = "/muzik/kina-gecesi.mp3";
+        pGungece.DavetMetni = "Gün batarken başlayıp yıldızların altında sürecek bir gece…\n\nKınamızı birlikte yakmak, bu güzel geceyi sizinle paylaşmak istiyoruz.";
+        pGungece.MekanAdi = "Gün Batımı Bahçesi"; pGungece.Adres = "Kuruçeşme Mahallesi, Beşiktaş / İstanbul"; pGungece.Program = kina.Program;
+        var pSalla = Temel("ornek-salla", "salla", "altin", "Alp Eren", "");
+        pSalla.Tur = "sunnet"; pSalla.UstBaslik = "Sünnet düğünüme davetlisiniz"; pSalla.KapakYolu = "/demo/pk-salla.jpg"; pSalla.Galeri = []; pSalla.MuzikYolu = "/muzik/neseli-kutlama.mp3";
+        pSalla.DavetMetni = sunnet.DavetMetni; pSalla.AileMetni = "Annesi & Babası\nElif & Serkan Kaya"; pSalla.Program = sunnet.Program;
+        pSalla.MekanAdi = "Çamlıca Davet Bahçesi"; pSalla.Adres = "Büyük Çamlıca, Üsküdar / İstanbul"; pSalla.Tarih = tarih.AddDays(3).AddHours(13); pSalla.HediyeMetni = sunnet.HediyeMetni;
+        var pUfle = Temel("ornek-ufle", "ufle", "lavanta", "Ela", "");
+        pUfle.Tur = "dogumgunu"; pUfle.UstBaslik = "5. yaş günüme davetlisin!"; pUfle.KapakYolu = "/demo/dogum-g2.jpg";
+        pUfle.Galeri = ["/demo/dogum-g1.jpg", "/demo/dogum-g3.jpg", "/demo/dogum-g4.jpg", "/demo/dogum-kapak.jpg"]; pUfle.MuzikYolu = "/muzik/neseli-kutlama.mp3";
+        pUfle.DavetMetni = "Mumlarımı birlikte üfleyelim!\n\nYeni yaşımı en sevdiklerimle kutlamak istiyorum, sen de gel!";
+        pUfle.AileMetni = ""; pUfle.MekanAdi = "Renkli Bahçe Kafe"; pUfle.Adres = "Moda Caddesi, Kadıköy / İstanbul";
+        pUfle.Program = parti.Program; pUfle.Tarih = tarih.AddDays(-9).AddHours(15); pUfle.HediyeMetni = ""; pUfle.Iban = ""; pUfle.IbanSahibi = "";
+        pUfle.KapanisMetni = parti.KapanisMetni; pUfle.LcvNotu = parti.LcvNotu;
+        var pKazi = Temel("ornek-kazi", "kazi", "gul", "Minik Lina", "");
+        pKazi.Tur = "bebek"; pKazi.UstBaslik = "Ailemize bir kız bebek katılıyor!"; pKazi.KapakYolu = "/demo/pk-kazi.jpg"; pKazi.Galeri = []; pKazi.MuzikYolu = "/muzik/muzik-kutusu.mp3";
+        pKazi.DavetMetni = "Büyük haberimizi sizinle paylaşmanın heyecanını yaşıyoruz!\n\nMinik kızımızı karşılamadan önce sevdiklerimizle bir araya gelmek istiyoruz.";
+        pKazi.AileMetni = "Annesi & Babası\nGizem & Burak Şahin"; pKazi.MekanAdi = "Papatya Bahçe"; pKazi.Adres = "Bağdat Caddesi, Suadiye / İstanbul";
+        pKazi.Program = pKaranlik.Program; pKazi.Tarih = tarih.AddDays(-3).AddHours(14); pKazi.HediyeMetni = ""; pKazi.Iban = ""; pKazi.IbanSahibi = ""; pKazi.AzamiKisi = 3;
+        pKazi.KapanisMetni = "Minik Lina sizi şimdiden çok seviyor!";
+
+        return [Temel("ornek", "sinematik", "altin", "Elif", "Can"), kemer, klasik, pHikaye, pSinema, pDerinlik, pHarita, pNabiz, pVideo, pMozaik, pKaranlik, pArama, pMesaj, pBugu, pYapboz, pGungece, pSalla, pUfle, pKazi, kCerceve, kDantel, kMinimal, kSuluboya, kMermer, kMonogram, gece, botanik, editoryal, kina, mektup, masal, araba, kapadokya, bogaz,
             nisan, nisanBotanik, soz, kinaSin, sunnet, parti, dogumMasal, otuz,
             deco, ege, kis, sampanya, kagit, kurdele, cini, duvak, kinadesen, uzay, karinca, neon, okyanus,
             plak, kitap, polaroid, vitray, kahve, ferman, bohca, tepsi, kale, dino, piksel, hediye,
