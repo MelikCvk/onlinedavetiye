@@ -48,7 +48,7 @@
         "saat" or "ayna" => "parilti", "fener" or "kandil" => "kivilcim", "bilet" or "oya" => "toz", "origami" or "kilit" => "kalp", "kafes" => "yaprak", "yildiz" or "sihir" => "yildiz", "nar" => "pul", "cizgi" or "tren" or "dondurma" => "konfeti",
         "maske" or "pelerin" or "robot" => "konfeti", "yildizkiz" => "yildiz",
         "hikaye" or "sinema" or "harita" or "video" or "karanlikoda" => "", "derinlik" => "parilti", "nabiz" => "kivilcim", "mozaik" => "konfeti",
-        "arama" or "mesaj" or "bugu" or "gungece" => "", "yapboz" => "parilti", "salla" or "ufle" => "konfeti", "kazi" => "kalp",
+        "arama" or "mesaj" or "bugu" or "gungece" or "calan" or "kumsal" or "ucak" => "", "isik" => "kivilcim", "yapboz" => "parilti", "salla" or "ufle" => "konfeti", "kazi" => "kalp",
         "cinsiyet" or "kep" or "davul" or "makas" or "kepenk" => "konfeti", "leylek" or "yillik" or "askermektup" => "kalp", "dis" or "madalya" or "gala" or "lansman" => "parilti", "mevlit" or "diploma" or "tahta" => "toz", "besik" => "yildiz", "bayrak" or "kamuflaj" or "tabela" => "", "kunye" => "kivilcim", _ => "yaprak" };
     var cerceveli = stil is "botanik" or "lale" or "mektup" or "masal" or "yuzuk" or "parti" or "sehzade" || (Stiller.Ek(stil) && stil != "duvak") || Stiller.Ek2(stil) || Stiller.Ek3(stil) || Stiller.Ek4(stil) || Stiller.Ek5(stil);
     var ek = Stiller.Ek(stil);
@@ -341,7 +341,7 @@
         case "cinsiyet" or "leylek" or "dis" or "mevlit" or "besik" or "kep" or "diploma" or "tahta" or "yillik" or "madalya" or "bayrak" or "kunye" or "askermektup" or "kamuflaj" or "davul" or "makas" or "tabela" or "kepenk" or "gala" or "lansman":
             <partial name="_Ek5Perde" />
             break;
-        case "hikaye" or "sinema" or "derinlik" or "harita" or "nabiz" or "video" or "mozaik" or "karanlikoda" or "arama" or "mesaj" or "bugu" or "yapboz" or "gungece" or "salla" or "ufle" or "kazi":
+        case "hikaye" or "sinema" or "derinlik" or "harita" or "nabiz" or "video" or "mozaik" or "karanlikoda" or "arama" or "mesaj" or "bugu" or "yapboz" or "gungece" or "salla" or "ufle" or "kazi" or "calan" or "isik" or "kumsal" or "ucak":
             @* Premium açılışların zemini _PremiumPerde'de *@
             break;
         default:
@@ -402,7 +402,7 @@
             else
             {
                 <span>@(stil switch { "hikaye" => "Hikâyemizi İzle", "sinema" => "Filmi Başlat", "derinlik" => "Davetiyeyi Aç", "harita" => "Yolculuğu Başlat", "nabiz" => "Basılı Tutun", "video" => "Davetiyeyi Aç", "mozaik" => "Anıları Birleştir", "karanlikoda" => "Fotoğrafı Banyo Et",
-                    "arama" => "Cevapla", "mesaj" => "Mesajı Aç", "bugu" => "Camı Sil", "yapboz" => "Parçayı Yerleştir", "gungece" => "Geceye Başla", "salla" => "Telefonu Salla", "ufle" => "Mumları Üfle", "kazi" => "Benim İçin Kazı", "masal" => "Hediyeyi Aç", "lale" => "Kapıyı Arala", "botanik" => "Davetiyeyi Aç", "yuzuk" => "Kutuyu Aç", "parti" => "Mumları Üfle", "sehzade" => "Perdeyi Arala",
+                    "arama" => "Cevapla", "mesaj" => "Mesajı Aç", "bugu" => "Camı Sil", "yapboz" => "Parçayı Yerleştir", "gungece" => "Geceye Başla", "salla" => "Telefonu Salla", "ufle" => "Mumları Üfle", "kazi" => "Benim İçin Kazı", "calan" => "Şarkıyı Çal", "isik" => "Feneri Yak", "kumsal" => "Kalp Çiz", "ucak" => "Perdeyi Kaldır", "masal" => "Hediyeyi Aç", "lale" => "Kapıyı Arala", "botanik" => "Davetiyeyi Aç", "yuzuk" => "Kutuyu Aç", "parti" => "Mumları Üfle", "sehzade" => "Perdeyi Arala",
                     "deco" => "Kapıları Aç", "ege" => "Kapıyı Aç", "kis" => "Küreyi Salla", "sampanya" => "Kadeh Kaldır", "kurdele" => "Kurdeleyi Kes", "duvak" => "Duvağı Kaldır", "kinadesen" => "Kınayı Yak", "uzay" => "Roketi Fırlat", "karinca" => "Atlıkarıncayı Çevir", "neon" => "Işıkları Yak", "okyanus" => "Sandığı Aç",
                     "plak" => "Plağı Çal", "kitap" => "Kitabı Aç", "polaroid" => "Fotoğrafı Çek", "vitray" => "Işığı Yak", "kahve" => "Kahveyi İç", "ferman" => "Fermanı Aç", "bohca" => "Bohçayı Aç", "tepsi" => "Mumları Yak", "kale" => "Köprüyü İndir", "dino" => "Yumurtayı Çatlat", "piksel" => "Press Start", "hediye" => "Kutuyu Aç",
                     "saat" => "Saati Aç", "fener" => "Feneri Uçur", "bilet" => "Bileti Zımbala", "origami" => "Turnayı Uçur", "kafes" => "Kafesi Aç", "yildiz" => "Yıldızları Birleştir", "kilit" => "Kilidi Aç", "oya" => "Oyayı İşle", "ayna" => "Aynaya Bak", "nar" => "Narı Aç", "kandil" => "Kandili Yak", "cizgi" => "Güç Kalkanı!", "tren" => "Düdüğü Çal", "sihir" => "Abrakadabra!", "dondurma" => "Topları Koy",

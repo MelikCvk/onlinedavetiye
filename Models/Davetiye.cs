@@ -232,6 +232,11 @@ public static class Stiller
         ("salla", "Premium · Telefonu Salla (Sünnet)", "Telefonu sallayan misafirin ekranında altın konfeti patlar, davetiye açılır"),
         ("ufle", "Premium · Mumları Üfle (Doğum günü)", "Telefona üfleyin: pastadaki mumlar tek tek söner, kutlama başlar"),
         ("kazi", "Premium · Kazı Kazan (Bebek)", "Altın kaplamayı parmağınızla kazıyınca büyük haber ve tarih ortaya çıkar"),
+        // Premium üçüncü koleksiyon
+        ("calan", "Premium · Şimdi Çalıyor (Düğün)", "Müzik çalar ekranı: “Bizim Şarkımız” çalarken hikâyeniz şarkı sözü gibi satır satır akar"),
+        ("isik", "Premium · El Feneri (Kına)", "Ekran karanlık; misafirin parmağı bir fener gibi ışık tutar, fotoğraf ve isimler karanlıktan belirir"),
+        ("kumsal", "Premium · Kumsala Yazı (Nişan)", "Misafir kuma parmağıyla çizer, dalga gelip siler; yerinde isimleriniz belirir"),
+        ("ucak", "Premium · Uçak Penceresi (Düğün)", "Uçak penceresinin kepengi kaldırılır; bulutların üstünde yeni yolculuğunuz başlar"),
         // Ek koleksiyon (davetiye-ek.css)
         ("deco", "İmza · Art Deco", "Siyah-şampanya altını: güneş ışınlı kapılar açılır, geometrik altın çerçeve, büyük harfli zarif başlıklar"),
         ("ege", "İmza · Ege", "Badanalı duvarda mavi ahşap kapı açılır, denize bakan kemerli pencere, uçuşan begonvil yaprakları"),
@@ -329,7 +334,7 @@ public static class Stiller
     public static bool PremiumDuzen(string? kod) => kod is "hikaye" or "sinema" or "derinlik" or "harita" or "nabiz" or "video" or "mozaik" or "karanlikoda" || PremiumIkinci(kod);
 
     /// <summary>Premium ikinci koleksiyon (davetiye-premium2.css).</summary>
-    public static bool PremiumIkinci(string? kod) => kod is "arama" or "mesaj" or "bugu" or "yapboz" or "gungece" or "salla" or "ufle" or "kazi";
+    public static bool PremiumIkinci(string? kod) => kod is "arama" or "mesaj" or "bugu" or "yapboz" or "gungece" or "salla" or "ufle" or "kazi" or "calan" or "isik" or "kumsal" or "ucak";
 
     /// <summary>Açılışı kendi deneyimiyle biten premium düzenler: perde, deneyim bitince davetiye-premium.js tarafından kaldırılır.</summary>
     public static bool PremiumAcilis(string? kod) => kod is "hikaye" or "nabiz" or "mozaik" or "karanlikoda" || (PremiumIkinci(kod) && kod != "gungece");
@@ -353,7 +358,7 @@ public static class Stiller
     public static string? Renk(string? kod) => kod switch
     {
         "hikaye" => "#0c0a09", "sinema" => "#050505", "derinlik" => "#efe8dc", "harita" => "#f3ecdf", "nabiz" => "#14040a", "video" => "#0a0a0a", "mozaik" => "#101018", "karanlikoda" => "#120203",
-        "arama" => "#0b0b0f", "mesaj" => "#efe7dc", "bugu" => "#cfd8dc", "yapboz" => "#1a1613", "gungece" => "#1b1030", "salla" => "#120c04", "ufle" => "#1c1030", "kazi" => "#fbf3e6",
+        "arama" => "#0b0b0f", "mesaj" => "#efe7dc", "bugu" => "#cfd8dc", "yapboz" => "#1a1613", "gungece" => "#1b1030", "salla" => "#120c04", "ufle" => "#1c1030", "kazi" => "#fbf3e6", "calan" => "#121014", "isik" => "#050403", "kumsal" => "#e9dcc6", "ucak" => "#d9dde2",
         "gece" => "#0b1430", "botanik" => "#f4f1e8", "editoryal" => "#f2efe9", "lale" => "#3b0d18", "mektup" => "#e9dcc3", "masal" => "#fff4e8", "yuzuk" => "#fbf3ee", "sehzade" => "#0f2259", "parti" => "#1f1236", "araba" => "#1d2754", "balon" => "#2a3a78", "bogaz" => "#040922",
         "deco" => "#0d0c0a", "ege" => "#f6f3ec", "kis" => "#e9f0f7", "sampanya" => "#f7ede4", "kagit" => "#fbeee6", "kurdele" => "#fbf6ee", "cini" => "#f5f8fc", "duvak" => "#3a0710", "kinadesen" => "#f6eadb", "uzay" => "#0b0a2a", "karinca" => "#fdf4e3", "neon" => "#120d14", "okyanus" => "#0b4f6c",
         "plak" => "#f3ece1", "kitap" => "#f5efe1", "polaroid" => "#f4f1ea", "vitray" => "#f7f4ee", "kahve" => "#f6efe6", "ferman" => "#efe3c8", "bohca" => "#2c0f3d", "tepsi" => "#f8f1e4", "kale" => "#eaf3fb", "dino" => "#f4f8e8", "piksel" => "#1a1033", "hediye" => "#fff6f8", "saat" => "#f4efe6", "fener" => "#fbf3ea", "bilet" => "#f1ece0", "origami" => "#faf1ef", "kafes" => "#f1f3ea", "yildiz" => "#f2f0ea", "kilit" => "#f7eeec", "oya" => "#f6f1e7", "ayna" => "#f7efe8", "nar" => "#f8efe6", "kandil" => "#f2efe6", "cizgi" => "#fff8e6", "tren" => "#eef6ff", "sihir" => "#f4f0fa", "dondurma" => "#fff5f7", "maske" => "#eef1f8", "pelerin" => "#eef5ff", "yildizkiz" => "#fbf1fa", "robot" => "#eef6f8", "cinsiyet" => "#fff7f4", "leylek" => "#f3f8fd", "dis" => "#fffaf0", "mevlit" => "#f3f1e8", "besik" => "#f6f2fb", "kep" => "#f1f2f8", "diploma" => "#f7f1e3", "tahta" => "#eef3ef", "yillik" => "#f5f2ea", "madalya" => "#f8f2ec", "bayrak" => "#f6f3f2", "kunye" => "#eef0f2", "askermektup" => "#f6f1e3", "kamuflaj" => "#f1f2ea", "davul" => "#fbf3ea", "makas" => "#fbf7ef", "tabela" => "#f6f2f4", "kepenk" => "#fbf5ec", "gala" => "#f5f2ec", "lansman" => "#f2f3f9", _ => null

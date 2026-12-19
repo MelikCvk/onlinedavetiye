@@ -192,7 +192,7 @@ public static class Takvim
 /// </summary>
 public static class OrnekDavetiye
 {
-    public const int Surum = 16;
+    public const int Surum = 17;
 
     /// <summary>Artık sunulmayan tasarımların demo kodları; sürüm güncellemesinde silinir.</summary>
     public static readonly string[] Kaldirilanlar = ["ornek-saray", "ornek-bagevi", "ornek-dagevi", "ornek-teras", "ornek-kinagecesi", "ornek-alay", "ornek-lunapark", "ornek-bulut"];
@@ -886,7 +886,25 @@ public static class OrnekDavetiye
         pKazi.Program = pKaranlik.Program; pKazi.Tarih = tarih.AddDays(-3).AddHours(14); pKazi.HediyeMetni = ""; pKazi.Iban = ""; pKazi.IbanSahibi = ""; pKazi.AzamiKisi = 3;
         pKazi.KapanisMetni = "Minik Lina sizi şimdiden çok seviyor!";
 
-        return [Temel("ornek", "sinematik", "altin", "Elif", "Can"), kemer, klasik, pHikaye, pSinema, pDerinlik, pHarita, pNabiz, pVideo, pMozaik, pKaranlik, pArama, pMesaj, pBugu, pYapboz, pGungece, pSalla, pUfle, pKazi, kCerceve, kDantel, kMinimal, kSuluboya, kMermer, kMonogram, gece, botanik, editoryal, kina, mektup, masal, araba, kapadokya, bogaz,
+        // Premium üçüncü koleksiyon
+        var pCalan = Temel("ornek-calan", "calan", "altin", "Elif", "Deniz");
+        pCalan.KapakYolu = "/demo/g2.jpg"; pCalan.Galeri = G(4, 19, 9, 17, 12); pCalan.MuzikYolu = "/muzik/romantik-piyano.mp3";
+        pCalan.MekanAdi = "Feriye Lokantası Bahçe"; pCalan.Adres = "Ortaköy Mahallesi, Çırağan Caddesi, Beşiktaş / İstanbul";
+        pCalan.DavetMetni = "Hikâyemizin en güzel şarkısını birlikte söylemek istiyoruz.\n\nBu özel günde sizi de aramızda görmekten mutluluk duyarız.";
+        var pIsik = Temel("ornek-isik", "isik", "bordo", "Seda", "Murat");
+        pIsik.Tur = "kina"; pIsik.UstBaslik = "Kına gecemize davetlisiniz"; pIsik.KapakYolu = "/demo/kina-kapak.jpg"; pIsik.Galeri = G(14, 15, 16, 13); pIsik.MuzikYolu = "/muzik/kina-gecesi.mp3";
+        pIsik.DavetMetni = kina.DavetMetni; pIsik.Program = kina.Program;
+        pIsik.MekanAdi = "Fenerli Avlu"; pIsik.Adres = "Kandilli Mahallesi, Üsküdar / İstanbul";
+        var pKumsal = Temel("ornek-kumsal", "kumsal", "gece", "Ece", "Berk");
+        pKumsal.Tur = "nisan"; pKumsal.UstBaslik = "Nişanlanıyoruz"; pKumsal.KapakYolu = "/demo/pk-kumsal.jpg"; pKumsal.Galeri = G(10, 16, 9, 13); pKumsal.MuzikYolu = "/muzik/kanon.mp3";
+        pKumsal.DavetMetni = "Kumsalda başlayan hikâyemize yeni bir sayfa ekliyoruz.\n\nNişanımızda sizi de yanımızda görmek istiyoruz.";
+        pKumsal.Program = pHarita.Program; pKumsal.MekanAdi = "Deniz Kenarı Teras"; pKumsal.Adres = "Alaçatı Mahallesi, Çeşme / İzmir";
+        var pUcak = Temel("ornek-ucak", "ucak", "altin", "Aslı", "Kerem");
+        pUcak.KapakYolu = "/demo/pk-ucak.jpg"; pUcak.Galeri = G(6, 11, 3, 15, 2); pUcak.MuzikYolu = "/muzik/kanon.mp3"; pUcak.UstBaslik = "Yeni bir yolculuğa başlıyoruz";
+        pUcak.DavetMetni = "Hayat boyu sürecek yolculuğumuzun ilk gününde sizi de yanımızda görmek istiyoruz.\n\nKemerlerinizi bağlayın, birlikte havalanıyoruz!";
+        pUcak.MekanAdi = "Sky Teras Davet"; pUcak.Adres = "Yeşilköy Mahallesi, Bakırköy / İstanbul";
+
+        return [Temel("ornek", "sinematik", "altin", "Elif", "Can"), kemer, klasik, pHikaye, pSinema, pDerinlik, pHarita, pNabiz, pVideo, pMozaik, pKaranlik, pArama, pMesaj, pBugu, pYapboz, pGungece, pSalla, pUfle, pKazi, pCalan, pIsik, pKumsal, pUcak, kCerceve, kDantel, kMinimal, kSuluboya, kMermer, kMonogram, gece, botanik, editoryal, kina, mektup, masal, araba, kapadokya, bogaz,
             nisan, nisanBotanik, soz, kinaSin, sunnet, parti, dogumMasal, otuz,
             deco, ege, kis, sampanya, kagit, kurdele, cini, duvak, kinadesen, uzay, karinca, neon, okyanus,
             plak, kitap, polaroid, vitray, kahve, ferman, bohca, tepsi, kale, dino, piksel, hediye,

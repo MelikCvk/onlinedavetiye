@@ -141,4 +141,75 @@
     case "gungece":
         <div class="gp" aria-hidden="true"><span class="gp-gunes"></span><span class="gp-ufuk"></span></div>
         break;
+
+    case "calan":
+        var sozler = satirlar.Count > 0 ? satirlar : ["Seninle tanıştığım o gün", "Her şey bir şarkı gibi başladı", "Şimdi en güzel nakarat geliyor", haber, $"{Gorunum.UzunTarih(d.Tarih)}", "Bu şarkıyı bizimle söyler misin?"];
+        <div class="cl">
+            <span class="cl-zemin" style="@(kapak is null ? null : $"background-image:url('{kapak}')")" aria-hidden="true"></span>
+            <div class="cl-ust" aria-hidden="true"><span class="cl-ok">⌄</span><div><small>Çalma listesinden</small><b>Düğün Şarkılarımız</b></div><span class="cl-nokta">···</span></div>
+            <div class="cl-kapak" aria-hidden="true">@if (kapak is not null) {<img src="@kapak" alt="">} else {<b>@monogram</b>}</div>
+            <div class="cl-bilgi"><div><b>Bizim Şarkımız</b><span>@d.Isimler</span></div><span class="cl-kalp" aria-hidden="true">♥</span></div>
+            <div class="cl-cubuk" aria-hidden="true"><span class="cl-dolu"></span></div>
+            <div class="cl-sure" aria-hidden="true"><span data-cl-gecen>0:00</span><span data-cl-kalan>-3:24</span></div>
+            <div class="cl-sozler" aria-live="polite">
+                @foreach (var s in sozler)
+                {
+                    <p data-cl-satir>@s</p>
+                }
+            </div>
+            <div class="cl-kontrol" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>
+            </div>
+        </div>
+        break;
+
+    case "isik":
+        <div class="ik" data-isik style="--x:50%;--y:42%;--r:0px">
+            <div class="ik-sahne" aria-hidden="true">
+                @if (kapak is not null)
+                {
+                    <img src="@kapak" alt="">
+                }
+                <div class="ik-yazi">
+                    <small>@(misafir is null ? d.UstBaslik : $"Sevgili {misafir}")</small>
+                    <strong class="altin-yazi">@d.Isim1@if (cift) {<i> &amp; </i>@d.Isim2}</strong>
+                    <span>@tarihKisa</span>
+                </div>
+            </div>
+            <span class="ik-karanlik" aria-hidden="true"></span>
+            <span class="ik-sicak" aria-hidden="true"></span>
+            <p class="ik-ipucu" aria-hidden="true">Karanlıkta parmağınızı gezdirin</p>
+        </div>
+        break;
+
+    case "kumsal":
+        <div class="ks" data-kumsal>
+            <canvas class="ks-kum" aria-hidden="true"></canvas>
+            <div class="ks-yazi" aria-hidden="true">
+                <strong>@d.Isim1@if (cift) {<i> &amp; </i>@d.Isim2}</strong>
+                <span>@tarihKisa</span>
+            </div>
+            <div class="ks-dalga" aria-hidden="true"><i></i></div>
+            <p class="ks-ipucu" aria-hidden="true">Kuma parmağınızla bir kalp çizin</p>
+        </div>
+        break;
+
+    case "ucak":
+        <div class="uc">
+            <div class="uc-tabela" aria-hidden="true"><span>✈</span>Yeni bir yolculuk başlıyor</div>
+            <div class="uc-pencere" data-ucak aria-hidden="true">
+                <div class="uc-dis">
+                    @if (kapak is not null)
+                    {
+                        <img src="@kapak" alt="">
+                    }
+                    <span class="uc-bulut"></span><span class="uc-bulut"></span><span class="uc-bulut"></span>
+                </div>
+                <span class="uc-cam"></span>
+                <div class="uc-kepenk" data-kepenk><span class="uc-tutamak"></span></div>
+            </div>
+            <p class="uc-ipucu" aria-hidden="true">Kepengi yukarı kaydırın</p>
+        </div>
+        break;
 }

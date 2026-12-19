@@ -108,6 +108,11 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
             ("Sünnet", "ornek-salla"),
             ("Doğum Günü", "ornek-ufle"),
             ("Bebek", "ornek-kazi")
+        ],
+        [
+            ("Düğün", "ornek-calan, ornek-ucak"),
+            ("Nişan & Söz", "ornek-kumsal"),
+            ("Kına", "ornek-isik")
         ]
     ];
 
@@ -228,7 +233,7 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
     // Premium tasarımlar yenilendi: eski tasarım adlarını taşıyan paket metnini bir kez günceller (yönetici değiştirdiyse dokunmaz)
     private void PremiumMetniniGuncelle(SiteIcerik s)
     {
-        var isaret = Path.Combine(yollar.Kok, "paket-surumu-3.txt");
+        var isaret = Path.Combine(yollar.Kok, "paket-surumu-4.txt");
         if (File.Exists(isaret)) return;
         try
         {
