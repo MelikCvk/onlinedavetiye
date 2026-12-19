@@ -170,7 +170,7 @@ public sealed class SiteIcerik
             Ozellikler = "8 klasik tasarım (Altın Çerçeve, Dantel, Mermer…)\nMüzikli açılış\nGeri sayım ve konum\nKatılım takibi (LCV)" },
         new() { Ad = "İmza", Aciklama = "En çok tercih edilen", Fiyat = "", FiyatNotu = "", Dugme = "Bunu istiyorum", Onerilen = true,
             Ozellikler = "Tüm imza tasarımlar (Nişan, Kına, Sünnet, Doğum günü, Bebek, Mezuniyet…)\nAnimasyonlu açılış sahnesi\nKendi şarkınız\nKatılım takibi ve anı albümü\nHediye / IBAN" },
-        new() { Ad = "Premium", Aciklama = "En özel 8 tasarım", Fiyat = "", FiyatNotu = "", Dugme = "Bilgi al",
+        new() { Ad = "Premium", Aciklama = "Her biri bambaşka bir deneyim", Fiyat = "", FiyatNotu = "", Dugme = "Bilgi al",
             Ozellikler = PremiumOzellikleri }
     ];
 

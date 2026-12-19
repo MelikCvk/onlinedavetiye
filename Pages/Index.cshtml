@@ -147,20 +147,21 @@
                         var sahneler = Model.Sahneler;
                         var sahnePaketi = s.PaketGoster ? s.Paketler.FirstOrDefault(p => Vitrin.PaketKodu(p.Ad) == "premium" && !string.IsNullOrWhiteSpace(p.Fiyat)) : null;
                         var paketSayilari = Model.PaketSayilari;
+                        var premiumSayi = paketSayilari.TryGetValue("premium", out var ps) ? ps : sahneler.Count;
                     }
                     @if (sahneler.Count > 0)
                     {
                         <div class="v-sahne" id="premium" data-v>
                             <div class="v-sahne-metin">
                                 <p class="v-etiket">Premium koleksiyon</p>
-                                <h3>Sadece 8 tasarım, <em>hepsi benzersiz</em></h3>
-                                <p>Sinematik sahneler, yıldızlı geceler, kadife perdeler… Düğünden nişana, kınadan sünnete en gösterişli tasarımlar yalnızca bu koleksiyonda. Misafirleriniz davetiyeyi açtığı an etkilenir.</p>
+                                <h3>@premiumSayi tasarım, <em>hepsi benzersiz</em></h3>
+                                <p>Gelen arama, kazı kazan, buğulu cam, kumsala yazı, telefonu salla… Düğünden nişana, kınadan sünnete her biri bambaşka bir deneyim. Misafirleriniz davetiyenizi açmakla kalmaz, yaşar.</p>
                                 @if (sahnePaketi is not null) {<span class="v-sahne-fiyat">@sahnePaketi.Ad paketi · <b>@sahnePaketi.Fiyat</b></span>}
                             </div>
                             <div class="v-sahne-kartlar">
                                 @foreach (var demo in sahneler)
                                 {
-                                    <a class="v-sahne-kart" href="/@demo.Kod" target="_blank" rel="noopener" aria-label="@demo.Duzen tasarımını aç">
+                                    <a class="v-sahne-kart" href="/@demo.Kod" aria-label="@demo.Duzen tasarımını aç">
                                         <span class="v-kart-foto" data-stil="@demo.Stil">@if (demo.Kapak is not null) {@Gorsel(KartGorseli(demo.Kapak), "(min-width:1024px) 300px, 70vw", "loading=\"lazy\" decoding=\"async\"")}</span>
                                         <span class="v-sahne-ad">@demo.Duzen</span>
                                         <span class="v-sahne-izle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>İzle</span>
@@ -179,7 +180,7 @@
                                     <button type="button" data-paket-filtre="@pk" aria-pressed="false">@Stiller.PaketAdi(pk) <small>@paketSayilari[pk]</small></button>
                                 }
                             </div>
-                            <p><b>Klasik</b> sade ve zarif · <b>İmza</b> animasyonlu, tam ekran · <b>Premium</b> en özel 8 tasarım</p>
+                            <p><b>Klasik</b> sade ve zarif · <b>İmza</b> animasyonlu, tam ekran · <b>Premium</b> her biri bambaşka bir deneyim</p>
                         </div>
                     }
                     @if (Model.Kategoriler.Count > 1)
@@ -199,7 +200,7 @@
                             {
                                 var istek = Model.Iletisim(s.TasarimMesaji.Replace("{tur}", k.Ad.ToLower(Gorunum.Tr)).Replace("{tasarim}", demo.Duzen).Replace("{link}", $"{kok}/{demo.Kod}"));
                                 <article class="v-kart" data-kategori="@k.Id" data-paket="@demo.Paket" data-v>
-                                    <a class="v-kart-gorsel" href="/@demo.Kod" target="_blank" rel="noopener" aria-label="@demo.Isimler · @demo.Duzen tasarımını aç">
+                                    <a class="v-kart-gorsel" href="/@demo.Kod" aria-label="@demo.Isimler · @demo.Duzen tasarımını aç">
                                         <span class="v-kart-foto" data-stil="@demo.Stil">@if (demo.Kapak is not null) {@Gorsel(KartGorseli(demo.Kapak), "(min-width:1024px) 280px, (min-width:768px) 30vw, 46vw", "loading=\"lazy\" decoding=\"async\"")}</span>
                                         <span class="v-kart-tur">@k.Ad</span>
                                         <span class="v-kart-paket" data-paket="@demo.Paket">@Stiller.PaketAdi(demo.Paket)</span>

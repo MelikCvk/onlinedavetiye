@@ -175,7 +175,7 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
                 {
                     case "Klasik": p.Fiyat = "₺999"; if (string.IsNullOrWhiteSpace(p.FiyatNotu)) p.FiyatNotu = "KDV dahil"; break;
                     case "İmza": p.Fiyat = "₺1.499"; if (string.IsNullOrWhiteSpace(p.FiyatNotu)) p.FiyatNotu = "Açılışa özel hediyeli"; break;
-                    case "Sahne" or "Premium": p.Fiyat = "₺1.599"; if (string.IsNullOrWhiteSpace(p.FiyatNotu)) p.FiyatNotu = "8 premium tasarım"; break;
+                    case "Sahne" or "Premium": p.Fiyat = "₺1.599"; if (string.IsNullOrWhiteSpace(p.FiyatNotu)) p.FiyatNotu = "Tüm premium tasarımlar dahil"; break;
                 }
             }
             if (hepsiBos)
@@ -233,13 +233,18 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
     // Premium tasarımlar yenilendi: eski tasarım adlarını taşıyan paket metnini bir kez günceller (yönetici değiştirdiyse dokunmaz)
     private void PremiumMetniniGuncelle(SiteIcerik s)
     {
-        var isaret = Path.Combine(yollar.Kok, "paket-surumu-4.txt");
+        var isaret = Path.Combine(yollar.Kok, "paket-surumu-5.txt");
         if (File.Exists(isaret)) return;
         try
         {
             var degisti = false;
             foreach (var p in s.Paketler)
+            {
                 if (SiteIcerik.EskiPremiumOzellikleri.Contains(p.Ozellikler.Replace("\r\n", "\n"))) { p.Ozellikler = SiteIcerik.PremiumOzellikleri; degisti = true; }
+                // Eskiyen "8 tasarım" yazıları (elle yazılmış başka metinlere dokunulmaz)
+                if (p.Aciklama.Trim() == "En özel 8 tasarım") { p.Aciklama = "Her biri bambaşka bir deneyim"; degisti = true; }
+                if (p.FiyatNotu.Trim() == "8 premium tasarım") { p.FiyatNotu = "Tüm premium tasarımlar dahil"; degisti = true; }
+            }
             if (degisti)
             {
                 File.WriteAllText(Dosya + ".tmp", JsonSerializer.Serialize(s, DavetiyeDeposu.JsonSecenekleri));
