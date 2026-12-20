@@ -229,7 +229,7 @@ public static class Takvim
 /// </summary>
 public static class OrnekDavetiye
 {
-    public const int Surum = 17;
+    public const int Surum = 18;
 
     /// <summary>Artık sunulmayan tasarımların demo kodları; sürüm güncellemesinde silinir.</summary>
     public static readonly string[] Kaldirilanlar = ["ornek-saray", "ornek-bagevi", "ornek-dagevi", "ornek-teras", "ornek-kinagecesi", "ornek-alay", "ornek-lunapark", "ornek-bulut"];
@@ -925,7 +925,7 @@ public static class OrnekDavetiye
 
         // Premium üçüncü koleksiyon
         var pCalan = Temel("ornek-calan", "calan", "altin", "Elif", "Deniz");
-        pCalan.KapakYolu = "/demo/g2.jpg"; pCalan.Galeri = G(4, 19, 9, 17, 12); pCalan.MuzikYolu = "/muzik/romantik-piyano.mp3";
+        pCalan.KapakYolu = "/demo/g8.jpg"; pCalan.Galeri = G(4, 19, 9, 17, 12); pCalan.MuzikYolu = "/muzik/romantik-piyano.mp3";
         pCalan.MekanAdi = "Feriye Lokantası Bahçe"; pCalan.Adres = "Ortaköy Mahallesi, Çırağan Caddesi, Beşiktaş / İstanbul";
         pCalan.DavetMetni = "Hikâyemizin en güzel şarkısını birlikte söylemek istiyoruz.\n\nBu özel günde sizi de aramızda görmekten mutluluk duyarız.";
         var pIsik = Temel("ornek-isik", "isik", "bordo", "Seda", "Murat");

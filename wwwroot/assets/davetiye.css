@@ -238,6 +238,8 @@ a { color: var(--vurgu-koyu); }
     background: var(--kart); color: var(--vurgu-koyu); box-shadow: 0 10px 26px -10px rgba(0, 0, 0, .4), 0 0 0 1px var(--cizgi);
 }
 .muzik-dugme svg { width: 24px; height: 24px; }
+.muzik-dugme.md-ust { top: calc(16px + env(safe-area-inset-top)); bottom: auto; }
+.muzik-dugme.md-sol { left: 16px; right: auto; }
 .muzik-dugme[aria-pressed="true"] svg { animation: don 4s linear infinite; }
 .muzik-dugme[aria-pressed="false"]::after { content: ""; position: absolute; width: 30px; height: 2px; background: currentColor; transform: rotate(-45deg); }
 @keyframes don { to { transform: rotate(360deg); } }

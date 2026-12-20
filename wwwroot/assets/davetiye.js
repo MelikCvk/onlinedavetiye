@@ -649,3 +649,50 @@
         document.querySelectorAll('.kategori').forEach(function (k) { gozcu.observe(k); });
     }
 })();
+
+/* Müzik düğmesi ilk ekranda bir düğmenin/bağlantının üstüne binerse boş bir köşeye geçer */
+(function () {
+    'use strict';
+    var m = document.querySelector('[data-muzik-dugme]');
+    if (!m || !m.getBoundingClientRect) return;
+    var konumlar = [[], ['md-ust'], ['md-sol'], ['md-ust', 'md-sol']];
+    var secim = 'a[href],button,input,select,textarea,summary,[role="button"],[data-zarf-ac]';
+    function cakisiyor() {
+        var mb = m.getBoundingClientRect();
+        if (!mb.width) return false;
+        var l = document.querySelectorAll(secim);
+        for (var i = 0; i < l.length; i++) {
+            var e = l[i];
+            if (e === m || m.contains(e) || e.contains(m)) continue;
+            var b = e.getBoundingClientRect();
+            if (!b.width || !b.height) continue;
+            if (b.right <= mb.left + 4 || b.left >= mb.right - 4 || b.bottom <= mb.top + 4 || b.top >= mb.bottom - 4) continue;
+            var s = getComputedStyle(e);
+            if (s.visibility === 'hidden' || +s.opacity === 0) continue;
+            return true;
+        }
+        return false;
+    }
+    function uygula(k) { m.classList.remove('md-ust', 'md-sol'); k.forEach(function (c) { m.classList.add(c); }); }
+    var kahraman = document.querySelector('.sin-kahraman');
+    function ilkEkran() {
+        if (kahraman) return kahraman.getBoundingClientRect().bottom > window.innerHeight * 0.5;
+        return window.scrollY <= window.innerHeight * 0.6;
+    }
+    var bekliyor = false;
+    function yerlestir() {
+        bekliyor = false;
+        if (m.hidden) return;
+        // Yalnızca ilk ekranda (kahraman bölümü ekranı kaplarken): aşağıda kaydırırken düğme yerinde kalır
+        if (!ilkEkran()) { uygula([]); return; }
+        for (var i = 0; i < konumlar.length; i++) { uygula(konumlar[i]); if (!cakisiyor()) return; }
+        uygula([]);
+    }
+    function iste() { if (!bekliyor) { bekliyor = true; requestAnimationFrame(yerlestir); } }
+    window.addEventListener('scroll', iste, { passive: true });
+    window.addEventListener('resize', iste);
+    document.addEventListener('click', function () { setTimeout(iste, 60); }, true);
+    if (window.MutationObserver) new MutationObserver(iste).observe(m, { attributes: true, attributeFilter: ['hidden'] });
+    // Açılış animasyonları düğmeleri sonradan gösterir: ilk ekrandayken kısa aralıklarla yeniden bakılır
+    setInterval(function () { if (ilkEkran()) iste(); }, 700);
+})();
