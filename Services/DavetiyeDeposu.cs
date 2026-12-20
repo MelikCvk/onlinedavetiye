@@ -51,7 +51,7 @@ public sealed class DavetiyeDeposu
 
     /// <summary>Davetiye adresi olarak kullanılamayacak adlar (sitenin kendi yolları).</summary>
     public static readonly HashSet<string> AyrilmisKodlar =
-        ["yonetim", "hata", "assets", "fonts", "yuklenen", "robots", "sitemap", "favicon", "liste", "api", "admin", "www", "ornek-davetiye", "bilgi-al", "sayfa", "site-ikonu"];
+        ["yonetim", "hata", "assets", "fonts", "yuklenen", "robots", "sitemap", "favicon", "liste", "api", "admin", "www", "ornek-davetiye", "bilgi-al", "sayfa", "site-ikonu", "olustur", "siparis"];
 
     private readonly VeriYollari _yollar;
     private readonly DosyaYukleyici _dosyalar;
@@ -276,6 +276,26 @@ public sealed class DavetiyeDeposu
     /// fotoğraflar, müzik, misafir yanıtları, metinler ve adres. Panelde yalnızca isimler, tarih ve müşteri notu kalır.
     /// Örnek (demo) davetiyenin tarihi ileri alınır. Silinenler klasöründeki eski yedekler de temizlenir.
     /// </summary>
+    /// <summary>Ödemesi bildirilmeyen self-servis siparişlerin bekletildiği gün sayısı.</summary>
+    public const int SiparisSaklamaGunu = 7;
+
+    /// <summary>
+    /// Self-servis düzenleyicide yüklenip hiçbir davetiyeye bağlanmayan fotoğrafları (2 günden eski) siler.
+    /// Çöp kutusundaki kayıtların dosyalarına dokunulmaz (geri yüklenebilirler).
+    /// </summary>
+    private void SahipsizYuklemeleriSil()
+    {
+        var klasor = new DirectoryInfo(_yollar.YuklemeKlasoru);
+        if (!klasor.Exists) return;
+        var adaylar = klasor.GetFiles(DosyaYukleyici.MusteriOnEki + "*").Where(f => f.LastWriteTimeUtc < DateTime.UtcNow.AddDays(-2)).ToList();
+        if (adaylar.Count == 0) return;
+        var kullanilan = _davetiyeler.Values.SelectMany(d => d.Galeri.Append(d.KapakYolu)).OfType<string>().ToHashSet();
+        var cop = string.Concat(new DirectoryInfo(_yollar.SilinenKlasoru).GetFiles("*-davetiye.json").Select(f => File.ReadAllText(f.FullName)));
+        foreach (var f in adaylar)
+            if (!kullanilan.Contains(DosyaYukleyici.WebYolu + f.Name) && !cop.Contains(f.Name, StringComparison.Ordinal))
+                f.Delete();
+    }
+
     public int SuresiDolanlariTemizle()
     {
         var simdi = Gorunum.TurkiyeSaati();
@@ -290,6 +310,14 @@ public sealed class DavetiyeDeposu
                     while (k.Tarih.Date < simdi.Date.AddDays(60)) k.Tarih = k.Tarih.AddDays(91);
                     Kaydet(k);
                 }
+                continue;
+            }
+            // Ödemesi bildirilmeyen self-servis sipariş: çöp kutusuna (oradan geri alınabilir, 30 günde kalıcı silinir)
+            if (d is { MusteriOlusturdu: true, Yayinda: false, OdemeBildirimi: null } && d.Odenen <= 0 && d.Olusturma < simdi.AddDays(-SiparisSaklamaGunu))
+            {
+                Sil(d.Id);
+                _log.LogInformation("Ödenmeyen sipariş çöp kutusuna taşındı: {Kod}", d.Kod);
+                sayi++;
                 continue;
             }
             if (d.Pasif || simdi < d.BitisZamani) continue;
@@ -321,6 +349,8 @@ public sealed class DavetiyeDeposu
             _log.LogInformation("Süresi dolan davetiye pasife alındı, verileri silindi: {Kod}", d.Kod);
             sayi++;
         }
+
+        SahipsizYuklemeleriSil();
 
         foreach (var f in new DirectoryInfo(_yollar.SilinenKlasoru).GetFiles())
             if (f.LastWriteTimeUtc < DateTime.UtcNow.AddDays(-SilinenSaklamaGunu))

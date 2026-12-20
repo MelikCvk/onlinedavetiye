@@ -14,8 +14,9 @@ public sealed partial class DosyaYukleyici(VeriYollari yollar)
     public const long AzamiVideo = 40 * 1024 * 1024;
     public const string WebYolu = "/yuklenen/";
 
-    public Task<(string? Yol, string? Hata)> GorselKaydetAsync(IFormFile? dosya) =>
-        KaydetAsync(dosya, AzamiGorsel, GorselTuru, "Fotoğraf en fazla 8 MB olabilir.", "Yalnızca JPG, PNG veya WebP fotoğraf yükleyebilirsiniz.");
+    /// <param name="musteri">Self-servis düzenleyiciden: ad "m" ile başlar; siparişe bağlanmayanlar 1 gün sonra silinir.</param>
+    public Task<(string? Yol, string? Hata)> GorselKaydetAsync(IFormFile? dosya, bool musteri = false) =>
+        KaydetAsync(dosya, AzamiGorsel, GorselTuru, "Fotoğraf en fazla 8 MB olabilir.", "Yalnızca JPG, PNG veya WebP fotoğraf yükleyebilirsiniz.", musteri ? MusteriOnEki : "");
 
     public Task<(string? Yol, string? Hata)> MuzikKaydetAsync(IFormFile? dosya) =>
         KaydetAsync(dosya, AzamiMuzik, MuzikTuru, "Müzik dosyası en fazla 12 MB olabilir.", "Yalnızca MP3 veya M4A müzik dosyası yükleyebilirsiniz.");
@@ -23,7 +24,9 @@ public sealed partial class DosyaYukleyici(VeriYollari yollar)
     public Task<(string? Yol, string? Hata)> VideoKaydetAsync(IFormFile? dosya) =>
         KaydetAsync(dosya, AzamiVideo, VideoTuru, "Video en fazla 40 MB olabilir.", "Yalnızca MP4 video yükleyebilirsiniz.");
 
-    private async Task<(string? Yol, string? Hata)> KaydetAsync(IFormFile? dosya, long azami, Func<byte[], string?> tur, string buyukHata, string turHata)
+    public const string MusteriOnEki = "m";
+
+    private async Task<(string? Yol, string? Hata)> KaydetAsync(IFormFile? dosya, long azami, Func<byte[], string?> tur, string buyukHata, string turHata, string onEk = "")
     {
         if (dosya is null || dosya.Length == 0) return (null, "Dosya seçilmedi.");
         if (dosya.Length > azami) return (null, buyukHata);
@@ -38,7 +41,7 @@ public sealed partial class DosyaYukleyici(VeriYollari yollar)
         var uzanti = tur(bas);
         if (uzanti is null) return (null, turHata);
 
-        var ad = Guid.NewGuid().ToString("N") + uzanti;
+        var ad = onEk + Guid.NewGuid().ToString("N") + uzanti;
         await using (var cikis = File.Create(Path.Combine(yollar.YuklemeKlasoru, ad)))
         {
             await dosya.CopyToAsync(cikis);
@@ -88,6 +91,6 @@ public sealed partial class DosyaYukleyici(VeriYollari yollar)
         return marka is "M4A " or "M4B " ? null : ".mp4";
     }
 
-    [GeneratedRegex(@"^[0-9a-f]{32}\.(png|jpg|webp|mp3|m4a|mp4)$")]
+    [GeneratedRegex(@"^m?[0-9a-f]{32}\.(png|jpg|webp|mp3|m4a|mp4)$")]
     private static partial Regex DosyaAdi();
 }

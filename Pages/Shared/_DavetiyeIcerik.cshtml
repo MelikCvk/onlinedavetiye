@@ -19,7 +19,7 @@
     var kemer = d.Stil == "kemer";
     var stil = Stiller.Var(d.Stil) ? d.Stil : "klasik";
     // Form gönderiminden dönen misafir açılış ekranını tekrar görmesin, doğrudan ilgili bölüme insin
-    var acilisGizli = Model.Kaydedildi || Model.Hata is not null || Model.AlbumYuklenen > 0 || Model.AlbumHata is not null;
+    var acilisGizli = Model.AcilisGizli;
     var iban = d.Iban.Trim();
     var monogram = cift ? $"{d.Isim1.Trim().FirstOrDefault()}{d.Isim2.Trim().FirstOrDefault()}" : $"{d.Isim1.Trim().FirstOrDefault()}";
 }
@@ -150,7 +150,7 @@
 </head>
 <body class="tema-@d.Tema stil-@stil@(Stiller.Imza(stil) ? " imzastil" : "")@(Stiller.PremiumDuzen(stil) ? " premium" : "")@(Model.Onizleme ? " onizleme" : "")">
 
-@if (Model.Onizleme)
+@if (Model.Onizleme && !Model.Gomulu)
 {
     <div class="onizleme-seridi">Önizleme@(d.Yayinda ? "" : " · Taslak: misafirler henüz göremez") · <a href="/yonetim/duzenle?id=@d.Id">← Düzenlemeye dön</a></div>
 }

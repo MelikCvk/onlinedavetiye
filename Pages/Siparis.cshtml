@@ -1,0 +1,137 @@
+@page "/siparis/{id}"
+@model DavetiyeWeb.Pages.SiparisModel
+@{
+    Layout = null;
+    var c = Model.Cerceve; var s = c.S; var d = Model.D;
+    var site = string.IsNullOrWhiteSpace(s.SiteAdi) ? "Online Davetiye" : s.SiteAdi;
+    var bildirildi = d.OdemeBildirimi is not null;
+    var baslik = d.Pasif ? "Davetiyenizin süresi doldu" : Model.Canli ? "Davetiyeniz yayında" : Model.Odendi ? "Ödemeniz onaylandı" : bildirildi ? "Ödemeniz kontrol ediliyor" : "Siparişiniz alındı";
+    var paylas = $"{d.Isimler} · {d.UstBaslik}\n{Gorunum.UzunTarih(d.Tarih)} · {Gorunum.Saat(d.Tarih)}\n\nDavetiyemiz: {Model.DavetiyeLinki}";
+    var q = HttpContext.Request.Query;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>Sipariş @d.SiparisNo · @site</title>
+    <partial name="_VitrinBas" model="c" />
+    <link rel="stylesheet" href="~/assets/olustur.css" asp-append-version="true">
+</head>
+<body class="vitrin v-altsayfa o-sayfa">
+<partial name="_VitrinUst" model="c" />
+<main class="o-ana o-siparis">
+    <section class="o-siparis-ust">
+        <p class="v-etiket">Sipariş no: @d.SiparisNo</p>
+        <h1>@baslik</h1>
+        @if (q.ContainsKey("yeni")) {<p class="o-bilgi" role="status">Siparişiniz kaydedildi. Bu sayfanın linkini saklayın: ödeme durumunu ve davetiye linkinizi buradan görürsünüz.</p>}
+        else if (q.ContainsKey("kaydedildi")) {<p class="o-bilgi" role="status">Değişiklikler kaydedildi.</p>}
+        else if (q.ContainsKey("bildirildi")) {<p class="o-bilgi" role="status">Teşekkürler! Ödemeniz kontrol edilip onaylanınca davetiyeniz yayına alınır.</p>}
+        <ol class="o-durumlar">
+            <li class="tamam">Sipariş</li>
+            <li class="@(Model.Odendi ? "tamam" : "simdi")">Ödeme@(Model.Odendi ? "" : bildirildi ? " · kontrol ediliyor" : " · bekleniyor")</li>
+            <li class="@(Model.Canli ? "tamam" : Model.Odendi ? "simdi" : null)">Yayında</li>
+        </ol>
+        <button type="button" class="o-bag" data-o-kopyala="@Model.SayfaLinki">Bu sayfanın linkini kopyala</button>
+    </section>
+
+    <div class="o-siparis-izgara">
+        <div class="o-siparis-sol">
+            @if (d.Pasif)
+            {
+                <div class="o-kart"><p>Etkinlik tarihi geçtiği için davetiye yayından kaldırıldı ve bilgileri silindi. Yeni bir davetiye için <a href="/olustur">buradan</a> başlayabilirsiniz.</p></div>
+            }
+            else if (Model.Canli)
+            {
+                <div class="o-kart o-canli">
+                    <h2>Davetiye linkiniz</h2>
+                    <p class="o-link-kutu"><a href="@Model.DavetiyeLinki" target="_blank" rel="noopener">@Model.DavetiyeLinki</a></p>
+                    <div class="o-dugmeler">
+                        <button type="button" class="v-dugme v-dugme-kucuk" data-o-kopyala="@Model.DavetiyeLinki">Linki kopyala</button>
+                        <a class="v-dugme v-dugme-cizgi v-dugme-kucuk" href="https://wa.me/?text=@Uri.EscapeDataString(paylas)" target="_blank" rel="noopener noreferrer">@Html.Raw(Vitrin.WaSimge)WhatsApp'ta paylaş</a>
+                    </div>
+                    <p class="o-not">İpucu: linkin sonuna <b>?ad=Ahmet Bey</b> eklerseniz davetiye “Sevgili Ahmet Bey,” diye açılır.</p>
+                    <div class="o-qr">@Html.Raw(Qr.Svg(Model.DavetiyeLinki))</div>
+                    @if (d.LcvAcik || d.AlbumAcik)
+                    {
+                        <h3>@(d.LcvAcik ? "Katılım listeniz" : "Anı albümünüz") <small>(yalnızca sizin için)</small></h3>
+                        <div class="o-dugmeler">
+                            <a class="v-dugme v-dugme-cizgi v-dugme-kucuk" href="@Model.ListeLinki" target="_blank" rel="noopener">Listeyi aç</a>
+                            <button type="button" class="o-bag" data-o-kopyala="@Model.ListeLinki">Linki kopyala</button>
+                        </div>
+                    }
+                </div>
+            }
+            else if (!Model.Odendi)
+            {
+                <div class="o-kart o-odeme">
+                    <h2>Havale / EFT ile ödeme</h2>
+                    <p class="o-tutar"><small>Tutar</small><b>@Gorunum.Tl(d.Ucret)</b></p>
+                    <p class="o-aciklama">Açıklama: <b>Sipariş @d.SiparisNo</b> <button type="button" class="o-bag" data-o-kopyala="Sipariş @d.SiparisNo">Kopyala</button></p>
+                    <ul class="o-hesaplar">
+                        @foreach (var h in Model.Odeme.Hesaplar.Where(h => h.Iban.Length > 0))
+                        {
+                            <li>
+                                <b>@h.Banka</b>
+                                @if (!string.IsNullOrWhiteSpace(h.AliciAdi)) {<small>Alıcı: @h.AliciAdi</small>}
+                                <span class="o-iban">@h.Iban</span>
+                                <button type="button" class="o-bag" data-o-kopyala="@h.Iban.Replace(" ", "")">IBAN'ı kopyala</button>
+                            </li>
+                        }
+                    </ul>
+                    @if (!string.IsNullOrWhiteSpace(Model.Odeme.Not)) {<p class="o-not">@Model.Odeme.Not</p>}
+                    @if (bildirildi)
+                    {
+                        <p class="o-bilgi">Ödeme bildiriminiz alındı (@d.OdemeBildirimi!.Value.ToString("d MMMM HH:mm", Gorunum.Tr)). Onaylanınca bu sayfada linkiniz görünür.</p>
+                    }
+                    else
+                    {
+                        <form method="post" asp-page-handler="Bildir" asp-route-id="@d.Id" asp-route-a="@Model.A">
+                            <button type="submit" class="v-dugme v-dugme-altin">Ödemeyi yaptım</button>
+                        </form>
+                    }
+                    @if (Model.DekontLinki is { } dekont) {<a class="v-dugme v-dugme-cizgi v-dugme-kucuk" href="@dekont" target="_blank" rel="noopener noreferrer">@Html.Raw(Vitrin.WaSimge)Dekontu WhatsApp'tan gönder</a>}
+                </div>
+            }
+            else
+            {
+                <div class="o-kart"><p>Ödemeniz onaylandı. Davetiyeniz kısa süre içinde yayına alınacak; linkiniz bu sayfada görünecek.</p></div>
+            }
+
+            <div class="o-kart o-ozet-kart">
+                <h2>Sipariş özeti</h2>
+                <dl>
+                    <dt>Tasarım</dt><dd>@Model.TasarimAdi · @Model.PaketAdi</dd>
+                    <dt>Tür</dt><dd>@Turler.Ad(d.Tur)</dd>
+                    <dt>İsimler</dt><dd>@d.Isimler</dd>
+                    <dt>Tarih</dt><dd>@Gorunum.UzunTarih(d.Tarih) · @Gorunum.Saat(d.Tarih)</dd>
+                    <dt>Mekân</dt><dd>@d.MekanAdi</dd>
+                    <dt>Link</dt><dd>@HttpContext.Request.Host.ToUriComponent()/@d.Kod</dd>
+                    <dt>Tutar</dt><dd>@Gorunum.Tl(d.Ucret)@(Model.Odendi ? " · ödendi" : "")</dd>
+                </dl>
+                @if (string.IsNullOrEmpty(d.KapakYolu) && !d.Pasif) {<p class="o-not">Kapak fotoğrafı eklemediniz. İsterseniz “Bilgileri düzenle”den ekleyebilirsiniz.</p>}
+                <div class="o-dugmeler">
+                    @if (!d.Pasif) {<a class="v-dugme v-dugme-cizgi v-dugme-kucuk" href="@Model.DuzenleLinki">Bilgileri düzenle</a>}
+                    <a class="o-bag" href="@Model.YardimLinki" target="@c.Hedef" rel="noopener noreferrer">Yardım al / biz düzenleyelim</a>
+                </div>
+            </div>
+        </div>
+
+        @if (!d.Pasif)
+        {
+            <aside class="o-onizleme o-onizleme-sabit" aria-label="Davetiye önizlemesi">
+                <div class="o-onizleme-ust"><b>@(Model.Canli ? "Davetiyeniz" : "Önizleme")</b></div>
+                <div class="v-telefon">
+                    <span class="v-centik" aria-hidden="true"></span>
+                    <div class="v-ekran basladi"><iframe data-telefon src="/siparis/@d.Id?handler=Onizle&a=@Uri.EscapeDataString(Model.A ?? "")" title="Davetiye önizlemesi" loading="lazy"></iframe></div>
+                </div>
+            </aside>
+        }
+    </div>
+</main>
+<partial name="_VitrinAlt" model="c" />
+<script src="~/assets/olustur.js" asp-append-version="true"></script>
+</body>
+</html>

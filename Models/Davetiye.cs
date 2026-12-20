@@ -87,6 +87,16 @@ public class Davetiye
     public decimal KalanOdeme => Math.Max(0, Ucret - Odenen);
     public string? SablonId { get; set; }
 
+    /// <summary>Müşteri siteden kendisi oluşturdu (self-servis sipariş): ödeme onaylanınca panelden yayına alınır.</summary>
+    public bool MusteriOlusturdu { get; set; }
+    /// <summary>Self-servis siparişte müşterinin adı soyadı.</summary>
+    public string MusteriAdi { get; set; } = "";
+    /// <summary>Müşteri "ödemeyi yaptım" dediği an (panelde kontrol edilir).</summary>
+    public DateTime? OdemeBildirimi { get; set; }
+    /// <summary>Havale açıklaması ve yazışmalar için kısa sipariş numarası.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string SiparisNo => Id.Length >= 6 ? Id[..6].ToUpperInvariant() : Id.ToUpperInvariant();
+
     /// <summary>Süresi dolup verileri silinen davetiye: misafirler açamaz, panelde yalnızca kaydı kalır.</summary>
     public bool Pasif { get; set; }
     public DateTime? PasifTarihi { get; set; }

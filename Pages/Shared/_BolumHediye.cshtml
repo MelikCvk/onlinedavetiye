@@ -18,7 +18,7 @@
     var temaRenk = Temalar.Liste.FirstOrDefault(t => t.Kod == d.Tema).Zemin ?? "#f8f3ea";
     var kemer = d.Stil == "kemer";
     // Form gönderiminden dönen misafir açılış ekranını tekrar görmesin, doğrudan ilgili bölüme insin
-    var acilisGizli = Model.Kaydedildi || Model.Hata is not null || Model.AlbumYuklenen > 0 || Model.AlbumHata is not null;
+    var acilisGizli = Model.AcilisGizli;
     var iban = d.Iban.Trim();
     var monogram = cift ? $"{d.Isim1.Trim().FirstOrDefault()}{d.Isim2.Trim().FirstOrDefault()}" : $"{d.Isim1.Trim().FirstOrDefault()}";
 }

@@ -62,4 +62,16 @@ public class IndexModel(DavetiyeDeposu depo, AyarDeposu ayarlar, GoruntulenmeSay
             : "Süresi dolan davetiyeler pasife alınacak; linki yeniden kullanabilirsiniz.";
         return RedirectToPage();
     }
+
+    /// <summary>Self-servis siparişin havale/EFT'si geldi: ödendi işaretlenir, davetiye yayına alınır.</summary>
+    public Microsoft.AspNetCore.Mvc.IActionResult OnPostOdendi(string? id)
+    {
+        if (depo.Bul(id) is not { MusteriOlusturdu: true, Pasif: false } d) return NotFound();
+        var k = depo.Kopya(d);
+        k.Odenen = k.Ucret;
+        k.Yayinda = true;
+        depo.Kaydet(k);
+        TempData["Bilgi"] = $"Ödeme onaylandı, /{k.Kod} yayında. Link müşterinin sipariş sayfasında göründü; teslim mesajını WhatsApp'tan da gönderebilirsiniz.";
+        return RedirectToPage("/Yonetim/Duzenle", new { id = k.Id });
+    }
 }

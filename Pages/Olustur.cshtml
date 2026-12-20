@@ -1,0 +1,276 @@
+@page "/olustur"
+@model DavetiyeWeb.Pages.OlusturModel
+@{
+    Layout = null;
+    var c = Model.Cerceve; var s = c.S; var f = Model.Form;
+    var duzenleme = Model.Mevcut is not null;
+    var secili = Model.Tasarimlar.FirstOrDefault(t => t.Kod == f.Stil) ?? Model.Tasarimlar.FirstOrDefault();
+    var site = string.IsNullOrWhiteSpace(s.SiteAdi) ? "Online Davetiye" : s.SiteAdi;
+    var alan = HttpContext.Request.Host.ToUriComponent();
+    string? Hata(string anahtar) => ViewData.ModelState.TryGetValue(anahtar, out var e) && e.Errors.Count > 0 ? e.Errors[0].ErrorMessage : null;
+    string Fiyat(decimal? tutar) => tutar is { } t ? Gorunum.Tl(t) : "fiyat için yazın";
+    var yardimMesaji = Model.TurSecimi ? "Merhaba, davetiyemi sizin hazırlamanızı istiyorum." : $"Merhaba, {Model.TurAdi.ToLower(Gorunum.Tr)} davetiyesi için {secili?.Ad} tasarımını beğendim. Benim için hazırlar mısınız?";
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex">
+    <meta name="referrer" content="same-origin">
+    <title>Davetiyeni oluştur · @site</title>
+    <partial name="_VitrinBas" model="c" />
+    <link rel="stylesheet" href="~/assets/olustur.css" asp-append-version="true">
+</head>
+<body class="vitrin v-altsayfa o-sayfa">
+<partial name="_VitrinUst" model="c" />
+<main class="o-ana">
+@if (!Model.Odeme.Hazir && !duzenleme)
+{
+    <section class="o-kapali">
+        <h1>Davetiyenizi <em>birlikte</em> hazırlayalım</h1>
+        <p>Tasarımı seçin, bilgilerinizi gönderin; davetiyenizi sizin için hazırlayıp linkini iletelim.</p>
+        <a class="v-dugme v-dugme-altin" href="@Vitrin.Iletisim(s, yardimMesaji)" target="@c.Hedef" rel="@c.Rel">@Vitrin.DugmeYazisi(s, "Bize yazın")</a>
+    </section>
+}
+else if (Model.TurSecimi)
+{
+    <section class="o-tur-sec">
+        <p class="v-etiket">1 / 3 · Davet türü</p>
+        <h1>Ne için <em>davetiye</em> hazırlıyoruz?</h1>
+        <div class="o-turler">
+            @foreach (var t in Turler.Liste)
+            {
+                <a class="o-tur" href="/olustur?tur=@t.Kod@(Model.Stil is null ? "" : "&stil=" + Model.Stil)"><b>@t.Ad</b><small>@t.Baslik</small></a>
+            }
+        </div>
+        <p class="o-yardim">Uğraşmak istemiyor musunuz? <a href="@Vitrin.Iletisim(s, yardimMesaji)" target="@c.Hedef" rel="@c.Rel">Biz hazırlayalım →</a></p>
+    </section>
+}
+else
+{
+    <section class="o-duzen">
+        <form method="post" asp-page-handler="Kaydet" class="v-form o-form" id="o-form" data-o-form novalidate>
+            <input type="hidden" name="Tur" value="@Model.Tur">
+            @if (duzenleme)
+            {
+                <input type="hidden" name="Id" value="@Model.Id">
+                <input type="hidden" name="A" value="@Model.A">
+            }
+            <input type="hidden" name="acik" value="false" data-o-acik>
+            <button type="submit" formaction="/olustur?handler=Onizle" formtarget="onizleme" formnovalidate hidden data-o-gonder tabindex="-1"></button>
+
+            <div class="o-baslik">
+                <p class="v-etiket">@(duzenleme ? "Sipariş " + Model.Mevcut!.SiparisNo + " · düzenleme" : "2 / 3 · Tasarım ve bilgiler")</p>
+                <h1>@(duzenleme ? "Davetiyenizi düzenleyin" : Model.TurAdi + " davetiyenizi oluşturun")</h1>
+                <p class="o-yardim">Uğraşmak istemiyor musunuz? <a href="@(Model.IletisimTabani + Uri.EscapeDataString(yardimMesaji))" data-o-iletisim="@Model.IletisimTabani" data-o-tur="@Model.TurAdi.ToLower(Gorunum.Tr)" target="@c.Hedef" rel="@c.Rel">Biz hazırlayalım →</a></p>
+            </div>
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="v-form-hata" role="alert">
+                    Lütfen işaretli alanları kontrol edin.
+                    @if (Hata("") is { } genel) {<br>@genel}
+                </div>
+            }
+
+            <nav class="o-adimlar" aria-label="Adımlar">
+                <a href="#o-tasarim">Tasarım</a><a href="#o-bilgiler">Bilgiler</a><a href="#o-foto">Fotoğraf & müzik</a><a href="#o-detay">Detaylar</a><a href="#o-siparis">Sipariş</a>
+            </nav>
+
+            <fieldset class="o-bolum" id="o-tasarim">
+                <legend>Tasarım</legend>
+                <div class="o-secili" data-o-secili>
+                    <b data-o-secili-ad>@secili?.Ad</b>
+                    <small><span data-o-secili-paket>@(secili is null ? "" : Stiller.PaketAdi(secili.Paket))</span> paketi · <span data-o-secili-fiyat>@Fiyat(secili?.Fiyat)</span></small>
+                    @if (!duzenleme) {<a class="o-degistir" href="/olustur?tur=sec@(secili is null ? "" : "&stil=" + secili.Kod)" data-o-tur-degistir>Davet türü: @Model.TurAdi · değiştir</a>}
+                </div>
+                @if (Hata("Form.Stil") is { } stilHata) {<p class="o-hata">@stilHata</p>}
+                <div class="o-filtre" role="group" aria-label="Tasarım filtresi">
+                    <button type="button" aria-pressed="true" data-o-filtre="uygun">@Model.TurAdi için</button>
+                    <button type="button" aria-pressed="false" data-o-filtre="hepsi">Tümü (@Model.Tasarimlar.Count)</button>
+                    @foreach (var p in TasarimPaketDeposu.Paketler)
+                    {
+                        <button type="button" aria-pressed="false" data-o-filtre="@p">@Stiller.PaketAdi(p)</button>
+                    }
+                </div>
+                <div class="o-tasarimlar" role="radiogroup" aria-label="Tasarımlar">
+                    @foreach (var t in Model.Tasarimlar)
+                    {
+                        <label class="o-tasarim" data-uygun="@(t.TureUygun ? "1" : "0")" data-paket="@t.Paket" data-ad="@t.Ad" data-fiyat="@Fiyat(t.Fiyat)" data-paket-adi="@Stiller.PaketAdi(t.Paket)">
+                            <input type="radio" name="Form.Stil" value="@t.Kod" checked="@(t.Kod == secili?.Kod)">
+                            <span class="o-tasarim-foto" data-stil="@t.Kod">@if (t.Gorsel is not null) {<img src="@t.Gorsel" alt="" loading="lazy" decoding="async">}</span>
+                            <b>@t.Ad</b>
+                            <small>@Stiller.PaketAdi(t.Paket) · @Fiyat(t.Fiyat)</small>
+                        </label>
+                    }
+                </div>
+                @if (duzenleme && Model.Odendi) {<p class="o-not">Ödemesi yapılmış siparişte aynı paketten bir tasarıma geçebilirsiniz.</p>}
+            </fieldset>
+
+            <fieldset class="o-bolum" id="o-bilgiler">
+                <legend>Bilgiler</legend>
+                <label>Üst başlık<input name="Form.UstBaslik" value="@f.UstBaslik" maxlength="60" required></label>
+                @if (Hata("Form.UstBaslik") is { } h1) {<p class="o-hata">@h1</p>}
+                <div class="v-form-iki">
+                    <label>@Model.Isim1Etiketi<input name="Form.Isim1" value="@f.Isim1" maxlength="40" required autocomplete="off"></label>
+                    @if (Model.CiftIsim) {<label>@Model.Isim2Etiketi<input name="Form.Isim2" value="@f.Isim2" maxlength="40" required autocomplete="off"></label>}
+                </div>
+                @if ((Hata("Form.Isim1") ?? Hata("Form.Isim2")) is { } h2) {<p class="o-hata">@h2</p>}
+                <div class="v-form-iki">
+                    <label>Tarih ve saat<input type="datetime-local" name="Form.Tarih" value="@f.Tarih?.ToString("yyyy-MM-ddTHH:mm")" required></label>
+                    <label>Mekân adı<input name="Form.MekanAdi" value="@f.MekanAdi" maxlength="80" required placeholder="ör. Boğaziçi Davet Salonu"></label>
+                </div>
+                @if ((Hata("Form.Tarih") ?? Hata("Form.MekanAdi")) is { } h3) {<p class="o-hata">@h3</p>}
+                <label>Adres <small>(isteğe bağlı)</small><input name="Form.Adres" value="@f.Adres" maxlength="250"></label>
+                <label>Google Haritalar linki <small>(isteğe bağlı; konum düğmesi çıkar)</small><input name="Form.HaritaBaglantisi" value="@f.HaritaBaglantisi" maxlength="500" inputmode="url" placeholder="https://maps.app.goo.gl/…"></label>
+                @if (Hata("Form.HaritaBaglantisi") is { } h4) {<p class="o-hata">@h4</p>}
+                <label>Davet metni<textarea name="Form.DavetMetni" rows="4" maxlength="600">@f.DavetMetni</textarea></label>
+                <label>Aile bilgisi <small>(isteğe bağlı; her satır ayrı)</small><textarea name="Form.AileMetni" rows="2" maxlength="300" placeholder="Ayşe & Mehmet Yılmaz&#10;Zeynep & Ali Demir">@f.AileMetni</textarea></label>
+                <label>Kapanış metni<input name="Form.KapanisMetni" value="@f.KapanisMetni" maxlength="200"></label>
+            </fieldset>
+
+            <fieldset class="o-bolum" id="o-foto">
+                <legend>Fotoğraf ve müzik</legend>
+                <div class="o-yukle" data-o-kapak>
+                    <input type="hidden" name="Form.KapakYolu" value="@f.KapakYolu" data-o-kapak-yol>
+                    <span class="o-kapak-kutu" data-o-kapak-kutu>@if (!string.IsNullOrEmpty(f.KapakYolu)) {<img src="@f.KapakYolu" alt="">}</span>
+                    <div>
+                        <b>Kapak fotoğrafı</b>
+                        <small>Yüklemezseniz önizlemede örnek fotoğraf görünür; davetiyede fotoğraf olmaz.</small>
+                        <div class="o-yukle-dugmeler">
+                            <label class="v-dugme v-dugme-cizgi v-dugme-kucuk">Fotoğraf seç<input type="file" accept="image/jpeg,image/png,image/webp" data-o-dosya="kapak" hidden></label>
+                            <button type="button" class="o-bag" data-o-kapak-kaldir @(string.IsNullOrEmpty(f.KapakYolu) ? "hidden" : null)>Kaldır</button>
+                        </div>
+                        <small class="o-durum" data-o-durum="kapak" aria-live="polite"></small>
+                    </div>
+                </div>
+                <div class="o-galeri-baslik"><b>Galeri</b> <small>(isteğe bağlı, en fazla @OlusturModel.AzamiGaleri fotoğraf)</small></div>
+                <div class="o-galeri" data-o-galeri data-azami="@OlusturModel.AzamiGaleri">
+                    @foreach (var g in f.Galeri)
+                    {
+                        <span class="o-galeri-oge"><img src="@g" alt=""><input type="hidden" name="Form.Galeri" value="@g"><button type="button" aria-label="Fotoğrafı kaldır" data-o-galeri-sil>×</button></span>
+                    }
+                    <label class="o-galeri-ekle" data-o-galeri-ekle>+ Ekle<input type="file" accept="image/jpeg,image/png,image/webp" multiple data-o-dosya="galeri" hidden></label>
+                </div>
+                <small class="o-durum" data-o-durum="galeri" aria-live="polite"></small>
+                <label>Müzik
+                    <select name="Form.HazirMuzik">
+                        <!option value="" selected="@(f.HazirMuzik == "")">Müziksiz</!option>
+                        @if (f.HazirMuzik == "ozel") {<!option value="ozel" selected>Sizin için yüklenen müzik</!option>}
+                        @foreach (var m in Model.Muzikler)
+                        {
+                            <!option value="@m.Kod" selected="@(m.Kod == f.HazirMuzik)">@m.Ad</!option>
+                        }
+                    </select>
+                </label>
+                <div class="o-renkler" role="radiogroup" aria-label="Renk">
+                    <span>Renk <small>(Klasik tasarımlarda)</small></span>
+                    @foreach (var t in Temalar.Liste)
+                    {
+                        <label title="@t.Ad"><input type="radio" name="Form.Tema" value="@t.Kod" checked="@(t.Kod == f.Tema)"><i style="--z:@t.Zemin;--v:@t.Vurgu"></i><span class="gizli-metin">@t.Ad</span></label>
+                    }
+                </div>
+                <div class="o-ozel" data-o-stiller="@string.Join(' ', OlusturModel.HikayeStilleri)">
+                    <label>Hikâye satırları <small>(her satır bir kare / mesaj)</small><textarea name="Form.HikayeMetni" rows="4" maxlength="1200" placeholder="Bir yaz akşamı tanıştık&#10;Aynı kahveyi sevdik&#10;Ve “evet” dedi">@f.HikayeMetni</textarea></label>
+                </div>
+                <div class="o-ozel" data-o-stiller="harita">
+                    <label>Şehirler <small>(birinci kişinin, ikinci kişinin ve etkinliğin şehri)</small><input name="Form.Sehirler" value="@f.Sehirler" maxlength="120" placeholder="İzmir, Ankara, İstanbul"></label>
+                </div>
+                <p class="o-ozel o-not" data-o-stiller="video">Video kapak için videonuzu sipariş sonrası WhatsApp'tan gönderin; biz ekleyelim.</p>
+            </fieldset>
+
+            <fieldset class="o-bolum" id="o-detay">
+                <legend>Detaylar <small>(isteğe bağlı)</small></legend>
+                <details open="@(f.Program.Any(p => !string.IsNullOrWhiteSpace(p.Baslik)))">
+                    <summary>Program akışı</summary>
+                    @for (var i = 0; i < f.Program.Count; i++)
+                    {
+                        <div class="o-program">
+                            <input name="Form.Program[@i].Saat" value="@f.Program[i].Saat" maxlength="10" placeholder="19:00" aria-label="Saat">
+                            <input name="Form.Program[@i].Baslik" value="@f.Program[i].Baslik" maxlength="60" placeholder="@(i == 0 ? "Karşılama" : i == 1 ? "Nikâh töreni" : "")" aria-label="Başlık">
+                        </div>
+                    }
+                </details>
+                <details open="@f.EkEtkinlikAcik">
+                    <summary>Ek etkinlik (ör. aynı davetiyede kına gecesi)</summary>
+                    <label class="o-kutu"><input type="checkbox" name="Form.EkEtkinlikAcik" value="true" checked="@f.EkEtkinlikAcik"><input type="hidden" name="Form.EkEtkinlikAcik" value="false"> Ek etkinlik ekle</label>
+                    <div class="v-form-iki">
+                        <label>Etkinlik adı<input name="Form.EkEtkinlikBaslik" value="@f.EkEtkinlikBaslik" maxlength="60" placeholder="Kına Gecesi"></label>
+                        <label>Tarih ve saat<input type="datetime-local" name="Form.EkEtkinlikTarih" value="@f.EkEtkinlikTarih?.ToString("yyyy-MM-ddTHH:mm")"></label>
+                    </div>
+                    <div class="v-form-iki">
+                        <label>Mekân<input name="Form.EkEtkinlikMekan" value="@f.EkEtkinlikMekan" maxlength="80"></label>
+                        <label>Adres<input name="Form.EkEtkinlikAdres" value="@f.EkEtkinlikAdres" maxlength="250"></label>
+                    </div>
+                    <label>Haritalar linki<input name="Form.EkEtkinlikHarita" value="@f.EkEtkinlikHarita" maxlength="500" inputmode="url"></label>
+                    @foreach (var k in new[] { "Form.EkEtkinlikBaslik", "Form.EkEtkinlikTarih", "Form.EkEtkinlikHarita" }) { if (Hata(k) is { } he) {<p class="o-hata">@he</p>} }
+                </details>
+                <details open="@(Hata("Form.LcvSonTarih") is not null)">
+                    <summary>Katılım yanıtı (LCV)</summary>
+                    <label class="o-kutu"><input type="checkbox" name="Form.LcvAcik" value="true" checked="@f.LcvAcik"><input type="hidden" name="Form.LcvAcik" value="false"> Misafirler “geliyorum / gelemiyorum” yanıtı versin</label>
+                    <div class="v-form-iki">
+                        <label>Son yanıt tarihi <small>(isteğe bağlı)</small><input type="date" name="Form.LcvSonTarih" value="@f.LcvSonTarih?.ToString("yyyy-MM-dd")"></label>
+                        <label>Bir yanıtta en fazla kişi<input type="number" name="Form.AzamiKisi" value="@f.AzamiKisi" min="1" max="20" inputmode="numeric"></label>
+                    </div>
+                    @if (Hata("Form.LcvSonTarih") is { } hl) {<p class="o-hata">@hl</p>}
+                    <label>Yanıt formu notu <small>(isteğe bağlı)</small><input name="Form.LcvNotu" value="@f.LcvNotu" maxlength="300"></label>
+                </details>
+                <details open="@(f.Iban.Length > 0 || f.AlbumAcik)">
+                    <summary>Hediye IBAN'ı ve anı albümü</summary>
+                    <label>Hediye notu <small>(isteğe bağlı)</small><input name="Form.HediyeMetni" value="@f.HediyeMetni" maxlength="400"></label>
+                    <div class="v-form-iki">
+                        <label>IBAN<input name="Form.Iban" value="@f.Iban" maxlength="34" placeholder="TR.." autocomplete="off"></label>
+                        <label>Hesap sahibi<input name="Form.IbanSahibi" value="@f.IbanSahibi" maxlength="80"></label>
+                    </div>
+                    @if (Hata("Form.Iban") is { } hi) {<p class="o-hata">@hi</p>}
+                    <label class="o-kutu"><input type="checkbox" name="Form.AlbumAcik" value="true" checked="@f.AlbumAcik"><input type="hidden" name="Form.AlbumAcik" value="false"> Misafirler etkinlik günü fotoğraf yükleyebilsin (anı albümü)</label>
+                </details>
+            </fieldset>
+
+            <fieldset class="o-bolum" id="o-siparis">
+                <legend>@(duzenleme ? "Kaydet" : "Sipariş")</legend>
+                <label>Davetiye linki
+                    <span class="o-link"><span>@alan/</span><input name="Form.Kod" value="@f.Kod" maxlength="60" placeholder="isimlerinizden oluşur" autocomplete="off" readonly="@(Model.Mevcut?.Yayinda == true)"></span>
+                </label>
+                @if (Hata("Form.Kod") is { } hk) {<p class="o-hata">@hk</p>}
+                <div class="v-form-iki">
+                    <label>Adınız soyadınız<input name="Form.MusteriAdi" value="@f.MusteriAdi" maxlength="80" required autocomplete="name"></label>
+                    <label>Telefon <small>(link ve bilgilendirme için)</small><input name="Form.MusteriTelefon" value="@f.MusteriTelefon" type="tel" inputmode="tel" maxlength="30" required autocomplete="tel" placeholder="05xx xxx xx xx"></label>
+                </div>
+                @if ((Hata("Form.MusteriAdi") ?? Hata("Form.MusteriTelefon")) is { } hm) {<p class="o-hata">@hm</p>}
+                <label class="o-kutu o-onay">
+                    <input type="checkbox" name="Form.Onay" value="true" checked="@f.Onay" required>
+                    <span>Bilgilerimin siparişimi hazırlamak için işlenmesini kabul ediyorum@if (Model.KvkkLinki is not null) {<text> (<a href="@Model.KvkkLinki" target="_blank" rel="noopener">aydınlatma metni</a>)</text>}@if (Model.SozlesmeLinki is not null) {<text> ve <a href="@Model.SozlesmeLinki" target="_blank" rel="noopener">mesafeli satış sözleşmesini</a> okudum</text>}.</span>
+                </label>
+                @if (Hata("Form.Onay") is { } ho) {<p class="o-hata">@ho</p>}
+                <div class="o-ozet">
+                    <div><small>Tutar</small><b data-o-secili-fiyat>@Fiyat(secili?.Fiyat)</b></div>
+                    <p>@(duzenleme ? "Değişiklikler kaydedilince sipariş sayfanız güncellenir." : "Sonraki adımda havale/EFT bilgilerini göreceksiniz. Ödemeniz onaylanınca davetiyeniz yayına alınır ve linkiniz sipariş sayfanızda görünür.")</p>
+                </div>
+                <div class="v-form-tuzak" aria-hidden="true"><label>Web sitesi<input name="Site" tabindex="-1" autocomplete="off"></label></div>
+                <button type="submit" class="v-dugme v-dugme-altin">@(duzenleme ? "Değişiklikleri kaydet" : "Siparişi oluştur")</button>
+                @if (duzenleme) {<a class="o-bag o-geri" href="@SelfServis.SiparisLinki(Model.Mevcut!)">← Sipariş sayfasına dön</a>}
+            </fieldset>
+        </form>
+
+        <aside class="o-onizleme" data-o-onizleme aria-label="Canlı önizleme">
+            <div class="o-onizleme-ust">
+                <b>Canlı önizleme</b>
+                <button type="button" class="o-bag" data-o-acilis>Açılışı izle</button>
+                <button type="button" class="o-kapat" data-o-kapat aria-label="Önizlemeyi kapat">×</button>
+            </div>
+            <div class="v-telefon">
+                <span class="v-centik" aria-hidden="true"></span>
+                <div class="v-ekran basladi"><iframe name="onizleme" data-telefon title="Davetiyenizin önizlemesi"></iframe></div>
+            </div>
+            <p class="o-not" data-o-ornek-not @(string.IsNullOrEmpty(f.KapakYolu) ? null : "hidden")>Örnek fotoğraf gösteriliyor; kendi fotoğrafınızı yükleyin.</p>
+        </aside>
+        <button type="button" class="v-dugme o-onizle-ac" data-o-ac>Önizle</button>
+    </section>
+}
+</main>
+<partial name="_VitrinAlt" model="c" />
+<script src="~/assets/olustur.js" asp-append-version="true"></script>
+</body>
+</html>

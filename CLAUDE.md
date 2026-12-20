@@ -13,6 +13,7 @@ ASP.NET Core 10 Razor Pages, veritabanı yok (App_Data/*.json). Ayrıntı: READM
 - İki düzen: `_DuzenKlasik`, `_DuzenImza` (premium dahil); seçim `_DavetiyeIcerik.cshtml`.
 - Demo verisi `Yardimcilar.Surum` artınca yeniden üretilir; site metni göçleri bayrak dosyasıyla (`SiteDeposu.cs`).
 - Vitrin kart görselleri `wwwroot/demo/k/` (çizimli tasarımlar için `kart-{stil}.*`).
+- Self-servis: `/olustur` (tür → tasarım + bilgiler, canlı önizleme iframe'e POST) → `/siparis/{id}?a=SahipAnahtari` (havale/EFT, "ödemeyi yaptım", yayında olunca link+QR). Ayarlar `Services/SelfServis.cs` → `App_Data/odeme.json` (panel: Ödeme ve sipariş). Panel Davetiyeler'de "Ödendi · yayınla". Fiyat = Site içeriği → Paketler. Müşteri yüklemeleri `m` önekli; sahipsizler 2, ödenmeyen siparişler 7 gün sonra temizlenir.
 - Vitrin sırası `Services/VitrinSirasi.cs` (stil başına sıra no / öne çıkar / gizle; panel: Tasarım paketleri). Varsayılan öne çıkanlar `EnIyiler`; yalnızca farklar `App_Data/vitrin-sirasi.json`.
 
 ## Test (yerel kopya, port 5203)
@@ -20,8 +21,9 @@ ASP.NET Core 10 Razor Pages, veritabanı yok (App_Data/*.json). Ayrıntı: READM
 - `node tara.js` genel tarama · `SIFRE=… node admin-tara.js` panel · `node paket4.js` paket sayıları
 - `SIFRE=… node ek/ek.js` 105 stil + ek etkinlik + yazı değiştir (test davetiye kimliği betikte) · `ek/sifirla.js`
 - `SIFRE=… node vitrin.js` vitrin sırası (sonunda varsayılana döner)
+- `SIFRE=… node selfservis.js` sipariş akışı uçtan uca (test IBAN'ı; sonunda siparişi kapatır)
 - `canli/tara.js`, `canli/kart.js`, `canli/cakis2.js`: `B=` taban adresi (varsayılan canlı site).
 - Çıktının yalnızca özet satırlarını oku (token tasarrufu).
 
 ## Sıradaki işler
-1. Self-servis: tasarım seç → bilgileri gir → canlı önizleme → ödeme → otomatik yayın + link. Şirket yok: önce havale/EFT, panelden tek tıkla "ödendi". "Siz yapın" seçeneği her adımda.
+- (Kullanıcıyla belirlenecek. Self-servis yapıldı: canlıda panelden hesap girilip açılmalı.)

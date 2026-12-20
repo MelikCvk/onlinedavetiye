@@ -20,6 +20,11 @@ public record DavetiyeGorunumu
     public int AlbumYuklenen { get; init; }
     public string? AlbumHata { get; init; }
     public DateTime Simdi { get; init; } = Gorunum.TurkiyeSaati();
+    /// <summary>Müşteri düzenleyicisindeki canlı önizleme: üst şerit yok; <see cref="AcilisAtla"/> ile açılış perdesi atlanır.</summary>
+    public bool Gomulu { get; init; }
+    public bool AcilisAtla { get; init; }
+    /// <summary>Açılış (zarf/perde) gösterilmez, davetiye açık gelir.</summary>
+    public bool AcilisGizli => AcilisAtla || Kaydedildi || Hata is not null || AlbumYuklenen > 0 || AlbumHata is not null;
 }
 
 public class LcvFormu

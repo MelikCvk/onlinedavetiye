@@ -1,6 +1,7 @@
 @page
 @model DavetiyeWeb.Pages.IndexModel
 @inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Ortam
+@inject OdemeDeposu Odeme
 @{
     Layout = null;
     var s = Model.Icerik;
@@ -199,6 +200,7 @@
                             }
                         </div>
                     }
+                    @{ var olusturAcik = Odeme.Oku().Hazir; }
                     <div class="v-kartlar">
                         @foreach (var (k, demo) in Model.Kartlar)
                         {
@@ -213,7 +215,8 @@
                                     </a>
                                     <div class="v-kart-alt">
                                         <div><b>@demo.Duzen</b><small>@k.Ad davetiyesi · @Stiller.PaketAdi(demo.Paket) paketi</small></div>
-                                        @if (!string.IsNullOrWhiteSpace(s.TasarimDugme)) {<a href="@istek" target="@hedef" rel="@rel">@s.TasarimDugme</a>}
+                                        @if (olusturAcik) {<a href="/olustur?tur=@demo.Tur&amp;stil=@demo.Stil">Hemen oluştur</a>}
+                                        else if (!string.IsNullOrWhiteSpace(s.TasarimDugme)) {<a href="@istek" target="@hedef" rel="@rel">@s.TasarimDugme</a>}
                                     </div>
                                 </article>
                         }

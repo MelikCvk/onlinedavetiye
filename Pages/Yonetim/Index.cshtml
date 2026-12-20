@@ -87,6 +87,14 @@
                     {
                         <span class="etiket">Örnek</span>
                     }
+                    @if (d.MusteriOlusturdu)
+                    {
+                        <span class="etiket">Siteden sipariş · @d.SiparisNo</span>
+                        @if (d.OdemeBildirimi is { } ob && !SelfServis.Odendi(d))
+                        {
+                            <span class="etiket etiket-uyari">Ödeme bildirildi · @ob.ToString("d MMM HH:mm", Gorunum.Tr)</span>
+                        }
+                    }
                     @switch (d.OdemeDurumu)
                     {
                         case "odendi": <span class="etiket etiket-canli">@Gorunum.Tl(d.Ucret) · ödendi</span> break;
@@ -103,7 +111,17 @@
                 </div>
             </div>
             <div class="urun-islemler">
-                <a class="d d-kucuk d-ana" asp-page="/Yonetim/Duzenle" asp-route-id="@d.Id">Düzenle</a>
+                @if (d.MusteriOlusturdu && !d.Pasif && !SelfServis.Odendi(d))
+                {
+                    <form method="post" asp-page-handler="Odendi" asp-route-id="@d.Id" data-onay="@Gorunum.Tl(d.Ucret) ödemesi geldi mi? Davetiye yayına alınacak ve linki müşterinin sipariş sayfasında görünecek." style="display:contents">
+                        <button type="submit" class="d d-kucuk d-ana">Ödendi · yayınla</button>
+                    </form>
+                }
+                <a class="d d-kucuk @(d.MusteriOlusturdu && !SelfServis.Odendi(d) ? "d-ikincil" : "d-ana")" asp-page="/Yonetim/Duzenle" asp-route-id="@d.Id">Düzenle</a>
+                @if (d.MusteriOlusturdu)
+                {
+                    <a class="d d-kucuk d-ikincil" href="@SelfServis.SiparisLinki(d)" target="_blank" rel="noopener" title="Müşterinin sipariş sayfası (linki müşteriyle paylaşabilirsiniz)">Sipariş sayfası</a>
+                }
                 <a class="d d-kucuk d-ikincil" asp-page="/Yonetim/Yanitlar" asp-route-id="@d.Id">Yanıtlar</a>
                 <a class="d d-kucuk d-ikincil" asp-page="/Yonetim/Onizle" asp-route-id="@d.Id" target="_blank">Önizle</a>
                 @if (d.Yayinda)

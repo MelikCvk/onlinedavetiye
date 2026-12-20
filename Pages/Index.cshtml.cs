@@ -7,7 +7,7 @@ namespace DavetiyeWeb.Pages;
 /// <summary>Tanıtım sayfası: tüm içerik yönetim panelindeki "Site içeriği" sayfasından gelir.</summary>
 public class IndexModel(DavetiyeDeposu depo, SiteDeposu site, SayfaDeposu sayfalar, TasarimPaketDeposu paketler, VitrinSirasiDeposu vitrin) : PageModel
 {
-    public record DemoKart(string Kod, string Duzen, string Isimler, string? Kapak, string Stil, string Paket);
+    public record DemoKart(string Kod, string Duzen, string Isimler, string? Kapak, string Stil, string Paket, string Tur = "dugun");
     public record Kategori(string Id, string Ad, List<DemoKart> Demolar);
     /// <summary>Vitrindeki kart, panelde verilen sırayla (filtreler bu sırayı korur).</summary>
     public record Kart(Kategori K, DemoKart D);
@@ -49,7 +49,7 @@ public class IndexModel(DavetiyeDeposu depo, SiteDeposu site, SayfaDeposu sayfal
                 var duzen = (Stiller.Liste.FirstOrDefault(s => s.Kod == d.Stil).Ad ?? "Klasik").Replace("İmza · ", "").Replace("Premium · ", "");
                 var parantez = duzen.IndexOf(" (", StringComparison.Ordinal);
                 if (parantez > 0) duzen = duzen[..parantez];
-                liste.Add(new(d.Kod, duzen, d.Isimler, Gorunum.GuvenliYol(d.KapakYolu) ? d.KapakYolu : null, d.Stil, paketler.Paket(d.Stil)));
+                liste.Add(new(d.Kod, duzen, d.Isimler, Gorunum.GuvenliYol(d.KapakYolu) ? d.KapakYolu : null, d.Stil, paketler.Paket(d.Stil), d.Tur));
             }
             if (liste.Count == 0) continue;
             var id = Gorunum.KisaKod(k.Ad);

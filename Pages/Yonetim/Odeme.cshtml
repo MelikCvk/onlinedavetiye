@@ -1,0 +1,50 @@
+@page "/yonetim/odeme"
+@model DavetiyeWeb.Pages.Yonetim.OdemeModel
+@{
+    ViewData["Title"] = "Ödeme ve sipariş";
+    ViewData["Aciklama"] = "Müşteri siteden tasarımı seçer, bilgilerini girer ve canlı önizlemeyle davetiyesini oluşturur; havale/EFT yapar. Siz Davetiyeler'de “Ödendi · yayınla”ya basınca davetiye yayına alınır ve linki müşterinin sipariş sayfasında görünür.";
+    var hata = ViewData.ModelState[""]?.Errors;
+}
+@section UstDugmeler {
+    <a href="/olustur" target="_blank" rel="noopener" class="d d-ikincil">Sipariş sayfasını aç</a>
+}
+
+@if (hata is { Count: > 0 })
+{
+    <div class="uyari uyari-hata" role="alert">@string.Join(" ", hata.Select(e => e.ErrorMessage))</div>
+}
+
+<form method="post" class="form form-dar">
+    <section class="panel">
+        <h2>Siteden sipariş</h2>
+        <label class="secim"><input asp-for="SelfServisAcik" type="checkbox"> Müşteriler davetiyesini siteden kendisi oluşturup sipariş verebilsin</label>
+        <p class="ipucu">Açıkken tasarım kartlarındaki ve üst menüdeki düğme “Hemen oluştur” olur. Her adımda “Biz hazırlayalım” seçeneği de görünür. @(Model.BekleyenSiparis > 0 ? $"Şu an ödemesi onaylanmamış {Model.BekleyenSiparis} sipariş var." : "")</p>
+        <p class="ipucu">Fiyatlar Site içeriği → Paketler'den alınır:
+            @foreach (var (p, f) in Model.Fiyatlar)
+            {
+                <span class="etiket @(f is null ? "etiket-uyari" : null)">@Stiller.PaketAdi(p): @(f is { } t ? Gorunum.Tl(t) : "fiyat yok")</span>
+            }
+            <br>Fiyatı olmayan paketin tasarımları sipariş edilemez; müşteri size yazmaya yönlendirilir.
+        </p>
+    </section>
+
+    <section class="panel">
+        <h2>Havale / EFT hesapları</h2>
+        <p class="panel-alt">Sipariş sayfasında tutar ve sipariş numarasıyla birlikte gösterilir. Boş bıraktığınız satırlar görünmez.</p>
+        @for (var i = 0; i < Model.Hesaplar.Count; i++)
+        {
+            <fieldset class="alan" style="border:0;padding:0;margin:0 0 14px">
+                <legend style="font-weight:600;margin-bottom:6px">@(i + 1). hesap</legend>
+                <input name="Hesaplar[@i].Banka" value="@Model.Hesaplar[i].Banka" maxlength="60" placeholder="Banka adı" aria-label="Banka adı" style="margin-bottom:6px">
+                <input name="Hesaplar[@i].AliciAdi" value="@Model.Hesaplar[i].AliciAdi" maxlength="80" placeholder="Alıcı adı soyadı" aria-label="Alıcı adı" style="margin-bottom:6px">
+                <input name="Hesaplar[@i].Iban" value="@Model.Hesaplar[i].Iban" maxlength="34" placeholder="TR00 0000 0000 0000 0000 0000 00" aria-label="IBAN" autocomplete="off">
+            </fieldset>
+        }
+        <div class="alan">
+            <label for="Not">Ödeme sayfası notu</label>
+            <textarea asp-for="Not" rows="3" maxlength="500"></textarea>
+        </div>
+        <label class="secim"><input asp-for="DekontWhatsApp" type="checkbox"> “Dekontu WhatsApp'tan gönder” düğmesi görünsün @(Model.WhatsAppVar ? "" : "(sitede WhatsApp numarası yok)")</label>
+    </section>
+    <div class="kaydet-cubugu"><button type="submit" class="d d-ana">Kaydet</button></div>
+</form>
