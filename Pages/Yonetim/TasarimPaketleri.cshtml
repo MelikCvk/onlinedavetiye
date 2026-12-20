@@ -1,8 +1,8 @@
 @page "/yonetim/tasarim-paketleri"
 @model DavetiyeWeb.Pages.Yonetim.TasarimPaketleriModel
 @{
-    ViewData["Title"] = "Tasarım paketleri";
-    ViewData["Aciklama"] = "Her tasarımın ana sayfada hangi pakette görüneceğini seçin. Rozetler, paket filtresi ve Premium vitrini buna göre değişir. Paket fiyat ve yazıları Site içeriği → Paketler'den düzenlenir.";
+    ViewData["Title"] = "Tasarım paketleri ve vitrin";
+    ViewData["Aciklama"] = "Her tasarımın ana sayfada hangi pakette ve kaçıncı sırada görüneceğini seçin. Önce “Öne çıkar” işaretliler, sonra sıra numarası verilenler (küçük numara önce), sonra diğerleri gelir; “Gizle” vitrinden kaldırır, link çalışmaya devam eder. Paket fiyat ve yazıları Site içeriği → Paketler'den düzenlenir.";
     var sayilar = Model.Satirlar.GroupBy(s => s.Paket).ToDictionary(g => g.Key, g => g.Count());
 }
 @section UstDugmeler {
@@ -15,17 +15,30 @@
         {
             <span class="tp-say" data-tp-say="@p"><b>@sayilar.GetValueOrDefault(p)</b> @Stiller.PaketAdi(p)</span>
         }
+        <span class="tp-say"><b>@Model.Satirlar.Count(s => s.Vitrin.One && !s.Vitrin.Gizli)</b> öne çıkan</span>
+        <span class="tp-say"><b>@Model.Satirlar.Count(s => s.Vitrin.Gizli)</b> gizli</span>
         <input type="search" class="tp-ara" placeholder="Tasarım ara…" aria-label="Tasarım ara" data-tp-ara>
     </div>
 
     <ul class="tp-liste">
         @foreach (var s in Model.Satirlar)
         {
-            <li class="tp-satir" data-tp-ad="@s.Ad.ToLower(Gorunum.Tr) @s.Kod">
+            <li class="tp-satir@(s.Vitrin.Gizli ? " tp-gizli" : "")" data-tp-ad="@s.Ad.ToLower(Gorunum.Tr) @s.Kod">
                 <div class="tp-bilgi">
                     <b>@s.Ad @if (s.Paket != s.Varsayilan) {<span class="etiket tp-degisti">Taşındı</span>}</b>
                     <small>@s.Aciklama</small>
-                    @if (s.Ornek is not null) {<a href="/@s.Ornek" target="_blank" rel="noopener">Örneği aç ↗</a>}
+                    <span class="tp-alt">
+                        @if (s.Ornek is not null) {<a href="/@s.Ornek" target="_blank" rel="noopener">Örneği aç ↗</a>}
+                        <span title="Örneğin açılma sayısı (aynı cihazdan 12 saatte bir, botlar hariç)">@s.Acilis açılış</span>
+                    </span>
+                </div>
+                <div class="tp-vitrin" role="group" aria-label="@s.Ad vitrin yeri">
+                    <label class="tp-sira" title="Küçük numara önce gelir; boş bırakılırsa otomatik">
+                        <span>Sıra</span>
+                        <input type="number" name="Sira[@s.Kod]" value="@(s.Vitrin.Sira > 0 ? s.Vitrin.Sira.ToString() : null)" min="1" max="999" inputmode="numeric" placeholder="–" aria-label="@s.Ad sıra numarası">
+                    </label>
+                    <label class="tp-kutu"><input type="checkbox" name="One[@s.Kod]" value="1" checked="@s.Vitrin.One"><span>Öne çıkar</span></label>
+                    <label class="tp-kutu tp-gizle"><input type="checkbox" name="Gizli[@s.Kod]" value="1" checked="@s.Vitrin.Gizli"><span>Gizle</span></label>
                 </div>
                 <div class="tp-secim" role="radiogroup" aria-label="@s.Ad paketi">
                     @foreach (var p in TasarimPaketDeposu.Paketler)
@@ -44,7 +57,12 @@
         <button type="submit" class="d d-ana">Kaydet</button>
     </div>
 </form>
-<form method="post" asp-page-handler="Sifirla" data-onay="Tüm tasarımlar varsayılan paketlerine dönsün mü?" style="margin-top:10px">
-    <button type="submit" class="d d-ikincil d-kucuk">Varsayılana döndür</button>
-</form>
-<p class="ipucu" style="margin-top:14px">Not: Paket değiştirmek tasarımın görünümünü değiştirmez; yalnızca ana sayfada hangi pakette listelendiğini belirler. Premium paketin özellik yazısındaki tasarım sayısını Site içeriği → Paketler'den güncellemeyi unutmayın.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+    <form method="post" asp-page-handler="Sifirla" data-onay="Tüm tasarımlar varsayılan paketlerine dönsün mü?">
+        <button type="submit" class="d d-ikincil d-kucuk">Paketleri varsayılana döndür</button>
+    </form>
+    <form method="post" asp-page-handler="VitrinSifirla" data-onay="Vitrin sırası varsayılana dönsün mü? Verdiğiniz sıra numaraları, öne çıkarma ve gizleme seçimleri silinir.">
+        <button type="submit" class="d d-ikincil d-kucuk">Vitrin sırasını varsayılana döndür</button>
+    </form>
+</div>
+<p class="ipucu" style="margin-top:14px">Not: Paket değiştirmek tasarımın görünümünü değiştirmez; yalnızca ana sayfada hangi pakette listelendiğini belirler. Premium paketin özellik yazısındaki tasarım sayısını Site içeriği → Paketler'den güncellemeyi unutmayın. Aynı tasarım birden çok davet türünde varsa öne çıkarıldığında “Tümü” görünümünde ilk kartı başa gelir, diğerleri hemen ardından.</p>

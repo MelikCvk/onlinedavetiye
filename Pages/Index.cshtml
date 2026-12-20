@@ -200,10 +200,8 @@
                         </div>
                     }
                     <div class="v-kartlar">
-                        @foreach (var k in Model.Kategoriler)
+                        @foreach (var (k, demo) in Model.Kartlar)
                         {
-                            foreach (var demo in k.Demolar)
-                            {
                                 var istek = Model.Iletisim(s.TasarimMesaji.Replace("{tur}", k.Ad.ToLower(Gorunum.Tr)).Replace("{tasarim}", demo.Duzen).Replace("{link}", $"{kok}/{demo.Kod}"));
                                 <article class="v-kart" data-kategori="@k.Id" data-paket="@demo.Paket" data-v>
                                     <a class="v-kart-gorsel" href="/@demo.Kod" aria-label="@demo.Isimler · @demo.Duzen tasarımını aç">
@@ -218,7 +216,6 @@
                                         @if (!string.IsNullOrWhiteSpace(s.TasarimDugme)) {<a href="@istek" target="@hedef" rel="@rel">@s.TasarimDugme</a>}
                                     </div>
                                 </article>
-                            }
                         }
                     </div>
                 </section>
