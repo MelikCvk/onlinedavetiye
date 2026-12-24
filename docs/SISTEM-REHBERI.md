@@ -22,6 +22,8 @@ sonra ilgili bölüme git. Dosya yolları repo köküne göredir.
 12. [Yayın, yedek, geri yükleme](#12-yayın-yedek-geri-yükleme)
 13. [Test betikleri](#13-test-betikleri)
 14. [Yeni bir şey eklerken kontrol listesi](#14-yeni-bir-şey-eklerken-kontrol-listesi)
+15. [Self-servis sipariş (müşteri kendisi yapar)](#15-self-servis-sipariş)
+16. [Vitrin sırası](#16-vitrin-sırası)
 
 ---
 
@@ -50,6 +52,12 @@ sonra ilgili bölüme git. Dosya yolları repo köküne göredir.
 | Talep (bilgi al formu) düşmüyor | `Pages/BilgiAl.cshtml.cs`; `App_Data/talepler.json`; IP başına 10 dk'da 5 talep; Site içeriği → İletişim yöntemi |
 | Paket sayısı / fiyat yanlış | Panel → Site içeriği → Paketler; tasarımın paketi: Panel → **Tasarım paketleri** (`App_Data/tasarim-paketleri.json`) |
 | Google'da görünmüyor | `/robots.txt`, `/sitemap.xml` (`Services/SeoSayfalari.cs`, `Program.cs`); Site içeriği → Google doğrulama kodu |
+| Sitede "Kendin oluştur" görünmüyor | Panel → **Ödeme ve sipariş**: self-servis açık **ve** en az bir IBAN girili olmalı (`App_Data/odeme.json`) |
+| Müşteri sipariş verdi, panelde nerede | Panel → Davetiyeler: sipariş satırı, "Ödendi · yayınla" (`Yonetim/Index` → `OnPostOdendi`) |
+| Sipariş sayfası fiyat göstermiyor | Site içeriği → Paketler'de fiyat yazılı mı (`SelfServis` fiyatı oradan okur) |
+| Canlı önizleme boş | `Pages/Olustur.cshtml.cs` → `OnPostOnizle`; `wwwroot/assets/olustur.js` |
+| Sipariş kayboldu | Ödenmeyen ve "ödedim" denmeyen siparişler 7 gün sonra silinir (`DavetiyeDeposu`) |
+| Vitrinde tasarım sırası / gizli tasarım | Panel → **Tasarım paketleri** (sıra no, öne çıkar, gizle) → `App_Data/vitrin-sirasi.json` |
 | Bakım sayfası görünüyor | `App_Data/bakim.htm` / Panel → **Marka** (`Services/BakimSayfasi.cs`) |
 
 ---
@@ -94,6 +102,8 @@ deploy/app_offline.htm     yayın sırasında gösterilen "güncelleniyor" sayfa
 | `/{kod}/takvim.ics` | Takvime ekle dosyası | `Program.cs` |
 | `/{kod}/qr.png` | Davetiye QR kodu | `Program.cs`, `Services/Qr.cs` |
 | `/{kod}/plan` POST | Masa/oturma planı kaydı (davet sahibi) | `Program.cs`, `Services/PlanDeposu.cs` |
+| `/olustur` | Self-servis: tür → tasarım + bilgiler, canlı önizleme | `Pages/Olustur.cshtml(.cs)`, `wwwroot/assets/olustur.*` |
+| `/siparis/{id}?a=…` | Sipariş durumu, havale bilgisi, "ödemeyi yaptım"; yayında olunca link + QR | `Pages/Siparis.cshtml(.cs)` |
 | `/sayfa/{kod}` | Hakkımızda, KVKK, SEO sayfaları vb. | `Pages/Sayfa.cshtml(.cs)` |
 | `/bilgi-al` | Site içi iletişim formu | `Pages/BilgiAl.cshtml(.cs)` |
 | `/hata?kod=…` | Hata sayfası (404 vb.) | `Pages/Hata.cshtml` |
@@ -109,14 +119,15 @@ stil/betik: `wwwroot/assets/yonetim.css`, `yonetim.js`.
 
 | Panel sayfası | Adres | Ne yapar | İşlemler (POST) | Dosya |
 |---|---|---|---|---|
-| Davetiyeler (ana) | `/yonetim` | Davetiye listesi, **Ödemeler** özeti, süresi dolanlar, genel ayar | `Ayar` | `Yonetim/Index` |
+| Davetiyeler (ana) | `/yonetim` | Davetiye listesi, **Ödemeler** özeti, self-servis siparişler, süresi dolanlar, genel ayar | `Ayar`, `Odendi` | `Yonetim/Index` |
 | Yeni / Düzenle | `/yonetim/duzenle?id=…` (`?sablon=…`, `?talep=…`) | Davetiyenin tüm alanları (bkz. aşağıda bölümler) | kaydet, `Sil`, `YeniAnahtar` | `Yonetim/Duzenle` |
 | Önizle | `/yonetim/onizle?id=…` | Panel içinden davetiye önizleme | — | `Yonetim/Onizle` |
 | Yanıtlar | `/yonetim/yanitlar?id=…` | LCV yanıtları, albüm fotoğrafları; CSV `/yonetim/yanitlar.csv`, ZIP `/yonetim/album.zip` | `Sil`, `FotoSil` | `Yonetim/Yanitlar` |
 | Bilgi iste | `/yonetim/bilgiiste?sablon=…` | Müşteriye "şu bilgileri gönderin" mesajı | — | `Yonetim/BilgiIste` |
 | Şablonlar | `/yonetim/sablonlar` | Hazır şablon listesi, sıralama | `Tasi` | `Yonetim/Sablonlar` |
 | Şablon düzenle | `/yonetim/sablon?id=…` | Şablonun türü, teması, metinleri, bölümleri | kaydet, `MetniUret`, `Sil` | `Yonetim/Sablon` |
-| Tasarım paketleri | `/yonetim/tasarim-paketleri` | Her tasarımın Klasik / İmza / Premium paketi | kaydet, `Sifirla` | `Yonetim/TasarimPaketleri` |
+| Tasarım paketleri | `/yonetim/tasarim-paketleri` | Her tasarımın paketi + **vitrin sırası** (sıra no, öne çıkar, gizle), demo açılış sayısı | kaydet, `Sifirla`, `VitrinSifirla` |
+| Ödeme ve sipariş | `/yonetim/odeme` | Self-servis aç/kapa, banka hesapları (IBAN), sipariş notu, dekont WhatsApp düğmesi | kaydet | `Yonetim/Odeme` | `Yonetim/TasarimPaketleri` |
 | Site içeriği | `/yonetim/site` | Ana sayfanın tüm metin/görselleri (bölümler aşağıda) | kaydet, `Sifirla` | `Yonetim/Site` |
 | Sayfalar | `/yonetim/sayfalar` | Ek sayfalar listesi | `Tasi` | `Yonetim/Sayfalar` |
 | Sayfa düzenle | `/yonetim/sayfa-duzenle/{id}` | Sayfa içeriği | kaydet, `Sil` | `Yonetim/SayfaDuzenle` |
@@ -163,6 +174,8 @@ Veritabanı yerine her "tablo" bir JSON dosyası ya da klasördür. **Yayın bu 
 | `site.json` | Ana sayfa içeriği (`SiteIcerik`) | `Services/SiteDeposu.cs` |
 | `sayfalar.json` | Ek sayfalar (`SiteSayfa`) | `Services/SayfaDeposu.cs` |
 | `talepler.json` | Bilgi al talepleri (`Talep`) | `Services/TalepDeposu.cs` |
+| `odeme.json` | Self-servis ayarı ve banka hesapları | `Services/SelfServis.cs` |
+| `vitrin-sirasi.json` | Yalnızca varsayılandan farklı vitrin sırası ayarları | `Services/VitrinSirasi.cs` |
 | `tasarim-paketleri.json` | Tasarım → paket seçimleri (panelden değiştirilenler) | `Services/TasarimPaketDeposu.cs` |
 | `ayarlar.json` | Genel ayarlar: süre dolunca pasif/sil, marka adı, bakım sayfası metinleri | `Services/AyarDeposu.cs` |
 | `kutuphane.json` + `kutuphane/` | Müzik kütüphanesi listesi + dosyaları | `Services/MuzikKutuphanesi.cs` |
@@ -209,8 +222,11 @@ Kaynak: `Models/Davetiye.cs` → `Davetiye`. Panel formu: `DavetiyeFormu` (aynı
 | | `Ucret`, `Odenen` | Ödeme takibi (panel ana sayfası "Ödemeler") |
 | Erişim | `SahipAnahtari` | Müşteri liste linkinin anahtarı |
 | Süre | `Pasif`, `PasifTarihi` | Süresi dolup pasife alındı mı |
+| Self-servis | `MusteriOlusturdu` | Müşteri siteden kendisi oluşturdu |
+| | `MusteriAdi` | Siparişi veren |
+| | `OdemeBildirimi` | Müşterinin "ödemeyi yaptım" dediği an |
 
-Hesaplanan (kaydedilmeyen) alanlar: `EkEtkinlikVar`, `BitisZamani` (ana ve ek etkinliğin geç olanı).
+Hesaplanan (kaydedilmeyen) alanlar: `EkEtkinlikVar`, `BitisZamani` (ana ve ek etkinliğin geç olanı), `SiparisNo` (Id'nin ilk 6 harfi, havale açıklaması için).
 
 ---
 
@@ -293,6 +309,8 @@ demolar bir kez yeniden oluşturulur (`App_Data/demo-surumu.txt`).
 | `TasarimPaketDeposu.cs` | Tasarım → paket eşlemesi |
 | `AyarDeposu.cs` | Genel ayarlar |
 | `MuzikKutuphanesi.cs` | Müzik kütüphanesi |
+| `SelfServis.cs` | Self-servis ayarları (`odeme.json`), paket fiyatını okuma, sipariş/yükleme IP sınırları |
+| `VitrinSirasi.cs` | Vitrin sırası (varsayılan en iyiler: `EnIyiler`) |
 | `PlanDeposu.cs` | Oturma planları |
 | `Goruntulenme.cs` | Görüntülenme sayacı |
 | `YoneticiDeposu.cs`, `YonetimOturumu.cs` | Yönetici hesabı, giriş, kilitleme |
@@ -317,6 +335,8 @@ demolar bir kez yeniden oluşturulur (`App_Data/demo-surumu.txt`).
 |---|---|---|
 | Süre dolumu: etkinlikten 14 gün sonra pasif, kişisel veriler silinir | Saatte bir + panel açılışında | `Temizlik.cs` |
 | Çöp kutusu temizliği | 30 gün | `DavetiyeDeposu` |
+| Sahipsiz müşteri yüklemeleri (`m` önekli) | 2 gün sonra silinir | `DavetiyeDeposu` |
+| Ödenmemiş self-servis siparişler | 7 gün sonra silinir | `DavetiyeDeposu` |
 | Sıcak tutma | Birkaç dakikada bir (yalnız yayında) | `SicakTutma.cs` |
 | Gece yedeği | Her gece 03:33 (İstanbul), başarısızsa yeniden | `.github/workflows/yedek.yml` |
 
@@ -325,6 +345,8 @@ demolar bir kez yeniden oluşturulur (`App_Data/demo-surumu.txt`).
 | LCV | IP başına saatte 15 |
 | Albüm | tek seferde 20, davetiye başına 300, IP başına saatte 60 |
 | Bilgi al formu | IP başına 10 dk'da 5 |
+| Yeni sipariş | IP başına saatte 6 |
+| Sipariş fotoğraf yükleme | IP başına saatte 40 |
 | Panel girişi | 5 hatalı → 15 dk kilit |
 | Fotoğraf | tarayıcıda 1800 px'e küçültülür; SVG kabul edilmez |
 
@@ -366,6 +388,8 @@ Yayın `App_Data`'ya dokunmaz. Yayın sırasında `deploy/app_offline.htm` kısa
 | `admin-tara.js` (`SIFRE=…`) | Panelin tüm sayfaları, CSV indirme |
 | `paket4.js` | Paket sayıları ve vitrin |
 | `ek/ek.js` (`SIFRE=…`) | 105 stil: ek etkinlik + yazı değiştir; `ek/sifirla.js` test davetiyesini sıfırlar |
+| `vitrin.js` (`SIFRE=…`) | Vitrin sırası; sonunda varsayılana döner |
+| `selfservis.js` (`SIFRE=…`) | Sipariş akışı uçtan uca (test IBAN'ı); sonunda siparişi kapatır |
 | `canli/tara.js` | Canlı sitenin tamamı (`B=` taban adres) |
 | `canli/kart.js` | Vitrinde görselsiz/kırık kart |
 | `canli/cakis2.js` | Müzik düğmesi çakışması (`CIHAZ=`, `FILTRE=`) |
@@ -381,3 +405,31 @@ Yayın `App_Data`'ya dokunmaz. Yayın sırasında `deploy/app_offline.htm` kısa
   demo (`Yardimcilar`) + `Surum` artır + vitrin kart görseli (`wwwroot/demo/k/`).
 - **Ana sayfaya yeni bölüm:** `SiteIcerik` alanı + `SiteVarsayilan` + `Yonetim/Site` formu + `_Vitrin*` görünümü.
 - **Yayından önce:** `dotnet build` (0 uyarı) → `tara.js` → `admin-tara.js` → ilgili özel test.
+
+---
+
+## 15. Self-servis sipariş
+
+Müşteri kendi davetiyesini oluşturur, havale/EFT ile öder, sen onaylayınca yayına girer.
+
+1. **Açma:** Panel → **Ödeme ve sipariş** → self-servis açık + en az bir banka hesabı. Kapalıysa sitede görünmez.
+2. **Müşteri:** `/olustur` → tür seçer → tasarım seçer → bilgileri girer. Sağda **canlı önizleme** (`OnPostOnizle`).
+   Fotoğraflar `OnPostYukle` ile `m` önekli dosya olarak yüklenir. "Kaydet" (`OnPostKaydet`) davetiyeyi
+   **yayında değil** olarak oluşturur (`MusteriOlusturdu = true`).
+3. **Sipariş sayfası:** `/siparis/{id}?a=SahipAnahtari` → fiyat (Site içeriği → Paketler), IBAN'lar, sipariş no (`SiparisNo`),
+   "Ödemeyi yaptım" (`OnPostBildir` → `OdemeBildirimi`), istenirse dekontu WhatsApp'tan gönder.
+4. **Sen:** Panel → Davetiyeler → siparişte **Ödendi · yayınla** (`OnPostOdendi`). Davetiye yayına girer;
+   müşterinin sipariş sayfasında link + QR görünür.
+5. **"Uğraşmak istemiyorum"** seçeneği mevcut iletişim akışına (WhatsApp / bilgi al formu) gider.
+
+Dosyalar: `Pages/Olustur.*`, `Pages/Siparis.*`, `Pages/Yonetim/Odeme.*`, `Services/SelfServis.cs`,
+`wwwroot/assets/olustur.css/js`. Ödeme kartla değil, havale/EFT ile (şirket kurulunca kart ödemesi eklenecek).
+
+## 16. Vitrin sırası
+
+- Ana sayfadaki tasarım sırası: önce **öne çıkanlar**, sonra **sıra no**, sonra diğerleri. **Gizli** olanlar vitrinde çıkmaz
+  (demo adresi yine açılır).
+- Varsayılan en iyi 12 tasarım `Services/VitrinSirasi.cs` → `EnIyiler` dizisinde.
+- Panelden değiştirilenler `App_Data/vitrin-sirasi.json`'a yalnızca **fark** olarak yazılır; "Vitrini sıfırla" dosyayı temizler.
+- Panel → Tasarım paketleri'nde her tasarımın **demo açılış sayısı** görünür: az bakılanlar pasife alma adayıdır.
+
