@@ -1,5 +1,7 @@
 # ÇevikPos Online Davetiye (onlinedavetiye.cevikpos.com)
 
+> **Neyin nerede olduğu, arıza tablosu, veri alanları ve panel sayfaları:** [docs/SISTEM-REHBERI.md](docs/SISTEM-REHBERI.md)
+
 ASP.NET Core 10 (Razor Pages). Ek NuGet paketi ve veritabanı yok; veriler JSON dosyalarında tutulur.
 Yönetici hesabı, oturum ve panel tasarımı ÇevikPos sitesiyle (`Cevikpos` reposu) aynıdır.
 
