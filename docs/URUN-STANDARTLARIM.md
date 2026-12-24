@@ -1,10 +1,12 @@
-# Ürün Standartlarım — Her Yeni Uygulama İçin Yol Haritası
+# ÇevikPos Ürün Standartları — Tüm Uygulamalar İçin Ortak Kurallar
 
 > **Nasıl kullanılır:** Yeni bir uygulama yaptırırken (yapay zekâ ya da yazılımcı) bu dosyayı ilk mesajda ver ve şunu yaz:
 > *"Bu dosyadaki standartlara göre çalış. Teslimden önce Bölüm 10'daki kontrol listesini tek tek uygula ve sonucunu tablo hâlinde ver."*
 > Böylece "şunu da kontrol et, bunu da unutma" diye tek tek yazmana gerek kalmaz.
 >
-> Bu dosya ÇevikPos ailesinde (ÇevikPos, QR Menü, İade Takip, Online Davetiye) birlikte yaşadıklarımızdan çıkarıldı.
+> Bu dosya ÇevikPos ailesinde (ÇevikPos, QR Menü, İade Takip, Online Davetiye) yaşananlardan çıkarıldı ve **her yeni uygulama**
+> (ör. Firma Radar) için geçerlidir. Örnekler davetiyeden verilmiş olabilir. Kural, uygulamanın kendi karşılığına uyarlanır
+> (ör. "tasarım" → "rapor/ekran", "etkinlik bitişi" → "abonelik bitişi").
 
 ---
 
@@ -49,6 +51,20 @@
   - Telefona eklenince logo çıkar.
   - WhatsApp/sosyal medyada paylaşılınca doğru görsel ve başlık çıkar.
   - Ürün kendi adıyla görünür, altında "ÇevikPos tarafından geliştirildi" bilgisi yer alır.
+
+## 3a. Marka tutarlılığı (tüm uygulamalarda aynı)
+
+- **Logo tek yerden yönetilir:** panelden bir kez yüklenir ve **her yerde aynı** görünür:
+  - site üst menüsü, alt bilgi
+  - yönetim paneli ve müşteri paneli
+  - giriş, şifre sıfırlama, hata sayfaları
+  - **bakım / güncelleme ekranı**
+  - tarayıcı simgesi (favicon) ve telefona ekleme simgesi
+  - paylaşım görseli (WhatsApp/sosyal medya), e-posta, PDF/rapor çıktıları
+- **Marka adı, renkler ve yazı tipi panelden değişir.** Değişiklik her ekrana yansır. Kodda gömülü eski logo/renk kalmaz.
+- **Güncelleme/bakım ekranı** ürüne özgü olur: logo, ürün adı ve mesaj panelden düzenlenir, yayın sırasında otomatik görünür.
+- Ürün kendi adıyla görünür, altında **"ÇevikPos tarafından geliştirildi"** imzası yer alır. Tüm ürünlerde aynı imza dili kullanılır.
+- Teslimden önce logo tüm bu yerlerde tek tek kontrol edilir.
 
 ## 4. Yönetim paneli standardı
 
@@ -151,7 +167,7 @@ Yayından önce hepsi tek tek yapılır ve sonuç tablo hâlinde verilir:
 - [ ] Üst üste binen yazı/düğme yok, sabit öğeler bir şeyi kapatmıyor
 - [ ] Kırık ya da boş görsel yok, kapaklar düzgün kırpılmış ve birbirine benzemiyor
 - [ ] Yan sayfalar ana siteyle aynı tasarım dilinde
-- [ ] Logo, simge ve paylaşım görseli doğru
+- [ ] Logo panelden değişince her yerde değişiyor: site, panel, giriş/şifre sıfırlama, bakım/güncelleme ekranı, favicon, paylaşım görseli
 
 **Panel**
 - [ ] Tüm panel sayfaları açılıyor ve mobilde kullanışlı
@@ -184,7 +200,7 @@ Yayından önce hepsi tek tek yapılır ve sonuç tablo hâlinde verilir:
 
 ```
 Yeni bir uygulama yapacağız: [ürün adı / ne işe yarar / hedef müşteri].
-Ekteki URUN-STANDARTLARIM.md dosyasındaki tüm kurallara uy.
+docs/URUN-STANDARTLARIM.md dosyasındaki tüm kurallara uy (dosya ekte; repoya da koy ve CLAUDE.md'de buna atıf yap).
 1) Önce bana kısa bir plan ver: sayfalar, panel, veri yapısı, satış akışı, öncelik sırası.
 2) Tasarımları yayına almadan önce görsel olarak göster.
 3) Her teslimde Bölüm 10'daki kontrol listesini uygula ve sonucunu tablo hâlinde ver.
