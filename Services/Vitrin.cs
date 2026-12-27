@@ -205,7 +205,7 @@ public static class Seo
 
     public static string Robots(string kok) =>
         "# Davetiyelerde kişisel bilgi var: yalnızca tanıtım sayfaları taranır\n" +
-        "User-agent: *\nAllow: /$\nAllow: /sayfa/\nAllow: /bilgi-al\nAllow: /tasarim/\nAllow: /tasarimlar$\nAllow: /davetiye-sozleri\nAllow: /assets/\nAllow: /fonts/\nAllow: /img/\nAllow: /favicon.svg\nAllow: /site-ikonu\nDisallow: /\n\n" +
+        "User-agent: *\nAllow: /$\nAllow: /sayfa/\nAllow: /bilgi-al\nAllow: /tasarim/\nAllow: /tasarimlar$\nAllow: /davetiye-sozleri\nAllow: /assets/\nAllow: /fonts/\nAllow: /img/\nAllow: /favicon.svg\nAllow: /sitemap.xml\nAllow: /demo/\nAllow: /site.webmanifest\nAllow: /site-ikonu\nDisallow: /\n\n" +
         $"Sitemap: {kok}/sitemap.xml\n";
 
     public static string SiteHaritasi(string kok, DateTime siteGuncelleme, IEnumerable<SiteSayfa> sayfalar, IEnumerable<string>? tasarimlar = null)
