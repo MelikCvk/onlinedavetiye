@@ -47,6 +47,7 @@ builder.Services.AddSingleton<TasarimPaketDeposu>();
 builder.Services.AddSingleton<VitrinSirasiDeposu>();
 builder.Services.AddSingleton<OdemeDeposu>();
 builder.Services.AddSingleton<KuponDeposu>();
+builder.Services.AddSingleton<TasarimKatalogu>();
 builder.Services.AddSingleton<SiparisSiniri>();
 builder.Services.AddSingleton<YuklemeSiniri>();
 builder.Services.AddSingleton<DosyaYukleyici>();
@@ -294,8 +295,8 @@ app.MapGet("/yonetim/album.zip", (string? id, DavetiyeDeposu depo) =>
 // Davetiyelerde kişisel bilgi (isim, adres) var: arama motorları yalnızca tanıtım sayfalarını görsün
 static string Kok(HttpRequest r) => $"{r.Scheme}://{r.Host.ToUriComponent()}";
 app.MapGet("/robots.txt", (HttpRequest r) => Results.Text(Seo.Robots(Kok(r)), "text/plain; charset=utf-8"));
-app.MapGet("/sitemap.xml", (HttpRequest r, SiteDeposu site, SayfaDeposu sayfalar) =>
-    Results.Text(Seo.SiteHaritasi(Kok(r), site.SonGuncelleme, sayfalar.Yayinda()), "application/xml; charset=utf-8"));
+app.MapGet("/sitemap.xml", (HttpRequest r, SiteDeposu site, SayfaDeposu sayfalar, TasarimKatalogu katalog) =>
+    Results.Text(Seo.SiteHaritasi(Kok(r), site.SonGuncelleme, sayfalar.Yayinda(), katalog.Liste().Select(t => t.Slug)), "application/xml; charset=utf-8"));
 
 app.Run();
 

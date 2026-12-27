@@ -1,4 +1,5 @@
 @model VitrinSayfaGorunum
+@inject TasarimKatalogu Katalog
 @{
     var c = Model.Cerceve; var s = c.S; var p = Model.Sayfa;
     var kok = $"{Context.Request.Scheme}://{Context.Request.Host.ToUriComponent()}";
@@ -48,6 +49,15 @@
     {
         <section class="v-bolum v-sayfa-govde">
             <div class="v-metin" data-v>@Vitrin.Bicimle(Vitrin.YerTutucular(s, p.Icerik, p.Guncelleme))</div>
+        </section>
+    }
+
+    @if (!Model.Onizleme && p.Kod.StartsWith("online-", StringComparison.Ordinal) && Katalog.Liste().Where(x => x.SeoSayfa == p.Kod).ToList() is { Count: > 0 } turTasarimlari)
+    {
+        <section class="v-bolum v-bolum-krem">
+            <div class="v-bolum-baslik"><h2>@duz tasarımları</h2><p>@turTasarimlari.Count tasarım · canlı demosunu açıp inceleyin</p></div>
+            <div class="v-kartlar">@foreach (var t in turTasarimlari) {<partial name="_TasarimKarti" model="t" />}</div>
+            <div class="v-dugmeler"><a class="v-dugme v-dugme-cizgi" href="/tasarimlar">Tüm tasarımlar</a></div>
         </section>
     }
 

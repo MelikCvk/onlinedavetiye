@@ -15,6 +15,7 @@ ASP.NET Core 10 Razor Pages, veritabanı yok (App_Data/*.json). Ayrıntı: READM
 - Vitrin kart görselleri `wwwroot/demo/k/` (çizimli tasarımlar için `kart-{stil}.*`).
 - Self-servis: `/olustur` (tür → tasarım + bilgiler, canlı önizleme iframe'e POST) → `/siparis/{id}?a=SahipAnahtari` (havale/EFT, "ödemeyi yaptım", yayında olunca link+QR). Ayarlar `Services/SelfServis.cs` → `App_Data/odeme.json` (panel: Ödeme ve sipariş). Panel Davetiyeler'de "Ödendi · yayınla". Fiyat = Site içeriği → Paketler. Müşteri yüklemeleri `m` önekli; sahipsizler 2, ödenmeyen siparişler 7 gün sonra temizlenir.
 - İndirim kodları `Services/Kupon.cs` → `App_Data/kuponlar.json` (panel: İndirim kodları, `/yonetim/indirim-kodlari`). Duyuru şeridi `_VitrinUst`; sipariş sayfasında uygulanır; `Ucret` indirimli, `IndirimTutari` düşülen. Test: `araclar/test/kupon.js`.
+- SEO tasarım sayfaları `/tasarim/{slug}` + `/tasarimlar` (`Services/TasarimKatalogu.cs`, `Pages/Tasarim*.cshtml`); sitemap/robots `Services/Vitrin.cs` → `Seo`.
 - Vitrin sırası `Services/VitrinSirasi.cs` (stil başına sıra no / öne çıkar / gizle; panel: Tasarım paketleri). Varsayılan öne çıkanlar `EnIyiler`; yalnızca farklar `App_Data/vitrin-sirasi.json`.
 
 ## Test (yerel kopya, port 5203)

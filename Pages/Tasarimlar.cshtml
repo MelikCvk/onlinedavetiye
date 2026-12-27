@@ -1,0 +1,51 @@
+@page "/tasarimlar"
+@model DavetiyeWeb.Pages.TasarimlarModel
+@{
+    Layout = null;
+    var c = Model.Cerceve; var s = c.S;
+    var kok = $"{Request.Scheme}://{Request.Host.ToUriComponent()}";
+    var h1 = "Online Davetiye Tasarımları";
+    var baslik = string.IsNullOrWhiteSpace(s.SiteAdi) ? h1 : $"{h1} | {s.SiteAdi}";
+    var aciklama = $"Düğün, nişan, kına, sünnet, doğum günü, bebek, mezuniyet, asker uğurlama ve açılış için {Model.Toplam} müzikli, animasyonlu online davetiye tasarımı. Canlı demoları inceleyin.";
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>@baslik</title>
+    <meta name="description" content="@aciklama">
+    <meta property="og:title" content="@baslik">
+    <meta property="og:description" content="@aciklama">
+    <meta property="og:image" content="@(kok + (s.PaylasimGorseli ?? "/img/paylasim-site.jpg"))">
+    <meta name="twitter:card" content="summary_large_image">
+    <partial name="_VitrinBas" model="c" />
+    @Seo.JsonLd(Seo.Iz(kok, "Tasarımlar", "/tasarimlar"))
+</head>
+<body class="vitrin v-altsayfa v-tasarim-sayfa">
+<partial name="_VitrinUst" model="c" />
+<main>
+    <section class="v-sayfa-hero">
+        <div class="v-hero-zemin" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="v-sayfa-hero-metin">
+            <p class="v-etiket">@Model.Toplam tasarım · @Model.Gruplar.Count kategori</p>
+            <h1>Online davetiye <em>tasarımları</em></h1>
+            <p class="v-hero-alt">Her tasarımın canlı demosunu açıp telefonunuzda nasıl görüneceğini hemen görebilirsiniz.</p>
+            <nav class="v-tasarim-gezinti">@foreach (var g in Model.Gruplar) {<a href="#@Gorunum.KisaKod(g.Key)">@g.Key</a>}</nav>
+        </div>
+    </section>
+    @foreach (var g in Model.Gruplar)
+    {
+        var seo = g.First().SeoSayfa;
+        <section class="v-bolum" id="@Gorunum.KisaKod(g.Key)">
+            <div class="v-bolum-baslik">
+                <h2>Online @g.Key.ToLower(Gorunum.Tr) davetiyesi</h2>
+                @if (seo is not null) {<p><a href="/sayfa/@seo">@g.Key davetiyeleri hakkında her şey →</a></p>}
+            </div>
+            <div class="v-kartlar">@foreach (var t in g) {<partial name="_TasarimKarti" model="t" />}</div>
+        </section>
+    }
+</main>
+<partial name="_VitrinAlt" model="c" />
+</body>
+</html>

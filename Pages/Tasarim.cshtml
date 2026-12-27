@@ -1,0 +1,110 @@
+@page "/tasarim/{slug}"
+@model DavetiyeWeb.Pages.TasarimModel
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Ortam
+@{
+    Layout = null;
+    var t = Model.T; var c = Model.Cerceve; var s = c.S;
+    var kok = $"{Request.Scheme}://{Request.Host.ToUriComponent()}";
+    var adres = $"{kok}/tasarim/{t.Slug}";
+    var anahtarKucuk = t.Anahtar.ToLower(Gorunum.Tr);
+    var h1 = $"{t.Duzen} Online {t.Anahtar}";
+    var baslik = string.IsNullOrWhiteSpace(s.SiteAdi) ? h1 : $"{h1} | {s.SiteAdi}";
+    var fiyatYazi = Model.Fiyat is { } f ? "₺" + f.ToString("N0", Gorunum.Tr) : null;
+    var aciklama = $"{t.Duzen}: {t.Aciklama}. Müzikli, animasyonlu online {anahtarKucuk}; WhatsApp'tan paylaşın, katılım yanıtlarını toplayın."
+        + (fiyatYazi is null ? "" : $" {Stiller.PaketAdi(t.Paket)} paketi {fiyatYazi}.");
+    var foto = KartGorseli.Yol(Ortam.WebRootFileProvider, t.Kapak, t.Stil);
+    var gorsel = kok + (foto ?? s.PaylasimGorseli ?? "/img/paylasim-site.jpg");
+    var istek = Vitrin.Iletisim(s, s.TasarimMesaji.Replace("{tur}", t.Kategori.ToLower(Gorunum.Tr)).Replace("{tasarim}", t.Duzen).Replace("{link}", $"{kok}/{t.DemoKod}"));
+    var disLink = istek.StartsWith("http");
+    var iz = new List<object> { new Dictionary<string, object?> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "Ana sayfa", ["item"] = kok + "/" } };
+    if (t.SeoSayfa is not null) iz.Add(new Dictionary<string, object?> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = Model.SeoBaslik ?? t.Kategori, ["item"] = $"{kok}/sayfa/{t.SeoSayfa}" });
+    else iz.Add(new Dictionary<string, object?> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = "Tasarımlar", ["item"] = kok + "/tasarimlar" });
+    iz.Add(new Dictionary<string, object?> { ["@type"] = "ListItem", ["position"] = 3, ["name"] = t.Duzen, ["item"] = adres });
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>@baslik</title>
+    <meta name="description" content="@aciklama">
+    <meta property="og:title" content="@baslik">
+    <meta property="og:description" content="@aciklama">
+    <meta property="og:image" content="@gorsel">
+    <meta name="twitter:card" content="summary_large_image">
+    <partial name="_VitrinBas" model="c" />
+    @Seo.JsonLd(new Dictionary<string, object?> { ["@context"] = "https://schema.org", ["@type"] = "BreadcrumbList", ["itemListElement"] = iz })
+    @if (Model.Fiyat is { } fiyat)
+    {
+        @Seo.JsonLd(new Dictionary<string, object?>
+        {
+            ["@context"] = "https://schema.org", ["@type"] = "Product", ["name"] = h1, ["description"] = aciklama, ["image"] = gorsel,
+            ["category"] = "Online davetiye", ["brand"] = new Dictionary<string, object?> { ["@type"] = "Brand", ["name"] = string.IsNullOrWhiteSpace(s.SiteAdi) ? "Online Davetiye" : s.SiteAdi },
+            ["offers"] = new Dictionary<string, object?>
+            {
+                ["@type"] = "Offer", ["price"] = fiyat.ToString("0", System.Globalization.CultureInfo.InvariantCulture), ["priceCurrency"] = "TRY",
+                ["availability"] = "https://schema.org/InStock", ["url"] = adres
+            }
+        })
+    }
+</head>
+<body class="vitrin v-altsayfa v-tasarim-sayfa">
+<partial name="_VitrinUst" model="c" />
+
+<main>
+    <nav class="v-iz" aria-label="Sayfa yolu">
+        <a href="/">Ana sayfa</a> ›
+        @if (t.SeoSayfa is not null) {<a href="/sayfa/@t.SeoSayfa">@(Model.SeoBaslik ?? t.Kategori)</a>} else {<a href="/tasarimlar">Tasarımlar</a>} ›
+        <span>@t.Duzen</span>
+    </nav>
+    <section class="v-tasarim-hero">
+        <a class="v-tasarim-gorsel" href="/@t.DemoKod" aria-label="@t.Duzen canlı demosunu aç">
+            @if (foto is not null) {@KartGorseli.Html(Ortam.WebRootFileProvider, foto, $"{t.Duzen} online {anahtarKucuk} tasarımı", "(min-width:900px) 380px, 80vw", false)}
+            <span class="v-kart-oynat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        </a>
+        <div class="v-tasarim-metin">
+            <p class="v-etiket">@t.Kategori · @Stiller.PaketAdi(t.Paket) paketi</p>
+            <h1>@t.Duzen <em>Online @t.Anahtar</em></h1>
+            <p class="v-tasarim-ozet">@t.Aciklama.</p>
+            @if (fiyatYazi is not null) {<p class="v-tasarim-fiyat"><b>@fiyatYazi</b> <small>@Stiller.PaketAdi(t.Paket) paketi · tek seferlik ödeme</small></p>}
+            <div class="v-dugmeler">
+                <a class="v-dugme v-dugme-cizgi" href="/@t.DemoKod">Canlı demoyu izle</a>
+                @if (Model.OlusturAcik) {<a class="v-dugme v-dugme-altin" href="/olustur?tur=@t.Tur&amp;stil=@t.Stil">Bu tasarımla oluştur</a>}
+                else {<a class="v-dugme v-dugme-altin" href="@istek" target="@(disLink ? "_blank" : null)" rel="@(disLink ? "noopener" : null)">Bu tasarımı istiyorum</a>}
+            </div>
+        </div>
+    </section>
+
+    <section class="v-bolum v-tasarim-govde">
+        <div class="v-metin">
+            <h2>@t.Duzen tasarımı hakkında</h2>
+            <p>@t.Duzen, @(Stiller.PaketAdi(t.Paket)) paketindeki online @anahtarKucuk tasarımlarımızdan biri. @t.Aciklama. @TasarimModel.TurMetni(t.Tur)</p>
+            <p>Davetiyeniz size özel bir linkle yayınlanır; WhatsApp, Instagram ya da SMS ile tek dokunuşla paylaşırsınız. Uygulama indirmek gerekmez; misafirleriniz linke dokunduğu anda müzikli davetiyeniz açılır.</p>
+            @if (Model.Ozellikler.Count > 0)
+            {
+                <h2>Bu pakette neler var?</h2>
+                <ul class="v-tasarim-liste">@foreach (var o in Model.Ozellikler) {<li>@o</li>}</ul>
+            }
+            <h2>Nasıl hazırlanır?</h2>
+            <ol class="v-tasarim-liste">
+                <li>Bu tasarımı seçin, isimleri, tarihi ve mekânı girin@(t.Kapak is null ? "" : "; fotoğrafınızı ekleyin").</li>
+                <li>Canlı önizlemede davetiyenizin son halini görün.</li>
+                <li>Ödemenin ardından davetiyeniz kendi linkinizle yayına girer; paylaşmaya başlayın.</li>
+            </ol>
+            @if (t.SeoSayfa is not null) {<p>Diğer seçenekler için <a href="/sayfa/@t.SeoSayfa">tüm online @(t.Kategori.ToLower(Gorunum.Tr)) davetiyesi tasarımlarına</a> göz atın.</p>}
+        </div>
+    </section>
+
+    @if (Model.Benzerler.Count > 0)
+    {
+        <section class="v-bolum v-bolum-krem">
+            <div class="v-bolum-baslik"><h2>Benzer tasarımlar</h2></div>
+            <div class="v-kartlar">@foreach (var b in Model.Benzerler) {<partial name="_TasarimKarti" model="b" />}</div>
+            <div class="v-dugmeler"><a class="v-dugme v-dugme-cizgi" href="/tasarimlar">Tüm tasarımlar</a></div>
+        </section>
+    }
+</main>
+
+<partial name="_VitrinAlt" model="c" />
+</body>
+</html>

@@ -229,7 +229,7 @@ public static class Takvim
 /// </summary>
 public static class OrnekDavetiye
 {
-    public const int Surum = 18;
+    public const int Surum = 19;
 
     /// <summary>Artık sunulmayan tasarımların demo kodları; sürüm güncellemesinde silinir.</summary>
     public static readonly string[] Kaldirilanlar = ["ornek-saray", "ornek-bagevi", "ornek-dagevi", "ornek-teras", "ornek-kinagecesi", "ornek-alay", "ornek-lunapark", "ornek-bulut"];
@@ -443,7 +443,7 @@ public static class OrnekDavetiye
         ege.UstBaslik = "Denize karşı evleniyoruz"; ege.MekanAdi = "Alaçatı Taş Ev Bahçesi"; ege.Adres = "Hacımemiş Mahallesi, Alaçatı, Çeşme / İzmir";
 
         var kis = Temel("ornek-kis", "kis", "altin", "Ada", "Emir");
-        kis.KapakYolu = "/demo/g5.jpg"; kis.Galeri = G(2, 4, 18, 17); kis.MuzikYolu = "/muzik/muzik-kutusu.mp3";
+        kis.KapakYolu = "/demo/s-bohca.jpg"; kis.Galeri = G(2, 4, 18, 17); kis.MuzikYolu = "/muzik/muzik-kutusu.mp3";
         kis.UstBaslik = "Bir kış masalı"; kis.MekanAdi = "Uludağ Dağ Evi"; kis.Adres = "Oteller Bölgesi, Uludağ, Bursa";
 
         var sampanya = Temel("ornek-nisan-sampanya", "sampanya", "gul", "Melis", "Arda");
@@ -533,11 +533,11 @@ public static class OrnekDavetiye
         ferman.HediyeMetni = ""; ferman.Iban = ""; ferman.IbanSahibi = ""; ferman.AlbumAcik = false;
 
         var bohca = Temel("ornek-kina-bohca", "bohca", "bordo", "Beren", "Yiğit");
-        bohca.Tur = "kina"; bohca.UstBaslik = "Kına Gecemize Davetlisiniz"; bohca.KapakYolu = "/demo/s-bohca.jpg"; bohca.Galeri = G(14, 13, 15, 16);
+        bohca.Tur = "kina"; bohca.UstBaslik = "Kına Gecemize Davetlisiniz"; bohca.KapakYolu = "/demo/kina-bohca.jpg"; bohca.Galeri = G(14, 13, 15, 16);
         bohca.MuzikYolu = "/muzik/kina-gecesi.mp3"; bohca.MekanAdi = "Konak Bahçesi"; bohca.Adres = "Kuleli Caddesi, Çengelköy, Üsküdar / İstanbul"; bohca.DavetMetni = kina.DavetMetni; bohca.Program = kina.Program;
 
         var tepsi = Temel("ornek-kina-tepsi", "tepsi", "bordo", "Sena", "Onur");
-        tepsi.Tur = "kina"; tepsi.UstBaslik = "Kınamıza Davetlisiniz"; tepsi.KapakYolu = "/demo/s-tepsi.jpg"; tepsi.Galeri = G(14, 13, 15, 8);
+        tepsi.Tur = "kina"; tepsi.UstBaslik = "Kınamıza Davetlisiniz"; tepsi.KapakYolu = "/demo/kina-tepsi.jpg"; tepsi.Galeri = G(14, 13, 15, 8);
         tepsi.MuzikYolu = "/muzik/kina-gecesi.mp3"; tepsi.MekanAdi = "Avlu Davet"; tepsi.Adres = "Sultanahmet Mahallesi, Fatih / İstanbul"; tepsi.DavetMetni = kina.DavetMetni; tepsi.Program = kina.Program;
 
         var kale = Temel("ornek-sunnet-kale", "kale", "gece", "Mert Efe", "");
@@ -561,7 +561,7 @@ public static class OrnekDavetiye
         piksel.KapanisMetni = "Game over değil, daha yeni başlıyoruz!"; piksel.LcvNotu = parti.LcvNotu;
 
         var hediye = Temel("ornek-dogumgunu-hediye", "hediye", "gul", "Zeynep", "");
-        hediye.Tur = "dogumgunu"; hediye.UstBaslik = "Sürpriz! 30 yaşıma giriyorum"; hediye.KapakYolu = "/demo/s-hediye.jpg"; hediye.Galeri = ["/demo/dogum-g2.jpg", "/demo/dogum-g3.jpg", "/demo/dogum-kapak.jpg"];
+        hediye.Tur = "dogumgunu"; hediye.UstBaslik = "Sürpriz! 30 yaşıma giriyorum"; hediye.KapakYolu = "/demo/dogum-g1.jpg"; hediye.Galeri = ["/demo/dogum-g2.jpg", "/demo/dogum-g3.jpg", "/demo/dogum-kapak.jpg"];
         hediye.MuzikYolu = "/muzik/neseli-kutlama.mp3";
         hediye.DavetMetni = "Bu yıl en güzel hediye, sevdiklerimle bir arada olmak.\n\nYeni yaşımı kutlarken seni de yanımda görmek istiyorum!";
         hediye.AileMetni = ""; hediye.MekanAdi = "Pembe Kapı Bistro"; hediye.Adres = "Akarsu Caddesi, Cihangir, Beyoğlu / İstanbul";
@@ -612,7 +612,7 @@ public static class OrnekDavetiye
         ayna.MuzikYolu = "/muzik/kina-gecesi.mp3"; ayna.MekanAdi = "Yalı Davet Salonu"; ayna.Adres = "Kandilli Mahallesi, Üsküdar / İstanbul"; ayna.DavetMetni = kina.DavetMetni; ayna.Program = kina.Program;
 
         var nar = Temel("ornek-kina-nar", "nar", "bordo", "Aslı", "Kerem");
-        nar.Tur = "kina"; nar.UstBaslik = "Bereketli, bol taneli bir ömre"; nar.KapakYolu = "/demo/s-nar.jpg"; nar.Galeri = G(13, 15, 16, 8);
+        nar.Tur = "kina"; nar.UstBaslik = "Bereketli, bol taneli bir ömre"; nar.KapakYolu = "/demo/kina-nar.jpg"; nar.Galeri = G(13, 15, 16, 8);
         nar.MuzikYolu = "/muzik/kina-gecesi.mp3"; nar.MekanAdi = "Bağ Evi"; nar.Adres = "Urla Bağ Yolu, Urla / İzmir"; nar.DavetMetni = kina.DavetMetni; nar.Program = kina.Program;
 
         var kandil = Temel("ornek-kina-kandil", "kandil", "zeytin", "Nazlı", "Ömer");

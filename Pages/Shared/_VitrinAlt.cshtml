@@ -3,6 +3,7 @@
     var s = Model.S;
     var linkler = s.AltLinkler.Select(l => (l.Ad, Adres: Vitrin.Link(l.Adres, Model.AltSayfa)))
         .Concat(Model.Sayfalar.Where(p => p.AltBilgide).Select(p => (Ad: p.Baslik.Replace("*", ""), Adres: "/sayfa/" + p.Kod)))
+        .Append((Ad: "Tüm tasarımlar", Adres: "/tasarimlar"))
         .GroupBy(x => x.Ad.Trim().ToLowerInvariant()).Select(g => g.Last()).ToList();
 }
 <footer class="v-alt">

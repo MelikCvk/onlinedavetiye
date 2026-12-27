@@ -214,7 +214,7 @@
                                         <span class="v-kart-oynat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
                                     </a>
                                     <div class="v-kart-alt">
-                                        <div><b>@demo.Duzen</b><small>@k.Ad davetiyesi · @Stiller.PaketAdi(demo.Paket) paketi</small></div>
+                                        <div><b><a href="/tasarim/@TasarimKatalogu.Slug(demo.Kod)">@demo.Duzen</a></b><small>@k.Ad davetiyesi · @Stiller.PaketAdi(demo.Paket) paketi</small></div>
                                         @if (olusturAcik) {<a href="/olustur?tur=@demo.Tur&amp;stil=@demo.Stil">Hemen oluştur</a>}
                                         else if (!string.IsNullOrWhiteSpace(s.TasarimDugme)) {<a href="@istek" target="@hedef" rel="@rel">@s.TasarimDugme</a>}
                                     </div>

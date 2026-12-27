@@ -205,16 +205,19 @@ public static class Seo
 
     public static string Robots(string kok) =>
         "# Davetiyelerde kişisel bilgi var: yalnızca tanıtım sayfaları taranır\n" +
-        "User-agent: *\nAllow: /$\nAllow: /sayfa/\nAllow: /bilgi-al\nAllow: /assets/\nAllow: /fonts/\nAllow: /img/\nAllow: /favicon.svg\nAllow: /site-ikonu\nDisallow: /\n\n" +
+        "User-agent: *\nAllow: /$\nAllow: /sayfa/\nAllow: /bilgi-al\nAllow: /tasarim/\nAllow: /tasarimlar$\nAllow: /assets/\nAllow: /fonts/\nAllow: /img/\nAllow: /favicon.svg\nAllow: /site-ikonu\nDisallow: /\n\n" +
         $"Sitemap: {kok}/sitemap.xml\n";
 
-    public static string SiteHaritasi(string kok, DateTime siteGuncelleme, IEnumerable<SiteSayfa> sayfalar)
+    public static string SiteHaritasi(string kok, DateTime siteGuncelleme, IEnumerable<SiteSayfa> sayfalar, IEnumerable<string>? tasarimlar = null)
     {
         var sb = new StringBuilder("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n");
         void Ekle(string yol, DateTime t, string oncelik) =>
             sb.Append($"  <url><loc>{WebUtility.HtmlEncode(kok + yol)}</loc><lastmod>{t:yyyy-MM-dd}</lastmod><priority>{oncelik}</priority></url>\n");
         Ekle("/", siteGuncelleme, "1.0");
         foreach (var p in sayfalar) Ekle("/sayfa/" + p.Kod, p.Guncelleme, p.Kod.StartsWith("online-") ? "0.9" : "0.6");
+        var t = tasarimlar?.ToList() ?? [];
+        if (t.Count > 0) Ekle("/tasarimlar", siteGuncelleme, "0.8");
+        foreach (var slug in t) Ekle("/tasarim/" + slug, siteGuncelleme, "0.7");
         Ekle("/bilgi-al", siteGuncelleme, "0.5");
         return sb.Append("</urlset>\n").ToString();
     }

@@ -33,3 +33,4 @@ Premium demoları pk-* (Unsplash lisansı):
   pk-ucak 1554795833-34d9f2995c37 (unsplash.com/photos/LhXrNC2dn6g)
 video-kapak.mp4: pk-video fotoğrafından ffmpeg ile üretilmiş yavaş kamera hareketi
 Türkiye sınırı (_PremiumKahraman.cshtml): Natural Earth, kamu malı (github.com/datasets/geo-countries)
+kina-nar · kina-tepsi · kina-bohca: kina-kapak fotoğrafından kırpılmış kareler (aynı Unsplash lisansı)

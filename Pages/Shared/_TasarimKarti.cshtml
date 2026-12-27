@@ -1,0 +1,14 @@
+@model TasarimSayfasi
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Ortam
+@{ var foto = KartGorseli.Yol(Ortam.WebRootFileProvider, Model.Kapak, Model.Stil); }
+<article class="v-kart" data-paket="@Model.Paket">
+    <a class="v-kart-gorsel" href="/tasarim/@Model.Slug" aria-label="@Model.Duzen online @Model.Anahtar.ToLower(Gorunum.Tr)">
+        <span class="v-kart-foto" data-stil="@Model.Stil">@if (foto is not null) {@KartGorseli.Html(Ortam.WebRootFileProvider, foto, $"{Model.Duzen} {Model.Anahtar.ToLower(Gorunum.Tr)} örneği", "(min-width:1024px) 280px, (min-width:768px) 30vw, 46vw")}</span>
+        <span class="v-kart-tur">@Model.Kategori</span>
+        <span class="v-kart-paket" data-paket="@Model.Paket">@Stiller.PaketAdi(Model.Paket)</span>
+        <span class="v-kart-isim">@Model.Isimler</span>
+    </a>
+    <div class="v-kart-alt">
+        <div><b><a href="/tasarim/@Model.Slug">@Model.Duzen</a></b><small>@Model.Anahtar · @Stiller.PaketAdi(Model.Paket) paketi</small></div>
+    </div>
+</article>

@@ -34,7 +34,7 @@ const sonraTarih = () => { const t = new Date(Date.now() + 120 * 864e5); return 
   // 3) Vitrin düğmeleri
   await p.goto(B + '/');
   const ust = await p.getAttribute('.v-ust-cagri', 'href');
-  const kartLink = await p.getAttribute('.v-kart-alt a', 'href');
+  const kartLink = await p.getAttribute('.v-kart-alt > a', 'href');
   tamam('vitrin: Hemen oluştur', ust === '/olustur' && /^\/olustur\?tur=\w+&stil=\w+/.test(kartLink), kartLink);
 
   // 4) Tür seçimi → düzenleyici → canlı önizleme

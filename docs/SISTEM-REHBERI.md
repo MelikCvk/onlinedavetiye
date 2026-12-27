@@ -25,6 +25,7 @@ sonra ilgili bölüme git. Dosya yolları repo köküne göredir.
 15. [Self-servis sipariş (müşteri kendisi yapar)](#15-self-servis-sipariş)
 16. [Vitrin sırası](#16-vitrin-sırası)
 17. [İndirim kodları](#17-indirim-kodları)
+18. [SEO: tasarım sayfaları](#18-seo-tasarım-sayfaları)
 
 ---
 
@@ -52,7 +53,8 @@ sonra ilgili bölüme git. Dosya yolları repo köküne göredir.
 | Panel girişi kilitlendi | 5 hatalı deneme → o IP 15 dk kilit. Şifre unutulduysa `/yonetim/sifre-yenile` (kod `App_Data/sifre-yenileme-kodu.txt`) |
 | Talep (bilgi al formu) düşmüyor | `Pages/BilgiAl.cshtml.cs`; `App_Data/talepler.json`; IP başına 10 dk'da 5 talep; Site içeriği → İletişim yöntemi |
 | Paket sayısı / fiyat yanlış | Panel → Site içeriği → Paketler; tasarımın paketi: Panel → **Tasarım paketleri** (`App_Data/tasarim-paketleri.json`) |
-| Google'da görünmüyor | `/robots.txt`, `/sitemap.xml` (`Services/SeoSayfalari.cs`, `Program.cs`); Site içeriği → Google doğrulama kodu |
+| Google'da görünmüyor | `/robots.txt`, `/sitemap.xml` (`Services/Vitrin.cs` → `Seo`, `Program.cs`); Site içeriği → Google doğrulama kodu |
+| Bir tasarım sayfası (`/tasarim/...`) 404 | Demo yayında değil / pasif / vitrinde gizli ya da Site içeriği → Kategoriler'de kodu yok. `Services/TasarimKatalogu.cs` |
 | Sitede "Kendin oluştur" görünmüyor | Panel → **Ödeme ve sipariş**: self-servis açık **ve** en az bir IBAN girili olmalı (`App_Data/odeme.json`) |
 | Müşteri sipariş verdi, panelde nerede | Panel → Davetiyeler: sipariş satırı, "Ödendi · yayınla" (`Yonetim/Index` → `OnPostOdendi`) |
 | Sipariş sayfası fiyat göstermiyor | Site içeriği → Paketler'de fiyat yazılı mı (`SelfServis` fiyatı oradan okur) |
@@ -107,7 +109,9 @@ deploy/app_offline.htm     yayın sırasında gösterilen "güncelleniyor" sayfa
 | `/{kod}/plan` POST | Masa/oturma planı kaydı (davet sahibi) | `Program.cs`, `Services/PlanDeposu.cs` |
 | `/olustur` | Self-servis: tür → tasarım + bilgiler, canlı önizleme | `Pages/Olustur.cshtml(.cs)`, `wwwroot/assets/olustur.*` |
 | `/siparis/{id}?a=…` | Sipariş durumu, havale bilgisi, "ödemeyi yaptım"; yayında olunca link + QR | `Pages/Siparis.cshtml(.cs)` |
-| `/sayfa/{kod}` | Hakkımızda, KVKK, SEO sayfaları vb. | `Pages/Sayfa.cshtml(.cs)` |
+| `/sayfa/{kod}` | Hakkımızda, KVKK, SEO sayfaları vb. (online-… sayfalarında o türün tasarım kartları) | `Pages/Sayfa.cshtml(.cs)`, `_VitrinSayfa` |
+| `/tasarim/{slug}` | Her tasarımın Google'a açık tanıtım sayfası (fiyat, özellikler, benzerler) | `Pages/Tasarim.cshtml(.cs)` |
+| `/tasarimlar` | Tüm tasarımlar, kategori kategori | `Pages/Tasarimlar.cshtml(.cs)` |
 | `/bilgi-al` | Site içi iletişim formu | `Pages/BilgiAl.cshtml(.cs)` |
 | `/hata?kod=…` | Hata sayfası (404 vb.) | `Pages/Hata.cshtml` |
 | `/robots.txt`, `/sitemap.xml` | Google | `Program.cs`, `Services/SeoSayfalari.cs` |
@@ -327,6 +331,7 @@ demolar bir kez yeniden oluşturulur (`App_Data/demo-surumu.txt`).
 | `SicakTutma.cs` | Siteleri birkaç dakikada bir uyandırır (IIS uyku gecikmesine karşı) |
 | `BakimSayfasi.cs` | Bakım sayfası yazıcı |
 | `Vitrin.cs` | Vitrin yardımcıları (WhatsApp linki, metin biçimleme, SEO JSON-LD) |
+| `TasarimKatalogu.cs` | Tasarım sayfalarının listesi (slug, tür, paket, kapak) ve kart görseli yardımcısı |
 | `SeoSayfalari.cs`, `YasalSayfalar.cs` | robots/sitemap, hazır SEO ve KVKK sayfaları |
 | `Yardimcilar.cs` | Tarih, harita, takvim, CSV, örnek davetiyeler, `Gorunum` yardımcıları |
 | `TurkceDogrulama.cs` | Türkçe doğrulama mesajları |
@@ -453,4 +458,14 @@ Dosyalar: `Pages/Olustur.*`, `Pages/Siparis.*`, `Pages/Yonetim/Odeme.*`, `Servic
 - **Sayım:** kullanım, kodu taşıyan siparişlerden sayılır (ödenen + bekleyen). Ödenmeden silinen sipariş hakkı geri verir.
   Kod sonradan durdurulsa ya da silinse bile verilmiş siparişin indirimi korunur.
 - Panel ana sayfasındaki tutarlar indirimli tutardır (`Ucret`).
+
+## 18. SEO: tasarım sayfaları
+
+- Vitrindeki her tasarımın Google'a açık sayfası var: `/tasarim/{slug}` (slug = demo kodu `ornek-` olmadan; ana demo `sinematik-dugun`).
+  Başlık "{Tasarım} Online {Tür} Davetiyesi", açıklama, fiyat, paket özellikleri, "Canlı demoyu izle", "Bu tasarımla oluştur" (siteden sipariş açıksa) ve 8 benzer tasarım.
+- Yapılandırılmış veri: BreadcrumbList + Product/Offer (fiyat Site içeriği → Paketler'den; fiyat yoksa Product yazılmaz).
+- `/tasarimlar` tüm tasarımları kategori kategori listeler; `/sayfa/online-…` sayfaları kendi türünün kartlarını gösterir; ana sayfa kartlarındaki tasarım adı ve sitenin alt bilgisindeki "Tüm tasarımlar" bu sayfalara bağlanır.
+- Demo davetiyeler (`/ornek-…`) noindex kalır: Google tasarım sayfasını görür, misafir deneyimini demo linkinde yaşar.
+- Liste kaynağı Site içeriği → Kategoriler. Panelde vitrinde **gizle** denen tasarım sayfası 404 olur ve sitemap'ten çıkar.
+- robots: `Allow: /tasarim/`, `Allow: /tasarimlar$`. sitemap: `/tasarimlar` (0.8) + her tasarım (0.7).
 
