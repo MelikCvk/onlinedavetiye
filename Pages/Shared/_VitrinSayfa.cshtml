@@ -57,7 +57,7 @@
         <section class="v-bolum v-bolum-krem">
             <div class="v-bolum-baslik"><h2>@duz tasarımları</h2><p>@turTasarimlari.Count tasarım · canlı demosunu açıp inceleyin</p></div>
             <div class="v-kartlar">@foreach (var t in turTasarimlari) {<partial name="_TasarimKarti" model="t" />}</div>
-            <div class="v-dugmeler"><a class="v-dugme v-dugme-cizgi" href="/tasarimlar">Tüm tasarımlar</a></div>
+            <div class="v-dugmeler"><a class="v-dugme v-dugme-cizgi" href="/tasarimlar">Tüm tasarımlar</a>@if (DavetiyeSozleri.Liste.FirstOrDefault(x => TasarimKatalogu.TurBilgisi(x.Tur, "").Sayfa == p.Kod) is { } sozSayfa) {<a class="v-dugme v-dugme-cizgi" href="/davetiye-sozleri/@sozSayfa.Slug">@sozSayfa.Baslik</a>}</div>
         </section>
     }
 

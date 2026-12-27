@@ -148,8 +148,8 @@
         b.addEventListener('click', function () {
             var metin = b.getAttribute('data-v-kopyala'), eski = b.textContent;
             function bitti() { b.textContent = 'Kopyalandı ✓'; setTimeout(function () { b.textContent = eski; }, 1800); }
-            if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(metin).then(bitti, function () { window.prompt('Kod:', metin); });
-            else window.prompt('Kod:', metin);
+            if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(metin).then(bitti, function () { window.prompt('Kopyalayın:', metin); });
+            else window.prompt('Kopyalayın:', metin);
         });
     });
 })();

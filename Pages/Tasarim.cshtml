@@ -91,6 +91,7 @@
                 <li>Canlı önizlemede davetiyenizin son halini görün.</li>
                 <li>Ödemenin ardından davetiyeniz kendi linkinizle yayına girer; paylaşmaya başlayın.</li>
             </ol>
+            @if (DavetiyeSozleri.Liste.FirstOrDefault(x => x.Tur == t.Tur) is { } sozSayfa) {<p>Davet metni için ilham mı lazım? <a href="/davetiye-sozleri/@sozSayfa.Slug">@sozSayfa.Sayi @sozSayfa.Baslik.ToLower(Gorunum.Tr)</a> sayfamıza göz atın.</p>}
             @if (t.SeoSayfa is not null) {<p>Diğer seçenekler için <a href="/sayfa/@t.SeoSayfa">tüm online @(t.Kategori.ToLower(Gorunum.Tr)) davetiyesi tasarımlarına</a> göz atın.</p>}
         </div>
     </section>

@@ -27,5 +27,7 @@ Kendi alan adı (ör. `onlinedavetiye.com.tr`) alırsan söyle; taşıma ve 301 
 ## Beklenti
 Yeni sayfaların Google'da görünmesi 2–6 hafta, sıralamaların oturması 3–6 ay. Search Console → **Performans** ekranından hangi aramada kaçıncı olduğunu ayda bir bana gönder; ona göre sayfaları güçlendiririz.
 
-## Sıradaki kod işi (2. aşama)
-"Düğün davetiyesi sözleri", "kına davetiyesi sözleri", "sünnet davetiyesi yazıları" gibi en çok aranan konularda içerik sayfaları.
+## Kod tarafı: tamamlandı
+- 1. aşama: 110 tasarım sayfası + `/tasarimlar`.
+- 2. aşama: `/davetiye-sozleri` — 10 tür, 300 söz, SSS verisi, "Bu sözle oluştur".
+- Search Console'da URL denetimine şunları da ekle: `/davetiye-sozleri`, `/davetiye-sozleri/dugun`, `/davetiye-sozleri/kina`, `/davetiye-sozleri/sunnet`.

@@ -35,6 +35,8 @@ public class OlusturModel(DavetiyeDeposu depo, SiteDeposu site, SayfaDeposu sayf
     [BindProperty(SupportsGet = true)] public string? A { get; set; }
     /// <summary>Duyuru şeridinden gelen indirim kodu (/olustur?kupon=KOD); kaydedince siparişe uygulanır.</summary>
     [BindProperty(SupportsGet = true)] public string? Kupon { get; set; }
+    /// <summary>Davetiye sözleri sayfasından gelen hazır davet metni (/olustur?tur=..&amp;soz=..).</summary>
+    [BindProperty(SupportsGet = true)] public string? Soz { get; set; }
     [BindProperty] public MusteriFormu Form { get; set; } = new();
 
     public SiteIcerik S { get; private set; } = new();
@@ -68,7 +70,11 @@ public class OlusturModel(DavetiyeDeposu depo, SiteDeposu site, SayfaDeposu sayf
             Form = Formla(Mevcut);
         }
         else if (!Odeme.Hazir || TurSecimi) return Page();
-        else Form = VarsayilanForm();
+        else
+        {
+            Form = VarsayilanForm();
+            if (!string.IsNullOrWhiteSpace(Soz)) { var m = Soz.Trim().Replace("\r", ""); Form.DavetMetni = m.Length > 600 ? m[..600] : m; }
+        }
         ProgramSatirlari();
         return Page();
     }

@@ -205,7 +205,7 @@ public static class Seo
 
     public static string Robots(string kok) =>
         "# Davetiyelerde kişisel bilgi var: yalnızca tanıtım sayfaları taranır\n" +
-        "User-agent: *\nAllow: /$\nAllow: /sayfa/\nAllow: /bilgi-al\nAllow: /tasarim/\nAllow: /tasarimlar$\nAllow: /assets/\nAllow: /fonts/\nAllow: /img/\nAllow: /favicon.svg\nAllow: /site-ikonu\nDisallow: /\n\n" +
+        "User-agent: *\nAllow: /$\nAllow: /sayfa/\nAllow: /bilgi-al\nAllow: /tasarim/\nAllow: /tasarimlar$\nAllow: /davetiye-sozleri\nAllow: /assets/\nAllow: /fonts/\nAllow: /img/\nAllow: /favicon.svg\nAllow: /site-ikonu\nDisallow: /\n\n" +
         $"Sitemap: {kok}/sitemap.xml\n";
 
     public static string SiteHaritasi(string kok, DateTime siteGuncelleme, IEnumerable<SiteSayfa> sayfalar, IEnumerable<string>? tasarimlar = null)
@@ -218,6 +218,8 @@ public static class Seo
         var t = tasarimlar?.ToList() ?? [];
         if (t.Count > 0) Ekle("/tasarimlar", siteGuncelleme, "0.8");
         foreach (var slug in t) Ekle("/tasarim/" + slug, siteGuncelleme, "0.7");
+        Ekle("/davetiye-sozleri", siteGuncelleme, "0.8");
+        foreach (var x in DavetiyeSozleri.Liste) Ekle("/davetiye-sozleri/" + x.Slug, siteGuncelleme, "0.8");
         Ekle("/bilgi-al", siteGuncelleme, "0.5");
         return sb.Append("</urlset>\n").ToString();
     }

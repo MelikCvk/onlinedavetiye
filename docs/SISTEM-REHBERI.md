@@ -26,6 +26,7 @@ sonra ilgili bölüme git. Dosya yolları repo köküne göredir.
 16. [Vitrin sırası](#16-vitrin-sırası)
 17. [İndirim kodları](#17-indirim-kodları)
 18. [SEO: tasarım sayfaları](#18-seo-tasarım-sayfaları)
+19. [SEO: davetiye sözleri](#19-seo-davetiye-sözleri)
 
 ---
 
@@ -112,6 +113,7 @@ deploy/app_offline.htm     yayın sırasında gösterilen "güncelleniyor" sayfa
 | `/sayfa/{kod}` | Hakkımızda, KVKK, SEO sayfaları vb. (online-… sayfalarında o türün tasarım kartları) | `Pages/Sayfa.cshtml(.cs)`, `_VitrinSayfa` |
 | `/tasarim/{slug}` | Her tasarımın Google'a açık tanıtım sayfası (fiyat, özellikler, benzerler) | `Pages/Tasarim.cshtml(.cs)` |
 | `/tasarimlar` | Tüm tasarımlar, kategori kategori | `Pages/Tasarimlar.cshtml(.cs)` |
+| `/davetiye-sozleri`, `/davetiye-sozleri/{tür}` | 300 davetiye sözü (10 tür), kopyala / bu sözle oluştur | `Pages/Sozler.cshtml(.cs)`, `Services/DavetiyeSozleri.cs` |
 | `/bilgi-al` | Site içi iletişim formu | `Pages/BilgiAl.cshtml(.cs)` |
 | `/hata?kod=…` | Hata sayfası (404 vb.) | `Pages/Hata.cshtml` |
 | `/robots.txt`, `/sitemap.xml` | Google | `Program.cs`, `Services/SeoSayfalari.cs` |
@@ -468,4 +470,13 @@ Dosyalar: `Pages/Olustur.*`, `Pages/Siparis.*`, `Pages/Yonetim/Odeme.*`, `Servic
 - Demo davetiyeler (`/ornek-…`) noindex kalır: Google tasarım sayfasını görür, misafir deneyimini demo linkinde yaşar.
 - Liste kaynağı Site içeriği → Kategoriler. Panelde vitrinde **gizle** denen tasarım sayfası 404 olur ve sitemap'ten çıkar.
 - robots: `Allow: /tasarim/`, `Allow: /tasarimlar$`. sitemap: `/tasarimlar` (0.8) + her tasarım (0.7).
+
+## 19. SEO: davetiye sözleri
+
+- `/davetiye-sozleri` (tüm türler) ve `/davetiye-sozleri/{dugun|nisan|soz|kina|sunnet|dogum-gunu|bebek|mezuniyet|asker-ugurlama|acilis}`.
+  Her türde 5 grup × 6 = 30 söz, ipucu, 3 soruluk SSS (FAQPage verisi), o türün tasarımları ve diğer söz sayfalarına linkler.
+- Sözler kodda: `Services/DavetiyeSozleri.cs`. Eklemek/değiştirmek için o dosyayı düzenleyin (panelde değil).
+- **Kopyala** düğmesi panoya kopyalar. **Bu sözle oluştur** (yalnızca siteden sipariş açıkken) → `/olustur?tur=..&soz=..` ve davet metni forma hazır gelir (`OlusturModel.Soz`, en fazla 600 karakter).
+- Linkler: sitenin alt bilgisi ("Davetiye sözleri"), her tasarım sayfası, `/sayfa/online-…` sayfalarındaki düğme. sitemap: 11 adres (0.8). robots: `Allow: /davetiye-sozleri`.
+- Test: `araclar/test/sozler.js` (`SIFRE=…`).
 
