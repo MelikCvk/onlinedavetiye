@@ -1,5 +1,7 @@
 @model VitrinCerceve
 @inject OdemeDeposu Odeme
+@inject KuponDeposu Kuponlar
+@inject DavetiyeDeposu Depo
 @{
     var s = Model.S;
     // Siteden sipariş açıkken ana çağrı "Hemen oluştur" (iletişim düğmesi mobil menüde kalır)
@@ -8,6 +10,15 @@
         .Concat(Model.Sayfalar.Where(p => p.UstMenude).Select(p => (Ad: p.Baslik.Replace("*", ""), Adres: "/sayfa/" + p.Kod)))
         .GroupBy(x => x.Ad.Trim().ToLowerInvariant()).Select(g => g.Last()).ToList();
     var yol = Context.Request.Path.Value;
+}
+@if (olustur && KuponKurali.Duyuru(Kuponlar, Depo.Hepsi()) is { } duyuru)
+{
+    var k = duyuru.K;
+    <div class="v-duyuru" role="region" aria-label="Kampanya">
+        <p><b>@(k.Sinir is { } sinir ? $"İlk {sinir} davetiyeye" : "Tüm davetiyelerde") @KuponKurali.Yazi(k)</b>@(k.Paket != "hepsi" ? $" · {Stiller.PaketAdi(k.Paket)} paketi" : "")@if (k.SonGun is { } g) {<text> · son gün @g.ToString("d MMMM", Gorunum.Tr)</text>}@if (duyuru.Kalan is { } kalan) {<text> · kalan @kalan</text>}</p>
+        <span class="v-duyuru-kod">Kod: <code>@k.Kod</code> <button type="button" data-v-kopyala="@k.Kod">Kopyala</button></span>
+        <a href="/olustur?kupon=@Uri.EscapeDataString(k.Kod)">Hemen oluştur →</a>
+    </div>
 }
 <header class="v-ust">
     <a class="v-logo" href="/">

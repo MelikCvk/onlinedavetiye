@@ -46,6 +46,7 @@ builder.Services.AddSingleton<GoruntulenmeSayaci>();
 builder.Services.AddSingleton<TasarimPaketDeposu>();
 builder.Services.AddSingleton<VitrinSirasiDeposu>();
 builder.Services.AddSingleton<OdemeDeposu>();
+builder.Services.AddSingleton<KuponDeposu>();
 builder.Services.AddSingleton<SiparisSiniri>();
 builder.Services.AddSingleton<YuklemeSiniri>();
 builder.Services.AddSingleton<DosyaYukleyici>();

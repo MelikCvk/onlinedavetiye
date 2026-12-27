@@ -661,3 +661,15 @@ input[type="color"] { width: 100%; height: 46px; padding: 4px; border-radius: 12
     .tp-vitrin { margin-left: 0; flex-wrap: wrap; }
     .tp-secim label { flex: 1; text-align: center; }
 }
+
+/* İndirim kodları */
+.kupon-listesi { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 12px; }
+.kupon-ust { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; align-items: baseline; }
+.kupon-ust small { color: var(--soluk, #6b6b6b); }
+.kupon-kod { font-size: 1.1em; letter-spacing: .05em; }
+.kupon-sayac { margin: 8px 0 10px; }
+.kupon-sayac small { color: var(--soluk, #6b6b6b); }
+.kupon-alt { display: flex; flex-wrap: wrap; gap: 8px; }
+.kupon-alt form { margin: 0; }
+.kupon-pasif { opacity: .72; }
+

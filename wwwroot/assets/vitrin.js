@@ -140,3 +140,17 @@
     var adresPaketi = (location.search.match(/[?&]paket=(klasik|imza|premium)\b/) || [])[1];
     if (adresPaketi && paketDugmeleri.length) paketSec(adresPaketi, false);
 })();
+
+/* Duyuru şeridindeki indirim kodunu kopyala */
+(function () {
+    'use strict';
+    document.querySelectorAll('[data-v-kopyala]').forEach(function (b) {
+        b.addEventListener('click', function () {
+            var metin = b.getAttribute('data-v-kopyala'), eski = b.textContent;
+            function bitti() { b.textContent = 'Kopyalandı ✓'; setTimeout(function () { b.textContent = eski; }, 1800); }
+            if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(metin).then(bitti, function () { window.prompt('Kod:', metin); });
+            else window.prompt('Kod:', metin);
+        });
+    });
+})();
+

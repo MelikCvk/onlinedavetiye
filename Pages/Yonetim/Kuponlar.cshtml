@@ -1,0 +1,86 @@
+@page "/yonetim/indirim-kodlari"
+@model DavetiyeWeb.Pages.Yonetim.KuponlarModel
+@{
+    ViewData["Title"] = "İndirim kodları";
+    ViewData["Aciklama"] = "Kampanya kodu oluşturun (ör. ilk 100 davetiyeye %15). “Sitede duyur” seçili kod sitenin üstündeki şeritte, kopyala düğmesiyle görünür. Müşteri kodu sipariş sayfasında uygular; kullanım siparişlerden otomatik sayılır.";
+    var hata = ViewData.ModelState[""]?.Errors;
+    var y = Model.Yeni;
+}
+
+@if (!Model.SiparisAcik)
+{
+    <div class="uyari" role="status">Siteden sipariş şu an kapalı: kodlar ve duyuru şeridi sitede görünmez. <a asp-page="/Yonetim/Odeme">Ödeme ve sipariş</a> sayfasından açabilirsiniz.</div>
+}
+@if (hata is { Count: > 0 })
+{
+    <div class="uyari uyari-hata" role="alert">@string.Join(" ", hata.Select(e => e.ErrorMessage))</div>
+}
+
+@if (Model.Liste.Count == 0)
+{
+    <section class="panel bos">Henüz indirim kodu yok. Aşağıdan ilk kodunuzu oluşturun.</section>
+}
+<ul class="kupon-listesi">
+    @foreach (var s in Model.Liste)
+    {
+        var k = s.K;
+        <li class="panel kupon@(s.Gecerli ? "" : " kupon-pasif")">
+            <div class="kupon-ust">
+                <div>
+                    <b class="kupon-kod">@k.Kod</b> · @KuponKurali.Yazi(k)
+                    <span class="etiket@(s.Gecerli ? "" : " etiket-uyari")">@s.Durum</span>
+                    @if (k.Duyur) {<span class="etiket">Sitede duyuruluyor</span>}
+                </div>
+                <small>@(k.Paket == "hepsi" ? "Tüm paketler" : Stiller.PaketAdi(k.Paket) + " paketi")@(k.SonGun is { } g ? " · son gün " + g.ToString("d MMMM yyyy", Gorunum.Tr) : "")</small>
+            </div>
+            <p class="kupon-sayac"><b>@s.Kullanim</b> / @(k.Sinir?.ToString() ?? "sınırsız") kullanım <small>(@s.Odenen ödendi, @(s.Kullanim - s.Odenen) bekliyor)</small></p>
+            <div class="kupon-alt">
+                <form method="post" asp-page-handler="Durum" asp-route-kod="@k.Kod"><button type="submit" class="d d-kucuk d-ikincil">@(k.Aktif ? "Durdur" : "Yeniden başlat")</button></form>
+                <form method="post" asp-page-handler="Duyur" asp-route-kod="@k.Kod"><button type="submit" class="d d-kucuk d-ikincil">@(k.Duyur ? "Şeritten kaldır" : "Sitede duyur")</button></form>
+                <form method="post" asp-page-handler="Sil" asp-route-kod="@k.Kod" data-onay="@k.Kod kodu silinsin mi? Bu kodla verilmiş siparişlerin indirimi korunur."><button type="submit" class="d d-kucuk d-ikincil">Sil</button></form>
+            </div>
+        </li>
+    }
+</ul>
+
+<form method="post" class="form form-dar">
+    <section class="panel">
+        <h2>Yeni indirim kodu</h2>
+        <div class="alan">
+            <label for="Yeni_Kod">Kod</label>
+            <input id="Yeni_Kod" name="Yeni.Kod" value="@y.Kod" maxlength="20" placeholder="YENI15" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+        </div>
+        <div class="alan">
+            <label for="Yeni_Paket">Geçerli paket</label>
+            <select id="Yeni_Paket" name="Yeni.Paket">
+                <option value="hepsi" selected="@(y.Paket == "hepsi")">Hepsi</option>
+                @foreach (var p in TasarimPaketDeposu.Paketler)
+                {
+                    <option value="@p" selected="@(y.Paket == p)">@Stiller.PaketAdi(p)</option>
+                }
+            </select>
+        </div>
+        <div class="alan">
+            <label for="Yeni_Tur">İndirim türü</label>
+            <select id="Yeni_Tur" name="Yeni.Tur">
+                <option value="yuzde" selected="@(y.Tur == "yuzde")">Yüzde (%)</option>
+                <option value="tutar" selected="@(y.Tur == "tutar")">Tutar (₺)</option>
+            </select>
+        </div>
+        <div class="alan">
+            <label for="Yeni_Deger">İndirim</label>
+            <input id="Yeni_Deger" name="Yeni.Deger" value="@y.Deger" type="number" min="1" step="1" inputmode="numeric" placeholder="15" required>
+        </div>
+        <div class="alan">
+            <label for="Yeni_SonGun">Son gün <small>(isteğe bağlı)</small></label>
+            <input id="Yeni_SonGun" name="Yeni.SonGun" value="@y.SonGun?.ToString("yyyy-MM-dd")" type="date">
+        </div>
+        <div class="alan">
+            <label for="Yeni_Sinir">Kullanım sınırı <small>(boş = sınırsız)</small></label>
+            <input id="Yeni_Sinir" name="Yeni.Sinir" value="@y.Sinir" type="number" min="1" step="1" inputmode="numeric" placeholder="100">
+        </div>
+        <label class="secim"><input type="checkbox" name="Yeni.Duyur" value="true" checked="@y.Duyur"><input type="hidden" name="Yeni.Duyur" value="false"> Sitenin üstündeki şeritte duyur (kopyala düğmesiyle). Aynı anda tek kod duyurulur.</label>
+        <p class="ipucu">Şerit gerçek bilgiyi gösterir: “İlk 100 davetiyeye %15 indirim · kalan 87”. Ödenmeden silinen siparişler hakkı geri verir.</p>
+    </section>
+    <div class="kaydet-cubugu"><button type="submit" class="d d-ana">Kodu oluştur</button></div>
+</form>

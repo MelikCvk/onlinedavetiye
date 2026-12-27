@@ -9,7 +9,7 @@ namespace DavetiyeWeb.Pages;
 /// Müşterinin sipariş sayfası (gizli anahtarlı link): ödeme bilgileri, "ödemeyi yaptım" bildirimi, önizleme,
 /// ödeme onaylanınca davetiye linki ve QR kod.
 /// </summary>
-public class SiparisModel(DavetiyeDeposu depo, SiteDeposu site, SayfaDeposu sayfalar, OdemeDeposu odeme, TasarimPaketDeposu paketler) : PageModel
+public class SiparisModel(DavetiyeDeposu depo, SiteDeposu site, SayfaDeposu sayfalar, OdemeDeposu odeme, TasarimPaketDeposu paketler, KuponDeposu kuponlar) : PageModel
 {
     [BindProperty(SupportsGet = true)] public string? A { get; set; }
 
@@ -29,6 +29,10 @@ public class SiparisModel(DavetiyeDeposu depo, SiteDeposu site, SayfaDeposu sayf
     public string? DekontLinki => Odeme.DekontWhatsApp && Vitrin.WhatsAppVar(S)
         ? Vitrin.WhatsAppLinki(S, $"Merhaba, {D.SiparisNo} numaralı davetiye siparişimin ödemesini yaptım ({Gorunum.Tl(D.Ucret)}). Dekontu gönderiyorum.")
         : null;
+    /// <summary>İndirim kodu uygulanamadıysa nedeni.</summary>
+    public string? KuponHata { get; private set; }
+    /// <summary>Kod girilebilir/kaldırılabilir: ödeme onaylanmamış ve bildirilmemiş.</summary>
+    public bool KuponDegisebilir => !Odendi && D.OdemeBildirimi is null && !D.Pasif && D.Ucret + D.IndirimTutari > 0;
     public string YardimLinki => Vitrin.Iletisim(S, $"Merhaba, {D.SiparisNo} numaralı davetiye siparişim hakkında yardım almak istiyorum.");
 
     private bool Yukle(string id)
@@ -47,6 +51,32 @@ public class SiparisModel(DavetiyeDeposu depo, SiteDeposu site, SayfaDeposu sayf
     {
         if (!Yukle(id) || D.Pasif) return NotFound();
         return Partial("_DavetiyeIcerik", new DavetiyeGorunumu { D = D, SayfaAdresi = DavetiyeLinki, Onizleme = true, Gomulu = true, AcilisAtla = acik });
+    }
+
+    /// <summary>Müşteri indirim kodunu girer; tutar yeniden hesaplanır.</summary>
+    public IActionResult OnPostKupon(string id, string? kupon)
+    {
+        if (!Yukle(id)) return NotFound();
+        if (!KuponDegisebilir) return Redirect(SelfServis.SiparisLinki(D));
+        var k = depo.Kopya(D);
+        if (string.IsNullOrWhiteSpace(kupon)) KuponHata = "İndirim kodunu yazın.";
+        else KuponHata = KuponKurali.Uygula(k, D.Ucret + D.IndirimTutari, paketler.Paket(D.Stil), kupon, kuponlar, depo.Hepsi());
+        if (KuponHata is not null) return Page();
+        depo.Kaydet(k);
+        return Redirect(SelfServis.SiparisLinki(D) + "&kupon=1");
+    }
+
+    /// <summary>Uygulanan indirim kodunu kaldırır.</summary>
+    public IActionResult OnPostKuponKaldir(string id)
+    {
+        if (!Yukle(id)) return NotFound();
+        if (KuponDegisebilir && D.KuponKodu.Length > 0)
+        {
+            var k = depo.Kopya(D);
+            KuponKurali.Uygula(k, D.Ucret + D.IndirimTutari, paketler.Paket(D.Stil), null, kuponlar, depo.Hepsi());
+            depo.Kaydet(k);
+        }
+        return Redirect(SelfServis.SiparisLinki(D));
     }
 
     /// <summary>Müşteri havale/EFT yaptığını bildirir; panelde "ödeme bildirildi" görünür.</summary>

@@ -68,7 +68,33 @@
             {
                 <div class="o-kart o-odeme">
                     <h2>Havale / EFT ile ödeme</h2>
-                    <p class="o-tutar"><small>Tutar</small><b>@Gorunum.Tl(d.Ucret)</b></p>
+                    @if (d.IndirimTutari > 0)
+                    {
+                        <dl class="o-fiyat-dokum">
+                            <dt>Paket fiyatı</dt><dd>@Gorunum.Tl(d.Ucret + d.IndirimTutari)</dd>
+                            <dt>İndirim (@d.KuponKodu)</dt><dd>−@Gorunum.Tl(d.IndirimTutari)</dd>
+                        </dl>
+                    }
+                    <p class="o-tutar"><small>@(d.IndirimTutari > 0 ? "Ödenecek tutar" : "Tutar")</small><b>@Gorunum.Tl(d.Ucret)</b></p>
+                    @if (Model.KuponDegisebilir)
+                    {
+                        <form method="post" asp-page-handler="@(d.KuponKodu.Length > 0 ? "KuponKaldir" : "Kupon")" asp-route-id="@d.Id" asp-route-a="@Model.A" class="o-kupon">
+                            @if (d.KuponKodu.Length > 0)
+                            {
+                                <span class="o-kupon-tamam">✓ <b>@d.KuponKodu</b> kodu uygulandı</span>
+                                <button type="submit" class="o-bag">Kaldır</button>
+                            }
+                            else
+                            {
+                                <label for="kupon" class="o-kupon-etiket">İndirim kodunuz var mı?</label>
+                                <span class="o-kupon-satir">
+                                    <input id="kupon" name="kupon" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Kodu yazın" value="@(Request.HasFormContentType ? Request.Form["kupon"].ToString() : "")">
+                                    <button type="submit" class="o-bag">Uygula</button>
+                                </span>
+                                @if (Model.KuponHata is { } kh) {<p class="o-hata" role="alert">@kh</p>}
+                            }
+                        </form>
+                    }
                     <p class="o-aciklama">Açıklama: <b>Sipariş @d.SiparisNo</b> <button type="button" class="o-bag" data-o-kopyala="Sipariş @d.SiparisNo">Kopyala</button></p>
                     <ul class="o-hesaplar">
                         @foreach (var h in Model.Odeme.Hesaplar.Where(h => h.Iban.Length > 0))
@@ -109,7 +135,7 @@
                     <dt>Tarih</dt><dd>@Gorunum.UzunTarih(d.Tarih) · @Gorunum.Saat(d.Tarih)</dd>
                     <dt>Mekân</dt><dd>@d.MekanAdi</dd>
                     <dt>Link</dt><dd>@HttpContext.Request.Host.ToUriComponent()/@d.Kod</dd>
-                    <dt>Tutar</dt><dd>@Gorunum.Tl(d.Ucret)@(Model.Odendi ? " · ödendi" : "")</dd>
+                    <dt>Tutar</dt><dd>@Gorunum.Tl(d.Ucret)@(d.IndirimTutari > 0 ? $" ({d.KuponKodu} ile {Gorunum.Tl(d.IndirimTutari)} indirim)" : "")@(Model.Odendi ? " · ödendi" : "")</dd>
                 </dl>
                 @if (string.IsNullOrEmpty(d.KapakYolu) && !d.Pasif) {<p class="o-not">Kapak fotoğrafı eklemediniz. İsterseniz “Bilgileri düzenle”den ekleyebilirsiniz.</p>}
                 <div class="o-dugmeler">

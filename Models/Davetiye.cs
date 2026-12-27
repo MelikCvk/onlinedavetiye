@@ -93,6 +93,10 @@ public class Davetiye
     public string MusteriAdi { get; set; } = "";
     /// <summary>Müşteri "ödemeyi yaptım" dediği an (panelde kontrol edilir).</summary>
     public DateTime? OdemeBildirimi { get; set; }
+    /// <summary>Siparişte uygulanan indirim kodu (boşsa yok).</summary>
+    public string KuponKodu { get; set; } = "";
+    /// <summary>Paket fiyatından düşülen tutar; Ucret indirimli tutardır (paket fiyatı = Ucret + IndirimTutari).</summary>
+    public decimal IndirimTutari { get; set; }
     /// <summary>Havale açıklaması ve yazışmalar için kısa sipariş numarası.</summary>
     [System.Text.Json.Serialization.JsonIgnore]
     public string SiparisNo => Id.Length >= 6 ? Id[..6].ToUpperInvariant() : Id.ToUpperInvariant();

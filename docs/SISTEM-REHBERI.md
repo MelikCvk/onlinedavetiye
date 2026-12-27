@@ -24,6 +24,7 @@ sonra ilgili bölüme git. Dosya yolları repo köküne göredir.
 14. [Yeni bir şey eklerken kontrol listesi](#14-yeni-bir-şey-eklerken-kontrol-listesi)
 15. [Self-servis sipariş (müşteri kendisi yapar)](#15-self-servis-sipariş)
 16. [Vitrin sırası](#16-vitrin-sırası)
+17. [İndirim kodları](#17-indirim-kodları)
 
 ---
 
@@ -58,6 +59,8 @@ sonra ilgili bölüme git. Dosya yolları repo köküne göredir.
 | Canlı önizleme boş | `Pages/Olustur.cshtml.cs` → `OnPostOnizle`; `wwwroot/assets/olustur.js` |
 | Sipariş kayboldu | Ödenmeyen ve "ödedim" denmeyen siparişler 7 gün sonra silinir (`DavetiyeDeposu`) |
 | Vitrinde tasarım sırası / gizli tasarım | Panel → **Tasarım paketleri** (sıra no, öne çıkar, gizle) → `App_Data/vitrin-sirasi.json` |
+| İndirim şeridi görünmüyor | Panel → **İndirim kodları**: kod aktif, "Sitede duyur" seçili, süresi/hakkı dolmamış **ve** siteden sipariş açık olmalı |
+| İndirim kodu kabul edilmiyor | Kod durdurulmuş / süresi dolmuş / hakkı bitmiş / başka pakete ait (müşteriye nedeni yazılır). `Services/Kupon.cs` → `KuponKurali.Hata` |
 | Bakım sayfası görünüyor | `App_Data/bakim.htm` / Panel → **Marka** (`Services/BakimSayfasi.cs`) |
 
 ---
@@ -127,6 +130,7 @@ stil/betik: `wwwroot/assets/yonetim.css`, `yonetim.js`.
 | Şablonlar | `/yonetim/sablonlar` | Hazır şablon listesi, sıralama | `Tasi` | `Yonetim/Sablonlar` |
 | Şablon düzenle | `/yonetim/sablon?id=…` | Şablonun türü, teması, metinleri, bölümleri | kaydet, `MetniUret`, `Sil` | `Yonetim/Sablon` |
 | Tasarım paketleri | `/yonetim/tasarim-paketleri` | Her tasarımın paketi + **vitrin sırası** (sıra no, öne çıkar, gizle), demo açılış sayısı | kaydet, `Sifirla`, `VitrinSifirla` |
+| İndirim kodları | `/yonetim/indirim-kodlari` | Kod oluştur (paket, % ya da ₺, son gün, kullanım sınırı), durdur/başlat, sitede duyur, sil; kullanım sayacı | kaydet, `Durum`, `Duyur`, `Sil` | `Yonetim/Kuponlar` |
 | Ödeme ve sipariş | `/yonetim/odeme` | Self-servis aç/kapa, banka hesapları (IBAN), sipariş notu, dekont WhatsApp düğmesi | kaydet | `Yonetim/Odeme` | `Yonetim/TasarimPaketleri` |
 | Site içeriği | `/yonetim/site` | Ana sayfanın tüm metin/görselleri (bölümler aşağıda) | kaydet, `Sifirla` | `Yonetim/Site` |
 | Sayfalar | `/yonetim/sayfalar` | Ek sayfalar listesi | `Tasi` | `Yonetim/Sayfalar` |
@@ -174,6 +178,7 @@ Veritabanı yerine her "tablo" bir JSON dosyası ya da klasördür. **Yayın bu 
 | `site.json` | Ana sayfa içeriği (`SiteIcerik`) | `Services/SiteDeposu.cs` |
 | `sayfalar.json` | Ek sayfalar (`SiteSayfa`) | `Services/SayfaDeposu.cs` |
 | `talepler.json` | Bilgi al talepleri (`Talep`) | `Services/TalepDeposu.cs` |
+| `kuponlar.json` | İndirim kodları (`Kupon`) | `Services/Kupon.cs` |
 | `odeme.json` | Self-servis ayarı ve banka hesapları | `Services/SelfServis.cs` |
 | `vitrin-sirasi.json` | Yalnızca varsayılandan farklı vitrin sırası ayarları | `Services/VitrinSirasi.cs` |
 | `tasarim-paketleri.json` | Tasarım → paket seçimleri (panelden değiştirilenler) | `Services/TasarimPaketDeposu.cs` |
@@ -225,6 +230,7 @@ Kaynak: `Models/Davetiye.cs` → `Davetiye`. Panel formu: `DavetiyeFormu` (aynı
 | Self-servis | `MusteriOlusturdu` | Müşteri siteden kendisi oluşturdu |
 | | `MusteriAdi` | Siparişi veren |
 | | `OdemeBildirimi` | Müşterinin "ödemeyi yaptım" dediği an |
+| | `KuponKodu`, `IndirimTutari` | Uygulanan indirim kodu ve düşülen tutar. `Ucret` indirimli tutardır (paket fiyatı = `Ucret + IndirimTutari`) |
 
 Hesaplanan (kaydedilmeyen) alanlar: `EkEtkinlikVar`, `BitisZamani` (ana ve ek etkinliğin geç olanı), `SiparisNo` (Id'nin ilk 6 harfi, havale açıklaması için).
 
@@ -310,6 +316,7 @@ demolar bir kez yeniden oluşturulur (`App_Data/demo-surumu.txt`).
 | `AyarDeposu.cs` | Genel ayarlar |
 | `MuzikKutuphanesi.cs` | Müzik kütüphanesi |
 | `SelfServis.cs` | Self-servis ayarları (`odeme.json`), paket fiyatını okuma, sipariş/yükleme IP sınırları |
+| `Kupon.cs` | İndirim kodları deposu (`KuponDeposu`) ve kuralları (`KuponKurali`: geçerlilik, hesaplama, duyuru) |
 | `VitrinSirasi.cs` | Vitrin sırası (varsayılan en iyiler: `EnIyiler`) |
 | `PlanDeposu.cs` | Oturma planları |
 | `Goruntulenme.cs` | Görüntülenme sayacı |
@@ -389,6 +396,7 @@ Yayın `App_Data`'ya dokunmaz. Yayın sırasında `deploy/app_offline.htm` kısa
 | `paket4.js` | Paket sayıları ve vitrin |
 | `ek/ek.js` (`SIFRE=…`) | 105 stil: ek etkinlik + yazı değiştir; `ek/sifirla.js` test davetiyesini sıfırlar |
 | `vitrin.js` (`SIFRE=…`) | Vitrin sırası; sonunda varsayılana döner |
+| `kupon.js` (`SIFRE=…`) | İndirim kodları uçtan uca (şerit, sipariş, sınır, hatalar); sonunda test kodlarını siler |
 | `selfservis.js` (`SIFRE=…`) | Sipariş akışı uçtan uca (test IBAN'ı); sonunda siparişi kapatır |
 | `canli/tara.js` | Canlı sitenin tamamı (`B=` taban adres) |
 | `canli/kart.js` | Vitrinde görselsiz/kırık kart |
@@ -432,4 +440,17 @@ Dosyalar: `Pages/Olustur.*`, `Pages/Siparis.*`, `Pages/Yonetim/Odeme.*`, `Servic
 - Varsayılan en iyi 12 tasarım `Services/VitrinSirasi.cs` → `EnIyiler` dizisinde.
 - Panelden değiştirilenler `App_Data/vitrin-sirasi.json`'a yalnızca **fark** olarak yazılır; "Vitrini sıfırla" dosyayı temizler.
 - Panel → Tasarım paketleri'nde her tasarımın **demo açılış sayısı** görünür: az bakılanlar pasife alma adayıdır.
+
+## 17. İndirim kodları
+
+- **Panel → İndirim kodları** (`/yonetim/indirim-kodlari`): kod, geçerli paket (hepsi/Klasik/İmza/Premium), yüzde ya da tutar,
+  isteğe bağlı son gün ve kullanım sınırı. Kod büyük harfe çevrilir (A–Z, rakam, tire; 3–20 karakter).
+- **Duyuru şeridi:** "Sitede duyur" seçili tek kod, sitenin en üstünde gerçek bilgiyle görünür
+  ("İlk 100 davetiyeye %15 indirim · kalan 87 · Kod: YENI15 [Kopyala] · Hemen oluştur"). Hak bitince ya da süre dolunca kendiliğinden gizlenir.
+  Yalnızca siteden sipariş açıkken görünür. Kod: `Pages/Shared/_VitrinUst.cshtml`, stil `vitrin.css` → `.v-duyuru`.
+- **Uygulama:** "Hemen oluştur" → `/olustur?kupon=KOD` (kayıtta otomatik uygulanır) ya da sipariş sayfasındaki "İndirim kodunuz var mı?" alanı.
+  Ödeme bildirildikten / onaylandıktan sonra kod değiştirilemez.
+- **Sayım:** kullanım, kodu taşıyan siparişlerden sayılır (ödenen + bekleyen). Ödenmeden silinen sipariş hakkı geri verir.
+  Kod sonradan durdurulsa ya da silinse bile verilmiş siparişin indirimi korunur.
+- Panel ana sayfasındaki tutarlar indirimli tutardır (`Ucret`).
 

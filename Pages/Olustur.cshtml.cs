@@ -19,7 +19,7 @@ public class MusteriFormu : DavetiyeFormu
 /// Sipariş taslak olarak kaydedilir; havale/EFT panelden "Ödendi" ile onaylanınca yayına alınır.
 /// </summary>
 public class OlusturModel(DavetiyeDeposu depo, SiteDeposu site, SayfaDeposu sayfalar, SablonDeposu sablonlar, TasarimPaketDeposu paketler,
-    VitrinSirasiDeposu vitrin, OdemeDeposu odeme, MuzikKutuphanesi kutuphane, DosyaYukleyici yukleyici, SiparisSiniri siparisSiniri,
+    VitrinSirasiDeposu vitrin, OdemeDeposu odeme, KuponDeposu kuponlar, MuzikKutuphanesi kutuphane, DosyaYukleyici yukleyici, SiparisSiniri siparisSiniri,
     YuklemeSiniri yuklemeSiniri, IWebHostEnvironment ortam) : PageModel
 {
     public const int AzamiGaleri = 12;
@@ -33,6 +33,8 @@ public class OlusturModel(DavetiyeDeposu depo, SiteDeposu site, SayfaDeposu sayf
     [BindProperty(SupportsGet = true)] public string? Stil { get; set; }
     [BindProperty(SupportsGet = true)] public string? Id { get; set; }
     [BindProperty(SupportsGet = true)] public string? A { get; set; }
+    /// <summary>Duyuru şeridinden gelen indirim kodu (/olustur?kupon=KOD); kaydedince siparişe uygulanır.</summary>
+    [BindProperty(SupportsGet = true)] public string? Kupon { get; set; }
     [BindProperty] public MusteriFormu Form { get; set; } = new();
 
     public SiteIcerik S { get; private set; } = new();
@@ -289,7 +291,8 @@ public class OlusturModel(DavetiyeDeposu depo, SiteDeposu site, SayfaDeposu sayf
         if (onizleme) return;
         d.MusteriAdi = f.MusteriAdi.Trim();
         d.MusteriTelefon = f.MusteriTelefon.Trim();
-        if (!SelfServis.Odendi(d)) d.Ucret = Tasarimlar.First(t => t.Kod == stil).Fiyat ?? d.Ucret;
+        if (!SelfServis.Odendi(d) && Tasarimlar.First(t => t.Kod == stil) is { Fiyat: { } fiyat } t)
+            KuponKurali.Uygula(d, fiyat, t.Paket, string.IsNullOrWhiteSpace(Kupon) ? d.KuponKodu : Kupon, kuponlar, depo.Hepsi());
     }
 
     /// <summary>Yalnızca bu düzenleyiciden yüklenmiş ya da zaten siparişte olan dosyalar kabul edilir.</summary>

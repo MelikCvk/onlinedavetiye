@@ -52,6 +52,7 @@ else
     <section class="o-duzen">
         <form method="post" asp-page-handler="Kaydet" class="v-form o-form" id="o-form" data-o-form novalidate>
             <input type="hidden" name="Tur" value="@Model.Tur">
+            @if (!string.IsNullOrWhiteSpace(Model.Kupon)) {<input type="hidden" name="Kupon" value="@Model.Kupon">}
             @if (duzenleme)
             {
                 <input type="hidden" name="Id" value="@Model.Id">
@@ -246,6 +247,8 @@ else
                 @if (Hata("Form.Onay") is { } ho) {<p class="o-hata">@ho</p>}
                 <div class="o-ozet">
                     <div><small>Tutar</small><b data-o-secili-fiyat>@Fiyat(secili?.Fiyat)</b></div>
+                    @{ var kuponKodu = !string.IsNullOrWhiteSpace(Model.Kupon) ? KuponKurali.Normal(Model.Kupon) : Model.Mevcut?.KuponKodu; }
+                    @if (!string.IsNullOrEmpty(kuponKodu)) {<p class="o-kupon-not">İndirim kodu <b>@kuponKodu</b> tutardan düşülür; indirimli tutarı sonraki adımda görürsünüz.</p>}
                     <p>@(duzenleme ? "Değişiklikler kaydedilince sipariş sayfanız güncellenir." : "Sonraki adımda havale/EFT bilgilerini göreceksiniz. Ödemeniz onaylanınca davetiyeniz yayına alınır ve linkiniz sipariş sayfanızda görünür.")</p>
                 </div>
                 <div class="v-form-tuzak" aria-hidden="true"><label>Web sitesi<input name="Site" tabindex="-1" autocomplete="off"></label></div>

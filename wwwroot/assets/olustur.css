@@ -135,3 +135,16 @@
     .o-kapat { display: block; }
     .o-onizle-ac { display: inline-flex; position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 60; border: 0; cursor: pointer; box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .55); }
 }
+
+/* İndirim kodu */
+.o-fiyat-dokum { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 0 0 6px; font: 500 14px var(--sans); color: var(--soluk); }
+.o-fiyat-dokum dt, .o-fiyat-dokum dd { margin: 0; }
+.o-fiyat-dokum dd { text-align: right; }
+.o-kupon { display: grid; gap: 6px; margin: 4px 0 14px; }
+.o-kupon-etiket { font: 600 13px var(--sans); color: var(--soluk); }
+.o-kupon-satir { display: flex; gap: 8px; }
+.o-kupon-satir input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--cizgi, #ddd); border-radius: 10px; font: 600 15px var(--sans); text-transform: uppercase; letter-spacing: .04em; }
+.o-kupon-tamam { font: 600 14px var(--sans); color: #14532d; }
+.o-kupon:has(.o-kupon-tamam) { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.o-kupon-not { margin: 4px 0 0; font: 500 13px var(--sans); color: #14532d; }
+
