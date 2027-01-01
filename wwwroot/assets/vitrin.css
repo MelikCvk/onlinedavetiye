@@ -507,3 +507,6 @@ a.v-iletisim-kart:hover { transform: translateY(-2px); }
 .v-tasarim-govde h3 { margin: 18px 0 6px; font: 600 16px var(--sans); color: var(--murekkep); }
 @media (min-width: 768px) { .v-soz-turler { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .v-soz-turler { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Yeni Klasik kart görselleri isim plaketini zaten içerir: üstteki el yazısı isim tekrar etmesin */
+:is(.v-kart-foto[data-stil=tezhip],.v-kart-foto[data-stil=ebru],.v-kart-foto[data-stil=kubbe],.v-kart-foto[data-stil=hat],.v-kart-foto[data-stil=sirma],.v-kart-foto[data-stil=kilim],.v-kart-foto[data-stil=yazma],.v-kart-foto[data-stil=telkari]) ~ .v-kart-isim { display: none; }
