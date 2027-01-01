@@ -48,8 +48,8 @@ em { font-style: italic; background: var(--yaldiz); background-size: 220% 100%; 
 .v-ust.golgeli { box-shadow: 0 1px 0 var(--cizgi), 0 10px 30px -24px rgba(60, 40, 20, .5); }
 .v-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; }
 .v-logo-resim { height: 40px; width: auto; max-width: 160px; object-fit: contain; }
-.v-logo-isaret { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: radial-gradient(circle, #681a2a, #420c18); color: #ecd296; }
-.v-logo-isaret svg { width: 29px; height: 29px; stroke: none; }
+.v-logo-isaret { display: grid; place-items: center; width: 46px; height: 46px; }
+.v-logo-isaret svg { width: 46px; height: 46px; }
 .v-logo b { display: block; font: 600 22px/1 var(--serif); color: var(--murekkep); }
 .v-logo small { display: block; margin-top: 3px; font: 600 9.5px var(--sans); letter-spacing: .32em; text-transform: uppercase; color: var(--altin-koyu); }
 .v-menu { display: none; gap: 28px; }
