@@ -5,7 +5,7 @@
     var c = Model.Cerceve; var s = c.S; var f = Model.Form;
     var duzenleme = Model.Mevcut is not null;
     var secili = Model.Tasarimlar.FirstOrDefault(t => t.Kod == f.Stil) ?? Model.Tasarimlar.FirstOrDefault();
-    var site = string.IsNullOrWhiteSpace(s.SiteAdi) ? "Online Davetiye" : s.SiteAdi;
+    var site = string.IsNullOrWhiteSpace(s.SiteAdi) ? "Sahrelya" : s.SiteAdi;
     var alan = HttpContext.Request.Host.ToUriComponent();
     string? Hata(string anahtar) => ViewData.ModelState.TryGetValue(anahtar, out var e) && e.Errors.Count > 0 ? e.Errors[0].ErrorMessage : null;
     string Fiyat(decimal? tutar) => tutar is { } t ? Gorunum.Tl(t) : "fiyat için yazın";

@@ -45,7 +45,7 @@ public static class BakimSayfasi
     public const long AzamiLogo = 1024 * 1024;
 
     /// <summary>Logo yüklenmemişse sitenin üst çubuğundaki zarf işareti (aynı çizim).</summary>
-    private const string ZarfIsareti = "<svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 10.5 16 18l12-7.5M5.5 7h21A1.5 1.5 0 0 1 28 8.5v15a1.5 1.5 0 0 1-1.5 1.5h-21A1.5 1.5 0 0 1 4 23.5v-15A1.5 1.5 0 0 1 5.5 7z\"/></svg>";
+    private const string MarkaIsareti = "<svg viewBox=\"0 0 32 32\" fill=\"currentColor\"><path d=\"M12.79 9.32Q12.79 10.59 13.44 11.51Q14.09 12.44 15.11 13.18Q16.13 13.93 17.27 14.64Q18.5 15.38 19.62 16.23Q20.73 17.07 21.46 18.16Q22.19 19.24 22.19 20.8Q22.19 22.48 21.32 23.76Q20.44 25.04 18.9 25.77Q17.36 26.5 15.29 26.5Q14.41 26.5 13.46 26.34Q12.5 26.18 11.68 25.88Q10.85 25.59 10.33 25.27Q10.2 25.17 10.12 25.04Q10.04 24.91 10.01 24.65L9.81 19.76Q9.78 19.6 9.96 19.58Q10.14 19.56 10.17 19.69Q10.56 20.67 11.09 21.75Q11.63 22.84 12.34 23.75Q13.05 24.65 13.98 25.22Q14.9 25.79 16.1 25.79Q16.94 25.79 17.69 25.5Q18.43 25.2 18.92 24.47Q19.41 23.75 19.41 22.48Q19.41 20.96 18.71 19.87Q18.01 18.79 16.94 17.98Q15.87 17.17 14.71 16.45Q13.57 15.71 12.53 14.93Q11.5 14.15 10.83 13.13Q10.17 12.11 10.17 10.65Q10.17 8.87 11.14 7.74Q12.11 6.6 13.62 6.05Q15.13 5.5 16.72 5.5Q17.78 5.5 18.89 5.69Q19.99 5.89 20.77 6.25Q21.06 6.34 21.16 6.5Q21.25 6.67 21.25 6.86L21.32 11.24Q21.32 11.37 21.17 11.4Q21.03 11.43 20.96 11.33Q20.8 10.85 20.47 9.99Q20.15 9.13 19.57 8.25Q18.98 7.38 18.11 6.76Q17.23 6.15 15.97 6.15Q15 6.15 14.28 6.54Q13.57 6.93 13.18 7.62Q12.79 8.32 12.79 9.32Z\"/></svg>";
 
     public static void Yaz(string html, VeriYollari yollar)
     {
@@ -100,7 +100,7 @@ public static class BakimSayfasi
 
     /// <summary>
     /// Sitenin kendi görünümüyle bekleme sayfası: Site içeriği'ndeki üç renk (zemin, mürekkep, altın),
-    /// logo (yoksa üst çubuktaki zarf işareti), başlık yazı tipi ve tanıtım sayfasındaki rozet/yaldız dili.
+    /// logo (yoksa üst çubuktaki S mühür işareti), başlık yazı tipi ve tanıtım sayfasındaki rozet/yaldız dili.
     /// Başlıkta *yıldızlı* kelime altın italik olur; yıldız yoksa son kelime vurgulanır.
     /// </summary>
     public static string Uret(Ayarlar a, SiteIcerik s, string? logo, string yaziTipi = "")
@@ -112,7 +112,7 @@ public static class BakimSayfasi
         var zemin = Vitrin.Renk(s.RenkZemin, "#faf6f0");
         var murekkep = Vitrin.Renk(s.RenkKoyu, "#1d1712");
         var altin = Vitrin.Renk(s.RenkVurgu, "#b8893b");
-        var isaret = logo is null ? $"<span class=\"isaret\">{ZarfIsareti}</span>" : $"<img src=\"{logo}\" alt=\"{marka}\">";
+        var isaret = logo is null ? $"<span class=\"isaret\">{MarkaIsareti}</span>" : $"<img src=\"{logo}\" alt=\"{marka}\">";
         var ad = logo is null || a.MarkaAdiGoster
             ? $"<span class=\"ad\"><b>{marka}</b>{(altAd.Length > 0 ? $"<small>{altAd}</small>" : "")}</span>"
             : "";
@@ -149,8 +149,8 @@ font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 main{position:relative;max-width:34rem;width:100%}
 .marka{display:inline-flex;align-items:center;gap:11px;text-align:left}
 .marka img{max-height:46px;max-width:190px;width:auto;height:auto;object-fit:contain}
-.isaret{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--murekkep);color:var(--altin-acik);flex:none}
-.isaret svg{width:24px;height:24px}
+.isaret{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle,#681a2a,#420c18);color:#ecd296;flex:none}
+.isaret svg{width:30px;height:30px}
 .ad b{display:block;font:600 25px/1 var(--serif);color:var(--murekkep)}
 .ad small{display:block;margin-top:4px;font:600 9.5px var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--altin-koyu)}
 .rozet{display:inline-flex;align-items:center;gap:9px;margin-top:26px;padding:8px 14px;border-radius:999px;background:var(--kart);box-shadow:inset 0 0 0 1px var(--cizgi);font:500 11.5px var(--sans);letter-spacing:.04em;color:var(--soluk)}

@@ -19,6 +19,8 @@ ASP.NET Core 10 Razor Pages, veritabanı yok (App_Data/*.json). Ayrıntı: READM
 - Davetiye sözleri `/davetiye-sozleri/{tür}` (`Services/DavetiyeSozleri.cs`, `Pages/Sozler.cshtml`); "Bu sözle oluştur" → `/olustur?soz=`. Test: `sozler.js`, `seo.js`.
 - Vitrin sırası `Services/VitrinSirasi.cs` (stil başına sıra no / öne çıkar / gizle; panel: Tasarım paketleri). Varsayılan öne çıkanlar `EnIyiler`; yalnızca farklar `App_Data/vitrin-sirasi.json`.
 
+- Marka: **Sahrelya** (bir ÇevikPos markası). Varsayılanlar `SiteVarsayilan`; eski kayıtlar `SiteDeposu.MarkayiGuncelle` ile bir kez geçer (`App_Data/marka-surumu.txt`). Alan adı hâlâ onlinedavetiye.cevikpos.com.
+
 ## Test (yerel kopya, port 5203)
 - `araclar/test/yenile.sh` kopyalar, derler, başlatır (`S` = çalışma klasörü).
 - `node tara.js` genel tarama · `SIFRE=… node admin-tara.js` panel · `node paket4.js` paket sayıları

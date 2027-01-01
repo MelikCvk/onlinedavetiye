@@ -29,6 +29,7 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
             AcilisFiyatlariniUygula(_icerik);
             PaketleriGuncelle(_icerik);
             PremiumMetniniGuncelle(_icerik);
+            MarkayiGuncelle(_icerik);
             return _icerik;
         }
     }
@@ -254,6 +255,33 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
             File.WriteAllText(isaret, "1");
         }
         catch (Exception ex) { log.LogError(ex, "Premium paket metni güncellenemedi."); }
+    }
+
+    /// <summary>
+    /// Bir kerelik: "Online Davetiye / ÇevikPos" varsayılanları Sahrelya markasına geçer (App_Data/marka-surumu.txt).
+    /// Panelden elle değiştirilmiş metinlere dokunulmaz; sonrasında her şey Site içeriği'nden düzenlenir.
+    /// </summary>
+    private void MarkayiGuncelle(SiteIcerik s)
+    {
+        var isaret = Path.Combine(yollar.Kok, "marka-surumu.txt");
+        if (File.Exists(isaret)) return;
+        try
+        {
+            if (s.SiteAdi?.Trim() == SiteVarsayilan.OncekiSiteAdi)
+            {
+                s.SiteAdi = SiteVarsayilan.SiteAdi;
+                if (s.SiteAltAdi?.Trim() == SiteVarsayilan.OncekiSiteAltAdi) s.SiteAltAdi = SiteVarsayilan.SiteAltAdi;
+            }
+            if (s.AltMetin?.Trim() == SiteVarsayilan.OncekiAltMetin) s.AltMetin = SiteVarsayilan.AltMetin;
+            if (s.SayfaBasligi?.Trim() == SiteVarsayilan.OncekiBaslik) s.SayfaBasligi = SiteVarsayilan.Baslik;
+            File.WriteAllText(Dosya + ".tmp", JsonSerializer.Serialize(s, DavetiyeDeposu.JsonSecenekleri));
+            File.Move(Dosya + ".tmp", Dosya, overwrite: true);
+            var a = ayarlar.Oku().Kopya();
+            if (a.MarkaAdi.Trim() == SiteVarsayilan.OncekiSiteAdi) { a.MarkaAdi = Ayarlar.VarsayilanMarka; ayarlar.Kaydet(a); }
+            File.WriteAllText(isaret, "1");
+            log.LogInformation("Marka Sahrelya olarak güncellendi.");
+        }
+        catch (Exception ex) { log.LogError(ex, "Marka güncellenemedi."); }
     }
 
     /// <summary>Kayıttan sonra tetiklenir (güncelleme sayfası bununla yenilenir).</summary>

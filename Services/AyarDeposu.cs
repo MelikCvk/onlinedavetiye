@@ -21,7 +21,7 @@ public sealed class Ayarlar
     public string BakimBaslik { get; set; } = VarsayilanBakimBaslik;
     public string BakimMetin { get; set; } = VarsayilanBakimMetin;
 
-    public const string VarsayilanMarka = "Online Davetiye";
+    public const string VarsayilanMarka = "Sahrelya";
     /// <summary>Eski varsayılan; kayıtlı ayarlarda görülürse yenisiyle değiştirilir.</summary>
     public const string EskiMarka = "ÇevikPos Davetiye";
     public const string VarsayilanBakimBaslik = "Kısa bir güncelleme yapıyoruz";

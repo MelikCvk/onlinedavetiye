@@ -115,7 +115,7 @@ public sealed class SayfaDeposu
         {
             Sira = 1, Baslik = "Hakkımızda", Kod = "hakkimizda", UstBaslik = "Biz kimiz", Yayinda = false, UstMenude = true,
             Ozet = "Özel günlerinizi dijitalde de unutulmaz kılan online davetiye stüdyosu.",
-            Icerik = "Online Davetiye, ÇevikPos'un özel günler için hazırladığı müzikli ve animasyonlu davetiye hizmetidir.\n\n## Neden biz?\n- Her davet türü için imza tasarımlar\n- Aynı gün teslim\n- Katılım takibi ve anı albümü dahil\n\nSorularınız için bize her zaman **WhatsApp'tan** ulaşabilirsiniz."
+            Icerik = "Sahrelya, ÇevikPos'un özel günler için hazırladığı müzikli ve animasyonlu davetiye hizmetidir.\n\n## Neden biz?\n- Her davet türü için imza tasarımlar\n- Aynı gün teslim\n- Katılım takibi ve anı albümü dahil\n\nSorularınız için bize her zaman **WhatsApp'tan** ulaşabilirsiniz."
         },
         new()
         {

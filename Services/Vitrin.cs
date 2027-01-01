@@ -36,7 +36,7 @@ public static partial class Vitrin
     {
         if (string.IsNullOrEmpty(metin) || !metin.Contains('{')) return metin ?? "";
         string Ilk(params string?[] d) => d.FirstOrDefault(x => !string.IsNullOrWhiteSpace(x))?.Trim() ?? "";
-        var site = Ilk(string.Join(" ", new[] { s.SiteAdi, s.SiteAltAdi }.Where(x => !string.IsNullOrWhiteSpace(x))), "Online Davetiye");
+        var site = Ilk(string.Join(" ", new[] { s.SiteAdi, s.SiteAltAdi }.Where(x => !string.IsNullOrWhiteSpace(x))), "Sahrelya");
         return metin
             .Replace("{veri-sorumlusu}", Ilk(s.VeriSorumlusu, site))
             .Replace("{adres}", Ilk(s.VeriSorumlusuAdres, s.Adres, "yazılı başvuru adresi için lütfen e-posta ile iletişime geçin"))
@@ -163,7 +163,7 @@ public static class Seo
             {
                 new Dictionary<string, object?>
                 {
-                    ["@type"] = "Organization", ["@id"] = kok + "/#isletme", ["name"] = string.IsNullOrWhiteSpace(ad) ? "Online Davetiye" : ad,
+                    ["@type"] = "Organization", ["@id"] = kok + "/#isletme", ["name"] = string.IsNullOrWhiteSpace(ad) ? "Sahrelya" : ad,
                     ["url"] = kok + "/", ["logo"] = kok + "/site-ikonu", ["description"] = Duz(s.SayfaAciklamasi),
                     ["telephone"] = telefon, ["email"] = string.IsNullOrWhiteSpace(s.Eposta) ? null : s.Eposta,
                     ["address"] = string.IsNullOrWhiteSpace(s.Adres) ? null : new Dictionary<string, object?> { ["@type"] = "PostalAddress", ["streetAddress"] = s.Adres, ["addressCountry"] = "TR" },
@@ -171,7 +171,7 @@ public static class Seo
                 },
                 new Dictionary<string, object?>
                 {
-                    ["@type"] = "WebSite", ["@id"] = kok + "/#site", ["url"] = kok + "/", ["name"] = string.IsNullOrWhiteSpace(s.SiteAdi) ? "Online Davetiye" : s.SiteAdi,
+                    ["@type"] = "WebSite", ["@id"] = kok + "/#site", ["url"] = kok + "/", ["name"] = string.IsNullOrWhiteSpace(s.SiteAdi) ? "Sahrelya" : s.SiteAdi,
                     ["inLanguage"] = "tr-TR", ["publisher"] = new Dictionary<string, object?> { ["@id"] = kok + "/#isletme" }
                 }
             }

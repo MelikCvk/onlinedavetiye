@@ -3,7 +3,7 @@
 @{
     Layout = null;
     var c = Model.Cerceve; var s = c.S; var d = Model.D;
-    var site = string.IsNullOrWhiteSpace(s.SiteAdi) ? "Online Davetiye" : s.SiteAdi;
+    var site = string.IsNullOrWhiteSpace(s.SiteAdi) ? "Sahrelya" : s.SiteAdi;
     var bildirildi = d.OdemeBildirimi is not null;
     var baslik = d.Pasif ? "Davetiyenizin süresi doldu" : Model.Canli ? "Davetiyeniz yayında" : Model.Odendi ? "Ödemeniz onaylandı" : bildirildi ? "Ödemeniz kontrol ediliyor" : "Siparişiniz alındı";
     var paylas = $"{d.Isimler} · {d.UstBaslik}\n{Gorunum.UzunTarih(d.Tarih)} · {Gorunum.Saat(d.Tarih)}\n\nDavetiyemiz: {Model.DavetiyeLinki}";

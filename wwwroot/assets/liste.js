@@ -374,7 +374,7 @@
             });
             k.appendChild(el('table', null, [el('thead', null, [el('tr', null, ['Kalem', 'Tutar', 'Ödenen', 'Kalan', 'Not'].map(function (b) { return el('th', { metin: b }); }))]), tb2]));
         }
-        k.appendChild(el('p', { sinif: 'lp-yazdir-alt', metin: 'Online Davetiye · ÇevikPos — ' + new Date().toLocaleString('tr-TR') }));
+        k.appendChild(el('p', { sinif: 'lp-yazdir-alt', metin: 'Sahrelya · Online Davetiye — ' + new Date().toLocaleString('tr-TR') }));
     }
     $$('[data-yazdir-tur="masa"], [data-yazdir-tur="masraf"]').forEach(function (b) {
         b.addEventListener('click', function () { var tur = b.getAttribute('data-yazdir-tur'); yazdirHazirla(tur); window.lpYazdir(tur); });

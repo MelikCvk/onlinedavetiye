@@ -200,8 +200,8 @@ app.MapRazorPages();
 // Tanıtım sitesi ana ekrana eklendiğinde (Android) kullanılan bildirim
 app.MapGet("/site.webmanifest", () => Results.Text(System.Text.Json.JsonSerializer.Serialize(new
 {
-    name = "Online Davetiye",
-    short_name = "Davetiye",
+    name = "Sahrelya · Online Davetiye",
+    short_name = "Sahrelya",
     lang = "tr",
     start_url = "/",
     scope = "/",

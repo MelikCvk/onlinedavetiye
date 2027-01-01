@@ -7,8 +7,8 @@ namespace DavetiyeWeb.Models;
 public sealed class SiteIcerik
 {
     // ---------- Genel ----------
-    public string SiteAdi { get; set; } = "Online Davetiye";
-    public string SiteAltAdi { get; set; } = "ÇevikPos";
+    public string SiteAdi { get; set; } = SiteVarsayilan.SiteAdi;
+    public string SiteAltAdi { get; set; } = SiteVarsayilan.SiteAltAdi;
     public string? LogoYolu { get; set; }
     public string SayfaBasligi { get; set; } = SiteVarsayilan.Baslik;
     public string SayfaAciklamasi { get; set; } = SiteVarsayilan.Aciklama;
@@ -199,7 +199,7 @@ public sealed class SiteIcerik
     public string? CagriGorseli { get; set; }
 
     // ---------- Alt bilgi ----------
-    public string AltMetin { get; set; } = "© {yil} ÇevikPos · Online Davetiye";
+    public string AltMetin { get; set; } = SiteVarsayilan.AltMetin;
     public List<SiteLink> AltLinkler { get; set; } =
     [
         new() { Ad = "Tasarımlar", Adres = "#tasarimlar" }, new() { Ad = "SSS", Adres = "#sss" }, new() { Ad = "Bilgi al", Adres = "/bilgi-al" }
@@ -262,7 +262,15 @@ public sealed class SiteLink { public string Ad { get; set; } = ""; public strin
 /// <summary>Varsayılan metinler ve eski sürüm değerleri (geçiş için).</summary>
 public static class SiteVarsayilan
 {
-    public const string Baslik = "Online Davetiye | Müzikli Dijital Düğün, Nişan, Kına Davetiyesi";
+    public const string SiteAdi = "Sahrelya";
+    public const string SiteAltAdi = "Online Davetiye";
+    public const string AltMetin = "© {yil} Sahrelya · Bir ÇevikPos markasıdır";
+    public const string Baslik = "Sahrelya | Online Davetiye: Müzikli Düğün, Nişan, Kına";
+    // Sahrelya markasından önceki varsayılanlar (SiteDeposu.MarkayiGuncelle bir kez yenisine çevirir)
+    public const string OncekiSiteAdi = "Online Davetiye";
+    public const string OncekiSiteAltAdi = "ÇevikPos";
+    public const string OncekiAltMetin = "© {yil} ÇevikPos · Online Davetiye";
+    public const string OncekiBaslik = "Online Davetiye | Müzikli Dijital Düğün, Nişan, Kına Davetiyesi";
     public const string EskiBaslik = "Online Davetiye · Müzikli, animasyonlu davetiyeler · ÇevikPos";
     public const string Rozet = "Online davetiye · Düğün · Nişan · Kına · Sünnet";
     public const string EskiRozet = "Düğün · Nişan · Kına · Sünnet · Doğum günü";
