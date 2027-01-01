@@ -18,10 +18,10 @@ permissions:
   contents: read
 
 env:
-  SITE_URL: https://onlinedavetiye.cevikpos.com
+  SITE_URL: https://sahrelya.com.tr
   FTP_SERVER: 104.247.162.18
   FTP_USERNAME: ${{ secrets.FTP_USERNAME || 'cevikpos' }}
-  VERI_DIR: /onlinedavetiye.cevikpos.com/App_Data
+  VERI_DIR: /sahrelya.com.tr/App_Data
 
 jobs:
   # Gece 03 / 05 / 08 denemeleri: o gün başarılı bir yedek zaten varsa sonraki denemeler hiçbir şey yapmaz.

@@ -24,11 +24,11 @@ permissions:
   contents: read
 
 env:
-  SITE_URL: https://onlinedavetiye.cevikpos.com
+  SITE_URL: https://sahrelya.com.tr
   FTP_SERVER: 104.247.162.18
   FTP_USERNAME: ${{ secrets.FTP_USERNAME || 'cevikpos' }}
-  SITE_KOK: /onlinedavetiye.cevikpos.com/
-  VERI_DIR: /onlinedavetiye.cevikpos.com/App_Data
+  SITE_KOK: /sahrelya.com.tr/
+  VERI_DIR: /sahrelya.com.tr/App_Data
 
 jobs:
   geri-yukle:

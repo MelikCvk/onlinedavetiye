@@ -119,7 +119,7 @@ public sealed class SiteIcerik
         new() { Ikon = "kisi", Baslik = "Kişiye özel karşılama", Metin = "Linke misafirin adını ekleyin; davetiye “Sevgili Ahmet Bey,” diye açılsın." },
         new() { Ikon = "saat", Baslik = "Geri sayım, konum, hatırlatıcı", Metin = "Büyük güne kalan süre, tek dokunuşla yol tarifi, iPhone ve Android takvim hatırlatıcısı." },
         new() { Ikon = "hediye", Baslik = "Hediye / IBAN", Metin = "Takı göndermek isteyenler için IBAN, tek dokunuşla kopyalanır." },
-        new() { Ikon = "baglanti", Baslik = "Size özel bağlantı", Metin = "onlinedavetiye.cevikpos.com/isimleriniz — WhatsApp'ta fotoğraflı önizlemeyle paylaşılır." }
+        new() { Ikon = "baglanti", Baslik = "Size özel bağlantı", Metin = "sahrelya.com.tr/isimleriniz — WhatsApp'ta fotoğraflı önizlemeyle paylaşılır." }
     ];
 
     // ---------- Karşılaştırma ----------

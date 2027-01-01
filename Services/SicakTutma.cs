@@ -12,7 +12,7 @@ public sealed class SicakTutma(IConfiguration ayar, IHostEnvironment ortam, ILog
     public static readonly string[] Adresler =
     [
         "https://cevikpos.com/",
-        "https://onlinedavetiye.cevikpos.com/",
+        "https://sahrelya.com.tr/",
         "https://qrmenu.cevikpos.com/",
         "https://iadego.cevikpos.com/",
     ];

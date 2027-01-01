@@ -28,8 +28,8 @@ jobs:
       FTP_SERVER: 104.247.162.18
       FTP_USERNAME: ${{ secrets.FTP_USERNAME || 'cevikpos' }}
       # Plesk'te alt alan adı oluşturulurken verilen belge kökü (İadeGo: /iadego.cevikpos.com/)
-      SITE_HOST: onlinedavetiye.cevikpos.com
-      SITE_DIR: /onlinedavetiye.cevikpos.com/
+      SITE_HOST: sahrelya.com.tr
+      SITE_DIR: /sahrelya.com.tr/
 
     steps:
       - uses: actions/checkout@v5

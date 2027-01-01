@@ -44,6 +44,8 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
         if (s.HeroRozet == SiteVarsayilan.EskiRozet) s.HeroRozet = SiteVarsayilan.Rozet;
         if (s.SayfaAciklamasi == SiteVarsayilan.EskiAciklama) s.SayfaAciklamasi = SiteVarsayilan.Aciklama;
         if (s.IletisimYontemi is not ("whatsapp" or "form")) s.IletisimYontemi = "whatsapp";
+        foreach (var k in s.Ozellikler)
+            k.Metin = k.Metin.Replace("onlinedavetiye.cevikpos.com/", "sahrelya.com.tr/", StringComparison.OrdinalIgnoreCase);
         YeniDemolariEkle(s);
         YeniOnizlemeleriEkle(s);
         VeriSorumlusunuDoldur(s);
