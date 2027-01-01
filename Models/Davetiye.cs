@@ -229,6 +229,14 @@ public static class Stiller
         ("suluboya", "Suluboya", "Köşelerde yumuşak suluboya lekeleri; pastel ve ferah"),
         ("mermer", "Mermer & Altın", "Beyaz mermer dokusu, altın çizgiler, el yazısı isimler"),
         ("monogram", "Monogram", "Baş harflerinizle mühür gibi monogram açılışı; asil ve klasik"),
+        ("tezhip", "Tezhip", "Lacivert ve altın varak tezhip; kapak iki kanat gibi açılır"),
+        ("ebru", "Ebru", "Su üstünde boya: dokunduğunuz yerden ebru dalgası yayılır"),
+        ("kubbe", "Kubbe", "Kalem işi kubbe süslemesi döner, içeri süzülürsünüz"),
+        ("hat", "Hat ve Mühür", "Aharlı kâğıt, mürekkep ve mum mühür; mühür kırılır, kâğıt açılır"),
+        ("sirma", "Sırma", "Bordo kadife, altın sırma işleme; perdeler iki yana açılır"),
+        ("kilim", "Kilim", "El dokuması kilim sıra sıra kayarak açılır; sıcak Anadolu renkleri"),
+        ("yazma", "Yazma ve Oya", "Kalıp baskı yazma ve iğne oyası; katlı örtü kalkarak açılır"),
+        ("telkari", "Telkari", "Gümüş telkari kapaklar zümrüt kadifenin üstünde açılır"),
         ("gece", "İmza · Yıldızlı Gece", "Gece mavisi gökyüzü, parıldayan ve kayan yıldızlar, ay ışığında altın isimler"),
         ("botanik", "İmza · Botanik", "Açılan yeşil dallar, suluboya yapraklar, uçuşan kelebekler, kemerli fotoğraf"),
         ("editoryal", "İmza · Editoryal", "Dergi kapağı gibi: dev tipografi, siyah-beyaz fotoğraflar, kayan yazı şeridi"),
@@ -352,7 +360,16 @@ public static class Stiller
     public static bool Imza(string? kod) => Var(kod) && !KlasikDuzen(kod);
 
     /// <summary>Klasik paket düzenleri: zarf + kartlar yapısı (_DuzenKlasik); yeni olanlar davetiye-klasik.css ile süslenir.</summary>
-    public static bool KlasikDuzen(string? kod) => kod is "klasik" or "kemer" || KlasikEk(kod);
+    public static bool KlasikDuzen(string? kod) => kod is "klasik" or "kemer" || KlasikEk(kod) || KlasikYeni(kod);
+
+    /// <summary>Yeni Klasik koleksiyon (Türk sanatları): yapay zekâ görselli kapak + açılış sahnesi, sabit zemin üstünde tam ekran bölümler (davetiye-klasik2.css, img/klasik/).</summary>
+    public static bool KlasikYeni(string? kod) => kod is "tezhip" or "ebru" or "kubbe" or "hat" or "sirma" or "kilim" or "yazma" or "telkari";
+
+    /// <summary>Yerini yeni koleksiyona bırakan eski Klasik tasarımlar: vitrinde ve tasarım seçiminde varsayılan olarak gizli; mevcut davetiyeler aynen çalışır.</summary>
+    /// <summary>Görseli yenilenen yeni Klasik tasarımlar: hazır olana kadar vitrinde varsayılan gizli (yazma: kapak yeniden üretilecek).</summary>
+    public static bool Hazirlaniyor(string? kod) => kod is "yazma";
+
+    public static bool Emekli(string? kod) => kod is "klasik" or "kemer" or "cerceve" or "dantel" or "minimal" or "suluboya" or "mermer" or "monogram";
 
     /// <summary>Klasik paketin ek düzenleri (davetiye-klasik.css).</summary>
     public static bool KlasikEk(string? kod) => kod is "cerceve" or "dantel" or "minimal" or "suluboya" or "mermer" or "monogram";
@@ -384,6 +401,7 @@ public static class Stiller
     /// <summary>İmza düzenleri kendi renk paletiyle gelir; tarayıcı çubuğu rengi.</summary>
     public static string? Renk(string? kod) => kod switch
     {
+        "tezhip" => "#f1e9d6", "ebru" => "#f6efe4", "kubbe" => "#ece4d8", "hat" => "#efe6d2", "sirma" => "#3a0c12", "kilim" => "#ede4d3", "yazma" => "#ece8df", "telkari" => "#0f2d20",
         "hikaye" => "#0c0a09", "sinema" => "#050505", "derinlik" => "#efe8dc", "harita" => "#f3ecdf", "nabiz" => "#14040a", "video" => "#0a0a0a", "mozaik" => "#101018", "karanlikoda" => "#120203",
         "arama" => "#0b0b0f", "mesaj" => "#efe7dc", "bugu" => "#cfd8dc", "yapboz" => "#1a1613", "gungece" => "#1b1030", "salla" => "#120c04", "ufle" => "#1c1030", "kazi" => "#fbf3e6", "calan" => "#121014", "isik" => "#050403", "kumsal" => "#e9dcc6", "ucak" => "#d9dde2",
         "gece" => "#0b1430", "botanik" => "#f4f1e8", "editoryal" => "#f2efe9", "lale" => "#3b0d18", "mektup" => "#e9dcc3", "masal" => "#fff4e8", "yuzuk" => "#fbf3ee", "sehzade" => "#0f2259", "parti" => "#1f1236", "araba" => "#1d2754", "balon" => "#2a3a78", "bogaz" => "#040922",

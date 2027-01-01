@@ -20,9 +20,11 @@ public sealed class VitrinSirasiDeposu(VeriYollari yollar, ILogger<VitrinSirasiD
         ["sinematik", "araba", "arama", "yuzuk", "gece", "lale", "balon", "sehzade", "sampanya", "parti", "botanik", "bogaz"];
 
     private static readonly Ayar Bos = new();
+    private static readonly Ayar Emekliye = new(0, false, true);
 
     public static Ayar Varsayilan(string? stil)
     {
+        if (Stiller.Emekli(stil) || Stiller.Hazirlaniyor(stil)) return Emekliye;
         var i = Array.IndexOf(EnIyiler, stil);
         return i < 0 ? Bos : new(i + 1, true);
     }

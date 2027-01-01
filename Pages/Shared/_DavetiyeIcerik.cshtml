@@ -118,6 +118,10 @@
     {
         <link rel="stylesheet" href="~/assets/davetiye-klasik.css" asp-append-version="true">
     }
+    @if (Stiller.KlasikYeni(stil))
+    {
+        <link rel="stylesheet" href="~/assets/davetiye-klasik2.css" asp-append-version="true">
+    }
     @if (Stiller.Ek(stil))
     {
         <link rel="stylesheet" href="~/assets/davetiye-ek.css" asp-append-version="true">
@@ -148,7 +152,7 @@
     }
     <script>document.documentElement.className = 'js';</script>
 </head>
-<body class="tema-@d.Tema stil-@stil@(Stiller.Imza(stil) ? " imzastil" : "")@(Stiller.PremiumDuzen(stil) ? " premium" : "")@(Model.Onizleme ? " onizleme" : "")">
+<body class="tema-@d.Tema stil-@stil@(Stiller.KlasikYeni(stil) ? " klasik2" : "")@(Stiller.Imza(stil) ? " imzastil" : "")@(Stiller.PremiumDuzen(stil) ? " premium" : "")@(Model.Onizleme ? " onizleme" : "")">
 
 @if (Model.Onizleme && !Model.Gomulu)
 {

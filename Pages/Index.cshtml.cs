@@ -49,7 +49,7 @@ public class IndexModel(DavetiyeDeposu depo, SiteDeposu site, SayfaDeposu sayfal
                 var duzen = (Stiller.Liste.FirstOrDefault(s => s.Kod == d.Stil).Ad ?? "Klasik").Replace("İmza · ", "").Replace("Premium · ", "");
                 var parantez = duzen.IndexOf(" (", StringComparison.Ordinal);
                 if (parantez > 0) duzen = duzen[..parantez];
-                liste.Add(new(d.Kod, duzen, d.Isimler, Gorunum.GuvenliYol(d.KapakYolu) ? d.KapakYolu : null, d.Stil, paketler.Paket(d.Stil), d.Tur));
+                liste.Add(new(d.Kod, duzen, d.Isimler, Gorunum.GuvenliYol(d.KapakYolu) && !Stiller.KlasikYeni(d.Stil) ? d.KapakYolu : null, d.Stil, paketler.Paket(d.Stil), d.Tur));
             }
             if (liste.Count == 0) continue;
             var id = Gorunum.KisaKod(k.Ad);

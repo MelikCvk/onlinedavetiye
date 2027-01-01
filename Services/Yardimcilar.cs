@@ -229,7 +229,7 @@ public static class Takvim
 /// </summary>
 public static class OrnekDavetiye
 {
-    public const int Surum = 19;
+    public const int Surum = 20;
 
     /// <summary>Artık sunulmayan tasarımların demo kodları; sürüm güncellemesinde silinir.</summary>
     public static readonly string[] Kaldirilanlar = ["ornek-saray", "ornek-bagevi", "ornek-dagevi", "ornek-teras", "ornek-kinagecesi", "ornek-alay", "ornek-lunapark", "ornek-bulut"];
@@ -941,7 +941,28 @@ public static class OrnekDavetiye
         pUcak.DavetMetni = "Hayat boyu sürecek yolculuğumuzun ilk gününde sizi de yanımızda görmek istiyoruz.\n\nKemerlerinizi bağlayın, birlikte havalanıyoruz!";
         pUcak.MekanAdi = "Sky Teras Davet"; pUcak.Adres = "Yeşilköy Mahallesi, Bakırköy / İstanbul";
 
-        return [Temel("ornek", "sinematik", "altin", "Elif", "Can"), kemer, klasik, pHikaye, pSinema, pDerinlik, pHarita, pNabiz, pVideo, pMozaik, pKaranlik, pArama, pMesaj, pBugu, pYapboz, pGungece, pSalla, pUfle, pKazi, pCalan, pIsik, pKumsal, pUcak, kCerceve, kDantel, kMinimal, kSuluboya, kMermer, kMonogram, gece, botanik, editoryal, kina, mektup, masal, araba, kapadokya, bogaz,
+        // ---------- Yeni Klasik koleksiyon (Türk sanatları) ----------
+        var yTezhip = KlasikDemo("ornek-tezhip", "tezhip", "altin", "Elif", "Kaan", "/demo/g9.jpg", G(9, 2, 7, 12, 18));
+        yTezhip.MuzikYolu = "/muzik/kanon.mp3";
+        var yTelkari = KlasikDemo("ornek-telkari", "telkari", "altin", "Derin", "Alp", "/demo/g15.jpg", G(15, 6, 3, 17, 11));
+        yTelkari.MuzikYolu = "/muzik/romantik-piyano.mp3";
+        var yKubbe = KlasikDemo("ornek-kubbe", "kubbe", "altin", "Nehir", "Batu", "/demo/g7.jpg", G(7, 19, 1, 10, 14));
+        yKubbe.MekanAdi = "Tarihi Konak Bahçesi"; yKubbe.Adres = "Vaniköy Caddesi, Çengelköy, Üsküdar / İstanbul";
+        var yEbru = KlasikDemo("ornek-nisan-ebru", "ebru", "gul", "Ceren", "Efe", "/demo/g4.jpg", G(4, 16, 11, 5));
+        yEbru.Tur = "nisan"; yEbru.UstBaslik = "Nişanlanıyoruz"; yEbru.DavetMetni = nisan.DavetMetni; yEbru.Program = nisan.Program; yEbru.LcvNotu = nisan.LcvNotu;
+        var yKilim = KlasikDemo("ornek-nisan-kilim", "kilim", "altin", "Zehra", "Emir", "/demo/g12.jpg", G(12, 8, 13, 3));
+        yKilim.Tur = "nisan"; yKilim.UstBaslik = "Nişanlanıyoruz"; yKilim.DavetMetni = nisan.DavetMetni; yKilim.Program = nisan.Program; yKilim.LcvNotu = nisan.LcvNotu;
+        yKilim.MekanAdi = "Bağ Evi"; yKilim.Adres = "Ürgüp Yolu, Nevşehir";
+        var yHat = KlasikDemo("ornek-soz-hat", "hat", "altin", "Aslı", "Mert", "/demo/g16.jpg", G(16, 10, 4));
+        yHat.Tur = "soz"; yHat.UstBaslik = "Söz kesiyoruz"; yHat.MekanAdi = soz.MekanAdi; yHat.Adres = soz.Adres; yHat.DavetMetni = soz.DavetMetni; yHat.Program = soz.Program;
+        var ySirma = KlasikDemo("ornek-kina-sirma", "sirma", "bordo", "Gizem", "Burak", "/demo/kina-kapak.jpg", G(14, 13, 15, 16));
+        ySirma.Tur = "kina"; ySirma.UstBaslik = "Kına Gecemize Davetlisiniz"; ySirma.MuzikYolu = "/muzik/kina-gecesi.mp3"; ySirma.DavetMetni = kina.DavetMetni; ySirma.Program = kina.Program;
+        ySirma.MekanAdi = "Konak Bahçesi"; ySirma.Adres = "Kuleli Caddesi, Çengelköy, Üsküdar / İstanbul";
+        var yYazma = KlasikDemo("ornek-kina-yazma", "yazma", "gul", "Sude", "Kerem", "/demo/g14.jpg", G(14, 13, 16, 5));
+        yYazma.Tur = "kina"; yYazma.UstBaslik = "Kına Gecemize Davetlisiniz"; yYazma.MuzikYolu = "/muzik/kina-gecesi.mp3"; yYazma.DavetMetni = kina.DavetMetni; yYazma.Program = kina.Program;
+        yYazma.MekanAdi = "Köy Evi Bahçesi"; yYazma.Adres = "Polonezköy, Beykoz / İstanbul";
+
+        return [Temel("ornek", "sinematik", "altin", "Elif", "Can"), kemer, klasik, pHikaye, pSinema, pDerinlik, pHarita, pNabiz, pVideo, pMozaik, pKaranlik, pArama, pMesaj, pBugu, pYapboz, pGungece, pSalla, pUfle, pKazi, pCalan, pIsik, pKumsal, pUcak, kCerceve, kDantel, kMinimal, kSuluboya, kMermer, kMonogram, yTezhip, yTelkari, yKubbe, yEbru, yKilim, yHat, ySirma, yYazma, gece, botanik, editoryal, kina, mektup, masal, araba, kapadokya, bogaz,
             nisan, nisanBotanik, soz, kinaSin, sunnet, parti, dogumMasal, otuz,
             deco, ege, kis, sampanya, kagit, kurdele, cini, duvak, kinadesen, uzay, karinca, neon, okyanus,
             plak, kitap, polaroid, vitray, kahve, ferman, bohca, tepsi, kale, dino, piksel, hediye,

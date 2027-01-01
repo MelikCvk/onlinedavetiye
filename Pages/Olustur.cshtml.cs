@@ -168,7 +168,7 @@ public class OlusturModel(DavetiyeDeposu depo, SiteDeposu site, SayfaDeposu sayf
     private string? KartGorseli(string stil)
     {
         bool Var(string yol) => ortam.WebRootFileProvider.GetFileInfo(yol).Exists;
-        var kapak = _demolar.GetValueOrDefault(stil)?.KapakYolu;
+        var kapak = Stiller.KlasikYeni(stil) ? null : _demolar.GetValueOrDefault(stil)?.KapakYolu;
         if (kapak is not null && kapak.StartsWith("/demo/", StringComparison.Ordinal))
             return Var("/demo/k/" + kapak[6..]) ? "/demo/k/" + kapak[6..] : kapak;
         return Var($"/demo/k/kart-{stil}.jpg") ? $"/demo/k/kart-{stil}.jpg" : null;

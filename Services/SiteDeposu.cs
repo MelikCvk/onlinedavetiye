@@ -114,6 +114,11 @@ public sealed partial class SiteDeposu(VeriYollari yollar, AyarDeposu ayarlar, I
             ("Düğün", "ornek-calan, ornek-ucak"),
             ("Nişan & Söz", "ornek-kumsal"),
             ("Kına", "ornek-isik")
+        ],
+        [
+            ("Düğün", "ornek-tezhip, ornek-telkari, ornek-kubbe"),
+            ("Nişan & Söz", "ornek-nisan-ebru, ornek-nisan-kilim, ornek-soz-hat"),
+            ("Kına", "ornek-kina-sirma, ornek-kina-yazma")
         ]
     ];
 
