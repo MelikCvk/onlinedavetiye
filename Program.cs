@@ -146,6 +146,14 @@ app.Use(async (ctx, next) =>
         }
         catch (IOException) { }
     }
+    // www.alanadi → alanadi (tek adres; Google'da kopya sayfa olmasın)
+    var host = ctx.Request.Host.Host;
+    if (host.StartsWith("www.", StringComparison.OrdinalIgnoreCase))
+    {
+        ctx.Response.StatusCode = StatusCodes.Status301MovedPermanently;
+        ctx.Response.Headers.Location = "https://" + host[4..] + ctx.Request.PathBase + ctx.Request.Path + ctx.Request.QueryString;
+        return;
+    }
     var hedef = yonlendirHedef;
     if (hedef is not null && !string.Equals(hedef.Host, ctx.Request.Host.Host, StringComparison.OrdinalIgnoreCase))
     {

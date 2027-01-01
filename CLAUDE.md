@@ -20,7 +20,7 @@ ASP.NET Core 10 Razor Pages, veritabanı yok (App_Data/*.json). Ayrıntı: READM
 - Klasik paket = yeni Türk sanatları koleksiyonu (`Stiller.KlasikYeni`: tezhip, ebru, kubbe, hat, sirma, kilim, yazma, telkari). Görseller `wwwroot/img/klasik/{stil}-a.webp` (kapak) ve `-b.webp` (iç zemin); promptlar `docs/KLASIK-GORSEL-PROMPTLARI.md`. Perde `_KlasikPerde.cshtml`, stil `davetiye-klasik2.css` (sınıflar `kperde-*`; `.perde` imza düzenine ait). Eski 8 Klasik (`Stiller.Emekli`) vitrinde varsayılan gizli, mevcut davetiyeler çalışır. Kart görselleri `demo/k/kart-{stil}.*`.
 - Vitrin sırası `Services/VitrinSirasi.cs` (stil başına sıra no / öne çıkar / gizle; panel: Tasarım paketleri). Varsayılan öne çıkanlar `EnIyiler`; yalnızca farklar `App_Data/vitrin-sirasi.json`.
 
-- Marka: **Sahrelya** (bir ÇevikPos markası). Varsayılanlar `SiteVarsayilan`; eski kayıtlar `SiteDeposu.MarkayiGuncelle` ile bir kez geçer (`App_Data/marka-surumu.txt`). Alan adı hâlâ onlinedavetiye.cevikpos.com.
+- Marka: **Sahrelya** (bir ÇevikPos markası). Varsayılanlar `SiteVarsayilan`; eski kayıtlar `SiteDeposu.MarkayiGuncelle` ile bir kez geçer (`App_Data/marka-surumu.txt`). Alan adı sahrelya.com.tr (yayın klasörü /sahrelya.com.tr/); eski onlinedavetiye.cevikpos.com `App_Data/yonlendir.txt` ile 301 verir, www → çıplak alan adı (Program.cs). Taşıma iş akışı: tasi.yml.
 
 ## Test (yerel kopya, port 5203)
 - `araclar/test/yenile.sh` kopyalar, derler, başlatır (`S` = çalışma klasörü).
