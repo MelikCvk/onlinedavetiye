@@ -87,7 +87,7 @@ const sonraTarih = () => { const t = new Date(Date.now() + 120 * 864e5); return 
   await Promise.all([p.waitForNavigation(), p.click('#o-siparis button[type=submit]')]);
   const siparisUrl = p.url();
   const sMetin = await p.textContent('main');
-  tamam('sipariş sayfası', /\/siparis\/[0-9a-f]{32}\?a=.+&yeni=1/.test(siparisUrl) && sMetin.includes('TR33 0006') && /Sipariş no: [0-9A-F]{6}/.test(sMetin));
+  tamam('sipariş sayfası', /\/siparis\/[0-9a-f]{32}\?a=.+&yeni=1/.test(siparisUrl) && sMetin.includes('TR33 0006') && /Sipariş no: [0-9A-F]{6}/.test(sMetin), siparisUrl.slice(22, 70) + ' · ' + (sMetin.match(/Sipariş no:.{0,10}/) || ['no yok'])[0] + ' · iban:' + sMetin.includes('TR33 0006'));
   const id = siparisUrl.match(/siparis\/([0-9a-f]{32})/)[1], anahtar = new URL(siparisUrl).searchParams.get('a');
   tamam('anahtarsız sipariş 404', (await c.request.get(`${B}/siparis/${id}`)).status() === 404 && (await c.request.get(`${B}/siparis/${id}?a=yanlis`)).status() === 404);
   tamam('yayında değilken link kapalı', (await c.request.get(`${B}/${kod}`)).status() === 404);

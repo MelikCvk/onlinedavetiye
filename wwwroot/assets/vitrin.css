@@ -141,8 +141,8 @@ em { font-style: italic; background: var(--yaldiz); background-size: 220% 100%; 
 .v-kart-alt { display: grid; gap: 8px; padding: 0 4px; }
 .v-kart-alt b { display: block; font: 600 14px/1.25 var(--sans); color: var(--murekkep); }
 .v-kart-alt small { display: block; font-size: 11.5px; color: var(--soluk); }
-.v-kart-alt a { justify-self: start; padding: 7px 12px; border-radius: 999px; font: 600 11px var(--sans); text-decoration: none; color: var(--altin-koyu); box-shadow: inset 0 0 0 1.2px var(--altin); transition: background .2s ease, color .2s ease; }
-.v-kart-alt a:hover { background: var(--altin); color: #fff; }
+.v-kart-alt > a { justify-self: start; padding: 7px 12px; border-radius: 999px; font: 600 11px var(--sans); text-decoration: none; color: var(--altin-koyu); box-shadow: inset 0 0 0 1.2px var(--altin); transition: background .2s ease, color .2s ease; }
+.v-kart-alt > a:hover { background: var(--altin); color: #fff; }
 /* Fotoğrafsız tasarımlar için illüstrasyon zemini */
 .v-kart-foto[data-stil="masal"]:empty { background: radial-gradient(circle at 75% 20%, #ffd45a 0 14%, transparent 15%), radial-gradient(circle at 25% 60%, #ff6b8b 0 9%, transparent 10%), radial-gradient(circle at 60% 72%, #5cc8ff 0 8%, transparent 9%), linear-gradient(#bfe6ff, #ffd9e4); }
 .v-kart-foto[data-stil="sehzade"]:empty { background: radial-gradient(circle at 50% 36%, rgba(255, 216, 138, .35), transparent 40%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 104'%3E%3Cpath d='M14 74 9 32l25 20 12-34 14 26 14-26 12 34 25-20-5 42z' fill='%23e2b45a'/%3E%3Crect x='13' y='72' width='94' height='18' rx='3' fill='%23e2b45a'/%3E%3Ccircle cx='60' cy='81' r='5' fill='%231d4ed8'/%3E%3Ccircle cx='36' cy='81' r='4' fill='%23c1121f'/%3E%3Ccircle cx='84' cy='81' r='4' fill='%230f9d58'/%3E%3C/svg%3E") 50% 34% / 46% no-repeat, linear-gradient(90deg, #8a0f1e 0 12%, transparent 12% 88%, #8a0f1e 88%), radial-gradient(90% 70% at 50% 40%, #1d3a8f, #0f2259 60%, #081338); }

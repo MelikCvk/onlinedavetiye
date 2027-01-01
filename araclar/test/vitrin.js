@@ -17,26 +17,26 @@ const tamam = (ad, kosul, ek = '') => console.log((kosul ? 'TAMAM ' : 'HATA  ') 
   // 1) Varsayılan: panelde ilk 12 satır öne çıkan, ana sayfa aynı sırada
   await p.goto(B + '/yonetim/tasarim-paketleri');
   const satirlar = await p.$$eval('.tp-satir', l => l.map(s => ({ kod: s.querySelector('[name^=Secim]').name.slice(6, -1), one: s.querySelector('[name^=One]').checked, sira: s.querySelector('[name^=Sira]').value })));
-  tamam('panel satır sayısı 105', satirlar.length === 105, satirlar.length);
+  tamam('panel satır sayısı 113', satirlar.length === 113, satirlar.length);
   tamam('panelde ilk 12 öne çıkan', satirlar.slice(0, 12).every(s => s.one) && !satirlar[12].one, satirlar.slice(0, 12).map(s => s.kod + s.sira).join(' '));
   if (process.env.EKRAN) await p.screenshot({ path: '/tmp/panel.png', clip: { x: 0, y: 0, width: 1280, height: 620 } });
   await p.goto(B + '/'); let s = await sira(p);
   tamam('ana sayfa varsayılan sıra', s.slice(0, 12).join() === satirlar.slice(0, 12).map(x => x.kod).join(), s.slice(0, 14).join(' '));
 
-  // 2) Panelden değiştir: kemer 1+öne çıkar, parti öne çıkmasın (sıra 10 kalır), ege 5, tabela+lansman gizli
+  // 2) Panelden değiştir: kilim 1+öne çıkar, parti öne çıkmasın (sıra 10 kalır), ege 5, tabela+lansman gizli
   await p.goto(B + '/yonetim/tasarim-paketleri');
-  await p.fill('[name="Sira[kemer]"]', '1'); await p.check('[name="One[kemer]"]');
+  await p.fill('[name="Sira[kilim]"]', '1'); await p.check('[name="One[kilim]"]');
   await p.uncheck('[name="One[parti]"]'); await p.fill('[name="Sira[ege]"]', '5');
   await p.check('[name="Gizli[tabela]"]'); await p.check('[name="Gizli[lansman]"]');
   await Promise.all([p.waitForNavigation(), p.click('.tp-kaydet button')]);
   tamam('kaydet mesajı', (await p.textContent('body')).includes('vitrin sırası hemen güncellendi'));
   const dosya = JSON.parse(fs.readFileSync(JSONYOL, 'utf8'));
-  tamam('json yalnızca farklar', Object.keys(dosya).sort().join() === 'ege,kemer,lansman,parti,tabela', JSON.stringify(dosya));
+  tamam('json yalnızca farklar', Object.keys(dosya).sort().join() === 'ege,kilim,lansman,parti,tabela', JSON.stringify(dosya));
   const sonSatirlar = await p.$$eval('.tp-satir', l => l.slice(-2).map(s => s.dataset.tpAd.split(' ').pop()));
   tamam('gizliler panelde en sonda', sonSatirlar.sort().join() === 'lansman,tabela', sonSatirlar.join());
 
   await p.goto(B + '/'); s = await sira(p);
-  const bekle = 'sinematik kemer araba arama yuzuk gece lale balon sehzade sampanya botanik bogaz sinematik botanik ege parti'.split(' ');
+  const bekle = 'sinematik kilim araba arama yuzuk gece lale balon sehzade sampanya botanik bogaz sinematik botanik ege parti'.split(' ');
   tamam('yeni sıra', s.slice(0, 16).join() === bekle.join(), s.slice(0, 16).join(' '));
   tamam('gizliler vitrinde yok', !s.includes('tabela') && !s.includes('lansman'), s.length + ' kart');
   const tumu = await p.textContent('[data-filtre=hepsi] small');
