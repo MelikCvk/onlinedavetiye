@@ -1,0 +1,57 @@
+@model DavetiyeWeb.Pages.DavetiyeGorunumu
+@* Yeni Klasik koleksiyonun açılış perdesi: yapay zekâ kapak görseli parçalara bölünür, her tasarım kendi sahnesiyle açılır (davetiye-klasik2.css). *@
+@{
+    var d = Model.D;
+    var stil = d.Stil;
+    var cift = !string.IsNullOrWhiteSpace(d.Isim2);
+    var muzik = Gorunum.GuvenliYol(d.MuzikYolu);
+    // Kapak görseli henüz yoksa (ör. tezhip) iç zemin görseli kapak olur
+    var kapakVar = stil != "tezhip";
+    var gorsel = $"/img/klasik/{stil}-{(kapakVar ? "a" : "b")}.webp";
+    // Parçalar: (sol, üst, genişlik, yükseklik) yüzde
+    var parcalar = stil switch
+    {
+        "tezhip" or "telkari" or "sirma" => new[] { (0, 0, 50, 100), (50, 0, 50, 100) },
+        "hat" => new[] { (0, 0, 100, 50), (0, 50, 100, 50) },
+        "kilim" => Enumerable.Range(0, 8).Select(i => (0, i * 125 / 10, 100, 13)).ToArray(),
+        _ => new[] { (0, 0, 100, 100) }
+    };
+}
+<div class="kperde" style="--kg:url('@gorsel')" data-zarf="@(stil is "kilim" ? 1900 : 1700)" data-perde @(Model.AcilisGizli ? "hidden" : null)>
+    <link rel="preload" as="image" href="@gorsel">
+    <div class="kperde-sahne" aria-hidden="true">
+        @for (var i = 0; i < parcalar.Length; i++)
+        {
+            var (x, y, w, h) = parcalar[i];
+            <div class="kperde-parca" style="--i:@i;left:@(x)%;top:@(y)%;width:@(w)%;height:@(h)%">
+                <i style="background-image:url('@gorsel');left:-@(w == 0 ? 0 : x * 100 / w)%;top:-@(h == 0 ? 0 : y * 100 / h)%;width:@(w == 0 ? 100 : 10000 / w)%;height:@(h == 0 ? 100 : 10000 / h)%"></i>
+            </div>
+        }
+    </div>
+    <div class="kperde-yazi">
+        @if (Model.Misafir is not null)
+        {
+            <p class="kperde-misafir">Sevgili @Model.Misafir,</p>
+        }
+        <p class="kperde-ust">@d.UstBaslik</p>
+        <h1 class="kperde-isimler">
+            @if (cift)
+            {
+                <span>@d.Isim1</span><span class="ve">&amp;</span><span>@d.Isim2</span>
+            }
+            else
+            {
+                <span>@d.Isim1</span>
+            }
+        </h1>
+        <p class="kperde-tarih">@Gorunum.KisaTarih(d.Tarih)</p>
+    </div>
+    <button type="button" class="kperde-dokun" data-zarf-ac aria-label="Davetiyeyi aç">
+        <span class="kperde-ipucu">Davetiyeyi açmak için dokunun@(muzik ? " · ♪" : "")</span>
+    </button>
+</div>
+@if (stil == "ebru")
+{
+    @* Ebru dalgası dokunulan yerden yayılır *@
+    <script>(function (p) { if (p) p.addEventListener('pointerdown', function (e) { var r = p.getBoundingClientRect(), s = p.querySelector('.kperde-sahne').getBoundingClientRect(); p.style.setProperty('--x', (e.clientX - s.left) + 'px'); p.style.setProperty('--y', (e.clientY - s.top) + 'px'); }); })(document.querySelector('[data-perde]'));</script>
+}

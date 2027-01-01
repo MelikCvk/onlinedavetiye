@@ -54,7 +54,7 @@ public sealed class TasarimKatalogu(DavetiyeDeposu depo, SiteDeposu site, Tasari
                 if (!gorulen.Add(slug)) continue;
                 var (anahtar, seo) = TurBilgisi(d.Tur, d.Kod);
                 sonuc.Add(new(slug, d.Kod, DuzenAdi(d.Stil), (Stiller.Liste.FirstOrDefault(s => s.Kod == d.Stil).Aciklama ?? "").TrimEnd('.', ' '),
-                    d.Stil, paketler.Paket(d.Stil), d.Tur, k.Ad, Gorunum.GuvenliYol(d.KapakYolu) ? d.KapakYolu : null, d.Isimler,
+                    d.Stil, paketler.Paket(d.Stil), d.Tur, k.Ad, Gorunum.GuvenliYol(d.KapakYolu) && !Stiller.KlasikYeni(d.Stil) ? d.KapakYolu : null, d.Isimler,
                     anahtar, yayindaSayfalar.Contains(seo) ? seo : null));
             }
         }

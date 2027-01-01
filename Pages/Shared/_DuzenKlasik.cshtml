@@ -60,7 +60,13 @@
 }
 
 
-@if (kemer)
+@if (Stiller.KlasikYeni(d.Stil))
+{
+    <div class="zemin-gorsel" style="--zg:url('/img/klasik/@(d.Stil)-b.webp')" aria-hidden="true"></div>
+    <div class="zemin-gorsel zemin-bant" style="--zg:url('/img/klasik/@(d.Stil)-b.webp')" aria-hidden="true"></div>
+    <partial name="_KlasikPerde" model="Model" />
+}
+else if (kemer)
 {
     <div class="kapi" data-zarf="1500" @(acilisGizli ? "hidden" : null)>
         <div class="kanat kanat-sol" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#dal"/></svg></div>
