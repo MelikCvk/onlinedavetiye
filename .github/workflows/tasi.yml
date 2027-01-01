@@ -1,0 +1,142 @@
+# Siteyi yeni alan adına taşır (bir kerelik, elle çalıştırılır: Actions → "Adres taşıma" → Run workflow).
+# Sıra: ön kontrol (klasörler, DNS, SSL) → uygulama yeni klasöre → eski site kısa bakım → App_Data kopyası (şifreli yedekli)
+#       → yeni site açılır ve test edilir → eski siteye yonlendir.txt (her istek 301 ile yeni adrese) → eski site açılır.
+# Yeni site testi geçmezse eski site olduğu gibi geri açılır; yönlendirme yazılmaz.
+name: Adres taşıma
+
+on:
+  workflow_dispatch:
+    inputs:
+      onay:
+        description: 'Taşımayı başlatmak için TASI yazın'
+        required: true
+
+concurrency:
+  group: onlinedavetiye-yayin
+  cancel-in-progress: false
+
+jobs:
+  tasi:
+    if: inputs.onay == 'TASI'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      FTP_SERVER: 104.247.162.18
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME || 'cevikpos' }}
+      ESKI_HOST: onlinedavetiye.cevikpos.com
+      ESKI_DIR: /onlinedavetiye.cevikpos.com/
+      YENI_HOST: sahrelya.com.tr
+      YENI_DIR: /sahrelya.com.tr/
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Hazırlık
+        env:
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          [ -n "$FTP_PASSWORD" ] || { echo "::error::FTP_PASSWORD secret'ı gerekli."; exit 1; }
+          anahtar="$(printf %s 'cevikpos-yedek' | openssl dgst -sha256 -hmac "$FTP_PASSWORD" | awk '{print $NF}')"
+          echo "::add-mask::$anahtar"
+          { echo "YEDEK_ANAHTARI=$anahtar"; echo "ZAMAN=$(TZ=Europe/Istanbul date +%F-%H%M)"; } >> "$GITHUB_ENV"
+          sudo apt-get install -y -qq lftp >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null)
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Yayın paketini oluştur
+        run: |
+          set -euo pipefail
+          dotnet publish DavetiyeWeb.csproj -c Release -o yayin -p:UseAppHost=false
+          if [ -e yayin/App_Data ]; then echo "::error::App_Data yayın paketine girmiş, durduruldu."; exit 1; fi
+          (cd yayin && find . -type f -print0 | sort -z | xargs -0 sha256sum | sed 's|  \./|  |') > yayin-ozet.txt
+
+      - name: Ön kontrol (klasörler, DNS, SSL)
+        env:
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          kok=$(curl -fsS --ssl-reqd -k --ftp-pasv --connect-timeout 20 --retry 5 --retry-delay 5 -u "$FTP_USERNAME:$FTP_PASSWORD" --list-only "ftp://$FTP_SERVER/" | tr -d '\r') \
+            || { echo "::error::FTP'ye bağlanılamadı. Hiçbir şeye dokunulmadı."; exit 1; }
+          for d in "$ESKI_DIR" "$YENI_DIR"; do
+            printf '%s\n' "$kok" | grep -qxF "${d//\//}" || { echo "::error::$d klasörü yok (Plesk'te alan adının belge kökü). Hiçbir şeye dokunulmadı."; exit 1; }
+          done
+          ip=$(getent ahostsv4 "$YENI_HOST" | awk 'NR==1{print $1}' || true)
+          [ "$ip" = "$FTP_SERVER" ] || { echo "::error::$YENI_HOST DNS'i henüz $FTP_SERVER adresini göstermiyor (şu an: ${ip:-yok}). Güzel Hosting → DNS: A kaydı @ ve www → $FTP_SERVER. Hiçbir şeye dokunulmadı."; exit 1; }
+          # Geçerli SSL sertifikası şart: uygulama her isteği https'e yönlendirir
+          if ! curl -sS -o /dev/null --max-time 30 "https://$YENI_HOST/" 2> tls.txt; then
+            if grep -qi "certificate\|SSL" tls.txt; then
+              echo "::error::$YENI_HOST için geçerli SSL sertifikası yok. Plesk → $YENI_HOST → SSL/TLS Sertifikaları → Let's Encrypt (www dahil). Hiçbir şeye dokunulmadı."; exit 1
+            fi
+          fi
+          echo "Ön kontrol tamam: iki klasör var, DNS doğru, SSL geçerli."
+
+      - name: Taşı
+        env:
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          ftp() { curl -fsS --ssl-reqd -k --ftp-pasv --connect-timeout 20 --max-time 240 --speed-limit 1024 --speed-time 30 -u "$FTP_USERNAME:$FTP_PASSWORD" "$@"; }
+          dene() { for i in 1 2 3 4 5 6 7 8; do if ftp "$@"; then return 0; fi; echo "Yeniden deneniyor ($i)..." >&2; sleep $((i * 3)); done; return 1; }
+          yukle() { dene --ftp-create-dirs -T "$1" "ftp://$FTP_SERVER$2" || { echo "::error::Yüklenemedi: $2"; return 1; }; }
+          sil() { dene -o /dev/null --list-only -Q "DELE $1" "ftp://$FTP_SERVER/" ; }
+          lf() { for i in 1 2 3; do lftp -u "$FTP_USERNAME,$FTP_PASSWORD" -e "set ftp:ssl-force true; set ssl:verify-certificate no; set net:timeout 30; set net:max-retries 5; set net:reconnect-interval-base 10; $1; bye" "$FTP_SERVER" && return 0; sleep 20; done; return 1; }
+          durum() { curl -s -o /dev/null -w "%{http_code}" --max-time 60 "$@" || true; }
+
+          BAKIM=deploy/app_offline.htm
+          if ftp -o bakim.htm "ftp://$FTP_SERVER${ESKI_DIR}App_Data/bakim.htm" 2>/dev/null && grep -q '</html>' bakim.htm; then BAKIM=bakim.htm; fi
+
+          # 1) Uygulama yeni klasöre (yeni site bakım sayfasında bekler; boş veriyle hiç açılmaz)
+          yukle "$BAKIM" "${YENI_DIR}app_offline.htm"
+          sleep 5
+          (cd yayin && find . -type f ! -name web.config | sed 's|^\./||' | sort) > dosyalar.txt
+          echo "Yükleniyor: $(wc -l < dosyalar.txt) dosya → $YENI_DIR"
+          while IFS= read -r f; do yukle "yayin/$f" "${YENI_DIR}$f"; done < dosyalar.txt
+          yukle yayin/web.config "${YENI_DIR}web.config"
+          yukle yayin-ozet.txt "${YENI_DIR}yayin-ozet.txt"
+
+          # 2) Eski site bakımda: veri yazılmaz
+          yukle "$BAKIM" "${ESKI_DIR}app_offline.htm"
+          geri_ac() { echo "::error::$1 Eski site geri açılıyor; yönlendirme yazılmadı."; sil "${ESKI_DIR}app_offline.htm" || echo "::error::Eski sitenin app_offline.htm dosyası silinemedi!"; exit 1; }
+          sleep 10
+
+          # 3) App_Data kopyası + şifreli yedek
+          mkdir -p veri
+          lf "mirror --parallel=2 ${ESKI_DIR}App_Data veri" || geri_ac "Eski veri indirilemedi."
+          adet=$(find veri -type f | wc -l); echo "Veri: $adet dosya, $(du -sh veri | cut -f1)"
+          [ "$adet" -gt 0 ] || geri_ac "Eski App_Data boş geldi."
+          [ ! -e veri/yonlendir.txt ] || rm -f veri/yonlendir.txt
+          bozuk=0; while IFS= read -r -d '' f; do jq empty "$f" 2>/dev/null || bozuk=$((bozuk+1)); done < <(find veri -name '*.json' -print0)
+          echo "Okunamayan JSON: $bozuk"
+          tar -czf - veri | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:YEDEK_ANAHTARI -out "tasima-yedek-$ZAMAN.tar.gz.enc"
+          lf "mirror -R --delete --parallel=2 veri ${YENI_DIR}App_Data" || geri_ac "Veri yeni siteye yüklenemedi."
+          yeni_adet=$(lftp -u "$FTP_USERNAME,$FTP_PASSWORD" -e "set ftp:ssl-force true; set ssl:verify-certificate no; find ${YENI_DIR}App_Data; bye" "$FTP_SERVER" | grep -vc '/$' || true)
+          echo "Yeni sitede veri: $yeni_adet dosya (eski: $adet)"
+          [ "$yeni_adet" -ge "$adet" ] || geri_ac "Yeni sitedeki veri eksik."
+
+          # 4) Yeni siteyi aç ve test et
+          sil "${YENI_DIR}app_offline.htm" || geri_ac "Yeni sitenin bakım sayfası kaldırılamadı."
+          sleep 8
+          ana=$(durum --retry 5 --retry-delay 5 "https://$YENI_HOST/")
+          ornek=$(durum "https://$YENI_HOST/ornek-kubbe")
+          panel=$(curl -s -o /dev/null -w "%{redirect_url}" --max-time 60 "https://$YENI_HOST/yonetim" || true)
+          echo "Yeni site: / → $ana, /ornek-kubbe → $ornek, /yonetim → $panel"
+          [ "$ana" = "200" ] && [ "$ornek" = "200" ] || geri_ac "Yeni site açılmadı (HTTP $ana / $ornek). Plesk → $YENI_HOST barındırma ayarlarını ve App_Data yazma iznini kontrol edin."
+          case "$panel" in *kurulum*) geri_ac "Yeni sitede yönetici hesabı görünmüyor (veri kopyası okunmadı).";; esac
+
+          # 5) Eski adres yeni adrese kalıcı yönlensin, sonra eski site açılır
+          printf 'https://%s\n' "$YENI_HOST" > yonlendir.txt
+          yukle yonlendir.txt "${ESKI_DIR}App_Data/yonlendir.txt" || geri_ac "Yönlendirme dosyası yazılamadı."
+          sil "${ESKI_DIR}app_offline.htm" || { echo "::error::Eski sitenin app_offline.htm dosyası silinemedi!"; exit 1; }
+          sleep 8
+          yon=$(curl -s -o /dev/null -w "%{http_code} %{redirect_url}" --max-time 60 --retry 5 --retry-delay 5 "https://$ESKI_HOST/ornek-kubbe" || true)
+          echo "Eski adres: $yon"
+          case "$yon" in "301 https://$YENI_HOST/ornek-kubbe") echo "Taşıma tamam.";; *) echo "::warning::Eski adres henüz yönlenmiyor ($yon); uygulama 20 sn içinde dosyayı okur.";; esac
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tasima-yedek-${{ env.ZAMAN }}
+          path: tasima-yedek-*.enc
+          retention-days: 30
+          if-no-files-found: ignore

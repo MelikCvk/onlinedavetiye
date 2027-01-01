@@ -8,7 +8,7 @@ on:
   push:
     branches: [main]
     # Yedek iş akışları, belgeler ve test araçları değişince site yeniden yayınlanmaz
-    paths-ignore: ['.github/workflows/yedek.yml', '.github/workflows/geri-yukle.yml', '**.md', 'docs/**', 'araclar/**']
+    paths-ignore: ['.github/workflows/yedek.yml', '.github/workflows/geri-yukle.yml', '.github/workflows/tasi.yml', '**.md', 'docs/**', 'araclar/**']
   workflow_dispatch:
     inputs:
       hepsi:

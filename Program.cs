@@ -128,6 +128,34 @@ app.Services.GetRequiredService<SablonDeposu>();
 // Güncelleme sayfası her açılışta paneldeki marka ayarlarıyla yenilenir
 app.Services.GetRequiredService<BakimYazici>().Yaz();
 
+// Adres taşıma: App_Data/yonlendir.txt varsa (içinde yeni https taban adresi, ör. https://sahrelya.com.tr) bu kopyaya gelen
+// her istek, yolu ve sorgusu korunarak 301 ile oraya gider. Dosyayı taşıma iş akışı (tasi.yml) eski sitenin klasörüne yazar;
+// dosya yoksa hiçbir şey değişmez. 20 saniyede bir yeniden okunur.
+var yonlendirDosyasi = Path.Combine(yollar.Kok, "yonlendir.txt");
+Uri? yonlendirHedef = null;
+var yonlendirOkuma = DateTime.MinValue;
+app.Use(async (ctx, next) =>
+{
+    if (DateTime.UtcNow - yonlendirOkuma > TimeSpan.FromSeconds(20))
+    {
+        yonlendirOkuma = DateTime.UtcNow;
+        try
+        {
+            var metin = File.Exists(yonlendirDosyasi) ? File.ReadAllText(yonlendirDosyasi).Trim() : null;
+            yonlendirHedef = Uri.TryCreate(metin, UriKind.Absolute, out var u) && u.Scheme == Uri.UriSchemeHttps ? u : null;
+        }
+        catch (IOException) { }
+    }
+    var hedef = yonlendirHedef;
+    if (hedef is not null && !string.Equals(hedef.Host, ctx.Request.Host.Host, StringComparison.OrdinalIgnoreCase))
+    {
+        ctx.Response.StatusCode = StatusCodes.Status301MovedPermanently;
+        ctx.Response.Headers.Location = hedef.GetLeftPart(UriPartial.Authority) + ctx.Request.PathBase + ctx.Request.Path + ctx.Request.QueryString;
+        return;
+    }
+    await next();
+});
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/hata");
