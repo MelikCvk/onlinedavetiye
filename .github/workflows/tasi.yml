@@ -19,7 +19,7 @@ jobs:
   tasi:
     if: inputs.onay == 'TASI'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     env:
       FTP_SERVER: 104.247.162.18
       FTP_USERNAME: ${{ secrets.FTP_USERNAME || 'cevikpos' }}
@@ -89,9 +89,9 @@ jobs:
           # 1) Uygulama yeni klasöre (yeni site bakım sayfasında bekler; boş veriyle hiç açılmaz)
           yukle "$BAKIM" "${YENI_DIR}app_offline.htm"
           sleep 5
-          (cd yayin && find . -type f ! -name web.config | sed 's|^\./||' | sort) > dosyalar.txt
-          echo "Yükleniyor: $(wc -l < dosyalar.txt) dosya → $YENI_DIR"
-          while IFS= read -r f; do yukle "yayin/$f" "${YENI_DIR}$f"; done < dosyalar.txt
+          # Paralel ve kaldığı yerden: önceki denemede aynı boyutla yüklenmiş dosyalar atlanır
+          echo "Yükleniyor: $(find yayin -type f | wc -l) dosya → $YENI_DIR"
+          lf "mirror -R --parallel=6 --no-perms --exclude-glob web.config yayin ${YENI_DIR%/}" || { echo "::error::Uygulama yeni klasöre yüklenemedi. Eski siteye dokunulmadı."; exit 1; }
           yukle yayin/web.config "${YENI_DIR}web.config"
           yukle yayin-ozet.txt "${YENI_DIR}yayin-ozet.txt"
 
