@@ -259,7 +259,7 @@ app.MapGet(Uygulama.ManifestAdresi, () => Results.Text(Uygulama.Manifest(), "app
 app.MapGet("/site-ikonu", (SiteDeposu site) =>
 {
     var logo = site.Oku().LogoYolu ?? "";
-    return Results.Redirect(logo.StartsWith(DosyaYukleyici.WebYolu, StringComparison.Ordinal) ? logo : "/favicon.svg");
+    return Results.Redirect(logo.StartsWith(DosyaYukleyici.WebYolu, StringComparison.Ordinal) ? logo : "/favicon-192.png"); // PNG: iPhone Safari sekmesi ve Google logosu SVG okumaz
 });
 
 static string SayfaAdresi(HttpRequest r, Davetiye d) => $"{r.Scheme}://{r.Host.ToUriComponent()}/{d.Kod}";

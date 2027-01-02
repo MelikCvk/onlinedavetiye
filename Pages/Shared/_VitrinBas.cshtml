@@ -12,7 +12,7 @@
 @if (!string.IsNullOrWhiteSpace(s.GoogleDogrulama)) {<meta name="google-site-verification" content="@s.GoogleDogrulama">}
 @Seo.JsonLd(Seo.Isletme(s, kok))
 <meta name="theme-color" content="@Vitrin.Renk(s.RenkZemin, "#faf6f0")">
-<link rel="icon" href="@(s.LogoYolu ?? "/favicon.svg")">
+@if (s.LogoYolu is { } ozelLogo) {<link rel="icon" href="@ozelLogo">} else {<link rel="icon" type="image/svg+xml" href="/favicon.svg">}
 <partial name="_Simgeler" model="@("Sahrelya")" />
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/cormorant-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
