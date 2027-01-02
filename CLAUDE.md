@@ -3,6 +3,11 @@
 ASP.NET Core 10 Razor Pages, veritabanı yok (App_Data/*.json). Ayrıntı: README.md.
 
 ## Kurallar
+- **README.md sistem rehberidir; her değişiklikle birlikte, aynı commit içinde güncellenir:**
+  1. Yeni ekran, ayar, tablo, adres veya kural eklendiyse "Nereyi değiştireceğim?" tablosuna satır ekleyin (arıza bilgisi de varsa arıza tablosuna).
+  2. "Son değişiklikler" tablosunun en üstüne tarih, ne değişti ve nerede olduğunu yazın.
+  3. `python3 araclar/rehber.py` çalıştırın. Satır numaralarını ve `otomatik` işaretli tabloları o yazar; elle düzenlemeyin. Kaybolan bir yer varsa söyler.
+  4. Koda bağlantı şöyle yazılır: `[[dosya/yolu.cs|satırda geçen metin]]`.
 - Çalışan yapıyı bozma; her değişikliği teslimden önce test et. Yanıtlar kısa ve Türkçe.
 - Sır (FTP şifresi, API anahtarı) sohbete yazılmaz; FTP bilgileri yalnızca GitHub Secrets'ta.
 - Yayın: `main`'e push → `.github/workflows/yayin.yml` FTP ile değişen dosyaları yükler. Kullanıcı onayı olmadan main'e push yok.
